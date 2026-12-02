@@ -302,3 +302,17 @@ a.post-movie:hover { color: var(--ink); text-decoration: underline; }
 .notice-ok { border-color: var(--gold); font-weight: 700; }
 .notice-error { border-color: var(--velvet); color: var(--velvet); font-weight: 700; }
 .admin-login { max-width: 360px; }
+
+/* ---------- 作品カードの Fun fact 件数 ---------- */
+.ff-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
+.ff-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px; line-height: 1.7; }
+.ff-badge b { font-variant-numeric: tabular-nums; }
+.ff-trivia { background: var(--velvet); color: var(--velvet-ink); }
+.ff-location { background: var(--gold); color: var(--surface); }
+.ff-theater { background: var(--ink); color: var(--paper); }
+.ff-only { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin: 0 0 16px; cursor: pointer; }
+.ff-only input { width: 18px; height: 18px; }
+
+/* ---------- トップページ：新着 ---------- */
+.latest { margin-bottom: 44px; }
+.latest-title { font-size: 20px; margin: 0; }

@@ -57,11 +57,22 @@ function watchBox(m) {
 const poster = (m, cls = "") =>
   `<div class="poster ${cls}" style="--h:${Number(m.hue) || 0}" aria-hidden="true"><span class="poster-title">${esc(m.title)}</span><span class="poster-year">${m.year}</span></div>`;
 
+// 作品カードの Fun fact 件数。管理人の Fun fact の数を最初から入れておき、
+// ページを開いたときに みんなの投稿の数（/api/counts）を足して表示し直す。
+const factBadges = (m) => {
+  const own = (m.trivia ?? []).length;
+  return `<div class="ff-badges" data-ff-movie="${esc(m.slug)}" data-ff-own="${own}"${own ? "" : " hidden"}>` +
+    `<span class="ff-badge ff-trivia"${own ? "" : " hidden"}>Fun fact <b>${own}</b></span>` +
+    `<span class="ff-badge ff-location" hidden>ロケ地 <b>0</b></span>` +
+    `<span class="ff-badge ff-theater" hidden>映画館 <b>0</b></span></div>`;
+};
+
 const card = (m, root) => `
       <a class="card" href="${root}movies/${m.slug}.html" data-genres="${esc(m.genres.join(","))}" data-text="${esc([m.title, m.original, m.director, m.country].join(" ").toLowerCase())}">
         ${poster(m)}
         <h3 class="card-title">${esc(m.title)}</h3>
         <div class="card-meta"><span>${m.year}・${esc(m.genres[0])}</span><span class="score">${score(m.score)}<small>/10</small></span></div>
+        ${factBadges(m)}
       </a>`;
 
 function layout({ title, description, root, current, body, path, jsonLd = "", head = "" }) {
@@ -104,7 +115,7 @@ ${body}
 }
 
 // ---------- 投稿（Fun fact・ロケ地・映画館） ----------
-const KINDS = [["trivia", "雑学・小ネタ"], ["location", "ロケ地"], ["theater", "映画館"]];
+const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["theater", "映画館"]];
 
 const kindTabs = () => `
     <div class="chips" role="group" aria-label="投稿の種類で絞り込む">
@@ -115,20 +126,20 @@ const kindTabs = () => `
 function funFact(m) {
   const trivia = (m.trivia ?? []).length
     ? `<div class="trivia-box">
-      <h3>管理人の小ネタ</h3>
+      <h3>管理人の Fun fact</h3>
       <ul class="trivia">${m.trivia.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     </div>` : "";
   return `
 <section class="funfact" aria-labelledby="ff-h">
   <p class="section-label">Fun fact</p>
-  <h2 id="ff-h" class="page-title">Fun fact ＜雑学・小ネタ＞</h2>
-  <p class="lead">『${esc(m.title)}』の雑学・小ネタや、ロケ地・映画館の情報をみんなで集めています。</p>
+  <h2 id="ff-h" class="page-title">Fun fact ＜雑学＞</h2>
+  <p class="lead">『${esc(m.title)}』の Fun fact（雑学）や、ロケ地・映画館の情報をみんなで集めています。</p>
   ${trivia}
   <div class="community" data-posts data-movie="${esc(m.slug)}" data-root="../">
     <div class="community-head">
       <h3>みんなの投稿</h3>
       <div class="cta-row">
-        <a class="btn" href="../post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=trivia">雑学・小ネタを投稿</a>
+        <a class="btn" href="../post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=trivia">Fun fact を投稿</a>
         <a class="btn btn-ghost" href="../post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=location">ロケ地を投稿</a>
       </div>
     </div>
@@ -170,8 +181,20 @@ function indexPage() {
   </div>
 </section>
 
+<section class="latest" aria-labelledby="latest-h">
+  <div class="community" data-posts data-root="" data-limit="3">
+    <div class="community-head">
+      <h2 id="latest-h" class="latest-title">新着の Fun fact・ロケ地・映画館</h2>
+      <div class="cta-row"><a class="btn btn-ghost" href="posts.html">すべて見る</a><a class="btn" href="post.html">投稿する</a></div>
+    </div>
+    <p class="empty" data-status>投稿を読み込んでいます…</p>
+    <div class="post-list" data-list></div>
+  </div>
+</section>
+
 <p class="section-label">作品一覧</p>
 <h1 class="page-title">レビューした映画 ${movies.length}本</h1>
+<label class="ff-only"><input type="checkbox" id="ff-only"> Fun fact がある作品だけ表示</label>
 <div class="toolbar">
   <input id="q" class="search" type="search" placeholder="タイトル・監督・国で探す" aria-label="作品を検索">
   <div class="chips" role="group" aria-label="ジャンルで絞り込む">${chips}</div>
@@ -187,18 +210,36 @@ function indexPage() {
   const apply = () => {
     const t = q.value.trim().toLowerCase(); let n = 0;
     for (const c of cards) {
-      const ok = (!genre || c.dataset.genres.split(",").includes(genre)) && (!t || c.dataset.text.includes(t));
+      const hasFF = !c.querySelector("[data-ff-movie]").hidden;
+      const ok = (!genre || c.dataset.genres.split(",").includes(genre)) && (!t || c.dataset.text.includes(t)) && (!ffOnly.checked || hasFF);
       c.hidden = !ok; if (ok) n++;
     }
     empty.hidden = n > 0;
   };
+  const ffOnly = document.getElementById("ff-only");
+  ffOnly.addEventListener("change", apply);
   q.addEventListener("input", apply);
+  // みんなの投稿の件数を作品カードに反映
+  fetch("/api/counts").then((r) => (r.ok ? r.json() : null)).then((data) => {
+    if (!data) return;
+    for (const box of document.querySelectorAll("[data-ff-movie]")) {
+      const c = data.counts[box.dataset.ffMovie] ?? {};
+      const n = { trivia: Number(box.dataset.ffOwn) + (c.trivia ?? 0), location: c.location ?? 0, theater: c.theater ?? 0 };
+      for (const k of Object.keys(n)) {
+        const el = box.querySelector(".ff-" + k);
+        el.querySelector("b").textContent = n[k];
+        el.hidden = n[k] === 0;
+      }
+      box.hidden = !(n.trivia || n.location || n.theater);
+    }
+    apply();
+  }).catch(() => {});
   chips.forEach((b) => b.addEventListener("click", () => {
     genre = b.dataset.genre; chips.forEach((x) => x.setAttribute("aria-pressed", x === b)); apply();
   }));
 })();
 </script>`;
-  return layout({ root: "", current: "index.html", path: "", description: config.intro, body });
+  return layout({ root: "", current: "index.html", path: "", description: config.intro, body, head: `\n<script src="posts.js" defer></script>` });
 }
 
 function rankingPage() {
@@ -294,8 +335,8 @@ function postPage() {
   const body = `
 <div class="form-page">
 <p class="section-label">投稿する</p>
-<h1 class="page-title">雑学・ロケ地・映画館を投稿する</h1>
-<p class="lead">好きな映画の小ネタや、訪れたロケ地、お気に入りの映画館を教えてください。管理人が内容を確認してから公開します。</p>
+<h1 class="page-title">Fun fact・ロケ地・映画館を投稿する</h1>
+<p class="lead">好きな映画の Fun fact（雑学）や、訪れたロケ地、お気に入りの映画館を教えてください。管理人が内容を確認してから公開します。</p>
 
 <form id="post-form" class="post-form" novalidate>
   <fieldset class="field">
@@ -327,7 +368,7 @@ function postPage() {
   </div>
 
   <div class="field">
-    <label for="body" id="body-label">雑学・小ネタ</label>
+    <label for="body" id="body-label">Fun fact（雑学）</label>
     <textarea id="body" name="body" rows="6" maxlength="1000" required></textarea>
     <p class="hint"><span id="body-count">0 / 1000</span>　ネタバレを含む場合は、最初に「※ネタバレあり」と書いてください。</p>
   </div>
@@ -360,14 +401,14 @@ function postPage() {
 </form>
 </div>`;
   return layout({ title: "投稿する", root: "", current: "post.html", path: "post.html",
-    description: "映画の雑学・小ネタ、ロケ地、映画館の情報を投稿できます。", body,
+    description: "映画の Fun fact（雑学）、ロケ地、映画館の情報を投稿できます。", body,
     head: `\n<script src="post-form.js" defer></script>` });
 }
 
 function postsPage() {
   const body = `
 <p class="section-label">みんなの投稿</p>
-<h1 class="page-title">みんなの雑学・ロケ地・映画館</h1>
+<h1 class="page-title">みんなの Fun fact・ロケ地・映画館</h1>
 <p class="lead">映画好きのみなさんから届いた、新しい投稿です。</p>
 <div class="community" data-posts data-root="">
   <div class="community-head">
@@ -378,7 +419,7 @@ function postsPage() {
   <div class="post-list" data-list></div>
 </div>`;
   return layout({ title: "みんなの投稿", root: "", current: "posts.html", path: "posts.html",
-    description: "映画の雑学・小ネタ、ロケ地、映画館についてのみんなの投稿。", body,
+    description: "映画の Fun fact（雑学）、ロケ地、映画館についてのみんなの投稿。", body,
     head: `\n<script src="posts.js" defer></script>` });
 }
 
@@ -387,7 +428,7 @@ function guidelinesPage() {
 <div class="prose">
 <p class="section-label">投稿ガイドライン</p>
 <h1 class="page-title">投稿ガイドライン</h1>
-<p>${esc(config.siteName)}は、映画好きのみなさんが雑学・小ネタやロケ地、映画館の情報を持ち寄る場所です。気持ちよく使っていただくために、次のルールを守ってください。</p>
+<p>${esc(config.siteName)}は、映画好きのみなさんが Fun fact（雑学）やロケ地、映画館の情報を持ち寄る場所です。気持ちよく使っていただくために、次のルールを守ってください。</p>
 
 <h2>投稿できる写真</h2>
 <ul>

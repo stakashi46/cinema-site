@@ -1,4 +1,5 @@
-// みんなの投稿（雑学・小ネタ／ロケ地／映画館）を表示する
+// みんなの投稿（Fun fact／ロケ地／映画館）を表示する
+// data-limit="3" を付けると、新しい順にその件数だけ表示します（トップページ用）。
 // <div data-posts data-movie="slug" data-root="../"> を置くと、その中に投稿を読み込みます。
 // data-movie がなければ、全作品の新しい投稿を表示します。
 (() => {
@@ -40,8 +41,9 @@
       status.hidden = false;
       return;
     }
+    const limit = Number(box.dataset.limit) || Infinity;
     const render = (kind) => {
-      const shown = kind ? posts.filter((p) => p.kind === kind) : posts;
+      const shown = (kind ? posts.filter((p) => p.kind === kind) : posts).slice(0, limit);
       list.innerHTML = shown.map((p) => postCard(p, root, !movie)).join("");
       status.hidden = shown.length > 0;
       status.textContent = posts.length === 0

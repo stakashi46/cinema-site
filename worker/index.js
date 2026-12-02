@@ -6,7 +6,7 @@
 //   - ADMIN_PASSWORD    : 管理ページ（/admin.html）のパスワード。「変数とシークレット」に「シークレット」として登録
 import movies from "../data/movies.json";
 
-const KINDS = { trivia: "雑学・小ネタ", location: "ロケ地", theater: "映画館" };
+const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館" };
 const GENERAL = "general"; // 作品を指定しない投稿（映画館の紹介など）
 const titles = Object.fromEntries(movies.map((m) => [m.slug, m.title]));
 const LIMITS = { name: 30, title: 60, area: 60, body: 1000, image: 1_500_000, perHour: 5 };
@@ -90,6 +90,18 @@ async function listPosts(db, url) {
   return json({ posts: results.map(toPost) });
 }
 
+async function countPosts(db) {
+  const { results } = await db
+    .prepare("SELECT movie, kind, COUNT(*) AS n FROM posts WHERE status = 'approved' AND movie != ? GROUP BY movie, kind")
+    .bind(GENERAL)
+    .all();
+  const counts = {};
+  for (const r of results) (counts[r.movie] ??= { trivia: 0, location: 0, theater: 0 })[r.kind] = r.n;
+  return new Response(JSON.stringify({ counts }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" },
+  });
+}
+
 async function createPost(db, request) {
   let form;
   try {
@@ -111,7 +123,7 @@ async function createPost(db, request) {
 
   if (!(movie in titles) && movie !== GENERAL) return fail(400, "作品を選んでください。");
   if (!(kind in KINDS)) return fail(400, "投稿の種類を選んでください。");
-  if (kind === "trivia" && movie === GENERAL) return fail(400, "雑学・小ネタは、どの作品の話かを選んでください。");
+  if (kind === "trivia" && movie === GENERAL) return fail(400, "Fun fact（雑学）は、どの作品の話かを選んでください。");
   if (kind !== "trivia" && !title) return fail(400, kind === "location" ? "ロケ地の名前を入力してください。" : "映画館の名前を入力してください。");
   if (!body) return fail(400, "本文を入力してください。");
   if (field("consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
@@ -202,6 +214,7 @@ export default {
         if (request.method === "GET") return await listPosts(env.DB, url);
         if (request.method === "POST") return await createPost(env.DB, request);
       }
+      if (parts[1] === "counts" && request.method === "GET") return await countPosts(env.DB);
       if (parts[1] === "images" && parts[2] && request.method === "GET") return await publicImage(env.DB, Number(parts[2]));
       if (parts[1] === "admin") return await admin(env.DB, request, env, url, parts);
       return fail(404, "見つかりません。");
