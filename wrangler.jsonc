@@ -1,7 +1,11 @@
-// Cloudflare Workers で公開する場合の設定（Cloudflare Pages では使われません）
+// Cloudflare Workers で公開するための設定
+// デプロイの前に build.command が実行され、dist/ にサイトが書き出されます
 {
   "name": "cinema-site",
   "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "node build.mjs"
+  },
   "assets": {
     "directory": "./dist"
   }
