@@ -1,0 +1,27 @@
+{
+  "siteName": "スクリーン手帖",
+  "tagline": "観てよかった映画を、10点満点で書きとめる。",
+  "siteUrl": "https://example.com",
+  "author": "スクリーン手帖 管理人",
+  "featured": "parasite",
+
+  "affiliate": {
+    "amazonTag": "",
+    "services": [
+      {
+        "name": "U-NEXT",
+        "label": "U-NEXTで探す",
+        "url": "",
+        "fallbackUrl": "https://video.unext.jp/",
+        "note": "見放題作品が多く、31日間の無料トライアルあり（条件は公式サイトで確認）"
+      },
+      {
+        "name": "DMM TV",
+        "label": "DMM TVで探す",
+        "url": "",
+        "fallbackUrl": "https://tv.dmm.com/vod/",
+        "note": "アニメに強い。月額が安め"
+      }
+    ]
+  }
+}
