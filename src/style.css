@@ -430,3 +430,24 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 .admin-post.is-saved { outline: 2px solid var(--gold); }
 .admin-post.is-saved::before { content: "保存しました"; font-size: 12px; font-weight: 700; color: var(--gold); }
 #admin-list { grid-template-columns: minmax(0, 760px); }
+
+/* ---------- 背景の白・黒の切り替え ---------- */
+.site-header .logo { margin-right: auto; }
+.theme-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--paper); }
+.theme-switch button {
+  font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 6px 12px; background: transparent; color: var(--muted);
+}
+.theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.theme-switch button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.site-header .nav { order: 1; }
+.theme-switch { order: 2; }
+@media (max-width: 900px) {
+  /* スマホ：スイッチはロゴの次、メニューはその下の行 */
+  .theme-switch { order: 1; }
+  .site-header .nav { order: 2; flex-basis: 100%; }
+}
+
+/* 黒背景のときは、上部の「PR」帯も暗い色にする */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pr-bar { background: #1c2030; color: #b8bdca; } }
+:root[data-theme="dark"] .pr-bar { background: #1c2030; color: #b8bdca; }

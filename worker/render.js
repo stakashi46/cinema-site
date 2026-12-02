@@ -90,6 +90,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("ssb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>${esc(fullTitle)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="${esc(description)}">
@@ -106,6 +107,9 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="/index.html"><span class="logo-mark">▶</span>${esc(config.siteName)}<span class="logo-short">${esc(config.siteShort ?? "")}</span></a>
+  <div class="theme-switch" role="group" aria-label="背景の色">
+    <button type="button" data-theme-set="light" aria-pressed="false">白</button><button type="button" data-theme-set="dark" aria-pressed="false">黒</button>
+  </div>
   <nav class="nav" aria-label="メイン">${nav}</nav>
 </div></header>
 <main><div class="wrap${side ? " with-side" : ""}">
@@ -115,6 +119,23 @@ ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
   <span>© ${thisYear()} ${esc(config.siteName)}</span>
   <nav aria-label="フッター"><a href="/guidelines.html">投稿ガイドライン</a><a href="/about.html">運営者情報</a><a href="/about.html#ads">広告について</a><a href="/about.html#privacy">プライバシーポリシー</a></nav>
 </div></footer>
+<script>
+(function () {
+  var root = document.documentElement, dark = window.matchMedia("(prefers-color-scheme: dark)");
+  var buttons = document.querySelectorAll("[data-theme-set]");
+  function current() { return root.dataset.theme || (dark.matches ? "dark" : "light"); }
+  function show() { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === current())); }); }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.theme = b.dataset.themeSet;
+      try { localStorage.setItem("ssb-theme", b.dataset.themeSet); } catch (e) {}
+      show();
+    });
+  });
+  dark.addEventListener && dark.addEventListener("change", show);
+  show();
+})();
+</script>
 </body>
 </html>
 `;
