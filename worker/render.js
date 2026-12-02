@@ -59,6 +59,7 @@ function sidebar(movies, current = {}) {
   <form class="side-search" action="/list.html" method="get" role="search">
     <input class="search" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="タイトル・監督・俳優" aria-label="作品を検索">
   </form>
+  <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <section class="side-box">
     <h2>五十音で探す</h2>
     <div class="kana-grid">${kana}</div>
@@ -77,7 +78,6 @@ function sidebar(movies, current = {}) {
       <li><a href="${listHref({ ff: 1 })}"${current.ff ? ' aria-current="page"' : ""}>Fun fact がある作品</a></li>
     </ul>
   </section>
-  <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
 </aside>`;
 }
 
