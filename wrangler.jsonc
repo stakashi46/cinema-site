@@ -1,0 +1,8 @@
+// Cloudflare Workers で公開する場合の設定（Cloudflare Pages では使われません）
+{
+  "name": "cinema-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
