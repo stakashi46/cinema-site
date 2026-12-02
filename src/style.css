@@ -52,7 +52,8 @@ img { max-width: 100%; }
 .pr-bar .wrap { padding-block: 6px; }
 .site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 14px; }
-.logo { font-family: var(--font-display); font-size: 24px; text-decoration: none; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+.logo { font-family: var(--font-display); font-size: clamp(17px, 4.6vw, 24px); white-space: nowrap; text-decoration: none; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+.logo-short { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
 .logo-mark { width: 26px; height: 26px; border-radius: 50%; background: var(--velvet); display: inline-grid; place-items: center; color: var(--velvet-ink); font-size: 14px; }
 .nav { display: flex; gap: 20px; font-size: 14px; font-weight: 700; }
 .nav a { text-decoration: none; color: var(--muted); }

@@ -1,4 +1,4 @@
-// スクリーン手帖 ビルドスクリプト
+// Screen Search Box ビルドスクリプト
 // 使い方: node build.mjs   → dist/ にサイト一式を書き出します（追加パッケージ不要）
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
 
@@ -88,7 +88,7 @@ function layout({ title, description, root, current, body, path, jsonLd = "" }) 
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="${root}index.html"><span class="logo-mark">▶</span>${esc(config.siteName)}</a>
+  <a class="logo" href="${root}index.html"><span class="logo-mark">▶</span>${esc(config.siteName)}<span class="logo-short">${esc(config.siteShort ?? "")}</span></a>
   <nav class="nav" aria-label="メイン">${nav}</nav>
 </div></header>
 <main><div class="wrap">

@@ -1,9 +1,10 @@
 {
-  "siteName": "スクリーン手帖",
+  "siteName": "Screen Search Box",
+  "siteShort": "S.S.B",
   "tagline": "好きな映画を、好きなだけ語ろう。",
   "intro": "ライトな映画好きからマニアまで、好きな映画を語り合える映画ファンのためのサイトです。作品ごとに、ネタバレなしのレビューと10点満点の評価を掲載しています。今後は、訪問者が自由に感想や豆知識を書き込める、ファンが集まる場所に育てていきます。",
   "siteUrl": "https://cinema-site.stakashi46.workers.dev",
-  "author": "スクリーン手帖 管理人",
+  "author": "Screen Search Box 管理人",
   "featured": "parasite",
 
   "affiliate": {
