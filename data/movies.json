@@ -5,6 +5,10 @@
     "original": "",
     "year": 1954,
     "director": "黒澤明",
+    "cast": [
+      "三船敏郎",
+      "志村喬"
+    ],
     "runtime": 207,
     "country": "日本",
     "genres": [
@@ -30,6 +34,10 @@
     "original": "",
     "year": 1953,
     "director": "小津安二郎",
+    "cast": [
+      "笠智衆",
+      "原節子"
+    ],
     "runtime": 136,
     "country": "日本",
     "genres": [
@@ -55,6 +63,9 @@
     "original": "",
     "year": 2001,
     "director": "宮崎駿",
+    "cast": [
+      "柊瑠美（声）"
+    ],
     "runtime": 125,
     "country": "日本",
     "genres": [
@@ -80,6 +91,10 @@
     "original": "The Shawshank Redemption",
     "year": 1994,
     "director": "フランク・ダラボン",
+    "cast": [
+      "ティム・ロビンス",
+      "モーガン・フリーマン"
+    ],
     "runtime": 142,
     "country": "アメリカ",
     "genres": [
@@ -107,6 +122,9 @@
     "original": "기생충",
     "year": 2019,
     "director": "ポン・ジュノ",
+    "cast": [
+      "ソン・ガンホ"
+    ],
     "runtime": 132,
     "country": "韓国",
     "genres": [
@@ -132,6 +150,10 @@
     "original": "Nuovo Cinema Paradiso",
     "year": 1988,
     "director": "ジュゼッペ・トルナトーレ",
+    "cast": [
+      "フィリップ・ノワレ",
+      "サルヴァトーレ・カシオ"
+    ],
     "runtime": 124,
     "country": "イタリア",
     "genres": [
@@ -157,6 +179,10 @@
     "original": "Back to the Future",
     "year": 1985,
     "director": "ロバート・ゼメキス",
+    "cast": [
+      "マイケル・J・フォックス",
+      "クリストファー・ロイド"
+    ],
     "runtime": 116,
     "country": "アメリカ",
     "genres": [
@@ -185,6 +211,10 @@
     "original": "The Dark Knight",
     "year": 2008,
     "director": "クリストファー・ノーラン",
+    "cast": [
+      "クリスチャン・ベール",
+      "ヒース・レジャー"
+    ],
     "runtime": 152,
     "country": "アメリカ",
     "genres": [
@@ -210,6 +240,10 @@
     "original": "",
     "year": 2016,
     "director": "新海誠",
+    "cast": [
+      "神木隆之介（声）",
+      "上白石萌音（声）"
+    ],
     "runtime": 107,
     "country": "日本",
     "genres": [
@@ -235,6 +269,9 @@
     "original": "",
     "year": 2017,
     "director": "上田慎一郎",
+    "cast": [
+      "濱津隆之"
+    ],
     "runtime": 96,
     "country": "日本",
     "genres": [
@@ -263,6 +300,10 @@
     "original": "La La Land",
     "year": 2016,
     "director": "デイミアン・チャゼル",
+    "cast": [
+      "ライアン・ゴズリング",
+      "エマ・ストーン"
+    ],
     "runtime": 128,
     "country": "アメリカ",
     "genres": [
@@ -288,6 +329,9 @@
     "original": "",
     "year": 2016,
     "director": "庵野秀明（総監督）・樋口真嗣",
+    "cast": [
+      "長谷川博己"
+    ],
     "runtime": 119,
     "country": "日本",
     "genres": [

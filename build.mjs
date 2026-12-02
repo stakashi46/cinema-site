@@ -68,10 +68,14 @@ const factBadges = (m) => {
 };
 
 const card = (m, root) => `
-      <a class="card" href="${root}movies/${m.slug}.html" data-genres="${esc(m.genres.join(","))}" data-text="${esc([m.title, m.original, m.director, m.country].join(" ").toLowerCase())}">
+      <a class="card" href="${root}movies/${m.slug}.html" data-genres="${esc(m.genres.join(","))}" data-text="${esc([m.title, m.original, m.director, ...(m.cast ?? []), m.country].join(" ").toLowerCase())}">
         ${poster(m)}
         <h3 class="card-title">${esc(m.title)}</h3>
-        <div class="card-meta"><span>${m.year}・${esc(m.genres[0])}</span><span class="score">${score(m.score)}<small>/10</small></span></div>
+        <dl class="card-people">
+          <div><dt>監督</dt><dd>${esc(m.director)}</dd></div>
+          ${(m.cast ?? []).length ? `<div><dt>主演</dt><dd>${m.cast.slice(0, 2).map(esc).join("、")}</dd></div>` : ""}
+        </dl>
+        <div class="card-meta"><span>${m.genres.map(esc).join("・")}</span><span class="score">${score(m.score)}<small>/10</small></span></div>
         ${factBadges(m)}
       </a>`;
 
@@ -174,6 +178,7 @@ function indexPage() {
   <div>
     <p class="section-label">今週の一本</p>
     <h2 id="feature-h">${esc(f.title)}</h2>
+    <p class="feature-people">監督 <b>${esc(f.director)}</b>${(f.cast ?? []).length ? `　主演 <b>${f.cast.slice(0, 2).map(esc).join("、")}</b>` : ""}</p>
     <div class="card-meta" style="justify-content:flex-start;gap:16px"><span>${f.year}年・${esc(f.country)}・${f.runtime}分</span><span class="score" style="font-size:22px">${score(f.score)}<small>/10</small></span></div>
     <p class="catch">${esc(f.catch)}</p>
     <p>${esc(f.review[0])}</p>
@@ -196,7 +201,7 @@ function indexPage() {
 <h1 class="page-title">レビューした映画 ${movies.length}本</h1>
 <label class="ff-only"><input type="checkbox" id="ff-only"> Fun fact がある作品だけ表示</label>
 <div class="toolbar">
-  <input id="q" class="search" type="search" placeholder="タイトル・監督・国で探す" aria-label="作品を検索">
+  <input id="q" class="search" type="search" placeholder="タイトル・監督・俳優・国で探す" aria-label="作品を検索">
   <div class="chips" role="group" aria-label="ジャンルで絞り込む">${chips}</div>
 </div>
 <div class="grid" id="grid">${byNew.map((m) => card(m, "")).join("")}
@@ -286,6 +291,7 @@ function moviePage(m) {
     <dl class="facts">
       <dt>公開</dt><dd>${m.year}年</dd>
       <dt>監督</dt><dd>${esc(m.director)}</dd>
+      ${(m.cast ?? []).length ? `<dt>出演</dt><dd>${m.cast.map(esc).join("、")}</dd>` : ""}
       <dt>上映時間</dt><dd>${m.runtime}分</dd>
       <dt>製作国</dt><dd>${esc(m.country)}</dd>
       <dt>ジャンル</dt><dd>${m.genres.map(esc).join("、")}</dd>
