@@ -1,0 +1,56 @@
+// 共通の小さな道具
+export const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export const json = (data, status = 200, cache = "no-store") =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache },
+  });
+export const fail = (status, message) => json({ error: message }, status);
+
+export const html = (body, status = 200) =>
+  new Response(body, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" },
+  });
+
+export async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export const ipHash = async (request) => (await sha256(`ssb:${request.headers.get("cf-connecting-ip") ?? "unknown"}`)).slice(0, 32);
+
+export const score = (n) => (n === null || n === undefined || n === "" ? "–" : Number(n).toFixed(1));
+
+// ---------- 五十音 ----------
+export const KANA_ROWS = [
+  ["あ", "あいうえおぁぃぅぇぉゔ"],
+  ["か", "かきくけこがぎぐげご"],
+  ["さ", "さしすせそざじずぜぞ"],
+  ["た", "たちつてとだぢづでどっ"],
+  ["な", "なにぬねの"],
+  ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+  ["ま", "まみむめも"],
+  ["や", "やゆよゃゅょ"],
+  ["ら", "らりるれろ"],
+  ["わ", "わをんゎ"],
+];
+export const OTHER_ROW = "英数";
+export const toHiragana = (s) => String(s ?? "").replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+export function kanaRow(yomi) {
+  const first = toHiragana(String(yomi ?? "").trim()).charAt(0);
+  for (const [row, chars] of KANA_ROWS) if (chars.includes(first)) return row;
+  return OTHER_ROW;
+}
+export const byYomi = (a, b) => toHiragana(a.yomi).localeCompare(toHiragana(b.yomi), "ja") || a.year - b.year;
+export const decadeOf = (year) => Math.floor(Number(year) / 10) * 10;
+
+// 投稿で選べるジャンル
+export const GENRES = ["ドラマ", "コメディ", "アクション", "SF", "ファンタジー", "ホラー", "サスペンス", "ミステリー", "恋愛", "アニメ", "ミュージカル", "時代劇", "戦争", "ドキュメンタリー", "家族", "青春", "音楽", "犯罪", "西部劇"];
+
+// チャットや投稿に書かせない言葉（必要に応じて追加してください）
+export const NG_WORDS = ["死ね", "殺す", "ころす", "きもい", "キモい", "うざい", "ウザい"];
+export const hasUrl = (s) => /(https?:\/\/|www\.|\.(com|net|jp|xyz|info|ru|cn)\b)/i.test(s);
+export const hasNgWord = (s) => NG_WORDS.some((w) => s.includes(w));

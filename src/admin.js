@@ -1,10 +1,12 @@
-// 管理ページ：投稿の確認・公開・削除
+// 管理ページ：作品の投稿・Fun fact などの投稿・チャットの確認と公開・削除
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const when = (iso) => new Date(iso).toLocaleString("ja-JP");
   const KEY = "ssb-admin";
   let password = "";
   try { password = sessionStorage.getItem(KEY) || ""; } catch {}
+  let type = "movies";
   let status = "pending";
 
   const api = async (path, opts = {}) => {
@@ -22,41 +24,71 @@
     }
   }
 
-  function row(p) {
-    const when = new Date(p.created_at).toLocaleString("ja-JP");
-    return `<article class="post admin-post" data-id="${p.id}">
+  const btn = (action, label, ghost) => `<button class="btn${ghost ? " btn-ghost" : ""}${action === "delete" ? " btn-danger" : ""}" data-action="${action}">${label}</button>`;
+  const publishButtons = (s) => (s === "pending" ? btn("approve", "公開する") : btn("unpublish", "非公開に戻す", true)) + btn("delete", "削除する", true);
+
+  const RENDER = {
+    movies: (m) => `<article class="post admin-post" data-id="${m.id}">
+      <div class="post-head"><span class="kind kind-trivia">作品</span><span class="post-movie">${esc(m.year)}年</span></div>
+      <h3 class="post-title">${esc(m.title)}<span class="post-area">${esc(m.yomi)}${m.original ? `／${esc(m.original)}` : ""}</span></h3>
+      <p class="post-foot">監督：${esc(m.director || "—")}　主演：${esc(m.cast.join("、") || "—")}<br>
+        製作国：${esc(m.country || "—")}　上映時間：${m.runtime ? esc(m.runtime) + "分" : "—"}　ジャンル：${esc(m.genres.join("・") || "—")}<br>
+        点数：${m.score ?? "なし"}　ひとこと：${esc(m.catch || "—")}</p>
+      <p class="post-body">${esc(m.review.join("\n\n"))}</p>
+      <p class="post-foot">${esc(m.author)}・${esc(when(m.created_at))}・投稿者ID ${esc((m.ip_hash || "").slice(0, 8))}</p>
+      ${m.status === "approved" ? `<p><a href="/movies/${esc(m.slug)}.html" target="_blank">作品ページを開く</a></p>` : ""}
+      <div class="admin-actions">${publishButtons(m.status)}</div>
+      ${m.status === "approved" ? `<p class="hint">削除すると、この作品の Fun fact とチャットも一緒に消えます。</p>` : ""}
+    </article>`,
+    posts: (p) => `<article class="post admin-post" data-id="${p.id}">
       <div class="post-head"><span class="kind kind-${esc(p.kind)}">${esc(p.kind_label)}</span>
         <span class="post-movie">${p.movie_title ? `『${esc(p.movie_title)}』` : "作品の指定なし"}</span></div>
       ${p.title ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : ""}
       ${p.has_image ? `<div class="post-photo"><img data-id="${p.id}" alt="投稿された写真"></div>` : ""}
       <p class="post-body">${esc(p.body)}</p>
-      <p class="post-foot">${esc(p.name)}・${esc(when)}・投稿者ID ${esc((p.ip_hash || "").slice(0, 8))}</p>
-      <div class="admin-actions">
-        ${p.status === "pending"
-          ? `<button class="btn" data-action="approve">公開する</button>`
-          : `<button class="btn btn-ghost" data-action="unpublish">非公開に戻す</button>`}
-        <button class="btn btn-ghost btn-danger" data-action="delete">削除する</button>
-      </div>
-    </article>`;
-  }
+      <p class="post-foot">${esc(p.name)}・${esc(when(p.created_at))}・投稿者ID ${esc((p.ip_hash || "").slice(0, 8))}</p>
+      <div class="admin-actions">${publishButtons(p.status)}</div>
+    </article>`,
+    chat: (c) => `<article class="post admin-post" data-id="${c.id}">
+      <div class="post-head"><span class="kind ${c.hidden ? "kind-trivia" : "kind-theater"}">${c.hidden ? "非表示中" : "表示中"}</span>
+        <span class="post-movie">${c.movie_title ? `『${esc(c.movie_title)}』` : esc(c.movie)}</span>${c.reports ? `<span class="post-movie">通報 ${c.reports}件</span>` : ""}</div>
+      <p class="post-body">${esc(c.body)}</p>
+      <p class="post-foot">${esc(c.name)}・${esc(when(c.created_at))}・投稿者ID ${esc((c.ip_hash || "").slice(0, 8))}</p>
+      <div class="admin-actions">${c.hidden ? btn("show", "表示に戻す") : btn("hide", "非表示にする", true)}${btn("delete", "削除する", true)}</div>
+    </article>`,
+  };
+  const STATUS_LABELS = {
+    movies: ["確認待ち", "公開中"],
+    posts: ["確認待ち", "公開中"],
+    chat: ["通報・非表示", "最近のメッセージ"],
+  };
+  const EMPTY = {
+    movies: ["確認待ちの作品はありません。", "公開中の投稿作品はありません。"],
+    posts: ["確認待ちの投稿はありません。", "公開中の投稿はありません。"],
+    chat: ["通報されたメッセージはありません。", "メッセージはまだありません。"],
+  };
 
   async function refresh() {
     const list = $("admin-list");
     const msg = $("admin-msg");
     msg.hidden = true;
     list.innerHTML = "";
+    const [a, b] = STATUS_LABELS[type];
+    const tabs = document.querySelectorAll("[data-status-tab]");
+    tabs[0].textContent = a;
+    tabs[1].textContent = b;
     try {
-      const res = await api(`/api/admin/posts?status=${status}`);
+      const res = await api(`/api/admin/${type}?status=${status}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
       $("login").hidden = true;
       $("admin-main").hidden = false;
-      list.innerHTML = data.posts.map(row).join("");
-      if (!data.posts.length) {
-        msg.textContent = status === "pending" ? "確認待ちの投稿はありません。" : "公開中の投稿はありません。";
+      list.innerHTML = data.items.map(RENDER[type]).join("");
+      if (!data.items.length) {
+        msg.textContent = EMPTY[type][status === "pending" ? 0 : 1];
         msg.hidden = false;
       }
-      loadImages(list);
+      if (type === "posts") loadImages(list);
     } catch (e) {
       if (e.auth) {
         try { sessionStorage.removeItem(KEY); } catch {}
@@ -77,28 +109,35 @@
     refresh();
   });
 
-  document.querySelectorAll("[data-status-tab]").forEach((b) =>
-    b.addEventListener("click", () => {
-      status = b.dataset.statusTab;
-      document.querySelectorAll("[data-status-tab]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      refresh();
-    }));
+  const bindTabs = (selector, apply) =>
+    document.querySelectorAll(selector).forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll(selector).forEach((x) => x.setAttribute("aria-pressed", x === b));
+        apply(b);
+        refresh();
+      }));
+  bindTabs("[data-type-tab]", (b) => {
+    type = b.dataset.typeTab;
+    status = "pending";
+    document.querySelectorAll("[data-status-tab]").forEach((x, i) => x.setAttribute("aria-pressed", i === 0));
+  });
+  bindTabs("[data-status-tab]", (b) => (status = b.dataset.statusTab));
 
   $("admin-list").addEventListener("click", async (ev) => {
-    const btn = ev.target.closest("button[data-action]");
-    if (!btn) return;
-    const card = btn.closest("[data-id]");
-    const action = btn.dataset.action;
+    const b = ev.target.closest("button[data-action]");
+    if (!b) return;
+    const card = b.closest("[data-id]");
+    const action = b.dataset.action;
     // 削除は2回押しで確定（うっかり防止）
-    if (action === "delete" && btn.dataset.armed !== "1") {
-      btn.dataset.armed = "1";
-      btn.textContent = "もう一度押すと削除します";
-      setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "削除する"; }, 4000);
+    if (action === "delete" && b.dataset.armed !== "1") {
+      b.dataset.armed = "1";
+      b.textContent = "もう一度押すと削除します";
+      setTimeout(() => { b.dataset.armed = ""; b.textContent = "削除する"; }, 4000);
       return;
     }
-    btn.disabled = true;
+    b.disabled = true;
     try {
-      const res = await api(`/api/admin/posts/${card.dataset.id}`, {
+      const res = await api(`/api/admin/${type}/${card.dataset.id}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action }),
@@ -107,7 +146,7 @@
       card.remove();
       if (!$("admin-list").children.length) refresh();
     } catch (e) {
-      btn.disabled = false;
+      b.disabled = false;
       $("admin-msg").textContent = e.message;
       $("admin-msg").hidden = false;
     }

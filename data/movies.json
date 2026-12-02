@@ -2,6 +2,7 @@
   {
     "slug": "seven-samurai",
     "title": "七人の侍",
+    "yomi": "しちにんのさむらい",
     "original": "",
     "year": 1954,
     "director": "黒澤明",
@@ -31,6 +32,7 @@
   {
     "slug": "tokyo-story",
     "title": "東京物語",
+    "yomi": "とうきょうものがたり",
     "original": "",
     "year": 1953,
     "director": "小津安二郎",
@@ -60,6 +62,7 @@
   {
     "slug": "spirited-away",
     "title": "千と千尋の神隠し",
+    "yomi": "せんとちひろのかみかくし",
     "original": "",
     "year": 2001,
     "director": "宮崎駿",
@@ -88,6 +91,7 @@
   {
     "slug": "shawshank",
     "title": "ショーシャンクの空に",
+    "yomi": "しょーしゃんくのそらに",
     "original": "The Shawshank Redemption",
     "year": 1994,
     "director": "フランク・ダラボン",
@@ -119,6 +123,7 @@
   {
     "slug": "parasite",
     "title": "パラサイト 半地下の家族",
+    "yomi": "ぱらさいと はんちかのかぞく",
     "original": "기생충",
     "year": 2019,
     "director": "ポン・ジュノ",
@@ -147,6 +152,7 @@
   {
     "slug": "cinema-paradiso",
     "title": "ニュー・シネマ・パラダイス",
+    "yomi": "にゅー・しねま・ぱらだいす",
     "original": "Nuovo Cinema Paradiso",
     "year": 1988,
     "director": "ジュゼッペ・トルナトーレ",
@@ -176,6 +182,7 @@
   {
     "slug": "back-to-the-future",
     "title": "バック・トゥ・ザ・フューチャー",
+    "yomi": "ばっく・とぅ・ざ・ふゅーちゃー",
     "original": "Back to the Future",
     "year": 1985,
     "director": "ロバート・ゼメキス",
@@ -208,6 +215,7 @@
   {
     "slug": "the-dark-knight",
     "title": "ダークナイト",
+    "yomi": "だーくないと",
     "original": "The Dark Knight",
     "year": 2008,
     "director": "クリストファー・ノーラン",
@@ -237,6 +245,7 @@
   {
     "slug": "your-name",
     "title": "君の名は。",
+    "yomi": "きみのなは",
     "original": "",
     "year": 2016,
     "director": "新海誠",
@@ -266,6 +275,7 @@
   {
     "slug": "one-cut-of-the-dead",
     "title": "カメラを止めるな！",
+    "yomi": "かめらをとめるな",
     "original": "",
     "year": 2017,
     "director": "上田慎一郎",
@@ -297,6 +307,7 @@
   {
     "slug": "la-la-land",
     "title": "ラ・ラ・ランド",
+    "yomi": "ららんど",
     "original": "La La Land",
     "year": 2016,
     "director": "デイミアン・チャゼル",
@@ -326,6 +337,7 @@
   {
     "slug": "shin-godzilla",
     "title": "シン・ゴジラ",
+    "yomi": "しんごじら",
     "original": "",
     "year": 2016,
     "director": "庵野秀明（総監督）・樋口真嗣",

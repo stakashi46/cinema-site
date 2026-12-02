@@ -1,0 +1,267 @@
+// /api/ で始まるURLの処理（投稿・チャット・作品の投稿・管理）
+import { json, fail, sha256, ipHash, hasUrl, hasNgWord, GENRES } from "./lib.js";
+import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
+
+const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館" };
+const GENERAL = "general";
+const LIMITS = { name: 30, title: 60, area: 60, body: 1000, image: 1_500_000, perHour: 5 };
+
+const field = (form, k) => String(form.get(k) ?? "").trim();
+async function readForm(request) {
+  try {
+    return await request.formData();
+  } catch {
+    return null;
+  }
+}
+
+// ---------- Fun fact・ロケ地・映画館 ----------
+const POST_COLUMNS = "id, movie, kind, name, title, area, body, image_type IS NOT NULL AS has_image, created_at";
+
+async function withMovieTitles(env, rows) {
+  const titles = {};
+  for (const slug of new Set(rows.map((r) => r.movie))) {
+    if (slug !== GENERAL) titles[slug] = (await findMovie(env, slug))?.title ?? null;
+  }
+  return rows.map((r) => ({ ...r, has_image: !!r.has_image, movie_title: titles[r.movie] ?? null, kind_label: KINDS[r.kind] }));
+}
+
+async function listPosts(env, url) {
+  const movie = url.searchParams.get("movie");
+  const q = movie
+    ? env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' AND movie = ? ORDER BY id DESC LIMIT 200`).bind(movie)
+    : env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' ORDER BY id DESC LIMIT 60`);
+  const { results } = await q.all();
+  return json({ posts: await withMovieTitles(env, results) });
+}
+
+function imageType(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "image/png";
+  if (String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "image/webp";
+  return null;
+}
+const imageResponse = (row) =>
+  new Response(new Uint8Array(row.image), {
+    headers: { "content-type": row.image_type, "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'" },
+  });
+
+async function createPost(env, request) {
+  const form = await readForm(request);
+  if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
+  if (field(form, "website")) return json({ ok: true }); // 迷惑投稿対策（見えない欄）
+  const movie = field(form, "movie");
+  const kind = field(form, "kind");
+  const name = field(form, "name") || "名無しの映画好き";
+  const title = field(form, "title");
+  const area = field(form, "area");
+  const body = field(form, "body");
+
+  if (movie !== GENERAL && !(await findMovie(env, movie))) return fail(400, "作品を選んでください。");
+  if (!(kind in KINDS)) return fail(400, "投稿の種類を選んでください。");
+  if (kind === "trivia" && movie === GENERAL) return fail(400, "Fun fact（雑学）は、どの作品の話かを選んでください。");
+  if (kind !== "trivia" && !title) return fail(400, kind === "location" ? "ロケ地の名前を入力してください。" : "映画館の名前を入力してください。");
+  if (!body) return fail(400, "本文を入力してください。");
+  if (field(form, "consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
+  if (name.length > LIMITS.name) return fail(400, `ニックネームは${LIMITS.name}文字以内にしてください。`);
+  if (title.length > LIMITS.title) return fail(400, `名前は${LIMITS.title}文字以内にしてください。`);
+  if (area.length > LIMITS.area) return fail(400, `場所は${LIMITS.area}文字以内にしてください。`);
+  if (body.length > LIMITS.body) return fail(400, `本文は${LIMITS.body}文字以内にしてください。`);
+
+  let image = null;
+  let type = null;
+  const photo = form.get("photo");
+  if (photo && typeof photo === "object" && photo.size > 0) {
+    if (photo.size > LIMITS.image) return fail(400, "写真のサイズが大きすぎます。別の写真でお試しください。");
+    image = new Uint8Array(await photo.arrayBuffer());
+    type = imageType(image);
+    if (!type) return fail(400, "写真は JPEG・PNG・WebP 形式にしてください。");
+  }
+  const ip = await ipHash(request);
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
+  if (recent.n >= LIMITS.perHour) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
+  await env.DB.prepare("INSERT INTO posts (movie, kind, name, title, area, body, image, image_type, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(movie, kind, name, title, area, body, image, type, ip).run();
+  return json({ ok: true });
+}
+
+// ---------- 作品の投稿 ----------
+async function createMovie(env, request) {
+  const form = await readForm(request);
+  if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
+  if (field(form, "website")) return json({ ok: true });
+  const f = (k) => field(form, k);
+  const title = f("title");
+  const yomi = f("yomi");
+  const year = Number(f("year"));
+  const review = f("review").replace(/\r\n/g, "\n");
+  const cast = f("cast").split(/[、,，]/).map((s) => s.trim()).filter(Boolean).slice(0, 2);
+  const genres = form.getAll("genres").map(String).filter((g) => GENRES.includes(g)).slice(0, 3);
+  const scoreRaw = f("score");
+  const score = scoreRaw === "" ? null : Number(scoreRaw);
+  const runtime = f("runtime") ? Number(f("runtime")) : null;
+  const nowYear = new Date().getFullYear();
+
+  if (!title || title.length > 80) return fail(400, "作品名を80文字以内で入力してください。");
+  if (!yomi || yomi.length > 120 || !/^[ぁ-ゖァ-ヺー・ 　A-Za-z0-9]+$/.test(yomi)) return fail(400, "よみがなは、ひらがなで入力してください。");
+  if (!Number.isInteger(year) || year < 1888 || year > nowYear + 1) return fail(400, "公開年を正しく入力してください（例：1953）。");
+  if (score !== null && !(score >= 0 && score <= 10 && Number.isInteger(score * 2))) return fail(400, "点数を選び直してください。");
+  if (runtime !== null && !(Number.isInteger(runtime) && runtime > 0 && runtime <= 1000)) return fail(400, "上映時間は分で入力してください（例：118）。");
+  if (review.length < 50) return fail(400, "レビューは50文字以上で書いてください。");
+  if (review.length > 2000) return fail(400, "レビューは2000文字以内にしてください。");
+  for (const [k, max] of [["original", 120], ["director", 60], ["country", 30], ["catch", 40], ["name", 30]]) {
+    if (f(k).length > max) return fail(400, "入力が長すぎる項目があります。");
+  }
+  if (f("consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
+  const allText = [title, f("catch"), review, f("name")].join(" ");
+  if (hasUrl(allText)) return fail(400, "URLは書き込めません。");
+  if (hasNgWord(allText)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
+
+  // すでにある作品かどうか（管理人の作品・公開中・確認待ちの投稿）
+  const norm = (s) => String(s).replace(/[\s・　]/g, "").toLowerCase();
+  const dup = (await allMovies(env)).find((m) => norm(m.title) === norm(title) && Math.abs(m.year - year) <= 1);
+  if (dup) return json({ error: "この作品はすでにサイトにあります。", existing: `/movies/${dup.slug}.html` }, 409);
+  const pending = await env.DB.prepare("SELECT id FROM movies WHERE status = 'pending' AND REPLACE(REPLACE(LOWER(title), ' ', ''), '・', '') = ? AND ABS(year - ?) <= 1").bind(norm(title), year).first();
+  if (pending) return fail(409, "この作品は、ほかの方が投稿して確認待ちになっています。公開までお待ちください。");
+
+  const ip = await ipHash(request);
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM movies WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
+  if (recent.n >= 3) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
+
+  await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(title, yomi, f("original"), year, f("director"), JSON.stringify(cast), f("country"), runtime, JSON.stringify(genres),
+      score, f("catch"), review, f("name") || "名無しの映画好き", Math.floor(Math.random() * 360), ip)
+    .run();
+  return json({ ok: true });
+}
+
+// ---------- チャット ----------
+const CHAT_COLUMNS = "id, name, body, created_at";
+async function listChat(env, url) {
+  const movie = url.searchParams.get("movie") ?? "";
+  const after = Number(url.searchParams.get("after")) || 0;
+  const { results } = after
+    ? await env.DB.prepare(`SELECT ${CHAT_COLUMNS} FROM chat WHERE movie = ? AND hidden = 0 AND id > ? ORDER BY id LIMIT 100`).bind(movie, after).all()
+    : await env.DB.prepare(`SELECT * FROM (SELECT ${CHAT_COLUMNS} FROM chat WHERE movie = ? AND hidden = 0 ORDER BY id DESC LIMIT 100) ORDER BY id`).bind(movie).all();
+  return json({ messages: results });
+}
+
+async function createChat(env, request) {
+  const data = await request.json().catch(() => null);
+  if (!data) return fail(400, "送信内容を読み取れませんでした。");
+  if (data.website) return json({ ok: true });
+  const movie = String(data.movie ?? "");
+  const name = String(data.name ?? "").trim().slice(0, 20) || "名無しの映画好き";
+  const body = String(data.body ?? "").trim();
+  if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
+  if (!body) return fail(400, "メッセージを入力してください。");
+  if (body.length > 300) return fail(400, "メッセージは300文字以内にしてください。");
+  if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
+  if (hasNgWord(body) || hasNgWord(name)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
+  const ip = await ipHash(request);
+  const r = await env.DB.prepare(`SELECT
+      SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-10 seconds')) AS burst,
+      COUNT(*) AS hour FROM chat WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')`).bind(ip).first();
+  if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
+  if (r.hour >= 40) return fail(429, "短い時間にたくさん送信されています。しばらく待ってからお試しください。");
+  const row = await env.DB.prepare("INSERT INTO chat (movie, name, body, ip_hash) VALUES (?, ?, ?, ?) RETURNING id, name, body, created_at")
+    .bind(movie, name, body, ip).first();
+  return json({ ok: true, message: row });
+}
+
+async function reportChat(env, request, id) {
+  const ip = await ipHash(request);
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO chat_reports (chat_id, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) {
+    await env.DB.prepare("UPDATE chat SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= 3 THEN 1 ELSE hidden END WHERE id = ?").bind(id).run();
+  }
+  return json({ ok: true });
+}
+
+// ---------- 管理 ----------
+async function isAdmin(request, env) {
+  if (!env.ADMIN_PASSWORD) return false;
+  const given = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  return (await sha256(given)) === (await sha256(env.ADMIN_PASSWORD));
+}
+
+async function admin(env, request, url, parts) {
+  if (!env.ADMIN_PASSWORD) return fail(503, "管理用パスワード（ADMIN_PASSWORD）が設定されていません。");
+  if (!(await isAdmin(request, env))) return fail(401, "パスワードが違います。");
+  const [, , type, idStr] = parts; // api/admin/<type>/<id>
+  const id = Number(idStr);
+  const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
+  const action = request.method === "POST" ? (await request.json().catch(() => ({}))).action : null;
+
+  if (type === "posts") {
+    if (request.method === "GET") {
+      const { results } = await env.DB.prepare(`SELECT ${POST_COLUMNS}, status, ip_hash FROM posts WHERE status = ? ORDER BY id DESC LIMIT 200`).bind(status).all();
+      return json({ items: await withMovieTitles(env, results) });
+    }
+    if (action === "approve") await env.DB.prepare("UPDATE posts SET status = 'approved' WHERE id = ?").bind(id).run();
+    else if (action === "unpublish") await env.DB.prepare("UPDATE posts SET status = 'pending' WHERE id = ?").bind(id).run();
+    else if (action === "delete") await env.DB.prepare("DELETE FROM posts WHERE id = ?").bind(id).run();
+    else return fail(400, "操作の種類が正しくありません。");
+    return json({ ok: true });
+  }
+  if (type === "images" && request.method === "GET") {
+    const row = await env.DB.prepare("SELECT image, image_type FROM posts WHERE id = ? AND image IS NOT NULL").bind(id).first();
+    return row ? imageResponse(row) : fail(404, "写真が見つかりません。");
+  }
+  if (type === "movies") {
+    if (request.method === "GET") {
+      const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = ? ORDER BY id DESC LIMIT 200").bind(status).all();
+      return json({ items: results.map((r) => ({ ...rowToMovie(r), ip_hash: r.ip_hash })) });
+    }
+    if (action === "approve") await env.DB.prepare("UPDATE movies SET status = 'approved' WHERE id = ?").bind(id).run();
+    else if (action === "unpublish") await env.DB.prepare("UPDATE movies SET status = 'pending' WHERE id = ?").bind(id).run();
+    else if (action === "delete") {
+      const slug = `u${id}`;
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM movies WHERE id = ?").bind(id),
+        env.DB.prepare("DELETE FROM posts WHERE movie = ?").bind(slug),
+        env.DB.prepare("DELETE FROM chat WHERE movie = ?").bind(slug),
+      ]);
+    } else return fail(400, "操作の種類が正しくありません。");
+    return json({ ok: true });
+  }
+  if (type === "chat") {
+    if (request.method === "GET") {
+      // 確認待ち＝通報されたもの・非表示のもの、公開中＝新しいメッセージ
+      const where = status === "pending" ? "reports > 0 OR hidden = 1" : "hidden = 0";
+      const { results } = await env.DB.prepare(`SELECT id, movie, name, body, created_at, reports, hidden, ip_hash FROM chat WHERE ${where} ORDER BY id DESC LIMIT 200`).all();
+      const items = [];
+      for (const r of results) items.push({ ...r, movie_title: (await findMovie(env, r.movie))?.title ?? null });
+      return json({ items });
+    }
+    if (action === "delete") await env.DB.prepare("DELETE FROM chat WHERE id = ?").bind(id).run();
+    else if (action === "hide") await env.DB.prepare("UPDATE chat SET hidden = 1 WHERE id = ?").bind(id).run();
+    else if (action === "show") await env.DB.prepare("UPDATE chat SET hidden = 0, reports = 0 WHERE id = ?").bind(id).run();
+    else return fail(400, "操作の種類が正しくありません。");
+    return json({ ok: true });
+  }
+  return fail(404, "見つかりません。");
+}
+
+// ---------- 振り分け ----------
+export async function handleApi(request, env, url) {
+  if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
+  await ensureSchema(env.DB);
+  const parts = url.pathname.split("/").filter(Boolean); // ["api", ...]
+  const [, a, b, c] = parts;
+  const m = request.method;
+  if (a === "posts" && !b && m === "GET") return listPosts(env, url);
+  if (a === "posts" && !b && m === "POST") return createPost(env, request);
+  if (a === "images" && b && m === "GET") {
+    const row = await env.DB.prepare("SELECT image, image_type FROM posts WHERE id = ? AND status = 'approved' AND image IS NOT NULL").bind(Number(b)).first();
+    return row ? imageResponse(row) : fail(404, "写真が見つかりません。");
+  }
+  if (a === "counts" && m === "GET") return json({ counts: await countsByMovie(env) }, 200, "public, max-age=60");
+  if (a === "movies" && !b && m === "POST") return createMovie(env, request);
+  if (a === "chat" && !b && m === "GET") return listChat(env, url);
+  if (a === "chat" && !b && m === "POST") return createChat(env, request);
+  if (a === "chat" && b && c === "report" && m === "POST") return reportChat(env, request, Number(b));
+  if (a === "admin") return admin(env, request, url, parts);
+  return fail(404, "見つかりません。");
+}

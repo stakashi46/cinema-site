@@ -1,6 +1,6 @@
 // Cloudflare Workers で公開するための設定
 // デプロイの前に build.command が実行され、dist/ にサイトが書き出されます。
-// /api/ で始まるURLは worker/index.js（投稿の受付・表示）が処理します。
+// ページと /api/ は worker/index.js が組み立てます。CSS・JS などのファイルは dist/ から配信します。
 {
   "name": "cinema-site",
   "main": "worker/index.js",
@@ -11,7 +11,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/style.css", "!/*.js", "!/robots.txt"]
   },
   "observability": {
     "enabled": false

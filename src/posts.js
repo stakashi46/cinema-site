@@ -13,7 +13,7 @@
     const place = p.kind !== "trivia" && p.title
       ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : "";
     const movie = showMovie && p.movie_title
-      ? `<a class="post-movie" href="${root}movies/${encodeURIComponent(p.movie)}.html">『${esc(p.movie_title)}』</a>` : "";
+      ? `<a class="post-movie" href="/movies/${encodeURIComponent(p.movie)}.html">『${esc(p.movie_title)}』</a>` : "";
     const img = p.has_image
       ? `<a class="post-photo" href="/api/images/${p.id}" target="_blank" rel="noopener"><img src="/api/images/${p.id}" alt="${esc(p.title || p.kind_label)}の写真（投稿者撮影）" loading="lazy"></a>` : "";
     return `<article class="post" data-kind="${esc(p.kind)}">
