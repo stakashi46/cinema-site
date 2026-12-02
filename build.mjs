@@ -109,6 +109,7 @@ function indexPage() {
   const chips = ["すべて", ...genres].map((g, i) =>
     `<button type="button" class="chip" data-genre="${i === 0 ? "" : esc(g)}" aria-pressed="${i === 0}">${esc(g)}</button>`).join("");
   const body = `
+<p class="page-title" style="margin-bottom:24px">${esc(config.tagline)}</p>
 <section class="feature" aria-labelledby="feature-h">
   <a href="movies/${f.slug}.html" tabindex="-1">${poster(f, "poster-lg")}</a>
   <div>
@@ -149,7 +150,7 @@ function indexPage() {
   }));
 })();
 </script>`;
-  return layout({ root: "", current: "index.html", path: "", description: config.tagline, body });
+  return layout({ root: "", current: "index.html", path: "", description: config.intro, body });
 }
 
 function rankingPage() {
@@ -219,7 +220,7 @@ function aboutPage() {
 <div class="prose">
 <p class="section-label">このサイトについて</p>
 <h1 class="page-title">運営者情報・ポリシー</h1>
-<p>${esc(config.siteName)}は、管理人が実際に観た映画を10点満点で評価し、ネタバレなしで紹介するレビューサイトです。</p>
+<p>${esc(config.intro)}</p>
 
 <h2>運営者</h2>
 <p>運営：${esc(config.author)}<br>お問い合わせ：（ここに問い合わせフォームのURLかメールアドレスを書きます）</p>
