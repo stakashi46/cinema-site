@@ -1,0 +1,63 @@
+// みんなの投稿（雑学・小ネタ／ロケ地／映画館）を表示する
+// <div data-posts data-movie="slug" data-root="../"> を置くと、その中に投稿を読み込みます。
+// data-movie がなければ、全作品の新しい投稿を表示します。
+(() => {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const date = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? "" : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  };
+
+  function postCard(p, root, showMovie) {
+    const place = p.kind !== "trivia" && p.title
+      ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : "";
+    const movie = showMovie && p.movie_title
+      ? `<a class="post-movie" href="${root}movies/${encodeURIComponent(p.movie)}.html">『${esc(p.movie_title)}』</a>` : "";
+    const img = p.has_image
+      ? `<a class="post-photo" href="/api/images/${p.id}" target="_blank" rel="noopener"><img src="/api/images/${p.id}" alt="${esc(p.title || p.kind_label)}の写真（投稿者撮影）" loading="lazy"></a>` : "";
+    return `<article class="post" data-kind="${esc(p.kind)}">
+      <div class="post-head"><span class="kind kind-${esc(p.kind)}">${esc(p.kind_label)}</span>${movie}</div>
+      ${place}${img}
+      <p class="post-body">${esc(p.body)}</p>
+      <p class="post-foot">${esc(p.name)}・${date(p.created_at)}</p>
+    </article>`;
+  }
+
+  async function load(box) {
+    const root = box.dataset.root ?? "";
+    const movie = box.dataset.movie;
+    const list = box.querySelector("[data-list]");
+    const tabs = [...box.querySelectorAll("[data-kind-tab]")];
+    const status = box.querySelector("[data-status]");
+    let posts = [];
+    try {
+      const res = await fetch(`/api/posts${movie ? `?movie=${encodeURIComponent(movie)}` : ""}`, { headers: { accept: "application/json" } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "投稿を読み込めませんでした。");
+      posts = data.posts;
+    } catch (e) {
+      status.textContent = e.message.includes("fetch") ? "投稿を読み込めませんでした。時間をおいて再読み込みしてください。" : e.message;
+      status.hidden = false;
+      return;
+    }
+    const render = (kind) => {
+      const shown = kind ? posts.filter((p) => p.kind === kind) : posts;
+      list.innerHTML = shown.map((p) => postCard(p, root, !movie)).join("");
+      status.hidden = shown.length > 0;
+      status.textContent = posts.length === 0
+        ? "まだ投稿がありません。最初のひとつを投稿してみませんか？"
+        : "この種類の投稿はまだありません。";
+    };
+    for (const t of tabs) {
+      const n = t.dataset.kindTab ? posts.filter((p) => p.kind === t.dataset.kindTab).length : posts.length;
+      t.querySelector("[data-count]").textContent = n;
+      t.addEventListener("click", () => {
+        tabs.forEach((x) => x.setAttribute("aria-pressed", x === t));
+        render(t.dataset.kindTab);
+      });
+    }
+    render("");
+  }
+
+  document.querySelectorAll("[data-posts]").forEach(load);
+})();

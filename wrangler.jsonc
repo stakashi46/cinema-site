@@ -1,15 +1,20 @@
 // Cloudflare Workers で公開するための設定
-// デプロイの前に build.command が実行され、dist/ にサイトが書き出されます
+// デプロイの前に build.command が実行され、dist/ にサイトが書き出されます。
+// /api/ で始まるURLは worker/index.js（投稿の受付・表示）が処理します。
 {
   "name": "cinema-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "build": {
     "command": "node build.mjs"
   },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
   "observability": {
     "enabled": false
   }
+  // 投稿を保存するデータベース（D1）は、作成後にここへ追加します
 }
