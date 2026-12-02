@@ -15,6 +15,13 @@
   },
   "observability": {
     "enabled": false
-  }
-  // 投稿を保存するデータベース（D1）は、作成後にここへ追加します
+  },
+  // 投稿を保存するデータベース（Cloudflare D1）
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cinema-site-db",
+      "database_id": "73386aa3-8dfd-46f4-8ff7-41dd7c6e9f73"
+    }
+  ]
 }
