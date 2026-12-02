@@ -86,36 +86,52 @@ async function createPost(env, request) {
 }
 
 // ---------- 作品の投稿 ----------
-async function createMovie(env, request) {
-  const form = await readForm(request);
-  if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
-  if (field(form, "website")) return json({ ok: true });
-  const f = (k) => field(form, k);
+// 作品情報の入力チェック。get(k) は項目の文字列、getGenres() はジャンルの配列を返す関数。
+// 正しければ { values }、間違いがあれば { error } を返す。
+function validateMovie(get, getGenres) {
+  const f = (k) => String(get(k) ?? "").trim();
   const title = f("title");
   const yomi = f("yomi");
   const year = Number(f("year"));
   const review = f("review").replace(/\r\n/g, "\n");
   const cast = f("cast").split(/[、,，]/).map((s) => s.trim()).filter(Boolean).slice(0, 2);
-  const genres = form.getAll("genres").map(String).filter((g) => GENRES.includes(g)).slice(0, 3);
+  const genres = getGenres().map(String).filter((g) => GENRES.includes(g)).slice(0, 3);
   const scoreRaw = f("score");
   const score = scoreRaw === "" ? null : Number(scoreRaw);
   const runtime = f("runtime") ? Number(f("runtime")) : null;
   const nowYear = new Date().getFullYear();
 
-  if (!title || title.length > 80) return fail(400, "作品名を80文字以内で入力してください。");
-  if (!yomi || yomi.length > 120 || !/^[ぁ-ゖァ-ヺー・ 　A-Za-z0-9]+$/.test(yomi)) return fail(400, "よみがなは、ひらがなで入力してください。");
-  if (!Number.isInteger(year) || year < 1888 || year > nowYear + 1) return fail(400, "公開年を正しく入力してください（例：1953）。");
-  if (score !== null && !(score >= 0 && score <= 10 && Number.isInteger(score * 2))) return fail(400, "点数を選び直してください。");
-  if (runtime !== null && !(Number.isInteger(runtime) && runtime > 0 && runtime <= 1000)) return fail(400, "上映時間は分で入力してください（例：118）。");
-  if (review.length < 50) return fail(400, "レビューは50文字以上で書いてください。");
-  if (review.length > 2000) return fail(400, "レビューは2000文字以内にしてください。");
+  if (!title || title.length > 80) return { error: "作品名を80文字以内で入力してください。" };
+  if (!yomi || yomi.length > 120 || !/^[ぁ-ゖァ-ヺー・ 　A-Za-z0-9]+$/.test(yomi)) return { error: "よみがなは、ひらがなで入力してください。" };
+  if (!Number.isInteger(year) || year < 1888 || year > nowYear + 1) return { error: "公開年を正しく入力してください（例：1953）。" };
+  if (score !== null && !(score >= 0 && score <= 10 && Number.isInteger(score * 2))) return { error: "点数を選び直してください。" };
+  if (runtime !== null && !(Number.isInteger(runtime) && runtime > 0 && runtime <= 1000)) return { error: "上映時間は分で入力してください（例：118）。" };
+  if (review.length < 50) return { error: "レビューは50文字以上で書いてください。" };
+  if (review.length > 2000) return { error: "レビューは2000文字以内にしてください。" };
   for (const [k, max] of [["original", 120], ["director", 60], ["country", 30], ["catch", 40], ["name", 30]]) {
-    if (f(k).length > max) return fail(400, "入力が長すぎる項目があります。");
+    if (f(k).length > max) return { error: "入力が長すぎる項目があります。" };
   }
-  if (f("consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
   const allText = [title, f("catch"), review, f("name")].join(" ");
-  if (hasUrl(allText)) return fail(400, "URLは書き込めません。");
-  if (hasNgWord(allText)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
+  if (hasUrl(allText)) return { error: "URLは書き込めません。" };
+  if (hasNgWord(allText)) return { error: "使えない言葉が含まれています。表現を変えてください。" };
+
+  return {
+    values: {
+      title, yomi, year, original: f("original"), director: f("director"), cast, country: f("country"),
+      runtime, genres, score, catch: f("catch"), review, name: f("name") || "名無しの映画好き",
+    },
+  };
+}
+
+async function createMovie(env, request) {
+  const form = await readForm(request);
+  if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
+  if (field(form, "website")) return json({ ok: true });
+  if (field(form, "consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
+  const checked = validateMovie((k) => form.get(k), () => form.getAll("genres"));
+  if (checked.error) return fail(400, checked.error);
+  const v = checked.values;
+  const { title, year } = v;
 
   // すでにある作品かどうか（管理人の作品・公開中・確認待ちの投稿）
   const norm = (s) => String(s).replace(/[\s・　]/g, "").toLowerCase();
@@ -130,8 +146,8 @@ async function createMovie(env, request) {
 
   await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(title, yomi, f("original"), year, f("director"), JSON.stringify(cast), f("country"), runtime, JSON.stringify(genres),
-      score, f("catch"), review, f("name") || "名無しの映画好き", Math.floor(Math.random() * 360), ip)
+    .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime, JSON.stringify(v.genres),
+      v.score, v.catch, v.review, v.name, Math.floor(Math.random() * 360), ip)
     .run();
   return json({ ok: true });
 }
@@ -192,7 +208,8 @@ async function admin(env, request, url, parts) {
   const [, , type, idStr] = parts; // api/admin/<type>/<id>
   const id = Number(idStr);
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
-  const action = request.method === "POST" ? (await request.json().catch(() => ({}))).action : null;
+  const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
+  const action = body.action ?? null;
 
   if (type === "posts") {
     if (request.method === "GET") {
@@ -213,6 +230,18 @@ async function admin(env, request, url, parts) {
     if (request.method === "GET") {
       const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = ? ORDER BY id DESC LIMIT 200").bind(status).all();
       return json({ items: results.map((r) => ({ ...rowToMovie(r), ip_hash: r.ip_hash })) });
+    }
+    if (action === "update") {
+      const data = body.data ?? {};
+      const checked = validateMovie((k) => data[k], () => (Array.isArray(data.genres) ? data.genres : []));
+      if (checked.error) return fail(400, checked.error);
+      const v = checked.values;
+      await env.DB.prepare(`UPDATE movies SET title = ?, yomi = ?, original = ?, year = ?, director = ?, cast_json = ?, country = ?,
+          runtime = ?, genres_json = ?, score = ?, catch = ?, review = ?, name = ? WHERE id = ?`)
+        .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime,
+          JSON.stringify(v.genres), v.score, v.catch, v.review, v.name, id).run();
+      const row = await env.DB.prepare("SELECT * FROM movies WHERE id = ?").bind(id).first();
+      return json({ ok: true, item: { ...rowToMovie(row), ip_hash: row.ip_hash } });
     }
     if (action === "approve") await env.DB.prepare("UPDATE movies SET status = 'approved' WHERE id = ?").bind(id).run();
     else if (action === "unpublish") await env.DB.prepare("UPDATE movies SET status = 'pending' WHERE id = ?").bind(id).run();

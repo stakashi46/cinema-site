@@ -425,3 +425,9 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
   .card-people div { grid-template-columns: 2.4em minmax(0, 1fr); }
   .card-meta { flex-wrap: wrap; font-size: 12px; }
 }
+.admin-edit { gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.admin-edit .field > span { font-size: 13px; font-weight: 700; }
+.admin-edit input, .admin-edit textarea { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+.admin-post.is-saved { outline: 2px solid var(--gold); }
+.admin-post.is-saved::before { content: "保存しました"; font-size: 12px; font-weight: 700; color: var(--gold); }
+#admin-list { grid-template-columns: minmax(0, 760px); }

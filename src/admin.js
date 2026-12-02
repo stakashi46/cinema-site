@@ -8,6 +8,23 @@
   try { password = sessionStorage.getItem(KEY) || ""; } catch {}
   let type = "movies";
   let status = "pending";
+  const items = new Map(); // 表示中の項目（id → データ）。作品の編集に使う
+
+  // 作品の編集フォーム
+  const input = (name, label, value, attrs = "") =>
+    `<label class="field"><span>${label}</span><input name="${name}" value="${esc(value ?? "")}" ${attrs}></label>`;
+  const editForm = (m) => `<form class="post-form admin-edit" data-edit>
+      <div class="field-pair">${input("title", "作品名", m.title, 'maxlength="80" required')}${input("yomi", "よみがな", m.yomi, 'maxlength="120" required')}</div>
+      <div class="field-pair">${input("year", "公開年", m.year, 'type="number" required')}${input("original", "原題", m.original, 'maxlength="120"')}</div>
+      <div class="field-pair">${input("director", "監督", m.director, 'maxlength="60"')}${input("cast", "主演（「、」区切り・2人まで）", m.cast.join("、"), 'maxlength="80"')}</div>
+      <div class="field-pair">${input("country", "製作国", m.country, 'maxlength="30"')}${input("runtime", "上映時間（分）", m.runtime, 'type="number"')}</div>
+      <div class="field-pair">${input("genres", "ジャンル（「、」区切り・3つまで）", m.genres.join("、"), 'maxlength="60"')}${input("score", "点数（0〜10、0.5刻み。空欄で点数なし）", m.score, 'type="number" step="0.5" min="0" max="10"')}</div>
+      ${input("catch", "ひとこと", m.catch, 'maxlength="40"')}
+      <label class="field"><span>レビュー（段落の間は空行）</span><textarea name="review" rows="8" maxlength="2000">${esc(m.review.join("\n\n"))}</textarea></label>
+      ${input("name", "ニックネーム", m.author, 'maxlength="30"')}
+      <p class="hint" data-edit-msg aria-live="polite"></p>
+      <div class="admin-actions"><button class="btn" data-action="save">保存する</button><button class="btn btn-ghost" data-action="cancel">やめる</button></div>
+    </form>`;
 
   const api = async (path, opts = {}) => {
     const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), authorization: `Bearer ${password}` } });
@@ -37,7 +54,7 @@
       <p class="post-body">${esc(m.review.join("\n\n"))}</p>
       <p class="post-foot">${esc(m.author)}・${esc(when(m.created_at))}・投稿者ID ${esc((m.ip_hash || "").slice(0, 8))}</p>
       ${m.status === "approved" ? `<p><a href="/movies/${esc(m.slug)}.html" target="_blank">作品ページを開く</a></p>` : ""}
-      <div class="admin-actions">${publishButtons(m.status)}</div>
+      <div class="admin-actions">${publishButtons(m.status)}<button class="btn btn-ghost" data-action="edit">編集する</button></div>
       ${m.status === "approved" ? `<p class="hint">削除すると、この作品の Fun fact とチャットも一緒に消えます。</p>` : ""}
     </article>`,
     posts: (p) => `<article class="post admin-post" data-id="${p.id}">
@@ -83,6 +100,8 @@
       if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
       $("login").hidden = true;
       $("admin-main").hidden = false;
+      items.clear();
+      data.items.forEach((it) => items.set(String(it.id), it));
       list.innerHTML = data.items.map(RENDER[type]).join("");
       if (!data.items.length) {
         msg.textContent = EMPTY[type][status === "pending" ? 0 : 1];
@@ -126,8 +145,44 @@
   $("admin-list").addEventListener("click", async (ev) => {
     const b = ev.target.closest("button[data-action]");
     if (!b) return;
+    ev.preventDefault();
     const card = b.closest("[data-id]");
     const action = b.dataset.action;
+    const item = items.get(card.dataset.id);
+    // 作品の編集（画面の中だけで切り替える）
+    if (action === "edit") {
+      card.querySelector(".admin-actions").hidden = true;
+      card.insertAdjacentHTML("beforeend", editForm(item));
+      card.querySelector("[data-edit] input").focus();
+      return;
+    }
+    if (action === "cancel") {
+      card.outerHTML = RENDER.movies(item);
+      return;
+    }
+    if (action === "save") {
+      const form = card.querySelector("[data-edit]");
+      const fd = Object.fromEntries(new FormData(form));
+      fd.genres = String(fd.genres || "").split(/[、,，・]/).map((g) => g.trim()).filter(Boolean);
+      const msg = form.querySelector("[data-edit-msg]");
+      b.disabled = true;
+      try {
+        const res = await api(`/api/admin/movies/${card.dataset.id}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "update", data: fd }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "保存できませんでした。");
+        items.set(card.dataset.id, data.item);
+        card.outerHTML = RENDER.movies(data.item).replace('class="post admin-post"', 'class="post admin-post is-saved"');
+      } catch (e) {
+        msg.textContent = e.message;
+        msg.classList.add("is-error");
+        b.disabled = false;
+      }
+      return;
+    }
     // 削除は2回押しで確定（うっかり防止）
     if (action === "delete" && b.dataset.armed !== "1") {
       b.dataset.armed = "1";

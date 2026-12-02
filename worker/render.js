@@ -5,7 +5,8 @@ import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } f
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["theater", "映画館"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
 const listHref = (params) => `/list.html?${new URLSearchParams(params)}`;
-const YEAR = new Date().getFullYear();
+// 現在の年（Workers では起動時に日時が取れないため、毎回その場で計算する）
+const thisYear = () => new Date().getFullYear();
 
 // ---------- 部品 ----------
 export const poster = (m, cls = "") =>
@@ -111,7 +112,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
-  <span>© ${YEAR} ${esc(config.siteName)}</span>
+  <span>© ${thisYear()} ${esc(config.siteName)}</span>
   <nav aria-label="フッター"><a href="/guidelines.html">投稿ガイドライン</a><a href="/about.html">運営者情報</a><a href="/about.html#ads">広告について</a><a href="/about.html#privacy">プライバシーポリシー</a></nav>
 </div></footer>
 </body>
@@ -511,7 +512,7 @@ export function submitPage() {
   <div class="field-pair">
     <div class="field">
       <label for="m-year">公開年 <em>必須</em></label>
-      <input id="m-year" name="year" type="number" inputmode="numeric" min="1888" max="${YEAR + 1}" required placeholder="例：1953">
+      <input id="m-year" name="year" type="number" inputmode="numeric" min="1888" max="${thisYear() + 1}" required placeholder="例：1953">
     </div>
     <div class="field">
       <label for="m-original">原題（任意）</label>
