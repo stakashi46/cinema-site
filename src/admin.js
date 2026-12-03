@@ -18,6 +18,10 @@
       <div class="field-pair">${input("year", "公開年", m.year, 'type="number" required')}${input("original", "原題", m.original, 'maxlength="120"')}</div>
       <div class="field-pair">${input("director", "監督", m.director, 'maxlength="60"')}${input("cast", "主演（「、」区切り・2人まで）", m.cast.join("、"), 'maxlength="80"')}</div>
       <div class="field-pair">${input("country", "製作国", m.country, 'maxlength="30"')}${input("runtime", "上映時間（分）", m.runtime, 'type="number"')}</div>
+      <div class="field-pair">${input("writer", "脚本", m.writer, 'maxlength="60"')}${input("cinematographer", "撮影", m.cinematographer, 'maxlength="60"')}</div>
+      <div class="field-pair">${input("music", "音楽", m.music, 'maxlength="60"')}<span></span></div>
+      <label class="field"><span>あらすじ</span><textarea name="synopsis" rows="4" maxlength="600">${esc(m.synopsis)}</textarea></label>
+      <label class="field"><span>受賞歴（1行に1つ）</span><textarea name="awards" rows="3" maxlength="400">${esc(m.awards)}</textarea></label>
       <div class="field-pair">${input("genres", "ジャンル（「、」区切り・3つまで）", m.genres.join("、"), 'maxlength="60"')}${input("score", "点数（0〜10、0.5刻み。空欄で点数なし）", m.score, 'type="number" step="0.5" min="0" max="10"')}</div>
       ${input("catch", "ひとこと", m.catch, 'maxlength="40"')}
       <label class="field"><span>レビュー（段落の間は空行）</span><textarea name="review" rows="8" maxlength="2000">${esc(m.review.join("\n\n"))}</textarea></label>
@@ -50,8 +54,11 @@
       <h3 class="post-title">${esc(m.title)}<span class="post-area">${esc(m.yomi)}${m.original ? `／${esc(m.original)}` : ""}</span></h3>
       <p class="post-foot">監督：${esc(m.director || "—")}　主演：${esc(m.cast.join("、") || "—")}<br>
         製作国：${esc(m.country || "—")}　上映時間：${m.runtime ? esc(m.runtime) + "分" : "—"}　ジャンル：${esc(m.genres.join("・") || "—")}<br>
+        脚本：${esc(m.writer || "—")}　撮影：${esc(m.cinematographer || "—")}　音楽：${esc(m.music || "—")}<br>
+        受賞歴：${esc(m.awards || "—")}<br>
         点数：${m.score ?? "なし"}　ひとこと：${esc(m.catch || "—")}</p>
-      <p class="post-body">${esc(m.review.join("\n\n"))}</p>
+      ${m.synopsis ? `<p class="post-body"><b>あらすじ</b>\n${esc(m.synopsis)}</p>` : ""}
+      ${m.review.length ? `<p class="post-body"><b>レビュー</b>\n${esc(m.review.join("\n\n"))}</p>` : ""}
       <p class="post-foot">${esc(m.author)}・${esc(when(m.created_at))}・投稿者ID ${esc((m.ip_hash || "").slice(0, 8))}</p>
       ${m.status === "approved" ? `<p><a href="/movies/${esc(m.slug)}.html" target="_blank">作品ページを開く</a></p>` : ""}
       <div class="admin-actions">${publishButtons(m.status)}<button class="btn btn-ghost" data-action="edit">編集する</button></div>
@@ -69,7 +76,7 @@
     </article>`,
     chat: (c) => `<article class="post admin-post" data-id="${c.id}">
       <div class="post-head"><span class="kind ${c.hidden ? "kind-trivia" : "kind-theater"}">${c.hidden ? "非表示中" : "表示中"}</span>
-        <span class="post-movie">${c.movie_title ? `『${esc(c.movie_title)}』` : esc(c.movie)}</span>${c.reports ? `<span class="post-movie">通報 ${c.reports}件</span>` : ""}</div>
+        <span class="post-movie">${c.movie_title ? `『${esc(c.movie_title)}』` : esc(c.movie)}</span>${c.score !== null && c.score !== undefined ? `<span class="post-movie">★ ${Number(c.score).toFixed(1)}</span>` : ""}${c.reports ? `<span class="post-movie">通報 ${c.reports}件</span>` : ""}</div>
       <p class="post-body">${esc(c.body)}</p>
       <p class="post-foot">${esc(c.name)}・${esc(when(c.created_at))}・投稿者ID ${esc((c.ip_hash || "").slice(0, 8))}</p>
       <div class="admin-actions">${c.hidden ? btn("show", "表示に戻す") : btn("hide", "非表示にする", true)}${btn("delete", "削除する", true)}</div>

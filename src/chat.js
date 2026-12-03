@@ -29,7 +29,8 @@
     const el = document.createElement("div");
     el.className = "chat-msg";
     el.dataset.id = m.id;
-    el.innerHTML = `<div class="chat-meta"><b>${esc(m.name)}</b><time>${esc(time(m.created_at))}</time>
+    const stars = m.score === null || m.score === undefined ? "" : `<span class="chat-score" title="この人が付けた点数">★ ${Number(m.score).toFixed(1)}</span>`;
+    el.innerHTML = `<div class="chat-meta"><b>${esc(m.name)}</b>${stars}<time>${esc(time(m.created_at))}</time>
       <button type="button" class="chat-report" data-report>通報</button></div>
       ${spoiler
         ? `<button type="button" class="chat-body chat-spoiler" data-spoiler aria-label="ネタバレを表示する"><span>※ネタバレを含むメッセージです（タップで表示）</span><span class="spoiler-text" hidden>${esc(m.body)}</span></button>`
@@ -109,12 +110,15 @@
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ movie, name: form.name.value, body: text, website: form.website.value }),
+        body: JSON.stringify({ movie, name: form.name.value, body: text, score: form.score.value, website: form.website.value }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "送信できませんでした。");
       body.value = "";
-      msg.innerHTML = defaultMsg;
+      if (form.score.value) {
+        form.score.value = "";
+        msg.innerHTML = "点数を受け付けました。作品の点数には、ページを再読み込みすると反映されます。";
+      } else msg.innerHTML = defaultMsg;
       msg.classList.remove("is-error");
       if (data.message) append([data.message]);
       log.scrollTop = log.scrollHeight;

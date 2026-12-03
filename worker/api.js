@@ -107,7 +107,7 @@ async function createPost(env, request) {
 // ---------- 作品の投稿 ----------
 // 作品情報の入力チェック。get(k) は項目の文字列、getGenres() はジャンルの配列を返す関数。
 // 正しければ { values }、間違いがあれば { error } を返す。
-function validateMovie(get, getGenres) {
+function validateMovie(get, getGenres, { requireSynopsis = false } = {}) {
   const f = (k) => String(get(k) ?? "").trim();
   const title = f("title");
   const yomi = f("yomi");
@@ -125,12 +125,16 @@ function validateMovie(get, getGenres) {
   if (!Number.isInteger(year) || year < 1888 || year > nowYear + 1) return { error: "公開年を正しく入力してください（例：1953）。" };
   if (score !== null && !(score >= 0 && score <= 10 && Number.isInteger(score * 2))) return { error: "点数を選び直してください。" };
   if (runtime !== null && !(Number.isInteger(runtime) && runtime > 0 && runtime <= 1000)) return { error: "上映時間は分で入力してください（例：118）。" };
-  if (review.length < 50) return { error: "レビューは50文字以上で書いてください。" };
+  const synopsis = f("synopsis").replace(/\r\n/g, "\n");
+  const awards = f("awards").replace(/\r\n/g, "\n");
+  if (requireSynopsis && synopsis.length < 20) return { error: "あらすじを20文字以上で書いてください。" };
+  if (synopsis.length > 600) return { error: "あらすじは600文字以内にしてください。" };
+  if (awards.length > 400) return { error: "受賞歴は400文字以内にしてください。" };
   if (review.length > 2000) return { error: "レビューは2000文字以内にしてください。" };
-  for (const [k, max] of [["original", 120], ["director", 60], ["country", 30], ["catch", 40], ["name", 30]]) {
+  for (const [k, max] of [["original", 120], ["director", 60], ["writer", 60], ["cinematographer", 60], ["music", 60], ["country", 30], ["catch", 40], ["name", 30]]) {
     if (f(k).length > max) return { error: "入力が長すぎる項目があります。" };
   }
-  const allText = [title, f("catch"), review, f("name")].join(" ");
+  const allText = [title, f("catch"), review, synopsis, awards, f("writer"), f("cinematographer"), f("music"), f("name")].join(" ");
   if (hasUrl(allText)) return { error: "URLは書き込めません。" };
   if (hasNgWord(allText)) return { error: "使えない言葉が含まれています。表現を変えてください。" };
 
@@ -138,6 +142,7 @@ function validateMovie(get, getGenres) {
     values: {
       title, yomi, year, original: f("original"), director: f("director"), cast, country: f("country"),
       runtime, genres, score, catch: f("catch"), review, name: f("name") || "名無しの映画好き",
+      synopsis, awards, writer: f("writer"), cinematographer: f("cinematographer"), music: f("music"),
     },
   };
 }
@@ -147,7 +152,7 @@ async function createMovie(env, request) {
   if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
   if (field(form, "website")) return json({ ok: true });
   if (field(form, "consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
-  const checked = validateMovie((k) => form.get(k), () => form.getAll("genres"));
+  const checked = validateMovie((k) => form.get(k), () => form.getAll("genres"), { requireSynopsis: true });
   if (checked.error) return fail(400, checked.error);
   const v = checked.values;
   const { title, year } = v;
@@ -163,16 +168,18 @@ async function createMovie(env, request) {
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM movies WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
   if (recent.n >= 3) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
 
-  await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+  await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash,
+      synopsis, writer, cinematographer, music, awards)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime, JSON.stringify(v.genres),
-      v.score, v.catch, v.review, v.name, Math.floor(Math.random() * 360), ip)
+      v.score, v.catch, v.review, v.name, Math.floor(Math.random() * 360), ip,
+      v.synopsis, v.writer, v.cinematographer, v.music, v.awards)
     .run();
   return json({ ok: true });
 }
 
 // ---------- チャット ----------
-const CHAT_COLUMNS = "id, name, body, created_at";
+const CHAT_COLUMNS = "id, name, body, score, created_at";
 async function listChat(env, url) {
   const movie = url.searchParams.get("movie") ?? "";
   const after = Number(url.searchParams.get("after")) || 0;
@@ -191,6 +198,10 @@ async function createChat(env, request) {
   const body = String(data.body ?? "").trim();
   if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
   if (!body) return fail(400, "メッセージを入力してください。");
+  // 点数（任意）：0.5〜10点、0.5点きざみ
+  const rawScore = data.score === undefined || data.score === null ? "" : String(data.score).trim();
+  const score = rawScore === "" ? null : Number(rawScore);
+  if (score !== null && !(score >= 0.5 && score <= 10 && Number.isInteger(score * 2))) return fail(400, "点数を選び直してください。");
   if (body.length > 300) return fail(400, "メッセージは300文字以内にしてください。");
   if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
   if (hasNgWord(body) || hasNgWord(name)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
@@ -200,8 +211,8 @@ async function createChat(env, request) {
       COUNT(*) AS hour FROM chat WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')`).bind(ip).first();
   if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
   if (r.hour >= 40) return fail(429, "短い時間にたくさん送信されています。しばらく待ってからお試しください。");
-  const row = await env.DB.prepare("INSERT INTO chat (movie, name, body, ip_hash) VALUES (?, ?, ?, ?) RETURNING id, name, body, created_at")
-    .bind(movie, name, body, ip).first();
+  const row = await env.DB.prepare("INSERT INTO chat (movie, name, body, score, ip_hash) VALUES (?, ?, ?, ?, ?) RETURNING id, name, body, score, created_at")
+    .bind(movie, name, body, score, ip).first();
   return json({ ok: true, message: row });
 }
 
@@ -256,9 +267,11 @@ async function admin(env, request, url, parts) {
       if (checked.error) return fail(400, checked.error);
       const v = checked.values;
       await env.DB.prepare(`UPDATE movies SET title = ?, yomi = ?, original = ?, year = ?, director = ?, cast_json = ?, country = ?,
-          runtime = ?, genres_json = ?, score = ?, catch = ?, review = ?, name = ? WHERE id = ?`)
+          runtime = ?, genres_json = ?, score = ?, catch = ?, review = ?, name = ?,
+          synopsis = ?, writer = ?, cinematographer = ?, music = ?, awards = ? WHERE id = ?`)
         .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime,
-          JSON.stringify(v.genres), v.score, v.catch, v.review, v.name, id).run();
+          JSON.stringify(v.genres), v.score, v.catch, v.review, v.name,
+          v.synopsis, v.writer, v.cinematographer, v.music, v.awards, id).run();
       const row = await env.DB.prepare("SELECT * FROM movies WHERE id = ?").bind(id).first();
       return json({ ok: true, item: { ...rowToMovie(row), ip_hash: row.ip_hash } });
     }
@@ -278,10 +291,9 @@ async function admin(env, request, url, parts) {
     if (request.method === "GET") {
       // 確認待ち＝通報されたもの・非表示のもの、公開中＝新しいメッセージ
       const where = status === "pending" ? "reports > 0 OR hidden = 1" : "hidden = 0";
-      const { results } = await env.DB.prepare(`SELECT id, movie, name, body, created_at, reports, hidden, ip_hash FROM chat WHERE ${where} ORDER BY id DESC LIMIT 200`).all();
-      const items = [];
-      for (const r of results) items.push({ ...r, movie_title: (await findMovie(env, r.movie))?.title ?? null });
-      return json({ items });
+      const { results } = await env.DB.prepare(`SELECT id, movie, name, body, score, created_at, reports, hidden, ip_hash FROM chat WHERE ${where} ORDER BY id DESC LIMIT 200`).all();
+      const titles = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m.title]));
+      return json({ items: results.map((r) => ({ ...r, movie_title: titles[r.movie] ?? null })) });
     }
     if (action === "delete") await env.DB.prepare("DELETE FROM chat WHERE id = ?").bind(id).run();
     else if (action === "hide") await env.DB.prepare("UPDATE chat SET hidden = 1 WHERE id = ?").bind(id).run();

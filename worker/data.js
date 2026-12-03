@@ -23,6 +23,8 @@ export function ensureSchema(db) {
         year INTEGER NOT NULL, director TEXT NOT NULL DEFAULT '', cast_json TEXT NOT NULL DEFAULT '[]',
         country TEXT NOT NULL DEFAULT '', runtime INTEGER, genres_json TEXT NOT NULL DEFAULT '[]',
         score REAL, catch TEXT NOT NULL DEFAULT '', review TEXT NOT NULL,
+        synopsis TEXT NOT NULL DEFAULT '', writer TEXT NOT NULL DEFAULT '', cinematographer TEXT NOT NULL DEFAULT '',
+        music TEXT NOT NULL DEFAULT '', awards TEXT NOT NULL DEFAULT '',
         name TEXT NOT NULL, hue INTEGER NOT NULL DEFAULT 200,
         status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
@@ -31,16 +33,26 @@ export function ensureSchema(db) {
       db.prepare(`CREATE TABLE IF NOT EXISTS chat (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         movie TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL,
-        ip_hash TEXT, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
+        ip_hash TEXT, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, score REAL,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_movie ON chat (movie, hidden, id)"),
+      db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_rater ON chat (movie, ip_hash, id)"),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
-    // 以前に作った posts 表には url 欄がないので、なければ追加する
+    // 以前に作った表には、あとから増やした欄がないので、なければ追加する
     .then(async () => {
-      const { results } = await db.prepare("PRAGMA table_info(posts)").all();
-      if (!results.some((c) => c.name === "url")) await db.prepare("ALTER TABLE posts ADD COLUMN url TEXT NOT NULL DEFAULT ''").run();
+      const ADDED = {
+        posts: { url: "TEXT NOT NULL DEFAULT ''" },
+        movies: { synopsis: "TEXT NOT NULL DEFAULT ''", writer: "TEXT NOT NULL DEFAULT ''", cinematographer: "TEXT NOT NULL DEFAULT ''", music: "TEXT NOT NULL DEFAULT ''", awards: "TEXT NOT NULL DEFAULT ''" },
+        chat: { score: "REAL" },
+      };
+      for (const [table, cols] of Object.entries(ADDED)) {
+        const { results } = await db.prepare(`PRAGMA table_info(${table})`).all();
+        for (const [col, type] of Object.entries(cols)) {
+          if (!results.some((c) => c.name === col)) await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`).run();
+        }
+      }
     })
     .catch((e) => {
       schemaReady = null;
@@ -78,6 +90,11 @@ export function rowToMovie(r) {
     added: r.created_at.slice(0, 10),
     catch: r.catch,
     review: String(r.review).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
+    synopsis: r.synopsis ?? "",
+    writer: r.writer ?? "",
+    cinematographer: r.cinematographer ?? "",
+    music: r.music ?? "",
+    awards: r.awards ?? "",
     recommend: [],
     trivia: [],
     author: r.name,
@@ -88,22 +105,47 @@ export function rowToMovie(r) {
 
 const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, source: "admin" }));
 
+// ---------- 点数の集計 ----------
+// 語り場で付けられた点数を、作品ごとに集計する。ひとり（同じ投稿者ID）につき最新の1つだけを数え、
+// 非表示・削除されたメッセージの点数は数えない。 { slug: { n, total } }
+async function chatRatings(env, slug) {
+  const { results } = await env.DB.prepare(`SELECT movie, COUNT(*) AS n, SUM(score) AS total FROM chat c
+      WHERE hidden = 0 AND score IS NOT NULL ${slug ? "AND movie = ?1" : ""}
+        AND id = (SELECT MAX(id) FROM chat c2 WHERE c2.movie = c.movie AND c2.ip_hash = c.ip_hash AND c2.hidden = 0 AND c2.score IS NOT NULL)
+      GROUP BY movie`).bind(...(slug ? [slug] : [])).all();
+  return Object.fromEntries(results.map((r) => [r.movie, r]));
+}
+
+// 作品の点数 ＝（管理人または作品投稿者の点数＋語り場のみんなの点数）の平均
+function withRatings(m, r) {
+  const own = m.score === null || m.score === undefined || m.score === "" ? null : Number(m.score);
+  const chatVotes = r?.n ?? 0;
+  const votes = chatVotes + (own === null ? 0 : 1);
+  const total = (r?.total ?? 0) + (own ?? 0);
+  return { ...m, ownScore: own, chatVotes, votes, score: votes ? Math.round((total / votes) * 10) / 10 : null };
+}
+
 // 公開中の全作品（管理人の作品＋承認済みの投稿作品）
 export async function allMovies(env) {
-  if (!env.DB) return ADMIN_MOVIES;
+  if (!env.DB) return ADMIN_MOVIES.map((m) => withRatings(m));
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
-  return [...ADMIN_MOVIES, ...results.map(rowToMovie)];
+  const ratings = await chatRatings(env);
+  return [...ADMIN_MOVIES, ...results.map(rowToMovie)].map((m) => withRatings(m, ratings[m.slug]));
 }
 
 export async function findMovie(env, slug) {
-  const m = ADMIN_MOVIES.find((x) => x.slug === slug);
-  if (m) return m;
-  const id = /^u(\d+)$/.exec(slug)?.[1];
-  if (!id || !env.DB) return null;
+  let m = ADMIN_MOVIES.find((x) => x.slug === slug);
+  if (!env.DB) return m ? withRatings(m) : null;
   await ensureSchema(env.DB);
-  const r = await env.DB.prepare("SELECT * FROM movies WHERE id = ? AND status = 'approved'").bind(Number(id)).first();
-  return r ? rowToMovie(r) : null;
+  if (!m) {
+    const id = /^u(\d+)$/.exec(slug)?.[1];
+    if (!id) return null;
+    const r = await env.DB.prepare("SELECT * FROM movies WHERE id = ? AND status = 'approved'").bind(Number(id)).first();
+    if (!r) return null;
+    m = rowToMovie(r);
+  }
+  return withRatings(m, (await chatRatings(env, slug))[slug]);
 }
 
 // 作品ごとの投稿数 { slug: { trivia, location, theater, link, chat } }

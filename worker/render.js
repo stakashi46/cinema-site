@@ -5,6 +5,15 @@ import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } f
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["theater", "映画館"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
 const listHref = (params) => `/list.html?${new URLSearchParams(params)}`;
+const lines = (s) => String(s ?? "").split(/\n/).map((x) => x.trim()).filter(Boolean);
+const paras = (s) => String(s ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+// 作品ページの点数の説明（何人の点数の平均か）
+function scoreNote(m) {
+  const who = m.source === "user" ? `${esc(m.author)} さん` : "管理人";
+  if (!m.votes) return "まだ点数がありません";
+  if (!m.chatVotes) return `${who}の点数`;
+  return `みんなの平均（${m.votes}人）<br><small>${m.ownScore === null ? "" : `${m.source === "user" ? "投稿者" : "管理人"} ${score(m.ownScore)}・`}語り場 ${m.chatVotes}人</small>`;
+}
 // 現在の年（Workers では起動時に日時が取れないため、毎回その場で計算する）
 const thisYear = () => new Date().getFullYear();
 
@@ -215,6 +224,7 @@ function chatBox(m) {
   <p class="section-label">Talk</p>
   <h2 id="chat-h" class="page-title">『${esc(m.title)}』好きの語り場</h2>
   <p class="lead">この作品が好きな人同士で、気軽に語り合いましょう。ネタバレを書くときは、最初に「※ネタバレ」と付けてください（タップするまで隠れます）。</p>
+  <p class="lead">書き込むときに<b>点数（10点満点）</b>も付けられます。みんなの点数の平均が、作品の点数になります。点数はひとり1つまでで、付け直すと新しい点数に置きかわります。</p>
   <div class="chat-log" data-log aria-live="polite" tabindex="0">
     <p class="empty" data-status>メッセージを読み込んでいます…</p>
   </div>
@@ -222,6 +232,11 @@ function chatBox(m) {
     <div class="chat-row">
       <label class="sr-only" for="chat-name">ニックネーム</label>
       <input id="chat-name" name="name" type="text" maxlength="20" placeholder="ニックネーム（任意）" autocomplete="nickname">
+      <label class="sr-only" for="chat-score">この作品の点数</label>
+      <select id="chat-score" name="score" class="chat-score-select">
+        <option value="">点数をつけない</option>
+        ${Array.from({ length: 20 }, (_, i) => (10 - i * 0.5).toFixed(1)).map((s) => `<option value="${s}">${s}点</option>`).join("")}
+      </select>
     </div>
     <div class="chat-row chat-send">
       <label class="sr-only" for="chat-body">メッセージ</label>
@@ -240,6 +255,16 @@ export function indexPage(movies, counts) {
   const body = `
 <p class="page-title" style="margin-bottom:6px">${esc(config.tagline)}</p>
 <p class="site-stat">現在の投稿作品数 <b>${movies.length.toLocaleString("ja-JP")}</b> 本</p>
+<div class="house-rules">
+  <p class="house-rules-title">投稿のかんたんルール</p>
+  <ol>
+    <li><b>作品ページは「事実」</b>：公開年・監督・主演・あらすじ・脚本・撮影・音楽・受賞歴など、客観的な情報を載せます。</li>
+    <li><b>感想と点数は「語り場」へ</b>：点数はひとり1つ。みんなの点数の平均が、作品の点数になります。</li>
+    <li><b>ネタバレは「※ネタバレ」から</b>書き始めてください。タップするまで隠れます。</li>
+    <li><b>写真は自分で撮ったものだけ</b>。リンクは「リンクを紹介」から投稿できます。</li>
+  </ol>
+  <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
+</div>
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
@@ -315,7 +340,7 @@ export function rankingPage(movies, counts) {
   const body = `
 <p class="section-label">ランキング</p>
 <h1 class="page-title">点数の高い順</h1>
-<p class="lead">レビューの点数（10点満点）が高い順に、上位50作品を並べています。同じ点数の作品は同じ順位で、新しい作品から並べています。</p>
+<p class="lead">作品の点数（10点満点）が高い順に、上位50作品を並べています。点数は、管理人または作品の投稿者の点数と、語り場でみんなが付けた点数の平均です。点数が付くたびに順位も変わります。同じ点数の作品は同じ順位で、新しい作品から並べています。</p>
 <ol class="grid rank-grid">${byScore.map((m) => `<li>${card(m, counts, rankOf(m))}</li>`).join("")}
 </ol>`;
   return layout({ title: "映画ランキング", current: "/ranking.html", path: "/ranking.html", description: `${config.siteName}の点数が高い映画ランキング`, body, side: sidebar(movies) });
@@ -324,14 +349,12 @@ export function rankingPage(movies, counts) {
 export function moviePage(m, movies) {
   const related = movies.filter((x) => x.slug !== m.slug && (x.genres ?? []).some((g) => (m.genres ?? []).includes(g)))
     .sort((a, b) => b.score - a.score).slice(0, 4);
-  const reviewer = m.source === "user" ? `${m.author} さん` : config.author;
-  const jsonLd = m.score === null || m.score === undefined ? "" : `
+  const jsonLd = `
 <script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "Review",
-    itemReviewed: { "@type": "Movie", name: m.title, dateCreated: String(m.year), ...(m.director ? { director: { "@type": "Person", name: m.director } } : {}) },
-    reviewRating: { "@type": "Rating", ratingValue: m.score, bestRating: 10, worstRating: 0 },
-    author: { "@type": "Person", name: reviewer },
-    reviewBody: m.review.join("\n"),
+    "@context": "https://schema.org", "@type": "Movie", name: m.title, dateCreated: String(m.year),
+    ...(m.director ? { director: { "@type": "Person", name: m.director } } : {}),
+    ...(m.synopsis ? { description: m.synopsis } : {}),
+    ...(m.votes ? { aggregateRating: { "@type": "AggregateRating", ratingValue: m.score, ratingCount: m.votes, bestRating: 10, worstRating: 0 } } : {}),
   }).replace(/</g, "\\u003c")}</script>`;
   const row = kanaRow(m.yomi);
   const body = `
@@ -339,7 +362,8 @@ export function moviePage(m, movies) {
 <article class="movie">
   <div class="movie-side">
     ${poster(m, "poster-lg")}
-    <div class="score-box"><span class="score">${score(m.score)}</span><span>/ 10点<br>${m.source === "user" ? `${esc(m.author)} さんの評価` : "管理人の評価"}</span></div>
+    <div class="score-box"><span class="score">${score(m.score)}</span><span>/ 10点<br>${scoreNote(m)}</span></div>
+    <a class="btn btn-ghost btn-small rate-link" href="#chat">語り場で点数をつける</a>
   </div>
   <div style="min-width:0">
     <h1>${esc(m.title)}</h1>
@@ -347,14 +371,20 @@ export function moviePage(m, movies) {
     <dl class="facts">
       <dt>公開</dt><dd><a href="${listHref({ year: m.year })}">${esc(m.year)}年</a></dd>
       ${m.director ? `<dt>監督</dt><dd>${esc(m.director)}</dd>` : ""}
-      ${(m.cast ?? []).length ? `<dt>出演</dt><dd>${m.cast.map(esc).join("、")}</dd>` : ""}
+      ${(m.cast ?? []).length ? `<dt>主演</dt><dd>${m.cast.map(esc).join("、")}</dd>` : ""}
+      ${m.writer ? `<dt>脚本</dt><dd>${esc(m.writer)}</dd>` : ""}
+      ${m.cinematographer ? `<dt>撮影</dt><dd>${esc(m.cinematographer)}</dd>` : ""}
+      ${m.music ? `<dt>音楽</dt><dd>${esc(m.music)}</dd>` : ""}
       ${m.runtime ? `<dt>上映時間</dt><dd>${esc(m.runtime)}分</dd>` : ""}
       ${m.country ? `<dt>製作国</dt><dd>${esc(m.country)}</dd>` : ""}
       ${(m.genres ?? []).length ? `<dt>ジャンル</dt><dd>${m.genres.map((g) => `<a href="${listHref({ genre: g })}">${esc(g)}</a>`).join("、")}</dd>` : ""}
+      ${m.awards ? `<dt>受賞歴</dt><dd>${lines(m.awards).map(esc).join("<br>")}</dd>` : ""}
     </dl>
+    ${m.synopsis ? `<h2 class="movie-sub">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${m.source === "user" ? `<p class="reviewer">この作品は <b>${esc(m.author)}</b> さんが投稿しました</p>` : ""}
+    ${m.catch || m.review.length ? `<h2 class="movie-sub">${m.source === "user" ? `${esc(m.author)} さんのレビュー` : "管理人のレビュー"}</h2>` : ""}
     ${m.catch ? `<p class="catch">${esc(m.catch)}</p>` : ""}
-    <div class="review">${m.review.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    ${m.review.length ? `<div class="review">${m.review.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${watchBox(m)}
     ${(m.recommend ?? []).length ? `<h2 style="font-size:17px;margin:0">こんな人におすすめ</h2>
     <ul class="recommend">${m.recommend.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
@@ -365,7 +395,7 @@ ${chatBox(m)}
 ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m),
-    description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）のレビューと Fun fact。${m.catch ?? ""}`, body, jsonLd,
+    description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
     head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>`,
   });
 }
@@ -493,7 +523,7 @@ export function submitPage() {
 <div class="form-page">
 <p class="section-label">作品を投稿</p>
 <h1 class="page-title">観た映画を投稿する</h1>
-<p class="lead">サイトにまだない映画を、あなたのレビューと一緒に投稿してください。管理人が内容を確認してから、作品ページとして公開します。</p>
+<p class="lead">サイトにまだない映画を投稿してください。作品ページには、公開年・監督・あらすじなどの<b>客観的な情報</b>を載せます。管理人が内容を確認してから公開します。感想や点数は、公開後に作品ページの「語り場」でも書き込めます。</p>
 
 <form id="submit-form" class="post-form" data-endpoint="/api/movies" novalidate>
   <h2 class="form-section">作品の情報</h2>
@@ -538,12 +568,38 @@ export function submitPage() {
       <input id="m-runtime" name="runtime" type="number" inputmode="numeric" min="1" max="1000" placeholder="例：118">
     </div>
   </div>
+  <div class="field-pair">
+    <div class="field">
+      <label for="m-writer">脚本</label>
+      <input id="m-writer" name="writer" type="text" maxlength="60" placeholder="例：ダルトン・トランボ">
+    </div>
+    <div class="field">
+      <label for="m-cinematographer">撮影</label>
+      <input id="m-cinematographer" name="cinematographer" type="text" maxlength="60" placeholder="例：フランツ・プラナー">
+    </div>
+  </div>
+  <div class="field-pair">
+    <div class="field">
+      <label for="m-music">音楽</label>
+      <input id="m-music" name="music" type="text" maxlength="60" placeholder="例：ジョルジュ・オーリック">
+    </div>
+    <div class="field"></div>
+  </div>
   <fieldset class="field">
     <legend>ジャンル（3つまで）</legend>
     <div class="check-chips">${genres}</div>
   </fieldset>
+  <div class="field">
+    <label for="m-synopsis">あらすじ <em>必須</em></label>
+    <textarea id="m-synopsis" name="synopsis" rows="5" minlength="20" maxlength="600" required placeholder="例：ヨーロッパを訪れた某国の王女アンは、窮屈な日程に嫌気がさして大使館を抜け出す。ローマの街で新聞記者ジョーと出会い、一日だけの自由を楽しむが……"></textarea>
+    <p class="hint"><span data-count-for="m-synopsis">0 / 600</span>　<b>結末は書かないでください。</b>公式サイトやほかのサイトの文章をそのまま写さず、自分の言葉でまとめてください。</p>
+  </div>
+  <div class="field">
+    <label for="m-awards">受賞歴（任意）</label>
+    <textarea id="m-awards" name="awards" rows="3" maxlength="400" placeholder="1行に1つ書いてください。&#10;例：第26回アカデミー賞 主演女優賞"></textarea>
+  </div>
 
-  <h2 class="form-section">あなたのレビュー</h2>
+  <h2 class="form-section">あなたの点数と感想（任意）</h2>
   <div class="field">
     <label for="m-score">点数（10点満点）</label>
     <select id="m-score" name="score">
@@ -556,8 +612,8 @@ export function submitPage() {
     <input id="m-catch" name="catch" type="text" maxlength="40" placeholder="例：何度観ても、最後の記者会見で泣いてしまう。">
   </div>
   <div class="field">
-    <label for="m-review">レビュー <em>必須</em></label>
-    <textarea id="m-review" name="review" rows="9" minlength="50" maxlength="2000" required placeholder="どんな映画か、どこが良かったかを、ネタバレなしで書いてください（50文字以上）。段落を分けるときは、空行を入れてください。"></textarea>
+    <label for="m-review">レビュー（任意）</label>
+    <textarea id="m-review" name="review" rows="7" maxlength="2000" placeholder="どこが良かったかを、ネタバレなしで書いてください。段落を分けるときは、空行を入れてください。"></textarea>
     <p class="hint"><span data-count-for="m-review">0 / 2000</span>　ネタバレは書かないでください。</p>
   </div>
   <div class="field">
@@ -566,13 +622,13 @@ export function submitPage() {
   </div>
   <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
   <label class="consent"><input type="checkbox" name="consent" value="yes" required>
-    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、レビューは自分の言葉で書いたものであることを確認しました。</span></label>
+    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、あらすじやレビューは自分の言葉で書いたものであることを確認しました。</span></label>
   <div class="notice" data-result role="status" hidden></div>
   <button class="btn btn-large" type="submit">作品を投稿する</button>
 </form>
 </div>`;
   return layout({ title: "作品を投稿", current: "/submit.html", path: "/submit.html",
-    description: "観た映画を、レビューと一緒に投稿できます。", body,
+    description: "観た映画を、作品情報・あらすじと一緒に投稿できます。", body,
     head: `\n<script src="/submit.js" defer></script>` });
 }
 
@@ -603,6 +659,8 @@ export function guidelinesPage() {
 
 <h2>作品・レビューの投稿</h2>
 <ul>
+  <li>作品ページには、公開年・監督・主演・脚本・撮影・音楽・受賞歴・あらすじなど、<b>客観的な情報</b>を載せます。分かる範囲で正確に書いてください。</li>
+  <li>あらすじは結末を書かず、自分の言葉でまとめてください。公式サイトやほかのサイトの文章をそのまま写すことはできません。</li>
   <li>レビューは、あなた自身が観て、自分の言葉で書いたものにしてください。ほかのサイトや雑誌の文章の丸写しはできません。</li>
   <li>ネタバレは書かないでください。</li>
   <li>すでにサイトにある作品は、新しく投稿できません。その作品のページのチャットや Fun fact で感想を共有してください。</li>
@@ -631,6 +689,14 @@ export function guidelinesPage() {
   <li>自分のお店・ブログ・商品の宣伝や、アフィリエイトのリンクは投稿できません。</li>
   <li>リンク先の内容は、それぞれのサイトの責任で公開されています。当サイトは、リンク先の内容を保証しません。</li>
   <li>チャットには、URLは書き込めません。リンクは「投稿する」ページから紹介してください。</li>
+</ul>
+
+<h2 id="score">点数のつけ方</h2>
+<ul>
+  <li>作品の点数（10点満点）は、管理人または作品の投稿者が付けた点数と、語り場でみんなが付けた点数の平均です。</li>
+  <li>語り場に書き込むときに、点数を選んで付けられます（0.5点きざみ）。</li>
+  <li>点数はひとり1作品につき1つです。付け直すと、新しい点数に置きかわります。</li>
+  <li>ルール違反で非表示・削除されたメッセージの点数は、集計から外れます。順位を不自然に動かす目的の書き込みは削除します。</li>
 </ul>
 
 <h2 id="chat">チャットのルール</h2>

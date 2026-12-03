@@ -496,3 +496,21 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 /* トップページ：現在の投稿作品数 */
 .site-stat { margin: 0 0 8px; color: var(--muted); font-weight: 700; font-size: 14px; }
 .site-stat b { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--velvet); margin: 0 4px; font-variant-numeric: tabular-nums; vertical-align: -2px; }
+
+/* トップページ：投稿のかんたんルール */
+.house-rules { margin: 4px 0 24px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--velvet); border-radius: var(--radius); background: var(--surface); font-size: 14px; }
+.house-rules-title { margin: 0 0 6px; font-weight: 700; }
+.house-rules ol { margin: 0 0 8px; padding-left: 1.4em; line-height: 1.8; }
+.house-rules a { font-size: 13px; font-weight: 700; color: var(--velvet); }
+
+/* 作品ページ：あらすじ・見出し・点数 */
+.movie-sub { font-size: 17px; margin: 24px 0 8px; }
+.synopsis p { max-width: 62ch; margin: 0 0 1em; }
+.score-box small { font-size: 12px; }
+.rate-link { margin-top: 10px; width: 100%; justify-content: center; }
+
+/* 語り場：点数 */
+.chat-score { font-size: 12px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.chat-score-select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.chat-row:not(.chat-send) { display: flex; gap: 8px; flex-wrap: wrap; }
+.rate-link { display: block; }
