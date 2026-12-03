@@ -20,9 +20,10 @@ function factBadges(m, c = {}) {
   return items.length ? `<div class="ff-badges" aria-label="『${esc(m.title)}』への投稿">${items.join("")}</div>` : "";
 }
 
-const card = (m, counts) => `
-      <article class="card">
+const card = (m, counts, rank) => `
+      <article class="card${rank ? ` is-ranked${rank <= 3 ? " is-top" : ""}` : ""}">
         <a class="card-link" href="${href(m)}">
+        ${rank ? `<span class="rank-badge" aria-label="${rank}位">${rank}<small>位</small></span>` : ""}
         ${poster(m)}
         <h3 class="card-title">${esc(m.title)}</h3>
         <dl class="card-people">
@@ -304,26 +305,18 @@ ${content}`;
     description: `${heading}の一覧。${config.siteName}`, body, side: sidebar(movies, p) });
 }
 
-export function rankingPage(movies) {
+export function rankingPage(movies, counts) {
   const byScore = movies.filter((m) => m.score !== null && m.score !== undefined)
     .sort((a, b) => b.score - a.score || b.year - a.year).slice(0, 50);
-  const items = byScore.map((m, i) => `
-  <li class="rank-item">
-    <span class="rank-no">${i + 1}</span>
-    <a href="${href(m)}" tabindex="-1">${poster(m)}</a>
-    <div class="rank-body">
-      <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
-      <p>${esc(m.year)}年・${esc(m.director)}${m.catch ? `｜${esc(m.catch)}` : ""}</p>
-    </div>
-    <span class="score rank-score">${score(m.score)}<small>/10</small></span>
-  </li>`).join("");
+  // 同じ点数は同じ順位にする（例：1位、2位、2位、4位）
+  const rankOf = (m) => 1 + byScore.filter((x) => x.score > m.score).length;
   const body = `
 <p class="section-label">ランキング</p>
 <h1 class="page-title">点数の高い順</h1>
-<p class="lead">レビューの点数（10点満点）が高い順に、上位50作品を並べています。同点の場合は新しい作品が上です。</p>
-<ol class="rank-list">${items}
+<p class="lead">レビューの点数（10点満点）が高い順に、上位50作品を並べています。同じ点数の作品は同じ順位で、新しい作品から並べています。</p>
+<ol class="grid rank-grid">${byScore.map((m) => `<li>${card(m, counts, rankOf(m))}</li>`).join("")}
 </ol>`;
-  return layout({ title: "映画ランキング", current: "/ranking.html", path: "/ranking.html", description: `${config.siteName}の点数が高い映画ランキング`, body });
+  return layout({ title: "映画ランキング", current: "/ranking.html", path: "/ranking.html", description: `${config.siteName}の点数が高い映画ランキング`, body, side: sidebar(movies) });
 }
 
 export function moviePage(m, movies) {

@@ -460,3 +460,23 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 .index-title { font-size: 18px; margin: 0; }
 .anchor { display: block; position: relative; top: -16px; height: 0; }
 #chat { scroll-margin-top: 16px; }
+
+/* ---------- ランキング（作品カード） ---------- */
+.rank-grid { list-style: none; margin: 0; padding: 0; }
+.rank-grid > li { display: flex; min-width: 0; }
+.rank-grid > li > .card { flex: 1; }
+.card.is-ranked .card-link { position: relative; }
+.rank-badge {
+  position: absolute; z-index: 2; top: -8px; left: -8px;
+  min-width: 46px; height: 46px; padding: 0 8px; border-radius: 999px;
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; padding-top: 7px;
+  font-family: var(--font-display); font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--line);
+  box-shadow: 0 4px 12px rgb(0 0 0 / .18);
+}
+.rank-badge small { font-family: var(--font-body); font-size: 11px; font-weight: 700; }
+.card.is-top .rank-badge { background: var(--gold); color: var(--surface); border-color: var(--gold); min-width: 54px; height: 54px; font-size: 26px; padding-top: 9px; }
+@media (max-width: 600px) {
+  .rank-badge { top: -6px; left: -4px; min-width: 38px; height: 38px; font-size: 18px; padding-top: 6px; }
+  .card.is-top .rank-badge { min-width: 44px; height: 44px; font-size: 21px; padding-top: 7px; }
+}
