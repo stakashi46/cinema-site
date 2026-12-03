@@ -59,6 +59,9 @@
       });
     }
     render("");
+    // 作品カードのボタン（#ff-location など）から来たときは、その種類だけ表示する
+    const want = /^#ff-(trivia|location|theater)$/.exec(location.hash)?.[1];
+    if (movie && want) tabs.find((t) => t.dataset.kindTab === want)?.click();
   }
 
   document.querySelectorAll("[data-posts]").forEach(load);

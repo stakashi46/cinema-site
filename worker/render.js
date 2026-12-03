@@ -12,15 +12,17 @@ const thisYear = () => new Date().getFullYear();
 export const poster = (m, cls = "") =>
   `<div class="poster ${cls}" style="--h:${Number(m.hue) || 0}" aria-hidden="true"><span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
 
-function factBadges(c = {}) {
-  const items = [["trivia", "Fun fact"], ["location", "ロケ地"], ["theater", "映画館"], ["chat", "チャット"]]
+// 作品カードの下に出すボタン。投稿がある種類だけ表示し、押すと作品ページの該当する場所へ移動する
+function factBadges(m, c = {}) {
+  const items = [["trivia", "Fun fact", "ff-trivia"], ["location", "ロケ地", "ff-location"], ["theater", "映画館", "ff-theater"], ["chat", "語り場", "chat"]]
     .filter(([k]) => c[k] > 0)
-    .map(([k, l]) => `<span class="ff-badge ff-${k}">${l} <b>${c[k]}</b></span>`);
-  return items.length ? `<div class="ff-badges">${items.join("")}</div>` : "";
+    .map(([k, l, anchor]) => `<a class="ff-badge ff-${k}" href="${href(m)}#${anchor}">${l} <b>${c[k]}</b></a>`);
+  return items.length ? `<div class="ff-badges" aria-label="『${esc(m.title)}』への投稿">${items.join("")}</div>` : "";
 }
 
 const card = (m, counts) => `
-      <a class="card" href="${href(m)}">
+      <article class="card">
+        <a class="card-link" href="${href(m)}">
         ${poster(m)}
         <h3 class="card-title">${esc(m.title)}</h3>
         <dl class="card-people">
@@ -28,8 +30,9 @@ const card = (m, counts) => `
           ${(m.cast ?? []).length ? `<div><dt>主演</dt><dd>${m.cast.slice(0, 2).map(esc).join("、")}</dd></div>` : ""}
         </dl>
         <div class="card-meta"><span>${(m.genres ?? []).map(esc).join("・")}</span><span class="score">${score(m.score)}<small>/10</small></span></div>
-        ${factBadges(counts?.[m.slug])}
-      </a>`;
+        </a>
+        ${factBadges(m, counts?.[m.slug])}
+      </article>`;
 
 const grid = (movies, counts) => `<div class="grid">${movies.map((m) => card(m, counts)).join("")}</div>`;
 
@@ -184,6 +187,7 @@ function funFact(m) {
   const q = (kind) => `/post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=${kind}`;
   return `
 <section class="funfact" aria-labelledby="ff-h">
+  <span id="ff-trivia" class="anchor"></span><span id="ff-location" class="anchor"></span><span id="ff-theater" class="anchor"></span>
   <p class="section-label">Fun fact</p>
   <h2 id="ff-h" class="page-title">Fun fact ＜雑学＞</h2>
   <p class="lead">『${esc(m.title)}』の Fun fact（雑学）や、ロケ地・映画館の情報をみんなで集めています。</p>
@@ -205,7 +209,7 @@ function funFact(m) {
 
 function chatBox(m) {
   return `
-<section class="chat" aria-labelledby="chat-h" data-chat data-movie="${esc(m.slug)}">
+<section class="chat" id="chat" aria-labelledby="chat-h" data-chat data-movie="${esc(m.slug)}">
   <p class="section-label">Talk</p>
   <h2 id="chat-h" class="page-title">『${esc(m.title)}』好きの語り場</h2>
   <p class="lead">この作品が好きな人同士で、気軽に語り合いましょう。ネタバレを書くときは、最初に「※ネタバレ」と付けてください（タップするまで隠れます）。</p>
@@ -230,42 +234,15 @@ function chatBox(m) {
 
 // ---------- ページ ----------
 export function indexPage(movies, counts) {
-  const f = movies.find((m) => m.slug === config.featured) ?? movies[0];
-  const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 12);
+  const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 24);
   const body = `
-<p class="page-title" style="margin-bottom:24px">${esc(config.tagline)}</p>
-<section class="feature" aria-labelledby="feature-h">
-  <a href="${href(f)}" tabindex="-1">${poster(f, "poster-lg")}</a>
-  <div>
-    <p class="section-label">今週の一本</p>
-    <h2 id="feature-h">${esc(f.title)}</h2>
-    <p class="feature-people">監督 <b>${esc(f.director)}</b>${(f.cast ?? []).length ? `　主演 <b>${f.cast.slice(0, 2).map(esc).join("、")}</b>` : ""}</p>
-    <div class="card-meta" style="justify-content:flex-start;gap:16px"><span>${esc(f.year)}年・${esc(f.country)}・${esc(f.runtime)}分</span><span class="score" style="font-size:22px">${score(f.score)}<small>/10</small></span></div>
-    <p class="catch">${esc(f.catch)}</p>
-    <p>${esc(f.review[0])}</p>
-    <a class="btn" href="${href(f)}">レビューを読む</a>
-  </div>
-</section>
-
-<section class="latest" aria-labelledby="latest-h">
-  <div class="community" data-posts data-limit="3">
-    <div class="community-head">
-      <h2 id="latest-h" class="latest-title">新着の Fun fact・ロケ地・映画館</h2>
-      <div class="cta-row"><a class="btn btn-ghost" href="/posts.html">すべて見る</a><a class="btn" href="/post.html">投稿する</a></div>
-    </div>
-    <p class="empty" data-status>投稿を読み込んでいます…</p>
-    <div class="post-list" data-list></div>
-  </div>
-</section>
-
-<p class="section-label">新着の作品</p>
-<div class="community-head" style="margin-bottom:20px">
-  <h1 class="page-title" style="margin:0">新しく追加された作品</h1>
-  <a class="btn btn-ghost" href="/list.html">すべての作品（${movies.length}本）</a>
+<p class="page-title" style="margin-bottom:6px">${esc(config.tagline)}</p>
+<div class="community-head index-head">
+  <h1 class="index-title">新しく追加された作品</h1>
+  <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
 ${grid(newest, counts)}`;
-  return layout({ current: "/index.html", path: "/", description: config.intro, body, side: sidebar(movies),
-    head: `\n<script src="/posts.js" defer></script>` });
+  return layout({ current: "/index.html", path: "/", description: config.intro, body, side: sidebar(movies) });
 }
 
 export function listPage(movies, counts, params) {

@@ -154,7 +154,8 @@ main { padding-block: 32px 64px; }
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 28px 20px;
 }
-.card { text-decoration: none; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card .poster { transition: transform .2s ease, box-shadow .2s ease; }
 .card:hover .poster { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(0 0 0 / .18); }
 .card-title { font-weight: 700; line-height: 1.45; margin: 0; }
@@ -314,7 +315,9 @@ a.post-movie:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- 作品カードの Fun fact 件数 ---------- */
 .ff-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
-.ff-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px; line-height: 1.7; }
+.ff-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px 3px 11px; line-height: 1.5; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: filter .15s ease, transform .15s ease; }
+.ff-badge::after { content: "›"; font-size: 14px; line-height: 1; margin-left: 1px; }
+.ff-badge:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .ff-badge b { font-variant-numeric: tabular-nums; }
 .ff-trivia { background: var(--velvet); color: var(--velvet-ink); }
 .ff-location { background: var(--gold); color: var(--surface); }
@@ -451,3 +454,9 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 /* 黒背景のときは、上部の「PR」帯も暗い色にする */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pr-bar { background: #1c2030; color: #b8bdca; } }
 :root[data-theme="dark"] .pr-bar { background: #1c2030; color: #b8bdca; }
+
+/* ---------- トップページ ---------- */
+.index-head { margin: 18px 0 20px; }
+.index-title { font-size: 18px; margin: 0; }
+.anchor { display: block; position: relative; top: -16px; height: 0; }
+#chat { scroll-margin-top: 16px; }
