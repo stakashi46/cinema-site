@@ -5,7 +5,7 @@ let schemaReady = null;
 export function ensureSchema(db) {
   schemaReady ??= db
     .batch([
-      // Fun fact・ロケ地・映画館の投稿
+      // Fun fact・ロケ地・リンクの投稿（以前は映画館もあった）
       db.prepare(`CREATE TABLE IF NOT EXISTS posts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         movie TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
@@ -149,15 +149,15 @@ export async function findMovie(env, slug) {
   return withRatings(m, (await chatRatings(env, slug))[slug]);
 }
 
-// 作品ごとの投稿数 { slug: { trivia, location, theater, link, chat } }
+// 作品ごとの投稿数 { slug: { trivia, location, link, chat } }
 export async function countsByMovie(env) {
   const counts = {};
-  const get = (slug) => (counts[slug] ??= { trivia: 0, location: 0, theater: 0, link: 0, chat: 0 });
+  const get = (slug) => (counts[slug] ??= { trivia: 0, location: 0, link: 0, chat: 0 });
   for (const m of ADMIN_MOVIES) if (m.trivia?.length) get(m.slug).trivia += m.trivia.length;
   if (!env.DB) return counts;
   await ensureSchema(env.DB);
   const [posts, chat] = await env.DB.batch([
-    env.DB.prepare("SELECT movie, kind, COUNT(*) AS n FROM posts WHERE status = 'approved' AND movie != 'general' GROUP BY movie, kind"),
+    env.DB.prepare("SELECT movie, kind, COUNT(*) AS n FROM posts WHERE status = 'approved' AND kind != 'theater' AND movie != 'general' GROUP BY movie, kind"),
     env.DB.prepare("SELECT movie, COUNT(*) AS n FROM chat WHERE hidden = 0 GROUP BY movie"),
   ]);
   for (const r of posts.results) get(r.movie)[r.kind] += r.n;

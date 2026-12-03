@@ -9,6 +9,8 @@ const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
 
 const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館", link: "おすすめリンク" };
+// 今投稿できる種類（「映画館」は廃止。以前の投稿は管理ページでだけ見られる）
+const POSTABLE = ["trivia", "location", "link"];
 const GENERAL = "general";
 const LIMITS = { name: 30, title: 60, area: 60, body: 1000, url: 500, image: 1_500_000, perHour: 5 };
 
@@ -36,7 +38,7 @@ async function readForm(request) {
   }
 }
 
-// ---------- Fun fact・ロケ地・映画館 ----------
+// ---------- Fun fact・ロケ地・リンク ----------
 const POST_COLUMNS = "id, movie, kind, name, title, area, body, url, photo_kind, photo_source, image_type IS NOT NULL AS has_image, created_at";
 
 async function withMovieTitles(env, rows) {
@@ -50,8 +52,8 @@ async function withMovieTitles(env, rows) {
 async function listPosts(env, url) {
   const movie = url.searchParams.get("movie");
   const q = movie
-    ? env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' AND movie = ? ORDER BY id DESC LIMIT 200`).bind(movie)
-    : env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' ORDER BY id DESC LIMIT 60`);
+    ? env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' AND kind != 'theater' AND movie = ? ORDER BY id DESC LIMIT 200`).bind(movie)
+    : env.DB.prepare(`SELECT ${POST_COLUMNS} FROM posts WHERE status = 'approved' AND kind != 'theater' ORDER BY id DESC LIMIT 60`);
   const { results } = await q.all();
   return json({ posts: await withMovieTitles(env, results) });
 }
@@ -81,9 +83,9 @@ async function createPost(env, request) {
   const url = rawUrl ? cleanUrl(rawUrl) : "";
 
   if (movie !== GENERAL && !(await findMovie(env, movie))) return fail(400, "作品を選んでください。");
-  if (!(kind in KINDS)) return fail(400, "投稿の種類を選んでください。");
+  if (!POSTABLE.includes(kind)) return fail(400, "投稿の種類を選んでください。");
   if (kind === "trivia" && movie === GENERAL) return fail(400, "Fun fact（雑学）は、どの作品の話かを選んでください。");
-  if (kind !== "trivia" && !title) return fail(400, { location: "ロケ地の名前を入力してください。", theater: "映画館の名前を入力してください。", link: "リンク先の題名を入力してください。" }[kind]);
+  if (kind !== "trivia" && !title) return fail(400, { location: "ロケ地の名前を入力してください。", link: "リンク先の題名を入力してください。" }[kind]);
   if (url === null) return fail(400, "URLは https:// から始まる形で、正しく入力してください。");
   if (kind === "link" && !url) return fail(400, "紹介するページのURLを入力してください。");
   if (!body) return fail(400, "本文を入力してください。");

@@ -1,4 +1,4 @@
-// みんなの投稿（Fun fact／ロケ地／映画館）を表示する
+// みんなの投稿（Fun fact／ロケ地／おすすめリンク）を表示する
 // data-limit="3" を付けると、新しい順にその件数だけ表示します（トップページ用）。
 // <div data-posts data-movie="slug" data-root="../"> を置くと、その中に投稿を読み込みます。
 // data-movie がなければ、全作品の新しい投稿を表示します。
@@ -83,7 +83,7 @@
     }
     render("");
     // 作品カードのボタン（#ff-location など）から来たときは、その種類だけ表示する
-    const want = /^#ff-(trivia|location|theater|link)$/.exec(location.hash)?.[1];
+    const want = /^#ff-(trivia|location|link)$/.exec(location.hash)?.[1];
     if (movie && want) tabs.find((t) => t.dataset.kindTab === want)?.click();
   }
 
