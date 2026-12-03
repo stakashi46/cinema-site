@@ -176,7 +176,7 @@ async function createMovie(env, request) {
 
   const ip = await ipHash(request);
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM movies WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
-  if (recent.n >= 3) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
+  if (recent.n >= 10) return fail(429, "1時間に投稿できる作品は10本までです。1時間ほど空けてからお試しください。");
 
   await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash,
       synopsis, writer, cinematographer, music, awards)
