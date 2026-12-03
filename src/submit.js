@@ -39,6 +39,83 @@
   });
   updateYomi();
 
+  // ---------- 作品情報の自動入力（Wikidata） ----------
+  const lookupBtn = form.querySelector("[data-lookup]");
+  const lookupBox = form.querySelector("[data-lookup-box]");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const showBox = (html) => { lookupBox.innerHTML = html; lookupBox.hidden = false; };
+  async function getJson(url) {
+    const res = await fetch(url, { headers: { accept: "application/json" } });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "作品情報を取得できませんでした。");
+    return data;
+  }
+  lookupBtn.addEventListener("click", async () => {
+    const q = title.value.trim();
+    if (!q) { title.focus(); showBox(`<p class="lookup-msg">先に作品名を入力してください。</p>`); return; }
+    lookupBtn.disabled = true;
+    showBox(`<p class="lookup-msg">「${esc(q)}」を探しています…</p>`);
+    try {
+      const { results } = await getJson(`/api/lookup?q=${encodeURIComponent(q)}`);
+      if (!results.length) {
+        showBox(`<p class="lookup-msg">見つかりませんでした。作品名を変えて試すか（例：原題や正式な題名）、そのまま手で入力してください。</p>`);
+        return;
+      }
+      showBox(`<p class="lookup-msg">どの作品ですか？ 選ぶと、分かる情報を自動で入力します。</p>
+        <ul class="lookup-list">${results.map((r) => `<li>${r.existing
+          ? `<span class="lookup-item is-existing"><b>${esc(r.title)}</b>${r.year ? `（${r.year}）` : ""}<small>この作品はすでにサイトにあります。<a href="${esc(r.existing)}">作品ページを見る</a></small></span>`
+          : `<button type="button" class="lookup-item" data-pick="${esc(r.id)}"><b>${esc(r.title)}</b>${r.year ? `（${r.year}）` : ""}<small>${esc(r.description)}</small></button>`}</li>`).join("")}</ul>`);
+    } catch (e) {
+      showBox(`<p class="lookup-msg is-error">${esc(e.message.includes("fetch") ? "通信できませんでした。もう一度お試しください。" : e.message)}</p>`);
+    } finally {
+      lookupBtn.disabled = false;
+    }
+  });
+  lookupBox.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-pick]");
+    if (!b) return;
+    lookupBox.querySelectorAll("[data-pick]").forEach((x) => (x.disabled = true));
+    try {
+      const { movie: m } = await getJson(`/api/lookup?id=${encodeURIComponent(b.dataset.pick)}`);
+      const filled = [];
+      const set = (name, value) => {
+        const el = form.elements[name];
+        if (!el || value === null || value === undefined || value === "") return;
+        el.value = value;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.classList.add("is-autofilled");
+        filled.push(name);
+      };
+      set("title", m.title);
+      set("year", m.year);
+      set("original", m.original);
+      set("director", m.director);
+      set("cast", m.cast);
+      set("country", m.country);
+      set("runtime", m.runtime);
+      set("writer", m.writer);
+      set("cinematographer", m.cinematographer);
+      set("music", m.music);
+      set("awards", m.awards);
+      if (m.yomi) { manual = true; set("yomi", m.yomi); }
+      updateYomi();
+      if (m.genres?.length) {
+        genres.forEach((g) => { g.checked = m.genres.includes(g.value); });
+        const n = genres.filter((g) => g.checked).length;
+        genres.forEach((g) => (g.disabled = !g.checked && n >= 3));
+      }
+      showBox(`<p class="lookup-msg is-ok">「${esc(m.title)}」の情報を自動で入力しました（色の付いた欄）。間違いや足りないところは、自由に書き換えてください。<b>あらすじ</b>は、自分の言葉で書いてください。<br>
+        <small>出典：<a href="${esc(m.source)}" target="_blank" rel="noopener">Wikidata</a></small></p>`);
+      form.querySelector("#m-synopsis")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (e) {
+      showBox(`<p class="lookup-msg is-error">${esc(e.message)}</p>`);
+    }
+  });
+  form.addEventListener("input", (ev) => {
+    // 自分で書き換えた欄は色を戻す
+    if (ev.isTrusted) ev.target.classList?.remove("is-autofilled");
+  });
+
   // ジャンルは3つまで
   const genres = [...form.querySelectorAll('input[name="genres"]')];
   form.addEventListener("change", (ev) => {
@@ -65,6 +142,8 @@
       genres.forEach((g) => (g.disabled = false));
       manual = false;
       updateYomi();
+      lookupBox.hidden = true;
+      form.querySelectorAll(".is-autofilled").forEach((el) => el.classList.remove("is-autofilled"));
       result.className = "notice notice-ok";
       result.textContent = "投稿を受け付けました。ありがとうございます！ 管理人が内容を確認してから、作品ページとして公開します（数日かかることがあります）。";
     } catch (e) {

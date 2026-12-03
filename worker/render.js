@@ -540,7 +540,12 @@ export function submitPage() {
   <h2 class="form-section">作品の情報</h2>
   <div class="field">
     <label for="m-title">作品名 <em>必須</em></label>
-    <input id="m-title" name="title" type="text" maxlength="80" required placeholder="例：ローマの休日">
+    <div class="lookup-row">
+      <input id="m-title" name="title" type="text" maxlength="80" required placeholder="例：ローマの休日">
+      <button type="button" class="btn" data-lookup>作品情報を自動で入力</button>
+    </div>
+    <p class="hint">作品名を入れてボタンを押すと、分かる範囲で公開年・監督・主演・脚本・撮影・音楽・受賞歴などを自動で入力します。入力された内容は自由に書き換えられます。</p>
+    <div class="lookup-box" data-lookup-box hidden aria-live="polite"></div>
     <p class="hint" data-yomi-toggle-wrap>読み方は作品名から自動で判断します。読み方が特殊な作品は<button type="button" class="link-button" data-yomi-toggle>こちらから読み方を入力</button>してください。</p>
   </div>
   <div class="field" data-yomi-field hidden>

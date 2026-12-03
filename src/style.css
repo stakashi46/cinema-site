@@ -516,3 +516,18 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 .rate-link { display: block; }
 
 .link-button { font: inherit; color: var(--velvet); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 700; }
+
+/* 作品情報の自動入力 */
+.lookup-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+@media (max-width: 600px) { .lookup-row { grid-template-columns: 1fr; } .lookup-row .btn { width: 100%; } }
+.lookup-box { margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.lookup-msg { margin: 0; font-size: 14px; line-height: 1.7; }
+.lookup-msg.is-ok { color: var(--ink); }
+.lookup-msg.is-error { color: var(--velvet); font-weight: 700; }
+.lookup-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.lookup-item { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button.lookup-item:hover { border-color: var(--velvet); }
+.lookup-item small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lookup-item.is-existing { cursor: default; opacity: .85; }
+.lookup-item.is-existing a { color: var(--velvet); font-weight: 700; }
+.field input.is-autofilled, .field textarea.is-autofilled { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); border-color: var(--gold); }

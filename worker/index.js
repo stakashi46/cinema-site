@@ -9,6 +9,7 @@ import { html, fail } from "./lib.js";
 import { allMovies, countsByMovie, findMovie } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
+import { handleLookup } from "./lookup.js";
 
 const PAGES = {
   "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env)),
@@ -24,10 +25,23 @@ const PAGES = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     try {
+      if (path === "/api/lookup" && request.method === "GET") {
+        const res = await handleLookup(url, ctx, env);
+        if (!res.ok || url.searchParams.get("id")) return res;
+        // すでにサイトにある作品には印を付ける
+        const data = await res.json();
+        const norm = (s) => String(s).replace(/[\s・　]/g, "").toLowerCase();
+        const movies = await allMovies(env);
+        for (const r of data.results) {
+          const hit = movies.find((m) => norm(m.title) === norm(r.title) && (!r.year || Math.abs(m.year - r.year) <= 1));
+          if (hit) r.existing = `/movies/${hit.slug}.html`;
+        }
+        return new Response(JSON.stringify(data), { headers: { "content-type": "application/json; charset=utf-8" } });
+      }
       if (path.startsWith("/api/")) return await handleApi(request, env, url);
       if (request.method !== "GET" && request.method !== "HEAD") return fail(405, "この操作はできません。");
       if (PAGES[path]) return html(await PAGES[path](env, url));
