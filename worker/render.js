@@ -106,7 +106,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <script>try{var t=localStorage.getItem("ssb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>${esc(fullTitle)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(description)}">${config.googleSiteVerification ? `
+<meta name="google-site-verification" content="${esc(config.googleSiteVerification)}">` : ""}
 <link rel="canonical" href="${esc(config.siteUrl + path)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
