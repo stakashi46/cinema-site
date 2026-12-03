@@ -239,6 +239,7 @@ export function indexPage(movies, counts) {
   const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 24);
   const body = `
 <p class="page-title" style="margin-bottom:6px">${esc(config.tagline)}</p>
+<p class="site-stat">現在の投稿作品数 <b>${movies.length.toLocaleString("ja-JP")}</b> 本</p>
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>

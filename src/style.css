@@ -492,3 +492,7 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 .post-link:hover { border-color: var(--velvet); }
 .post-link-title { font-weight: 700; line-height: 1.5; }
 .post-link-host { font-size: 12px; color: var(--muted); }
+
+/* トップページ：現在の投稿作品数 */
+.site-stat { margin: 0 0 8px; color: var(--muted); font-weight: 700; font-size: 14px; }
+.site-stat b { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--velvet); margin: 0 4px; font-variant-numeric: tabular-nums; vertical-align: -2px; }
