@@ -63,6 +63,7 @@
       ${p.title ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : ""}
       ${p.has_image ? `<div class="post-photo"><img data-id="${p.id}" alt="投稿された写真"></div>` : ""}
       <p class="post-body">${esc(p.body)}</p>
+      ${p.url ? `<p class="post-foot">リンク先：<a href="${esc(p.url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(p.url)}</a><br>公開する前に、リンク先が安全なページか開いて確かめてください。</p>` : ""}
       <p class="post-foot">${esc(p.name)}・${esc(when(p.created_at))}・投稿者ID ${esc((p.ip_hash || "").slice(0, 8))}</p>
       <div class="admin-actions">${publishButtons(p.status)}</div>
     </article>`,

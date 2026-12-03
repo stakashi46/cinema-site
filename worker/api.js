@@ -2,9 +2,24 @@
 import { json, fail, sha256, ipHash, hasUrl, hasNgWord, GENRES } from "./lib.js";
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
 
-const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館" };
+const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館", link: "おすすめリンク" };
 const GENERAL = "general";
-const LIMITS = { name: 30, title: 60, area: 60, body: 1000, image: 1_500_000, perHour: 5 };
+const LIMITS = { name: 30, title: 60, area: 60, body: 1000, url: 500, image: 1_500_000, perHour: 5 };
+
+// 投稿されたURLの確認。http(s) の普通のURLだけを受け付け、整えた形で返す（だめなら null）
+function cleanUrl(raw) {
+  if (!raw || raw.length > LIMITS.url) return null;
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (!["http:", "https:"].includes(u.protocol) || u.username || u.password) return null;
+  const host = u.hostname.toLowerCase();
+  if (!host.includes(".") || /^[\d.]+$/.test(host) || host.startsWith("[") || host === "localhost" || host.endsWith(".local")) return null;
+  return u.href;
+}
 
 const field = (form, k) => String(form.get(k) ?? "").trim();
 async function readForm(request) {
@@ -16,7 +31,7 @@ async function readForm(request) {
 }
 
 // ---------- Fun fact・ロケ地・映画館 ----------
-const POST_COLUMNS = "id, movie, kind, name, title, area, body, image_type IS NOT NULL AS has_image, created_at";
+const POST_COLUMNS = "id, movie, kind, name, title, area, body, url, image_type IS NOT NULL AS has_image, created_at";
 
 async function withMovieTitles(env, rows) {
   const titles = {};
@@ -56,11 +71,15 @@ async function createPost(env, request) {
   const title = field(form, "title");
   const area = field(form, "area");
   const body = field(form, "body");
+  const rawUrl = field(form, "url");
+  const url = rawUrl ? cleanUrl(rawUrl) : "";
 
   if (movie !== GENERAL && !(await findMovie(env, movie))) return fail(400, "作品を選んでください。");
   if (!(kind in KINDS)) return fail(400, "投稿の種類を選んでください。");
   if (kind === "trivia" && movie === GENERAL) return fail(400, "Fun fact（雑学）は、どの作品の話かを選んでください。");
-  if (kind !== "trivia" && !title) return fail(400, kind === "location" ? "ロケ地の名前を入力してください。" : "映画館の名前を入力してください。");
+  if (kind !== "trivia" && !title) return fail(400, { location: "ロケ地の名前を入力してください。", theater: "映画館の名前を入力してください。", link: "リンク先の題名を入力してください。" }[kind]);
+  if (url === null) return fail(400, "URLは https:// から始まる形で、正しく入力してください。");
+  if (kind === "link" && !url) return fail(400, "紹介するページのURLを入力してください。");
   if (!body) return fail(400, "本文を入力してください。");
   if (field(form, "consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
   if (name.length > LIMITS.name) return fail(400, `ニックネームは${LIMITS.name}文字以内にしてください。`);
@@ -80,8 +99,8 @@ async function createPost(env, request) {
   const ip = await ipHash(request);
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
   if (recent.n >= LIMITS.perHour) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
-  await env.DB.prepare("INSERT INTO posts (movie, kind, name, title, area, body, image, image_type, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(movie, kind, name, title, area, body, image, type, ip).run();
+  await env.DB.prepare("INSERT INTO posts (movie, kind, name, title, area, body, url, image, image_type, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(movie, kind, name, title, area, body, url, image, type, ip).run();
   return json({ ok: true });
 }
 

@@ -9,8 +9,26 @@
     return isNaN(d) ? "" : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   };
 
+  // 投稿されたリンク（http/https だけ）。外部サイトなので nofollow を付け、別タブで開く
+  const safeUrl = (u) => {
+    try {
+      const x = new URL(u);
+      return ["http:", "https:"].includes(x.protocol) ? x : null;
+    } catch {
+      return null;
+    }
+  };
+  const linkBox = (p) => {
+    const u = safeUrl(p.url);
+    if (!u) return "";
+    const host = u.hostname.replace(/^www\./, "");
+    const label = p.kind === "link" ? (p.title || host) : "参考にしたページ";
+    return `<a class="post-link" href="${esc(u.href)}" target="_blank" rel="nofollow ugc noopener noreferrer">
+        <span class="post-link-title">${esc(label)}</span><span class="post-link-host">${esc(host)} ↗</span></a>`;
+  };
+
   function postCard(p, root, showMovie) {
-    const place = p.kind !== "trivia" && p.title
+    const place = p.kind !== "trivia" && p.kind !== "link" && p.title
       ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : "";
     const movie = showMovie && p.movie_title
       ? `<a class="post-movie" href="/movies/${encodeURIComponent(p.movie)}.html">『${esc(p.movie_title)}』</a>` : "";
@@ -18,8 +36,9 @@
       ? `<a class="post-photo" href="/api/images/${p.id}" target="_blank" rel="noopener"><img src="/api/images/${p.id}" alt="${esc(p.title || p.kind_label)}の写真（投稿者撮影）" loading="lazy"></a>` : "";
     return `<article class="post" data-kind="${esc(p.kind)}">
       <div class="post-head"><span class="kind kind-${esc(p.kind)}">${esc(p.kind_label)}</span>${movie}</div>
-      ${place}${img}
+      ${place}${p.kind === "link" ? linkBox(p) : ""}${img}
       <p class="post-body">${esc(p.body)}</p>
+      ${p.kind !== "link" ? linkBox(p) : ""}
       <p class="post-foot">${esc(p.name)}・${date(p.created_at)}</p>
     </article>`;
   }
@@ -60,7 +79,7 @@
     }
     render("");
     // 作品カードのボタン（#ff-location など）から来たときは、その種類だけ表示する
-    const want = /^#ff-(trivia|location|theater)$/.exec(location.hash)?.[1];
+    const want = /^#ff-(trivia|location|theater|link)$/.exec(location.hash)?.[1];
     if (movie && want) tabs.find((t) => t.dataset.kindTab === want)?.click();
   }
 

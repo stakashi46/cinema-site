@@ -269,6 +269,7 @@ main { padding-block: 32px 64px; }
 .kind-trivia { background: var(--velvet); color: var(--velvet-ink); }
 .kind-location { background: var(--gold); color: var(--surface); }
 .kind-theater { background: var(--ink); color: var(--paper); }
+.kind-link { background: var(--surface); color: var(--velvet); box-shadow: inset 0 0 0 1.5px var(--velvet); }
 .post-movie { font-weight: 700; color: var(--muted); text-decoration: none; }
 a.post-movie:hover { color: var(--ink); text-decoration: underline; }
 .post-title { font-size: 16px; margin: 0; line-height: 1.5; }
@@ -285,7 +286,7 @@ a.post-movie:hover { color: var(--ink); text-decoration: underline; }
 .post-form { display: grid; gap: 22px; }
 .field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .field > label, .field > legend { font-weight: 700; padding: 0; }
-.field input[type="text"], .field input[type="password"], .field select, .field textarea {
+.field input[type="text"], .field input[type="url"], .field input[type="password"], .field select, .field textarea {
   font: inherit; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; min-width: 0;
 }
@@ -322,6 +323,7 @@ a.post-movie:hover { color: var(--ink); text-decoration: underline; }
 .ff-trivia { background: var(--velvet); color: var(--velvet-ink); }
 .ff-location { background: var(--gold); color: var(--surface); }
 .ff-theater { background: var(--ink); color: var(--paper); }
+.ff-link { background: var(--surface); color: var(--velvet); box-shadow: inset 0 0 0 1.5px var(--velvet); }
 .ff-only { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin: 0 0 16px; cursor: pointer; }
 .ff-only input { width: 18px; height: 18px; }
 
@@ -480,3 +482,13 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
   .rank-badge { top: -6px; left: -4px; min-width: 38px; height: 38px; font-size: 18px; padding-top: 6px; }
   .card.is-top .rank-badge { min-width: 44px; height: 44px; font-size: 21px; padding-top: 7px; }
 }
+
+/* ---------- 投稿のリンク ---------- */
+.post-link {
+  display: flex; flex-direction: column; gap: 2px; margin: 4px 0;
+  padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--velvet); border-radius: 10px;
+  background: var(--paper); color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.post-link:hover { border-color: var(--velvet); }
+.post-link-title { font-weight: 700; line-height: 1.5; }
+.post-link-host { font-size: 12px; color: var(--muted); }

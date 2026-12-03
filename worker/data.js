@@ -10,6 +10,7 @@ export function ensureSchema(db) {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         movie TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
         title TEXT NOT NULL DEFAULT '', area TEXT NOT NULL DEFAULT '', body TEXT NOT NULL,
+        url TEXT NOT NULL DEFAULT '',
         image BLOB, image_type TEXT,
         status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
@@ -36,6 +37,11 @@ export function ensureSchema(db) {
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
+    // 以前に作った posts 表には url 欄がないので、なければ追加する
+    .then(async () => {
+      const { results } = await db.prepare("PRAGMA table_info(posts)").all();
+      if (!results.some((c) => c.name === "url")) await db.prepare("ALTER TABLE posts ADD COLUMN url TEXT NOT NULL DEFAULT ''").run();
+    })
     .catch((e) => {
       schemaReady = null;
       throw e;
@@ -100,10 +106,10 @@ export async function findMovie(env, slug) {
   return r ? rowToMovie(r) : null;
 }
 
-// 作品ごとの投稿数 { slug: { trivia, location, theater, chat } }
+// 作品ごとの投稿数 { slug: { trivia, location, theater, link, chat } }
 export async function countsByMovie(env) {
   const counts = {};
-  const get = (slug) => (counts[slug] ??= { trivia: 0, location: 0, theater: 0, chat: 0 });
+  const get = (slug) => (counts[slug] ??= { trivia: 0, location: 0, theater: 0, link: 0, chat: 0 });
   for (const m of ADMIN_MOVIES) if (m.trivia?.length) get(m.slug).trivia += m.trivia.length;
   if (!env.DB) return counts;
   await ensureSchema(env.DB);

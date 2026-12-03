@@ -10,13 +10,18 @@
   // URL の ?movie=slug&kind=location で初期値を入れる
   const params = new URLSearchParams(location.search);
   if (params.get("movie") && form.movie.querySelector(`option[value="${CSS.escape(params.get("movie"))}"]`)) form.movie.value = params.get("movie");
-  if (["trivia", "location", "theater"].includes(params.get("kind"))) form.kind.value = params.get("kind");
+  if (["trivia", "location", "theater", "link"].includes(params.get("kind"))) form.kind.value = params.get("kind");
 
   // 種類ごとに入力欄の見出しを切り替える
   const LABELS = {
     trivia: { title: null, body: "Fun fact（雑学）", ph: "例：主人公の部屋に貼ってあるポスターは、監督の前作のものです。" },
     location: { title: "ロケ地の名前", area: "場所（都道府県・市区町村など）", body: "どの場面で使われた場所か、行ってみた感想など", ph: "例：冒頭の坂道のシーンで使われた場所です。実際に行くと、映画とほぼ同じ景色が見られました。" },
     theater: { title: "映画館の名前", area: "場所（都道府県・市区町村など）", body: "この映画館のおすすめポイント", ph: "例：座席がゆったりしていて、音響がとても良い映画館です。レトロな看板も見どころです。" },
+    link: { title: "リンク先の題名", titlePh: "例：監督インタビュー（撮影の裏話）", body: "どんなページか、どこがおすすめか", ph: "例：監督が冒頭の長回しの撮り方を語っているインタビューです。観たあとに読むと、あの場面がもっと面白くなります。" },
+  };
+  const URL_TEXT = {
+    link: ["紹介するページのURL", "インタビュー、予告編、解説、ロケ地紹介など、この映画をもっと楽しめるページを教えてください。"],
+    other: ["参考にしたページのURL（任意）", "情報のもとになった記事などがあれば入れてください。"],
   };
   const update = () => {
     const kind = form.kind.value;
@@ -25,8 +30,15 @@
     form.title.required = !!L.title;
     if (L.title) {
       $("title-label").textContent = L.title;
-      $("area-label").textContent = L.area;
+      form.title.placeholder = L.titlePh || "";
+      // リンクには「場所」の欄は使わない
+      form.area.closest(".field").hidden = !L.area;
+      if (L.area) $("area-label").textContent = L.area;
     }
+    const [urlLabel, urlHint] = URL_TEXT[kind === "link" ? "link" : "other"];
+    $("url-label").textContent = urlLabel;
+    $("url-hint").textContent = urlHint;
+    form.url.required = kind === "link";
     $("body-label").textContent = L.body;
     form.body.placeholder = L.ph;
     // 雑学は作品の指定が必須

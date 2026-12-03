@@ -2,7 +2,7 @@
 import config from "../config.json";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } from "./lib.js";
 
-const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["theater", "映画館"]];
+const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["theater", "映画館"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
 const listHref = (params) => `/list.html?${new URLSearchParams(params)}`;
 // 現在の年（Workers では起動時に日時が取れないため、毎回その場で計算する）
@@ -14,7 +14,7 @@ export const poster = (m, cls = "") =>
 
 // 作品カードの下に出すボタン。投稿がある種類だけ表示し、押すと作品ページの該当する場所へ移動する
 function factBadges(m, c = {}) {
-  const items = [["trivia", "Fun fact", "ff-trivia"], ["location", "ロケ地", "ff-location"], ["theater", "映画館", "ff-theater"], ["chat", "語り場", "chat"]]
+  const items = [["trivia", "Fun fact", "ff-trivia"], ["location", "ロケ地", "ff-location"], ["theater", "映画館", "ff-theater"], ["link", "リンク", "ff-link"], ["chat", "語り場", "chat"]]
     .filter(([k]) => c[k] > 0)
     .map(([k, l, anchor]) => `<a class="ff-badge ff-${k}" href="${href(m)}#${anchor}">${l} <b>${c[k]}</b></a>`);
   return items.length ? `<div class="ff-badges" aria-label="『${esc(m.title)}』への投稿">${items.join("")}</div>` : "";
@@ -188,10 +188,10 @@ function funFact(m) {
   const q = (kind) => `/post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=${kind}`;
   return `
 <section class="funfact" aria-labelledby="ff-h">
-  <span id="ff-trivia" class="anchor"></span><span id="ff-location" class="anchor"></span><span id="ff-theater" class="anchor"></span>
+  <span id="ff-trivia" class="anchor"></span><span id="ff-location" class="anchor"></span><span id="ff-theater" class="anchor"></span><span id="ff-link" class="anchor"></span>
   <p class="section-label">Fun fact</p>
   <h2 id="ff-h" class="page-title">Fun fact ＜雑学＞</h2>
-  <p class="lead">『${esc(m.title)}』の Fun fact（雑学）や、ロケ地・映画館の情報をみんなで集めています。</p>
+  <p class="lead">『${esc(m.title)}』の Fun fact（雑学）や、ロケ地・映画館の情報、もっと楽しめるおすすめのページをみんなで集めています。</p>
   ${trivia}
   <div class="community" data-posts data-movie="${esc(m.slug)}">
     <div class="community-head">
@@ -199,6 +199,7 @@ function funFact(m) {
       <div class="cta-row">
         <a class="btn" href="${q("trivia")}">Fun fact を投稿</a>
         <a class="btn btn-ghost" href="${q("location")}">ロケ地を投稿</a>
+        <a class="btn btn-ghost" href="${q("link")}">リンクを紹介</a>
       </div>
     </div>
     ${kindTabs()}
@@ -228,7 +229,7 @@ function chatBox(m) {
       <button class="btn" type="submit">送信</button>
     </div>
     <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="hint" data-msg aria-live="polite">URLは書き込めません。<a href="/guidelines.html#chat">チャットのルール</a>に合わないメッセージは削除します。</p>
+    <p class="hint" data-msg aria-live="polite">URLは書き込めません（リンクは<a href="/post.html?kind=link">リンクを紹介</a>から）。<a href="/guidelines.html#chat">チャットのルール</a>に合わないメッセージは削除します。</p>
   </form>
 </section>`;
 }
@@ -409,8 +410,8 @@ export function postPage(movies) {
   const body = `
 <div class="form-page">
 <p class="section-label">投稿する</p>
-<h1 class="page-title">Fun fact・ロケ地・映画館を投稿する</h1>
-<p class="lead">好きな映画の Fun fact（雑学）や、訪れたロケ地、お気に入りの映画館を教えてください。管理人が内容を確認してから公開します。</p>
+<h1 class="page-title">Fun fact・ロケ地・映画館・リンクを投稿する</h1>
+<p class="lead">好きな映画の Fun fact（雑学）や、訪れたロケ地、お気に入りの映画館、映画がもっと楽しくなるおすすめのページを教えてください。管理人が内容を確認してから公開します。</p>
 
 <form id="post-form" class="post-form" novalidate>
   <fieldset class="field">
@@ -425,7 +426,7 @@ export function postPage(movies) {
     <select id="movie" name="movie" required>
       <option value="">作品を選んでください</option>
       ${options}
-      <option value="general">特定の作品なし（映画館の紹介など）</option>
+      <option value="general">特定の作品なし（映画館や、映画全般のページの紹介など）</option>
     </select>
     <p class="hint">一覧にない作品は、先に<a href="/submit.html">作品を投稿</a>してください。</p>
   </div>
@@ -439,6 +440,12 @@ export function postPage(movies) {
       <label for="area" id="area-label">場所（都道府県・市区町村など）</label>
       <input id="area" name="area" type="text" maxlength="60" placeholder="例：東京都台東区" autocomplete="off">
     </div>
+  </div>
+
+  <div class="field">
+    <label for="url" id="url-label">参考にしたページのURL（任意）</label>
+    <input id="url" name="url" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off">
+    <p class="hint" id="url-hint">情報のもとになった記事などがあれば入れてください。</p>
   </div>
 
   <div class="field">
@@ -571,7 +578,7 @@ export function submitPage() {
 export function postsPage() {
   const body = `
 <p class="section-label">みんなの投稿</p>
-<h1 class="page-title">みんなの Fun fact・ロケ地・映画館</h1>
+<h1 class="page-title">みんなの Fun fact・ロケ地・映画館・リンク</h1>
 <p class="lead">映画好きのみなさんから届いた、新しい投稿です。</p>
 <div class="community" data-posts>
   <div class="community-head">
@@ -582,7 +589,7 @@ export function postsPage() {
   <div class="post-list" data-list></div>
 </div>`;
   return layout({ title: "みんなの投稿", current: "/posts.html", path: "/posts.html",
-    description: "映画の Fun fact（雑学）、ロケ地、映画館についてのみんなの投稿。", body,
+    description: "映画の Fun fact（雑学）、ロケ地、映画館、おすすめリンクについてのみんなの投稿。", body,
     head: `\n<script src="/posts.js" defer></script>` });
 }
 
@@ -615,6 +622,16 @@ export function guidelinesPage() {
   <li>知らない人の顔がはっきり分かる写真、車のナンバーや個人の住まいが特定できる写真</li>
 </ul>
 
+<h2 id="links">リンク（URL）の紹介</h2>
+<ul>
+  <li>インタビュー記事、公式の予告編、ロケ地の紹介、作品の解説、映画館のページなど、その映画をもっと楽しめるページを紹介してください。</li>
+  <li>どんなページか、どこがおすすめかを、自分の言葉でひとこと添えてください。</li>
+  <li>違法にアップロードされた動画・漫画・映画、海賊版サイト、ネタバレだけのまとめ、アダルト・出会い系・ギャンブルのサイト、ウイルスや詐欺が疑われるサイトは紹介できません。</li>
+  <li>自分のお店・ブログ・商品の宣伝や、アフィリエイトのリンクは投稿できません。</li>
+  <li>リンク先の内容は、それぞれのサイトの責任で公開されています。当サイトは、リンク先の内容を保証しません。</li>
+  <li>チャットには、URLは書き込めません。リンクは「投稿する」ページから紹介してください。</li>
+</ul>
+
 <h2 id="chat">チャットのルール</h2>
 <ul>
   <li>作品が好きな人同士で、楽しく語り合う場所です。違う意見も尊重しましょう。</li>
@@ -632,7 +649,7 @@ export function guidelinesPage() {
 </ul>
 
 <h2>公開までの流れ</h2>
-<p>作品・Fun fact・ロケ地・映画館の投稿は、管理人が内容を確認してから公開します。チャットはすぐに表示されますが、ルールに合わないものは削除します。</p>
+<p>作品・Fun fact・ロケ地・映画館・リンクの投稿は、管理人が内容を確認してから公開します。チャットはすぐに表示されますが、ルールに合わないものは削除します。</p>
 
 <h2>投稿の扱い</h2>
 <p>投稿の著作権は投稿者にありますが、投稿された文章と写真を当サイト内で表示することを許可していただいたものとします。写真は送信前に縮小され、撮影位置などの情報は取り除かれます。</p>
