@@ -514,3 +514,5 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 .chat-score-select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
 .chat-row:not(.chat-send) { display: flex; gap: 8px; flex-wrap: wrap; }
 .rate-link { display: block; }
+
+.link-button { font: inherit; color: var(--velvet); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 700; }

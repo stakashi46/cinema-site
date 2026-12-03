@@ -13,6 +13,32 @@
     input.addEventListener("input", update);
     update();
   }
+  // よみがな：作品名が漢字で始まるときだけ入力してもらう（特殊な読み方は自分で開いて入力できる）
+  const title = form.title;
+  const yomiField = form.querySelector("[data-yomi-field]");
+  const yomiReq = form.querySelector("[data-yomi-required]");
+  const yomiHint = form.querySelector("[data-yomi-hint]");
+  const toggleWrap = form.querySelector("[data-yomi-toggle-wrap]");
+  let manual = false;
+  const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(s.replace(/^[\s「『【（(《〈〔［\["'“‘]+/u, ""));
+  const updateYomi = () => {
+    const need = startsWithKanji(title.value.trim());
+    yomiField.hidden = !(need || manual);
+    yomiReq.hidden = !need;
+    form.yomi.required = need;
+    toggleWrap.hidden = need || manual;
+    yomiHint.textContent = need
+      ? "作品名が漢字で始まるので、読み方をひらがなで入力してください。五十音順の並びに使います。"
+      : "空欄の場合は、作品名から自動で判断します。";
+  };
+  title.addEventListener("input", updateYomi);
+  form.querySelector("[data-yomi-toggle]").addEventListener("click", () => {
+    manual = true;
+    updateYomi();
+    form.yomi.focus();
+  });
+  updateYomi();
+
   // ジャンルは3つまで
   const genres = [...form.querySelectorAll('input[name="genres"]')];
   form.addEventListener("change", (ev) => {
@@ -37,6 +63,8 @@
       }
       form.reset();
       genres.forEach((g) => (g.disabled = false));
+      manual = false;
+      updateYomi();
       result.className = "notice notice-ok";
       result.textContent = "投稿を受け付けました。ありがとうございます！ 管理人が内容を確認してから、作品ページとして公開します（数日かかることがあります）。";
     } catch (e) {

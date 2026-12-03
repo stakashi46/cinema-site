@@ -1,5 +1,11 @@
 // /api/ で始まるURLの処理（投稿・チャット・作品の投稿・管理）
-import { json, fail, sha256, ipHash, hasUrl, hasNgWord, GENRES } from "./lib.js";
+import { json, fail, sha256, ipHash, hasUrl, hasNgWord, GENRES, toHiragana } from "./lib.js";
+
+// よみがなの自動判断：作品名の頭の記号（『「 など）を除き、カタカナをひらがなにする。
+// 漢字で始まる作品名だけは読み方が分からないので、入力してもらう。
+const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“‘]+/u, "");
+const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
+const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
 
 const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館", link: "おすすめリンク" };
@@ -110,7 +116,7 @@ async function createPost(env, request) {
 function validateMovie(get, getGenres, { requireSynopsis = false } = {}) {
   const f = (k) => String(get(k) ?? "").trim();
   const title = f("title");
-  const yomi = f("yomi");
+  let yomi = toHiragana(f("yomi"));
   const year = Number(f("year"));
   const review = f("review").replace(/\r\n/g, "\n");
   const cast = f("cast").split(/[、,，]/).map((s) => s.trim()).filter(Boolean).slice(0, 2);
@@ -121,7 +127,11 @@ function validateMovie(get, getGenres, { requireSynopsis = false } = {}) {
   const nowYear = new Date().getFullYear();
 
   if (!title || title.length > 80) return { error: "作品名を80文字以内で入力してください。" };
-  if (!yomi || yomi.length > 120 || !/^[ぁ-ゖァ-ヺー・ 　A-Za-z0-9]+$/.test(yomi)) return { error: "よみがなは、ひらがなで入力してください。" };
+  if (!yomi) {
+    if (startsWithKanji(title)) return { error: "作品名が漢字で始まるので、よみがなを入力してください（例：しちにんのさむらい）。" };
+    yomi = autoYomi(title);
+  }
+  if (yomi.length > 120 || startsWithKanji(yomi)) return { error: "よみがなは、ひらがなで入力してください。" };
   if (!Number.isInteger(year) || year < 1888 || year > nowYear + 1) return { error: "公開年を正しく入力してください（例：1953）。" };
   if (score !== null && !(score >= 0 && score <= 10 && Number.isInteger(score * 2))) return { error: "点数を選び直してください。" };
   if (runtime !== null && !(Number.isInteger(runtime) && runtime > 0 && runtime <= 1000)) return { error: "上映時間は分で入力してください（例：118）。" };

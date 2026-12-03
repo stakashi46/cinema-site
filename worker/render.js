@@ -538,16 +538,15 @@ export function submitPage() {
 
 <form id="submit-form" class="post-form" data-endpoint="/api/movies" novalidate>
   <h2 class="form-section">作品の情報</h2>
-  <div class="field-pair">
-    <div class="field">
-      <label for="m-title">作品名 <em>必須</em></label>
-      <input id="m-title" name="title" type="text" maxlength="80" required placeholder="例：ローマの休日">
-    </div>
-    <div class="field">
-      <label for="m-yomi">よみがな <em>必須</em></label>
-      <input id="m-yomi" name="yomi" type="text" maxlength="120" required placeholder="例：ろーまのきゅうじつ" pattern="[ぁ-ゖァ-ヺー・ 　A-Za-z0-9]+">
-      <p class="hint">ひらがなで入力してください。五十音順の並びに使います。</p>
-    </div>
+  <div class="field">
+    <label for="m-title">作品名 <em>必須</em></label>
+    <input id="m-title" name="title" type="text" maxlength="80" required placeholder="例：ローマの休日">
+    <p class="hint" data-yomi-toggle-wrap>読み方は作品名から自動で判断します。読み方が特殊な作品は<button type="button" class="link-button" data-yomi-toggle>こちらから読み方を入力</button>してください。</p>
+  </div>
+  <div class="field" data-yomi-field hidden>
+    <label for="m-yomi">よみがな <em data-yomi-required hidden>必須</em></label>
+    <input id="m-yomi" name="yomi" type="text" maxlength="120" placeholder="例：しちにんのさむらい">
+    <p class="hint" data-yomi-hint>ひらがなで入力してください。五十音順の並びに使います。</p>
   </div>
   <div class="field-pair">
     <div class="field">

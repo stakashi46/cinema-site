@@ -14,7 +14,7 @@
   const input = (name, label, value, attrs = "") =>
     `<label class="field"><span>${label}</span><input name="${name}" value="${esc(value ?? "")}" ${attrs}></label>`;
   const editForm = (m) => `<form class="post-form admin-edit" data-edit>
-      <div class="field-pair">${input("title", "作品名", m.title, 'maxlength="80" required')}${input("yomi", "よみがな", m.yomi, 'maxlength="120" required')}</div>
+      <div class="field-pair">${input("title", "作品名", m.title, 'maxlength="80" required')}${input("yomi", "よみがな（漢字で始まらない作品名は空欄で自動）", m.yomi, 'maxlength="120"')}</div>
       <div class="field-pair">${input("year", "公開年", m.year, 'type="number" required')}${input("original", "原題", m.original, 'maxlength="120"')}</div>
       <div class="field-pair">${input("director", "監督", m.director, 'maxlength="60"')}${input("cast", "主演（「、」区切り・2人まで）", m.cast.join("、"), 'maxlength="80"')}</div>
       <div class="field-pair">${input("country", "製作国", m.country, 'maxlength="30"')}${input("runtime", "上映時間（分）", m.runtime, 'type="number"')}</div>
