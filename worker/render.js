@@ -400,6 +400,15 @@ ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="s
   });
 }
 
+// お問い合わせ先（メールアドレスならメールのリンク、URLならページへのリンク）
+function contactHtml() {
+  const c = String(config.contact ?? "").trim();
+  if (!c) return "（ここに問い合わせフォームのURLかメールアドレスを書きます）";
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return `<a href="mailto:${esc(c)}">${esc(c)}</a>`;
+  if (/^https?:\/\//.test(c)) return `<a href="${esc(c)}" target="_blank" rel="noopener">お問い合わせフォーム</a>`;
+  return esc(c);
+}
+
 export function aboutPage() {
   const body = `
 <div class="prose">
@@ -408,7 +417,8 @@ export function aboutPage() {
 <p>${esc(config.intro)}</p>
 
 <h2>運営者</h2>
-<p>運営：${esc(config.author)}<br>お問い合わせ：${config.contact ? esc(config.contact) : "（ここに問い合わせフォームのURLかメールアドレスを書きます）"}</p>
+<p id="contact">運営：${esc(config.author)}<br>お問い合わせ：${contactHtml()}</p>
+<p class="hint">投稿の削除依頼、広告・掲載に関するご連絡はこちらへお送りください。返信までお時間をいただくことがあります。</p>
 
 <h2 id="ads">広告について</h2>
 <p>当サイトはアフィリエイトプログラムに参加しており、記事内のリンクから商品やサービスを購入・登録すると、当サイトに報酬が支払われることがあります。リンクには「PR」と表示しています。報酬の有無によって作品の評価を変えることはありません。</p>
@@ -722,7 +732,7 @@ export function guidelinesPage() {
 <p>投稿の著作権は投稿者にありますが、投稿された文章と写真を当サイト内で表示することを許可していただいたものとします。写真は送信前に縮小され、撮影位置などの情報は取り除かれます。</p>
 
 <h2 id="takedown">削除のご依頼</h2>
-<p>ご自身の権利を侵害している投稿や、自分の投稿を削除したい場合は、<a href="/about.html">運営者情報</a>のお問い合わせ先までご連絡ください。投稿のページと内容をお知らせいただければ、確認のうえ対応します。</p>
+<p>ご自身の権利を侵害している投稿や、自分の投稿を削除したい場合は、<a href="/about.html#contact">運営者情報</a>のお問い合わせ先までご連絡ください。投稿のページと内容をお知らせいただければ、確認のうえ対応します。</p>
 </div>`;
   return layout({ title: "投稿ガイドライン", path: "/guidelines.html",
     description: `${config.siteName}への投稿とチャットのルール、写真の著作権についての注意。`, body });
