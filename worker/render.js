@@ -439,8 +439,9 @@ const COPYRIGHT_NOTICE = `
   <div class="notice notice-warn" role="note">
     <strong>写真の著作権について必ずお読みください</strong>
     <ul>
-      <li>投稿できるのは、<b>あなた自身が撮影した写真だけ</b>です。</li>
-      <li>映画の場面写真・ポスター・予告編やテレビ画面のスクリーンショット、ほかのサイトやSNSから保存した画像は投稿できません。</li>
+      <li>投稿できるのは、<b>あなた自身が撮影した写真</b>か、著作権法の<b>「引用」のルールを守った画像</b>（作品の場面写真・ポスターなど）です。</li>
+      <li>引用のときは、本文があくまで主役です。画像は本文の説明に必要なもの1枚だけにし、<b>出典を必ず書いてください</b>。画像の加工（切り抜き・文字入れ・色の変更など）はできません。</li>
+      <li>公開されていない画像（流出・試写会での撮影など）、ほかの人の写真作品・イラスト、ネタバレになる場面は引用できません。</li>
       <li>上映中の映画館の中で、スクリーンを撮影することは法律で禁止されています。映画館の写真は外観やロビーなど、撮影が許可された場所のものにしてください。</li>
       <li>知らない人の顔がはっきり写っている写真や、車のナンバー・個人の家が特定できる写真は避けてください。</li>
     </ul>
@@ -503,6 +504,33 @@ export function postPage(movies) {
     <p class="hint" id="photo-msg" aria-live="polite"></p>
     <div class="photo-preview-wrap"><img id="photo-preview" alt="選んだ写真のプレビュー" hidden></div>
     <button type="button" class="btn btn-ghost btn-small" id="photo-clear" hidden>写真を外す</button>
+    <fieldset class="photo-kind" data-photo-kind hidden>
+      <legend>この写真は？</legend>
+      <label class="kind-option"><input type="radio" name="photo_kind" value="own" checked><span>自分で撮影した写真</span></label>
+      <label class="kind-option"><input type="radio" name="photo_kind" value="quote"><span>作品の画像を引用する</span></label>
+    </fieldset>
+    <label class="consent" data-own-box hidden><input type="checkbox" name="photo_own_ok" value="yes">
+      <span>この写真は、自分で撮影したものです（上映中のスクリーンの撮影ではありません）。</span></label>
+    <div class="quote-box" data-quote-box hidden>
+      <div class="field">
+        <label for="photo_source">出典 <em>必須</em></label>
+        <input id="photo_source" name="photo_source" type="text" maxlength="150" placeholder="例：『ローマの休日』（1953年／パラマウント映画）公式サイトより" autocomplete="off">
+        <p class="hint">作品名・権利者（映画会社など）・どこに掲載されていた画像かを書いてください。</p>
+      </div>
+      <div class="notice" role="note">
+        <strong>引用のルール（著作権法 第32条）</strong>
+        <ol>
+          <li><b>本文が主、画像が従</b>：本文を100文字以上書き、画像についての自分の考察や説明を中心にしてください。画像を見せることが目的の投稿はできません。</li>
+          <li><b>必要な1枚だけ</b>：本文の説明に本当に必要な画像だけにしてください。</li>
+          <li><b>加工しない</b>：切り抜き・文字入れ・色の変更などはしないでください（サイズの縮小は自動で行います）。</li>
+          <li><b>出典を書く</b>：上の「出典」欄に必ず書いてください。画像には「引用」と表示されます。</li>
+          <li><b>公開済みのもの</b>：公式に公開されている画像だけにしてください。流出画像や試写会での撮影はできません。</li>
+        </ol>
+      </div>
+      <label class="consent"><input type="checkbox" name="quote_ok" value="yes">
+        <span>引用のルールを読み、守っていることを確認しました。権利者から削除の依頼があった場合は、削除されることに同意します。</span></label>
+    </div>
+
   </div>
 
   <div class="field">
@@ -517,7 +545,7 @@ export function postPage(movies) {
   </div>
 
   <label class="consent"><input id="consent" type="checkbox" name="consent" value="yes" required>
-    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、写真は自分で撮影したものであることを確認しました。</span></label>
+    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、写真の著作権のルールを守っていることを確認しました。</span></label>
 
   <div class="notice" id="post-result" role="status" hidden></div>
   <button class="btn btn-large" id="post-submit" type="submit">投稿する</button>
@@ -685,12 +713,26 @@ export function guidelinesPage() {
 <ul>
   <li>あなた自身が撮影した写真</li>
   <li>ロケ地の風景、映画館の外観・ロビー・看板など、撮影が許可されている場所の写真</li>
+  <li>著作権法の「引用」のルールを守った、作品の場面写真・ポスターなどの画像（下の「画像の引用」を参照）</li>
 </ul>
+
+<h2 id="quote">画像の引用（場面写真・ポスターなど）</h2>
+<p>著作権法 第32条の「引用」にあたる場合に限り、作品の画像を投稿できます。次のすべてを守ってください。</p>
+<ul>
+  <li><b>本文が主、画像が従</b>：本文を100文字以上書き、その画像について自分の考察や説明を中心にしてください。画像を見せること自体が目的の投稿はできません。</li>
+  <li><b>必要な範囲だけ</b>：本文の説明に必要な画像1枚だけにしてください。</li>
+  <li><b>はっきり区別する</b>：引用した画像には、サイトが自動で「引用」と表示します。</li>
+  <li><b>出典を書く</b>：作品名・権利者・掲載元を必ず書いてください。</li>
+  <li><b>加工しない</b>：切り抜き・文字入れ・色の変更などはできません。</li>
+  <li><b>公開済みのものだけ</b>：公式に公開された画像に限ります。流出画像、試写会や上映中の撮影、公開前の画像はできません。</li>
+  <li>ネタバレになる場面の画像は引用しないでください。</li>
+</ul>
+<p>引用にあたるかどうかは、最終的には個別に判断されます。管理人が「引用」にあたらないと判断した投稿は公開しません。また、権利者から依頼があった場合は削除します。</p>
 
 <h2>投稿できない写真</h2>
 <ul>
-  <li>映画の場面写真、ポスター、パンフレット、予告編やテレビ・配信画面のスクリーンショット</li>
-  <li>ほかのサイト・SNS・本などから保存・スキャンした画像（著作権は撮影者や映画会社にあります）</li>
+  <li>「引用」のルールを守っていない場面写真・ポスター・パンフレット・配信画面のスクリーンショットなど</li>
+  <li>ほかの人が撮影した写真や、イラストなどの作品（映画会社が公開している画像は、引用のルールを守れば投稿できます）</li>
   <li>上映中の映画館内でスクリーンを撮影した写真（映画盗撮防止法で禁止されています）</li>
   <li>撮影が禁止されている場所で撮った写真</li>
   <li>知らない人の顔がはっきり分かる写真、車のナンバーや個人の住まいが特定できる写真</li>

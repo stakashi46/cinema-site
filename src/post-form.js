@@ -50,9 +50,31 @@
 
   // 文字数
   const counter = $("body-count");
-  const count = () => (counter.textContent = `${form.body.value.length} / 1000`);
+  const count = () => {
+    const quote = !!form.photo.files[0] && form.photo_kind.value === "quote";
+    counter.textContent = `${form.body.value.length} / 1000${quote ? "（引用のときは100文字以上）" : ""}`;
+  };
   form.body.addEventListener("input", count);
   count();
+
+  // 写真の種類（自分で撮影／引用）
+  const kindBox = form.querySelector("[data-photo-kind]");
+  const ownBox = form.querySelector("[data-own-box]");
+  const quoteBox = form.querySelector("[data-quote-box]");
+  const updatePhotoKind = () => {
+    const has = !!form.photo.files[0];
+    const quote = form.photo_kind.value === "quote";
+    kindBox.hidden = !has;
+    ownBox.hidden = !has || quote;
+    quoteBox.hidden = !has || !quote;
+    form.photo_own_ok.required = has && !quote;
+    form.photo_source.required = has && quote;
+    form.quote_ok.required = has && quote;
+    form.body.minLength = has && quote ? 100 : 0;
+    count();
+  };
+  form.querySelectorAll('input[name="photo_kind"]').forEach((r) => r.addEventListener("change", updatePhotoKind));
+  form.photo.addEventListener("change", updatePhotoKind);
 
   // 写真の縮小とプレビュー
   let photoBlob = null;
@@ -101,6 +123,7 @@
     preview.hidden = true;
     photoMsg.textContent = "";
     $("photo-clear").hidden = true;
+    updatePhotoKind();
   });
 
   // 送信
@@ -131,7 +154,7 @@
       photoMsg.textContent = "";
       $("photo-clear").hidden = true;
       update();
-      count();
+      updatePhotoKind();
       result.className = "notice notice-ok";
       result.textContent = "投稿を受け付けました。ありがとうございます！ 管理人が内容を確認してから公開します（数日かかることがあります）。";
     } catch (e) {

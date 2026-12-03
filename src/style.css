@@ -531,3 +531,15 @@ button.lookup-item:hover { border-color: var(--velvet); }
 .lookup-item.is-existing { cursor: default; opacity: .85; }
 .lookup-item.is-existing a { color: var(--velvet); font-weight: 700; }
 .field input.is-autofilled, .field textarea.is-autofilled { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); border-color: var(--gold); }
+
+/* 写真の種類・引用 */
+.photo-kind { border: 0; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-kind legend { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.quote-box { display: grid; gap: 10px; margin: 4px 0 10px; }
+.quote-box ol { margin: 6px 0 0; padding-left: 1.4em; line-height: 1.7; font-size: 13px; }
+figure.post-photo { margin: 0; }
+.post-photo.is-quote { max-width: 360px; padding: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+.post-photo figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+.quote-tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 11px; }
+.post-photo.is-quote a { display: block; border-radius: 6px; overflow: hidden; background: var(--chip); }
+.post-photo.is-quote img { object-fit: contain; max-height: 420px; }

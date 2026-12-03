@@ -37,7 +37,7 @@ async function readForm(request) {
 }
 
 // ---------- Fun fact・ロケ地・映画館 ----------
-const POST_COLUMNS = "id, movie, kind, name, title, area, body, url, image_type IS NOT NULL AS has_image, created_at";
+const POST_COLUMNS = "id, movie, kind, name, title, area, body, url, photo_kind, photo_source, image_type IS NOT NULL AS has_image, created_at";
 
 async function withMovieTitles(env, rows) {
   const titles = {};
@@ -95,18 +95,29 @@ async function createPost(env, request) {
 
   let image = null;
   let type = null;
+  let photoKind = "";
+  let photoSource = "";
   const photo = form.get("photo");
   if (photo && typeof photo === "object" && photo.size > 0) {
     if (photo.size > LIMITS.image) return fail(400, "写真のサイズが大きすぎます。別の写真でお試しください。");
     image = new Uint8Array(await photo.arrayBuffer());
     type = imageType(image);
     if (!type) return fail(400, "写真は JPEG・PNG・WebP 形式にしてください。");
+    // 写真の種類：自分で撮影（own）か、著作権法の「引用」（quote）か
+    photoKind = field(form, "photo_kind") === "quote" ? "quote" : "own";
+    if (photoKind === "own" && field(form, "photo_own_ok") !== "yes") return fail(400, "自分で撮影した写真であることを確認して、チェックを入れてください。");
+    if (photoKind === "quote") {
+      photoSource = field(form, "photo_source");
+      if (!photoSource || photoSource.length > 150) return fail(400, "引用する画像の出典（作品名・権利者・掲載元など）を150文字以内で書いてください。");
+      if (body.length < 100) return fail(400, "画像を引用するときは、本文を100文字以上にして、画像について自分の言葉で説明してください（本文が主、画像が従になるようにします）。");
+      if (field(form, "quote_ok") !== "yes") return fail(400, "引用のルールを確認して、チェックを入れてください。");
+    }
   }
   const ip = await ipHash(request);
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
   if (recent.n >= LIMITS.perHour) return fail(429, "短い時間にたくさん投稿されています。1時間ほど空けてからお試しください。");
-  await env.DB.prepare("INSERT INTO posts (movie, kind, name, title, area, body, url, image, image_type, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(movie, kind, name, title, area, body, url, image, type, ip).run();
+  await env.DB.prepare("INSERT INTO posts (movie, kind, name, title, area, body, url, photo_kind, photo_source, image, image_type, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(movie, kind, name, title, area, body, url, photoKind, photoSource, image, type, ip).run();
   return json({ ok: true });
 }
 

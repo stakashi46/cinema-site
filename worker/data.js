@@ -11,6 +11,7 @@ export function ensureSchema(db) {
         movie TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
         title TEXT NOT NULL DEFAULT '', area TEXT NOT NULL DEFAULT '', body TEXT NOT NULL,
         url TEXT NOT NULL DEFAULT '',
+        photo_kind TEXT NOT NULL DEFAULT '', photo_source TEXT NOT NULL DEFAULT '',
         image BLOB, image_type TEXT,
         status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
@@ -43,7 +44,7 @@ export function ensureSchema(db) {
     // 以前に作った表には、あとから増やした欄がないので、なければ追加する
     .then(async () => {
       const ADDED = {
-        posts: { url: "TEXT NOT NULL DEFAULT ''" },
+        posts: { url: "TEXT NOT NULL DEFAULT ''", photo_kind: "TEXT NOT NULL DEFAULT ''", photo_source: "TEXT NOT NULL DEFAULT ''" },
         movies: { synopsis: "TEXT NOT NULL DEFAULT ''", writer: "TEXT NOT NULL DEFAULT ''", cinematographer: "TEXT NOT NULL DEFAULT ''", music: "TEXT NOT NULL DEFAULT ''", awards: "TEXT NOT NULL DEFAULT ''" },
         chat: { score: "REAL" },
       };

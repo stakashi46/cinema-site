@@ -68,7 +68,10 @@
       <div class="post-head"><span class="kind kind-${esc(p.kind)}">${esc(p.kind_label)}</span>
         <span class="post-movie">${p.movie_title ? `『${esc(p.movie_title)}』` : "作品の指定なし"}</span></div>
       ${p.title ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : ""}
-      ${p.has_image ? `<div class="post-photo"><img data-id="${p.id}" alt="投稿された写真"></div>` : ""}
+      ${p.has_image ? `<div class="post-photo"><img data-id="${p.id}" alt="投稿された写真"></div>
+        <p class="post-foot">${p.photo_kind === "quote"
+          ? `<b>引用の画像</b>　出典：${esc(p.photo_source)}<br>公開前に確認：本文が主で画像が従か／必要な1枚か／加工されていないか／出典が正しいか／ネタバレでないか`
+          : "自分で撮影した写真（申告）"}</p>` : ""}
       <p class="post-body">${esc(p.body)}</p>
       ${p.url ? `<p class="post-foot">リンク先：<a href="${esc(p.url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(p.url)}</a><br>公開する前に、リンク先が安全なページか開いて確かめてください。</p>` : ""}
       <p class="post-foot">${esc(p.name)}・${esc(when(p.created_at))}・投稿者ID ${esc((p.ip_hash || "").slice(0, 8))}</p>
