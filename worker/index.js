@@ -18,6 +18,7 @@ const PAGES = {
   "/ranking.html": async (env) => page.rankingPage(await allMovies(env), await countsByMovie(env)),
   "/posts.html": async () => page.postsPage(),
   "/post.html": async (env) => page.postPage(await allMovies(env)),
+  "/card-photo.html": async (env) => page.cardPhotoPage(await allMovies(env)),
   "/submit.html": async () => page.submitPage(),
   "/guidelines.html": async () => page.guidelinesPage(),
   "/about.html": async () => page.aboutPage(),

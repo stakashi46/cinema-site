@@ -65,6 +65,27 @@
   const cardPoster = (c) => `<div class="poster${c.updated_at ? " has-photo" : ""}" style="--h:${Number(c.hue) || 0}">${c.updated_at
     ? `<img class="poster-img" src="/api/card-images/${encodeURIComponent(c.slug)}?v=${encodeURIComponent(c.updated_at)}" alt="">` : ""}<span class="poster-title">${esc(c.title)}</span><span class="poster-year">${esc(c.year)}</span></div>`;
 
+  const cardRequest = (r) => `<article class="post admin-post admin-card" data-id="${r.id}" data-request>
+      <div class="poster has-photo" style="--h:${Number(r.hue) || 0}"><img class="poster-img" data-req-img="${r.id}" alt="申請された写真">
+        ${r.credit ? `<span class="poster-credit">${esc(r.credit)}</span>` : ""}<span class="poster-title">${esc(r.movie_title ?? r.movie)}</span><span class="poster-year">${esc(r.year)}</span></div>
+      <div>
+        <h3 class="post-title">${esc(r.movie_title ?? r.movie)}<span class="post-area">${r.current ? "今の写真を差し替える申請" : "写真のない作品への申請"}</span></h3>
+        <p class="post-foot"><b>${esc(r.source_label)}</b>${r.credit ? `<br>クレジット：${esc(r.credit)}` : ""}</p>
+        ${r.source ? `<p class="post-body"><b>許可の内容・入手先</b>\n${esc(r.source)}</p>` : ""}
+        <p class="post-foot">${esc(r.name)}・${esc(when(r.created_at))}・投稿者ID ${esc((r.ip_hash || "").slice(0, 8))}</p>
+        <p class="hint">確認：場面写真やポスターの無断利用ではないか／許可やライセンスの説明に納得できるか／人の顔や個人の家が写っていないか</p>
+        <div class="admin-actions">${btn("approve", "カードに使う")}${btn("delete", "却下して削除", true)}</div>
+      </div>
+    </article>`;
+  async function loadRequestImages(root) {
+    for (const img of root.querySelectorAll("img[data-req-img]")) {
+      try {
+        const res = await api(`/api/admin/card-requests/${img.dataset.reqImg}`);
+        if (res.ok) img.src = URL.createObjectURL(await res.blob());
+      } catch {}
+    }
+  }
+
   const RENDER = {
     cards: (c) => `<article class="post admin-post admin-card" data-id="${esc(c.slug)}">
       ${cardPoster(c)}
@@ -113,13 +134,13 @@
     </article>`,
   };
   const STATUS_LABELS = {
-    cards: ["", ""],
+    cards: ["申請（確認待ち）", "登録・差し替え"],
     movies: ["確認待ち", "公開中"],
     posts: ["確認待ち", "公開中"],
     chat: ["通報・非表示", "最近のメッセージ"],
   };
   const EMPTY = {
-    cards: ["作品がありません。", "作品がありません。"],
+    cards: ["確認待ちのカード写真はありません。", "作品がありません。"],
     movies: ["確認待ちの作品はありません。", "公開中の投稿作品はありません。"],
     posts: ["確認待ちの投稿はありません。", "公開中の投稿はありません。"],
     chat: ["通報されたメッセージはありません。", "メッセージはまだありません。"],
@@ -134,17 +155,18 @@
     const tabs = document.querySelectorAll("[data-status-tab]");
     tabs[0].textContent = a;
     tabs[1].textContent = b;
-    $("status-tabs").hidden = type === "cards";
     $("cards-note").hidden = type !== "cards";
     try {
-      const res = await api(`/api/admin/${type}?status=${status}`);
+      const requests = type === "cards" && status === "pending";
+      const res = await api(requests ? "/api/admin/card-requests" : `/api/admin/${type}?status=${status}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
       $("login").hidden = true;
       $("admin-main").hidden = false;
       items.clear();
       data.items.forEach((it) => items.set(String(it.id), it));
-      list.innerHTML = data.items.map(RENDER[type]).join("");
+      list.innerHTML = data.items.map(requests ? cardRequest : RENDER[type]).join("");
+      if (requests) loadRequestImages(list);
       if (!data.items.length) {
         msg.textContent = EMPTY[type][status === "pending" ? 0 : 1];
         msg.hidden = false;
@@ -264,7 +286,7 @@
     }
     b.disabled = true;
     try {
-      const res = await api(`/api/admin/${type}/${card.dataset.id}`, {
+      const res = await api(`/api/admin/${card.hasAttribute("data-request") ? "card-requests" : type}/${card.dataset.id}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action }),

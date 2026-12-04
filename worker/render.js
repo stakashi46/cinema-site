@@ -75,6 +75,7 @@ function sidebar(movies, current = {}) {
     <input class="search" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="タイトル・監督・俳優" aria-label="作品を検索">
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
+  <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
   <section class="side-box">
     <h2>五十音で探す</h2>
     <div class="kana-grid">${kana}</div>
@@ -365,6 +366,7 @@ export function moviePage(m, movies) {
 <article class="movie">
   <div class="movie-side">
     ${poster(m, "poster-lg")}
+    <a class="card-photo-link" href="/card-photo.html?movie=${encodeURIComponent(m.slug)}">${m.photo ? "カード写真の差し替えを申請" : "この作品のカード写真を投稿"}</a>
     <div class="score-box"><span class="score">${score(m.score)}</span><span>/ 10点<br>${scoreNote(m)}</span></div>
     <a class="btn btn-ghost btn-small rate-link" href="#chat">語り場で点数をつける</a>
   </div>
@@ -449,6 +451,79 @@ const COPYRIGHT_NOTICE = `
     </ul>
     <p>くわしくは<a href="/guidelines.html">投稿ガイドライン</a>をご覧ください。ルールに合わない投稿は、公開せずに削除します。</p>
   </div>`;
+
+export function cardPhotoPage(movies) {
+  const options = [...movies].sort(byYomi).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）${m.photo ? "・写真あり" : ""}</option>`).join("");
+  const body = `
+<div class="form-page">
+<p class="section-label">カード写真</p>
+<h1 class="page-title">作品カードの写真を投稿する</h1>
+<p class="lead">トップやランキングに並ぶ作品カードの背景に使う写真を募集しています。届いた写真は管理人が確認してから、カードに使います。作品名と公開年は、写真の上に白い文字で重ねて表示されます。</p>
+
+<form id="card-form" class="post-form" novalidate>
+  <div class="field">
+    <label for="c-movie">作品 <em>必須</em></label>
+    <select id="c-movie" name="movie" required>
+      <option value="">作品を選んでください</option>
+      ${options}
+    </select>
+    <p class="hint">すでに写真がある作品は、差し替えの申請になります。</p>
+  </div>
+
+  <div class="notice notice-warn" role="note">
+    <strong>カード写真に使えるのは、使ってよい写真だけです</strong>
+    <ul>
+      <li><b>自分で撮影した写真</b>（ロケ地の風景、作品にゆかりのある場所など）</li>
+      <li><b>権利者から使用の許可を得た画像</b>（配給会社から許可をもらった宣伝用の画像など）</li>
+      <li><b>自由に使えるライセンスの画像</b>（パブリックドメイン、CC0、商用利用できるクリエイティブ・コモンズなど）</li>
+    </ul>
+    <p>カードの写真は文章のない「見せるための画像」なので、<b>著作権法の「引用」にはあたりません</b>。許可のない場面写真・ポスター・配信画面のスクリーンショット、ほかのサイトやSNSから保存した画像は投稿できません。</p>
+  </div>
+
+  <fieldset class="field">
+    <legend>この写真は？ <em>必須</em></legend>
+    <div class="kind-picker">
+      <label class="kind-option"><input type="radio" name="source_kind" value="own" checked><span>自分で撮影した写真</span></label>
+      <label class="kind-option"><input type="radio" name="source_kind" value="permitted"><span>権利者の許可を得た画像</span></label>
+      <label class="kind-option"><input type="radio" name="source_kind" value="free"><span>自由に使えるライセンスの画像</span></label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="c-photo">写真 <em>必須</em></label>
+    <input id="c-photo" name="photo" type="file" accept="image/*" required>
+    <p class="hint" id="c-photo-msg" aria-live="polite">カードは縦長です。縦長の写真がおすすめです（横長の写真は左右が切れます）。</p>
+    <div class="card-preview" id="c-preview" hidden></div>
+  </div>
+
+  <div data-rights hidden>
+    <div class="field">
+      <label for="c-credit">クレジット <em>必須</em></label>
+      <input id="c-credit" name="credit" type="text" maxlength="100" placeholder="例：© 2019 ○○配給／撮影：○○／CC BY 4.0 ○○" autocomplete="off">
+      <p class="hint">カードの左上に小さく表示されます。許可やライセンスで決められた表記をそのまま書いてください。</p>
+    </div>
+    <div class="field">
+      <label for="c-source">許可の内容・画像の入手先 <em>必須</em></label>
+      <textarea id="c-source" name="source" rows="3" maxlength="300" placeholder="例：○○配給の宣伝部から、このサイトでの使用許可をメールでもらいました。／ウィキメディア・コモンズの画像（ページのURL）"></textarea>
+      <p class="hint">管理人の確認にだけ使い、サイトには表示しません。</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="c-name">ニックネーム（任意）</label>
+    <input id="c-name" name="name" type="text" maxlength="30" placeholder="空欄の場合は「名無しの映画好き」になります" autocomplete="nickname">
+  </div>
+  <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <label class="consent"><input type="checkbox" name="consent" value="yes" required>
+    <span>この写真を使う権利があることを確認しました。権利者から依頼があった場合は、写真が削除されることに同意します。</span></label>
+  <div class="notice" data-result role="status" hidden></div>
+  <button class="btn btn-large" type="submit">写真を申請する</button>
+</form>
+</div>`;
+  return layout({ title: "カード写真を投稿", current: "/submit.html", path: "/card-photo.html",
+    description: "作品カードの背景に使う写真を募集しています。", body,
+    head: `\n<script src="/card-photo.js" defer></script>` });
+}
 
 export function postPage(movies) {
   const options = [...movies].sort(byYomi).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）</option>`).join("");
@@ -718,6 +793,13 @@ export function guidelinesPage() {
   <li>著作権法の「引用」のルールを守った、作品の場面写真・ポスターなどの画像（下の「画像の引用」を参照）</li>
 </ul>
 
+<h2 id="card-photo">作品カードの写真</h2>
+<ul>
+  <li>作品カードの背景に使う写真は、作品ページの「この作品のカード写真を投稿」から申請できます。管理人が確認してから使います。</li>
+  <li>使えるのは、自分で撮影した写真、権利者から使用の許可を得た画像、自由に使えるライセンス（パブリックドメイン・CC0 など）の画像だけです。</li>
+  <li>カードの写真には文章がないため、「引用」にはあたりません。許可のない場面写真・ポスターは使えません。</li>
+</ul>
+
 <h2 id="quote">画像の引用（場面写真・ポスターなど）</h2>
 <p>著作権法 第32条の「引用」にあたる場合に限り、作品の画像を投稿できます。次のすべてを守ってください。</p>
 <ul>
@@ -816,6 +898,7 @@ export function adminPage() {
     <ul>
       <li>自分で撮影した写真（ロケ地など）、または配給会社などから使用の許可を得た宣伝用の画像を使ってください。</li>
       <li>カードの写真は文章のない「見せるための画像」なので、著作権法の「引用」にはあたりません。許可のない場面写真・ポスターは使えません。</li>
+      <li>「申請（確認待ち）」では、投稿者から届いた写真を確認できます。「許可を得た」「ライセンス」の申請は、許可の内容や入手先を読んで、納得できるものだけ公開してください。</li>
       <li>許可の条件でクレジット（© 表記）が必要な場合は、「クレジット」に入力してください。カードの左上に小さく表示されます。</li>
     </ul>
   </div>

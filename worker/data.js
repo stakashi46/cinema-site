@@ -43,6 +43,13 @@ export function ensureSchema(db) {
         movie TEXT PRIMARY KEY, image BLOB NOT NULL, image_type TEXT NOT NULL,
         credit TEXT NOT NULL DEFAULT '',
         updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      // 作品カードの写真の申請（投稿者から。管理人が承認すると card_images に入る）
+      db.prepare(`CREATE TABLE IF NOT EXISTS card_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        movie TEXT NOT NULL, image BLOB NOT NULL, image_type TEXT NOT NULL,
+        source_kind TEXT NOT NULL, credit TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '',
+        name TEXT NOT NULL, ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
