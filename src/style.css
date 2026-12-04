@@ -207,7 +207,12 @@ main { padding-block: 32px 64px; }
 .recommend li::before { content: "◎ "; color: var(--velvet); font-weight: 700; }
 @media (max-width: 760px) {
   .movie { grid-template-columns: 1fr; gap: 24px; }
-  .movie-side { position: static; grid-template-columns: 140px minmax(0, 1fr); align-items: start; }
+  .movie-side { position: static; grid-template-columns: 140px minmax(0, 1fr); align-items: start; gap: 12px 16px; }
+  /* スマホ：ポスターの右に「写真を投稿」と点数、その下に観た／観たいを横いっぱいに */
+  .movie-side .poster-lg { grid-row: span 2; }
+  .movie-side .card-photo-link { margin: 0; }
+  .movie-side .score-box { flex-direction: column; gap: 6px; }
+  .movie-side .mark-box, .movie-side .rate-link { grid-column: 1 / -1; margin-top: 0; }
 }
 
 /* ---------- アフィリエイト枠 ---------- */
@@ -628,8 +633,8 @@ figure.post-photo { margin: 0; }
 .trend-said b { color: var(--ink); }
 
 /* 観た！観たい！ */
-.mark-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.mark-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: transform .1s, background .15s; }
+.mark-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.mark-btn { white-space: nowrap; min-height: 48px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: transform .1s, background .15s; }
 .mark-btn:hover { border-color: var(--velvet); }
 .mark-btn:active { transform: scale(.97); }
 .mark-btn:disabled { opacity: .6; cursor: progress; }
