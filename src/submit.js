@@ -124,9 +124,50 @@
     genres.forEach((g) => (g.disabled = !g.checked && n >= 3));
   });
 
+  // 使えない言葉があった欄に赤い印を付け、欄の下に該当部分を赤字で見せる
+  const clearNg = (el) => {
+    el.classList.remove("is-ng");
+    el.closest(".field")?.querySelector(".ng-preview")?.remove();
+  };
+  const markNg = ({ field, words }) => {
+    const el = form.elements[field];
+    if (!el || !el.closest) return;
+    clearNg(el);
+    el.classList.add("is-ng");
+    const text = el.value;
+    const re = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+    const box = document.createElement("p");
+    box.className = "ng-preview";
+    box.append("該当する部分：");
+    // 該当箇所の前後20文字ずつを抜き出して見せる
+    const parts = [];
+    for (const m of text.matchAll(re)) parts.push([Math.max(0, m.index - 20), Math.min(text.length, m.index + m[0].length + 20)]);
+    parts.slice(0, 3).forEach(([a, b], i) => {
+      const span = document.createElement("span");
+      span.className = "ng-snippet";
+      const chunk = text.slice(a, b);
+      let last = 0;
+      if (a > 0) span.append("…");
+      for (const m of chunk.matchAll(re)) {
+        span.append(chunk.slice(last, m.index));
+        const mark = document.createElement("mark");
+        mark.textContent = m[0];
+        span.append(mark);
+        last = m.index + m[0].length;
+      }
+      span.append(chunk.slice(last));
+      if (b < text.length) span.append("…");
+      box.append(span);
+    });
+    (el.closest(".field") ?? el.parentElement).append(box);
+    el.addEventListener("input", () => clearNg(el), { once: true });
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     result.hidden = true;
+    form.querySelectorAll(".is-ng").forEach(clearNg);
     if (!form.reportValidity()) return;
     btn.disabled = true;
     btn.textContent = "送信しています…";
@@ -136,6 +177,7 @@
       if (!res.ok) {
         const err = new Error(data.error || "送信できませんでした。時間をおいてもう一度お試しください。");
         err.existing = data.existing;
+        err.ng = data.ng;
         throw err;
       }
       form.reset();
@@ -149,6 +191,7 @@
     } catch (e) {
       result.className = "notice notice-error";
       result.textContent = e.message.includes("fetch") ? "通信できませんでした。電波の良い場所でもう一度お試しください。" : e.message;
+      if (e.ng) markNg(e.ng);
       if (e.existing) {
         const a = document.createElement("a");
         a.href = e.existing;
@@ -157,7 +200,7 @@
       }
     } finally {
       result.hidden = false;
-      result.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!form.querySelector(".is-ng")) result.scrollIntoView({ behavior: "smooth", block: "center" });
       btn.disabled = false;
       btn.textContent = "作品を投稿する";
     }

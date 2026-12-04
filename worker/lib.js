@@ -7,7 +7,7 @@ export const json = (data, status = 200, cache = "no-store") =>
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache },
   });
-export const fail = (status, message) => json({ error: message }, status);
+export const fail = (status, message, extra = {}) => json({ ...extra, error: message }, status);
 
 export const html = (body, status = 200) =>
   new Response(body, {
@@ -51,6 +51,10 @@ export const decadeOf = (year) => Math.floor(Number(year) / 10) * 10;
 export const GENRES = ["ドラマ", "コメディ", "アクション", "SF", "ファンタジー", "ホラー", "サスペンス", "ミステリー", "恋愛", "アニメ", "ミュージカル", "時代劇", "戦争", "ドキュメンタリー", "家族", "青春", "音楽", "犯罪", "西部劇"];
 
 // チャットや投稿に書かせない言葉（必要に応じて追加してください）
-export const NG_WORDS = ["死ね", "殺す", "ころす", "きもい", "キモい", "うざい", "ウザい"];
+// 悪口・脅しの言葉。「殺す」だけだと、あらすじ（例：犯人が人を殺す）で困るので、脅し文句の形だけにしている
+export const NG_WORDS = ["死ね", "しねよ", "殺すぞ", "ころすぞ", "殺してやる", "きもい", "キモい", "キモイ", "うざい", "ウザい", "ウザイ"];
 export const hasUrl = (s) => /(https?:\/\/|www\.|\.(com|net|jp|xyz|info|ru|cn)\b)/i.test(s);
-export const hasNgWord = (s) => NG_WORDS.some((w) => s.includes(w));
+export const findNgWords = (s) => NG_WORDS.filter((w) => String(s ?? "").includes(w));
+export const hasNgWord = (s) => findNgWords(s).length > 0;
+export const ngMessage = (words, label) =>
+  `${label ? `「${label}」に、` : ""}使えない言葉「${words.join("」「")}」が入っています。この部分の表現を変えてください。`;

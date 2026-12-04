@@ -1,5 +1,5 @@
 // /api/ で始まるURLの処理（投稿・チャット・作品の投稿・管理）
-import { json, fail, sha256, ipHash, hasUrl, hasNgWord, GENRES, toHiragana } from "./lib.js";
+import { json, fail, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, GENRES, toHiragana } from "./lib.js";
 
 // よみがなの自動判断：作品名の頭の記号（『「 など）を除き、カタカナをひらがなにする。
 // 漢字で始まる作品名だけは読み方が分からないので、入力してもらう。
@@ -160,7 +160,11 @@ function validateMovie(get, getGenres, { requireSynopsis = false } = {}) {
   }
   const allText = [title, f("catch"), review, synopsis, awards, f("writer"), f("cinematographer"), f("music"), f("name")].join(" ");
   if (hasUrl(allText)) return { error: "URLは書き込めません。" };
-  if (hasNgWord(allText)) return { error: "使えない言葉が含まれています。表現を変えてください。" };
+  // どの欄のどの言葉かを返して、投稿画面で赤く印を付けられるようにする
+  for (const [k, label] of [["title", "作品名"], ["catch", "ひとこと"], ["review", "レビュー"], ["synopsis", "あらすじ"], ["awards", "受賞歴"], ["writer", "脚本"], ["cinematographer", "撮影"], ["music", "音楽"], ["name", "ニックネーム"]]) {
+    const words = findNgWords(k === "title" ? title : k === "review" ? review : k === "synopsis" ? synopsis : k === "awards" ? awards : f(k));
+    if (words.length) return { error: ngMessage(words, label), ng: { field: k, words } };
+  }
 
   return {
     values: {
@@ -177,7 +181,7 @@ async function createMovie(env, request) {
   if (field(form, "website")) return json({ ok: true });
   if (field(form, "consent") !== "yes") return fail(400, "投稿ガイドラインへの同意が必要です。");
   const checked = validateMovie((k) => form.get(k), () => form.getAll("genres"), { requireSynopsis: true });
-  if (checked.error) return fail(400, checked.error);
+  if (checked.error) return fail(400, checked.error, checked.ng ? { ng: checked.ng } : {});
   const v = checked.values;
   const { title, year } = v;
 
@@ -232,7 +236,10 @@ async function createChat(env, request) {
   if (score !== null && !(score >= 0.5 && score <= 10 && Number.isInteger(score * 2))) return fail(400, "点数を選び直してください。");
   if (body.length > 300) return fail(400, "メッセージは300文字以内にしてください。");
   if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
-  if (hasNgWord(body) || hasNgWord(name)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
+  for (const [text, label] of [[body, "メッセージ"], [name, "名前"]]) {
+    const words = findNgWords(text);
+    if (words.length) return fail(400, ngMessage(words, label));
+  }
   // 返信（任意）：同じ作品の、表示中のメッセージにだけ返信できる
   const replyTo = Number(data.reply_to) || null;
   if (replyTo) {
@@ -301,7 +308,7 @@ async function admin(env, request, url, parts) {
     if (action === "update") {
       const data = body.data ?? {};
       const checked = validateMovie((k) => data[k], () => (Array.isArray(data.genres) ? data.genres : []));
-      if (checked.error) return fail(400, checked.error);
+      if (checked.error) return fail(400, checked.error, checked.ng ? { ng: checked.ng } : {});
       const v = checked.values;
       await env.DB.prepare(`UPDATE movies SET title = ?, yomi = ?, original = ?, year = ?, director = ?, cast_json = ?, country = ?,
           runtime = ?, genres_json = ?, score = ?, catch = ?, review = ?, name = ?,
@@ -360,7 +367,8 @@ async function createCardRequest(env, request, ctx) {
   if (!credit) return fail(400, "クレジットを自動で見つけられませんでした。© 表記や撮影者名・ライセンス名を記入してください。");
   if (kind !== "own" && !source) return fail(400, "許可の内容や、画像の入手先（ライセンスのページなど）を書いてください。");
   if (credit.length > 100 || source.length > 300 || name.length > LIMITS.name) return fail(400, "入力が長すぎる項目があります。");
-  if (hasNgWord([credit, source, name].join(" "))) return fail(400, "使えない言葉が含まれています。");
+  const ngWords = findNgWords([credit, source, name].join(" "));
+  if (ngWords.length) return fail(400, ngMessage(ngWords));
   if (field(form, "consent") !== "yes") return fail(400, "写真のルールを確認して、チェックを入れてください。");
   const photo = form.get("photo");
   if (!photo || typeof photo !== "object" || !photo.size) return fail(400, "写真を選んでください。");

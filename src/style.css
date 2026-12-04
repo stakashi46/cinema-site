@@ -669,3 +669,9 @@ figure.post-photo { margin: 0; }
 .code-value { font-size: 18px; letter-spacing: .08em; padding: 8px 12px; border-radius: 8px; background: var(--chip); overflow-wrap: anywhere; }
 .code-form { margin-top: 16px; display: grid; gap: 8px; max-width: 420px; }
 .code-form input { text-transform: uppercase; letter-spacing: .06em; }
+
+/* 使えない言葉の印 */
+.field input.is-ng, .field textarea.is-ng { border-color: var(--velvet); box-shadow: 0 0 0 3px color-mix(in srgb, var(--velvet) 22%, transparent); }
+.ng-preview { margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.7; background: color-mix(in srgb, var(--velvet) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--velvet) 40%, transparent); }
+.ng-snippet { display: block; color: var(--ink); }
+.ng-preview mark { background: var(--velvet); color: var(--velvet-ink); font-weight: 700; padding: 0 3px; border-radius: 3px; }
