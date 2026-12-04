@@ -626,3 +626,29 @@ figure.post-photo { margin: 0; }
 .trend-count { color: var(--velvet); font-weight: 700; }
 .trend-said { color: var(--muted); overflow-wrap: anywhere; }
 .trend-said b { color: var(--ink); }
+
+/* 観た！観たい！ */
+.mark-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.mark-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: transform .1s, background .15s; }
+.mark-btn:hover { border-color: var(--velvet); }
+.mark-btn:active { transform: scale(.97); }
+.mark-btn:disabled { opacity: .6; cursor: progress; }
+.mark-btn b { font-size: 13px; font-weight: 700; color: var(--muted); min-width: 1.5em; }
+.mark-icon { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 12px; line-height: 1; }
+.mark-btn[aria-pressed="true"] { background: var(--velvet); border-color: var(--velvet); color: var(--velvet-ink); }
+.mark-btn[aria-pressed="true"] b { color: inherit; }
+.mark-btn[data-mark="want"][aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--surface); }
+.mark-msg { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+
+/* マイ棚 */
+.my-stats { display: flex; gap: 12px; margin-bottom: 16px; }
+.my-stat { flex: 1; max-width: 180px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.my-stat b { display: block; font-family: var(--font-display); font-size: 32px; line-height: 1.1; color: var(--velvet); }
+.my-stat span { font-size: 13px; color: var(--muted); }
+.my-grid { margin-top: 12px; }
+.my-code { margin-top: 40px; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.my-code .movie-sub { margin-top: 0; }
+.code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.code-value { font-size: 18px; letter-spacing: .08em; padding: 8px 12px; border-radius: 8px; background: var(--chip); overflow-wrap: anywhere; }
+.code-form { margin-top: 16px; display: grid; gap: 8px; max-width: 420px; }
+.code-form input { text-transform: uppercase; letter-spacing: .06em; }

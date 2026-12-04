@@ -1,0 +1,137 @@
+// 「観た！」「観たい！」とマイ棚。ログインなし：ブラウザが作る引き継ぎコードで記録する。
+(() => {
+  const KEY = "ssb-my-code";
+  const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const store = {
+    get() { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } },
+    set(v) { try { localStorage.setItem(KEY, v); } catch { /* 保存できない環境 */ } },
+  };
+  const clean = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const valid = (c) => /^[A-HJ-NP-Z2-9]{16}$/.test(c);
+  const pretty = (c) => c.match(/.{4}/g).join("-");
+  const makeCode = () => {
+    const r = new Uint32Array(16);
+    crypto.getRandomValues(r);
+    return Array.from(r, (n) => ABC[n % ABC.length]).join("");
+  };
+  const myCode = (create) => {
+    let c = store.get();
+    if (!valid(c) && create) { c = makeCode(); store.set(c); }
+    return valid(c) ? c : "";
+  };
+  const post = async (url, body) => {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "うまく送れませんでした。時間をおいてお試しください。");
+    return data;
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
+  // ---- 作品ページのボタン ----
+  const box = document.querySelector("[data-marks]");
+  if (box) {
+    const movie = box.dataset.movie;
+    const msg = box.querySelector("[data-mark-msg]");
+    const show = ({ counts, mine }) => {
+      for (const k of ["seen", "want"]) {
+        box.querySelector(`[data-count="${k}"]`).textContent = counts?.[k] ?? 0;
+        box.querySelector(`[data-mark="${k}"]`).setAttribute("aria-pressed", mine?.[k] ? "true" : "false");
+      }
+    };
+    post("/api/marks/state", { movie, code: myCode(false) }).then(show).catch(() => {});
+    box.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-mark]");
+      if (!btn || btn.disabled) return;
+      const kind = btn.dataset.mark;
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      box.querySelectorAll("[data-mark]").forEach((b) => (b.disabled = true));
+      try {
+        show(await post("/api/marks", { code: myCode(true), movie, kind, on }));
+        msg.innerHTML = on
+          ? `${kind === "seen" ? "観た作品" : "観たい作品"}として<a href="/my.html">マイ棚</a>に入れました。`
+          : "マイ棚から外しました。";
+      } catch (err) {
+        msg.textContent = err.message;
+      } finally {
+        box.querySelectorAll("[data-mark]").forEach((b) => (b.disabled = false));
+      }
+    });
+  }
+
+  // ---- マイ棚ページ ----
+  const my = document.querySelector("[data-my]");
+  if (my) {
+    const status = my.querySelector("[data-my-status]");
+    const list = my.querySelector("[data-my-list]");
+    const tabs = my.querySelector("[data-my-tabs]");
+    const codeEl = my.querySelector("[data-code-value]");
+    const showBtn = my.querySelector("[data-code-show]");
+    const copyBtn = my.querySelector("[data-code-copy]");
+    const form = my.querySelector("[data-code-form]");
+    const formMsg = my.querySelector("[data-code-msg]");
+    let items = [];
+    let shelf = "seen";
+    let revealed = false;
+
+    const cardHtml = (m) => `
+      <article class="card"><a class="card-link" href="/movies/${encodeURIComponent(m.slug)}.html">
+        <div class="poster${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>
+        <h3 class="card-title">${esc(m.title)}</h3>
+        <div class="card-meta"><span>${esc(m.director)}</span></div>
+      </a></article>`;
+
+    const render = () => {
+      const counts = { seen: 0, want: 0 };
+      items.forEach((i) => counts[i.kind]++);
+      for (const k of ["seen", "want"]) my.querySelector(`[data-total="${k}"]`).textContent = counts[k];
+      tabs.querySelectorAll("[data-shelf]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.shelf === shelf ? "true" : "false"));
+      const shown = items.filter((i) => i.kind === shelf);
+      tabs.hidden = items.length === 0;
+      list.innerHTML = shown.map(cardHtml).join("");
+      status.hidden = shown.length > 0;
+      status.innerHTML = items.length === 0
+        ? `まだ棚は空っぽです。<a href="/list.html">作品をさがす</a>から、気になる作品の「観た！」「観たい！」を押してみてください。`
+        : `「${shelf === "seen" ? "観た" : "観たい"}」の作品はまだありません。`;
+    };
+    const showCode = () => {
+      const c = myCode(false);
+      showBtn.hidden = !c; copyBtn.hidden = !c;
+      if (!c) return;
+      codeEl.textContent = revealed ? pretty(c) : "••••-••••-••••-••••";
+      showBtn.textContent = revealed ? "隠す" : "表示する";
+    };
+    const load = async () => {
+      const c = myCode(false);
+      showCode();
+      if (!c) { items = []; render(); return; }
+      try { items = (await post("/api/marks/mine", { code: c })).items; render(); }
+      catch (err) { status.textContent = err.message; }
+    };
+
+    tabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-shelf]");
+      if (b) { shelf = b.dataset.shelf; render(); }
+    });
+    showBtn.addEventListener("click", () => { revealed = !revealed; showCode(); });
+    copyBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pretty(myCode(false))); copyBtn.textContent = "コピーしました"; }
+      catch { revealed = true; showCode(); copyBtn.textContent = "長押しでコピー"; }
+      setTimeout(() => (copyBtn.textContent = "コピー"), 2000);
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const c = clean(form.code.value);
+      if (!valid(c)) { formMsg.textContent = "16文字の英数字（例：ABCD-EFGH-JKLM-NPQR）を入れてください。"; return; }
+      const cur = myCode(false);
+      if (cur && cur !== c && !confirm("いまのこの端末の棚から、入力したコードの棚に切り替えます。いまのコードは控えてありますか？")) return;
+      try {
+        const data = await post("/api/marks/mine", { code: c });
+        store.set(c);
+        items = data.items; revealed = false; form.reset();
+        formMsg.textContent = `切り替えました（${items.length}件）。`;
+        showCode(); render();
+      } catch (err) { formMsg.textContent = err.message; }
+    });
+    load();
+  }
+})();

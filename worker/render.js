@@ -121,7 +121,7 @@ function sidebar(movies, current = {}) {
 // ---------- 枠 ----------
 export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "" }) {
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
-  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/posts.html", "みんなの投稿"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
+  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
     .map(([h, label]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   return `<!doctype html>
 <html lang="ja">
@@ -421,6 +421,11 @@ export function moviePage(m, movies) {
     ${poster(m, "poster-lg")}
     <a class="card-photo-link" href="/card-photo.html?movie=${encodeURIComponent(m.slug)}">${m.photo ? "カード写真の差し替えを申請" : "この作品のカード写真を投稿"}</a>
     <div class="score-box"><span class="score">${score(m.score)}</span><span>/ 10点<br>${scoreNote(m)}</span></div>
+    <div class="mark-box" data-marks data-movie="${esc(m.slug)}">
+      <button type="button" class="mark-btn" data-mark="seen" aria-pressed="false"><span class="mark-icon" aria-hidden="true">✓</span>観た！<b data-count="seen">–</b></button>
+      <button type="button" class="mark-btn" data-mark="want" aria-pressed="false"><span class="mark-icon" aria-hidden="true">＋</span>観たい！<b data-count="want">–</b></button>
+      <p class="hint mark-msg" data-mark-msg aria-live="polite">押すと<a href="/my.html">マイ棚</a>に入ります（ログイン不要）。</p>
+    </div>
     <a class="btn btn-ghost btn-small rate-link" href="#chat">語り場で点数をつける</a>
   </div>
   <div style="min-width:0">
@@ -454,7 +459,7 @@ ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="s
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m),
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
-    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>`,
+    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>`,
   });
 }
 
@@ -465,6 +470,43 @@ function contactHtml() {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return `<a href="mailto:${esc(c)}">${esc(c)}</a>`;
   if (/^https?:\/\//.test(c)) return `<a href="${esc(c)}" target="_blank" rel="noopener">お問い合わせフォーム</a>`;
   return esc(c);
+}
+
+export function myPage() {
+  const body = `
+<p class="section-label">マイ棚</p>
+<h1 class="page-title">マイ棚</h1>
+<p class="lead">作品ページの「観た！」「観たい！」を押した作品が、ここに並びます。ログインは不要です。</p>
+<div data-my>
+  <div class="my-stats">
+    <div class="my-stat"><b data-total="seen">0</b><span>観た作品</span></div>
+    <div class="my-stat"><b data-total="want">0</b><span>観たい作品</span></div>
+  </div>
+  <p class="empty" data-my-status>読み込んでいます…</p>
+  <div class="chips" role="group" aria-label="表示する棚" data-my-tabs hidden>
+    <button type="button" class="chip" data-shelf="seen" aria-pressed="true">観た</button>
+    <button type="button" class="chip" data-shelf="want" aria-pressed="false">観たい</button>
+  </div>
+  <div class="grid my-grid" data-my-list></div>
+
+  <section class="my-code" aria-labelledby="code-h">
+    <h2 id="code-h" class="movie-sub">引き継ぎコード</h2>
+    <p class="hint">マイ棚は、このブラウザに保存されています。<b>別のスマホやパソコンでも同じ棚を使うときや、機種変更のとき</b>は、このコードを入れてください。スクリーンショットやメモで控えておくと安心です。</p>
+    <div class="code-row">
+      <code class="code-value" data-code-value>まだありません（「観た！」か「観たい！」を押すと作られます）</code>
+      <button type="button" class="btn btn-ghost btn-small" data-code-show hidden>表示する</button>
+      <button type="button" class="btn btn-ghost btn-small" data-code-copy hidden>コピー</button>
+    </div>
+    <p class="hint">このコードを知っている人は、あなたの棚を見たり変えたりできます。<b>ほかの人には教えないでください。</b></p>
+    <form class="code-form" data-code-form>
+      <label class="field"><span>ほかの端末のコードを入れる</span><input type="text" name="code" maxlength="19" placeholder="例：ABCD-EFGH-JKLM-NPQR" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <button class="btn btn-small" type="submit">この棚を使う</button>
+      <p class="hint" data-code-msg aria-live="polite"></p>
+    </form>
+  </section>
+</div>`;
+  return layout({ title: "マイ棚", current: "/my.html", path: "/my.html", description: "観た作品・観たい作品の棚。", body,
+    head: `\n<script src="/marks.js" defer></script>` });
 }
 
 export function aboutPage() {
@@ -484,6 +526,7 @@ export function aboutPage() {
 
 <h2 id="privacy">プライバシーポリシー</h2>
 <p>当サイトでは、アクセス解析や広告配信のためにCookieを使用する場合があります。Cookieはブラウザの設定で無効にできます。取得した情報は、サイトの改善と広告の配信以外には使用しません。</p>
+<p>「観た！」「観たい！」の記録は、ブラウザが作る引き継ぎコードにひもづけて保存します。サーバーにはコードを元に作った識別用の文字列だけを保存し、氏名やメールアドレスなどの個人情報は扱いません。</p>
 <p>投稿やチャットの際は、迷惑投稿を防ぐため、IPアドレスを元に作った識別用の文字列（元のIPアドレスには戻せない形）を保存します。投稿された写真は送信前に縮小され、撮影位置などの情報は取り除かれます。</p>
 
 <h2>免責事項</h2>

@@ -440,6 +440,75 @@ async function adminCards(env, request, slug) {
   return json({ ok: true });
 }
 
+// ---------- 「観た！」「観たい！」（ログインなし・引き継ぎコード） ----------
+// コードは訪問者のブラウザが作る16文字。サーバーにはハッシュだけを保存する。
+const MARK_KINDS = ["seen", "want"];
+const cleanCode = (c) => String(c ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const validCode = (c) => /^[A-HJ-NP-Z2-9]{16}$/.test(c);
+const ownerOf = async (code) => (await sha256(`mark:${code}`)).slice(0, 40);
+
+async function markCounts(env, movie) {
+  const { results } = await env.DB.prepare("SELECT kind, COUNT(*) AS n FROM marks WHERE movie = ? GROUP BY kind").bind(movie).all();
+  const c = { seen: 0, want: 0 };
+  for (const r of results) c[r.kind] = r.n;
+  return c;
+}
+
+async function handleMarks(env, request, url, sub) {
+  // 作品ごとの人数と、自分の状態
+  if (sub === "state" && request.method === "POST") {
+    const data = await request.json().catch(() => ({}));
+    const movie = String(data.movie ?? "");
+    const code = cleanCode(data.code);
+    const mine = { seen: false, want: false };
+    if (validCode(code)) {
+      const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(await ownerOf(code), movie).all();
+      for (const r of results) mine[r.kind] = true;
+    }
+    return json({ counts: await markCounts(env, movie), mine });
+  }
+  // 付ける・外す
+  if (!sub && request.method === "POST") {
+    const data = await request.json().catch(() => ({}));
+    const code = cleanCode(data.code);
+    const movie = String(data.movie ?? "");
+    const kind = String(data.kind ?? "");
+    if (!validCode(code)) return fail(400, "コードが正しくありません。");
+    if (!MARK_KINDS.includes(kind)) return fail(400, "種類が正しくありません。");
+    if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
+    const owner = await ownerOf(code);
+    const ip = await ipHash(request);
+    if (data.on) {
+      const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM marks WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
+      if (r.n >= 300) return fail(429, "短い時間にたくさん操作されています。しばらく待ってからお試しください。");
+      // 「観た」を付けたら「観たい」は外す（観たいものを観られた、という流れ）
+      const stmts = [env.DB.prepare("INSERT OR IGNORE INTO marks (owner, movie, kind, ip_hash) VALUES (?, ?, ?, ?)").bind(owner, movie, kind, ip)];
+      if (kind === "seen") stmts.push(env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = 'want'").bind(owner, movie));
+      await env.DB.batch(stmts);
+    } else {
+      await env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = ?").bind(owner, movie, kind).run();
+    }
+    const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(owner, movie).all();
+    const mine = { seen: false, want: false };
+    for (const r of results) mine[r.kind] = true;
+    return json({ ok: true, counts: await markCounts(env, movie), mine });
+  }
+  // 自分の棚（マイ棚）。コードはURLに載せないよう POST で受け取る
+  if (sub === "mine" && request.method === "POST") {
+    const data = await request.json().catch(() => ({}));
+    const code = cleanCode(data.code);
+    if (!validCode(code)) return fail(400, "引き継ぎコードが正しくありません。16文字の英数字を確かめてください。");
+    const { results } = await env.DB.prepare("SELECT movie, kind, created_at FROM marks WHERE owner = ? ORDER BY created_at DESC").bind(await ownerOf(code)).all();
+    const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+    const items = results.filter((r) => movies[r.movie]).map((r) => {
+      const m = movies[r.movie];
+      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "" };
+    });
+    return json({ items });
+  }
+  return fail(404, "見つかりません。");
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -466,6 +535,7 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "chat" && !b && m === "GET") return listChat(env, url);
   if (a === "chat" && !b && m === "POST") return createChat(env, request);
   if (a === "chat" && b && c === "report" && m === "POST") return reportChat(env, request, Number(b));
+  if (a === "marks") return handleMarks(env, request, url, b);
   if (a === "admin") return admin(env, request, url, parts);
   return fail(404, "見つかりません。");
 }

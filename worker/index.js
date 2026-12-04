@@ -22,6 +22,7 @@ const PAGES = {
   "/submit.html": async () => page.submitPage(),
   "/guidelines.html": async () => page.guidelinesPage(),
   "/about.html": async () => page.aboutPage(),
+  "/my.html": async () => page.myPage(),
   "/admin.html": async () => page.adminPage(),
 };
 
