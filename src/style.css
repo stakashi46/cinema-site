@@ -380,7 +380,7 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
   .side-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
   .side-list li { flex: none; }
   .side-list a { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
-  .side-box:nth-of-type(4) { display: none; }
+  .side-all { display: none; }
 }
 
 /* ---------- 一覧ページ ---------- */
@@ -675,3 +675,7 @@ figure.post-photo { margin: 0; }
 .ng-preview { margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.7; background: color-mix(in srgb, var(--velvet) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--velvet) 40%, transparent); }
 .ng-snippet { display: block; color: var(--ink); }
 .ng-preview mark { background: var(--velvet); color: var(--velvet-ink); font-weight: 700; padding: 0 3px; border-radius: 3px; }
+
+/* 監督・出演者で探す */
+.side-person { margin-bottom: 8px; }
+.side-person .search { width: 100%; padding: 8px 14px; font-size: 14px; }

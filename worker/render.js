@@ -5,6 +5,15 @@ import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } f
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
 const listHref = (params) => `/list.html?${new URLSearchParams(params)}`;
+// 監督・出演者の名前を1人ずつに分ける（「・」は名前の中にも使うので区切りにしない）
+// 「庵野秀明（総監督）・樋口真嗣」のように、役割のカッコの後ろの「・」は区切りとみなし、カッコは外す
+const peopleOf = (s) => String(s ?? "").split(/[、,，\/／]|\s+and\s+|(?<=[）)])\s*・/)
+  .map((x) => x.replace(/[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
+const directorsOf = (m) => peopleOf(m.director);
+const castOf = (m) => (m.cast ?? []).flatMap(peopleOf);
+// 検索用に、空白や「・」「=」の違いを無視して比べる
+const normName = (s) => String(s ?? "").toLowerCase().replace(/[\s・･=＝.．]/g, "");
+const personLinks = (names, key) => names.map((n) => `<a href="${listHref({ [key]: n })}">${esc(n)}</a>`).join("、");
 const lines = (s) => String(s ?? "").split(/\n/).map((x) => x.trim()).filter(Boolean);
 const paras = (s) => String(s ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
 // 作品ページの点数の説明（何人の点数の平均か）
@@ -79,6 +88,24 @@ function sidebar(movies, current = {}) {
     decadeCount[decadeOf(m.year)] = (decadeCount[decadeOf(m.year)] ?? 0) + 1;
     for (const g of m.genres ?? []) genreCount[g] = (genreCount[g] ?? 0) + 1;
   }
+  // 監督・出演者：作品数の多い順に上位を並べ、それ以外は入力欄の候補から選べるようにする
+  const tally = (pick) => {
+    const c = new Map();
+    for (const m of movies) for (const n of new Set(pick(m))) c.set(n, (c.get(n) ?? 0) + 1);
+    return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
+  };
+  const personBox = (key, label, list, example) => `
+  <section class="side-box side-people">
+    <h2>${label}で探す</h2>
+    <form class="side-person" action="/list.html" method="get" role="search">
+      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="${label}名（例：${example}）" aria-label="${label}名で探す">
+      <datalist id="dl-${key}">${list.map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
+    </form>
+    <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
+      `<li><a href="${listHref({ [key]: n })}"${current[key] === n ? ' aria-current="page"' : ""}>${esc(n)}<span>${k}</span></a></li>`).join("")}</ul>
+  </section>`;
+  const directors = tally(directorsOf);
+  const actors = tally(castOf);
   const kana = [...KANA_ROWS.map(([r]) => r), OTHER_ROW].map((r) => {
     const n = rowCount[r] ?? 0;
     const cur = current.kana === r ? ' aria-current="page"' : "";
@@ -109,7 +136,9 @@ function sidebar(movies, current = {}) {
     <h2>ジャンルで探す</h2>
     <ul class="side-list">${genres}</ul>
   </section>
-  <section class="side-box">
+  ${personBox("director", "監督", directors, "黒澤明")}
+  ${personBox("cast", "出演者", actors, "三船敏郎")}
+  <section class="side-box side-all">
     <ul class="side-list">
       <li><a href="/list.html">すべての作品<span>${movies.length}</span></a></li>
       <li><a href="${listHref({ ff: 1 })}"${current.ff ? ' aria-current="page"' : ""}>Fun fact がある作品</a></li>
@@ -331,7 +360,7 @@ ${grid(newest, counts)}`;
 }
 
 export function listPage(movies, counts, params) {
-  const p = Object.fromEntries(["kana", "decade", "year", "genre", "q", "ff"].map((k) => [k, params.get(k) ?? ""]));
+  const p = Object.fromEntries(["kana", "decade", "year", "genre", "director", "cast", "q", "ff"].map((k) => [k, params.get(k) ?? ""]));
   let shown = [...movies];
   let heading = "すべての作品";
   let groups = null; // [[見出し, movies]]
@@ -349,6 +378,15 @@ export function listPage(movies, counts, params) {
   } else if (p.genre) {
     shown = shown.filter((m) => (m.genres ?? []).includes(p.genre)).sort(byYomi);
     heading = `ジャンル「${p.genre}」の作品`;
+  } else if (p.director || p.cast) {
+    const key = p.director ? "director" : "cast";
+    const want = normName(p[key]);
+    const names = (m) => (key === "director" ? directorsOf(m) : castOf(m)).map(normName);
+    // 名前が一致する作品。なければ名前の一部が合う作品
+    let hit = shown.filter((m) => names(m).includes(want));
+    if (!hit.length && want) hit = shown.filter((m) => names(m).some((n) => n.includes(want)));
+    shown = hit.sort((a, b) => b.year - a.year || byYomi(a, b));
+    heading = `${key === "director" ? "監督" : "出演"}「${p[key]}」の作品`;
   } else if (p.q) {
     const t = p.q.toLowerCase();
     shown = shown.filter((m) => [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].join(" ").toLowerCase().includes(t)).sort(byYomi);
@@ -433,8 +471,8 @@ export function moviePage(m, movies) {
     ${m.original ? `<p class="original">${esc(m.original)}</p>` : ""}
     <dl class="facts">
       <dt>公開</dt><dd><a href="${listHref({ year: m.year })}">${esc(m.year)}年</a></dd>
-      ${m.director ? `<dt>監督</dt><dd>${esc(m.director)}</dd>` : ""}
-      ${(m.cast ?? []).length ? `<dt>主演</dt><dd>${m.cast.map(esc).join("、")}</dd>` : ""}
+      ${m.director ? `<dt>監督</dt><dd>${personLinks(directorsOf(m), "director")}</dd>` : ""}
+      ${(m.cast ?? []).length ? `<dt>主演</dt><dd>${personLinks(castOf(m), "cast")}</dd>` : ""}
       ${m.writer ? `<dt>脚本</dt><dd>${esc(m.writer)}</dd>` : ""}
       ${m.cinematographer ? `<dt>撮影</dt><dd>${esc(m.cinematographer)}</dd>` : ""}
       ${m.music ? `<dt>音楽</dt><dd>${esc(m.music)}</dd>` : ""}
