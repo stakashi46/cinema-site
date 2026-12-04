@@ -242,6 +242,10 @@ function chatBox(m) {
         ${Array.from({ length: 20 }, (_, i) => (10 - i * 0.5).toFixed(1)).map((s) => `<option value="${s}">${s}点</option>`).join("")}
       </select>
     </div>
+    <div class="chat-replying" data-replying hidden>
+      <span data-replying-text></span>
+      <button type="button" class="chat-reply-cancel" data-reply-cancel aria-label="返信をやめる">返信をやめる ×</button>
+    </div>
     <div class="chat-row chat-send">
       <label class="sr-only" for="chat-body">メッセージ</label>
       <textarea id="chat-body" name="body" rows="2" maxlength="300" placeholder="メッセージを書く（300文字まで）" required></textarea>

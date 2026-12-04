@@ -34,7 +34,7 @@ export function ensureSchema(db) {
       db.prepare(`CREATE TABLE IF NOT EXISTS chat (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         movie TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL,
-        ip_hash TEXT, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, score REAL,
+        ip_hash TEXT, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, score REAL, reply_to INTEGER,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_movie ON chat (movie, hidden, id)"),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_rater ON chat (movie, ip_hash, id)"),
@@ -58,7 +58,7 @@ export function ensureSchema(db) {
       const ADDED = {
         posts: { url: "TEXT NOT NULL DEFAULT ''", photo_kind: "TEXT NOT NULL DEFAULT ''", photo_source: "TEXT NOT NULL DEFAULT ''" },
         movies: { synopsis: "TEXT NOT NULL DEFAULT ''", writer: "TEXT NOT NULL DEFAULT ''", cinematographer: "TEXT NOT NULL DEFAULT ''", music: "TEXT NOT NULL DEFAULT ''", awards: "TEXT NOT NULL DEFAULT ''" },
-        chat: { score: "REAL" },
+        chat: { score: "REAL", reply_to: "INTEGER" },
       };
       for (const [table, cols] of Object.entries(ADDED)) {
         const { results } = await db.prepare(`PRAGMA table_info(${table})`).all();

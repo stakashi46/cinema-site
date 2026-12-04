@@ -572,3 +572,15 @@ figure.post-photo { margin: 0; }
 .card-photo-link { display: block; margin: 8px 0 12px; font-size: 13px; font-weight: 700; color: var(--velvet); }
 .card-preview { margin-top: 10px; max-width: 200px; }
 .side-sub { display: block; margin: -4px 0 4px; text-align: center; font-size: 13px; font-weight: 700; color: var(--velvet); }
+
+/* 語り場の返信 */
+.chat-reply { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: var(--velvet); background: none; border: 0; cursor: pointer; padding: 2px 4px; }
+.chat-reply + .chat-report { margin-left: 0; }
+.chat-quote { display: block; width: 100%; text-align: left; font: inherit; font-size: 12px; color: var(--muted); background: var(--chip); border: 0; border-left: 3px solid var(--velvet); border-radius: 4px; padding: 4px 8px; margin: 4px 0 2px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-quote.is-gone { cursor: default; border-left-color: var(--line); }
+.chat-quote b { color: var(--ink); }
+.chat-replying { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--chip); font-size: 13px; font-weight: 700; }
+.chat-reply-cancel { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.chat-msg.is-flash { animation: chat-flash 1.6s ease; }
+@keyframes chat-flash { 0%, 40% { background: color-mix(in srgb, var(--gold) 25%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .chat-msg.is-flash { animation: none; outline: 2px solid var(--gold); } }

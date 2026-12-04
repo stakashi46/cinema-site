@@ -203,13 +203,17 @@ async function createMovie(env, request) {
 }
 
 // ---------- チャット ----------
-const CHAT_COLUMNS = "id, name, body, score, created_at";
+// 返信先（reply_to）のメッセージの名前と冒頭も一緒に返す。返信先が非表示になっていたら中身は出さない
+const CHAT_SELECT = `SELECT c.id, c.name, c.body, c.score, c.created_at, c.reply_to,
+    CASE WHEN p.hidden = 0 THEN p.name END AS reply_name,
+    CASE WHEN p.hidden = 0 THEN substr(p.body, 1, 60) END AS reply_body
+  FROM chat c LEFT JOIN chat p ON p.id = c.reply_to`;
 async function listChat(env, url) {
   const movie = url.searchParams.get("movie") ?? "";
   const after = Number(url.searchParams.get("after")) || 0;
   const { results } = after
-    ? await env.DB.prepare(`SELECT ${CHAT_COLUMNS} FROM chat WHERE movie = ? AND hidden = 0 AND id > ? ORDER BY id LIMIT 100`).bind(movie, after).all()
-    : await env.DB.prepare(`SELECT * FROM (SELECT ${CHAT_COLUMNS} FROM chat WHERE movie = ? AND hidden = 0 ORDER BY id DESC LIMIT 100) ORDER BY id`).bind(movie).all();
+    ? await env.DB.prepare(`${CHAT_SELECT} WHERE c.movie = ? AND c.hidden = 0 AND c.id > ? ORDER BY c.id LIMIT 100`).bind(movie, after).all()
+    : await env.DB.prepare(`SELECT * FROM (${CHAT_SELECT} WHERE c.movie = ? AND c.hidden = 0 ORDER BY c.id DESC LIMIT 100) ORDER BY id`).bind(movie).all();
   return json({ messages: results });
 }
 
@@ -229,14 +233,21 @@ async function createChat(env, request) {
   if (body.length > 300) return fail(400, "メッセージは300文字以内にしてください。");
   if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
   if (hasNgWord(body) || hasNgWord(name)) return fail(400, "使えない言葉が含まれています。表現を変えてください。");
+  // 返信（任意）：同じ作品の、表示中のメッセージにだけ返信できる
+  const replyTo = Number(data.reply_to) || null;
+  if (replyTo) {
+    const parent = await env.DB.prepare("SELECT id FROM chat WHERE id = ? AND movie = ? AND hidden = 0").bind(replyTo, movie).first();
+    if (!parent) return fail(400, "返信先のメッセージが見つかりません。削除された可能性があります。");
+  }
   const ip = await ipHash(request);
   const r = await env.DB.prepare(`SELECT
       SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-10 seconds')) AS burst,
       COUNT(*) AS hour FROM chat WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')`).bind(ip).first();
   if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
   if (r.hour >= 40) return fail(429, "短い時間にたくさん送信されています。しばらく待ってからお試しください。");
-  const row = await env.DB.prepare("INSERT INTO chat (movie, name, body, score, ip_hash) VALUES (?, ?, ?, ?, ?) RETURNING id, name, body, score, created_at")
-    .bind(movie, name, body, score, ip).first();
+  const { id } = await env.DB.prepare("INSERT INTO chat (movie, name, body, score, reply_to, ip_hash) VALUES (?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(movie, name, body, score, replyTo, ip).first();
+  const row = await env.DB.prepare(`${CHAT_SELECT} WHERE c.id = ?`).bind(id).first();
   return json({ ok: true, message: row });
 }
 
