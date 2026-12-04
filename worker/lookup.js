@@ -4,6 +4,7 @@
 import { json, fail, toHiragana, GENRES } from "./lib.js";
 
 let API = "https://www.wikidata.org/w/api.php"; // 試験のときだけ env.WIKIDATA_API で差し替え
+let COMMONS = "https://commons.wikimedia.org/w/api.php"; // 試験のときだけ env.COMMONS_API で差し替え
 const UA = "ScreenSearchBox/1.0 (https://cinema-site.stakashi46.workers.dev)";
 
 // 「映画」とみなす種類（instance of）
@@ -23,8 +24,9 @@ const GENRE_RULES = [
   [/犯罪|クライム|crime|gangster|ギャング/i, "犯罪"], [/西部劇|western/i, "西部劇"], [/ドラマ|drama/i, "ドラマ"],
 ];
 
-async function wd(params, ctx) {
-  const url = `${API}?${new URLSearchParams({ ...params, format: "json", formatversion: "2" })}`;
+const wd = (params, ctx) => getJson(API, params, ctx);
+async function getJson(base, params, ctx) {
+  const url = `${base}?${new URLSearchParams({ ...params, format: "json", formatversion: "2" })}`;
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
@@ -113,6 +115,71 @@ async function details(id, ctx) {
     genres: genres.slice(0, 3),
     awards: awards.join("\n"),
   };
+}
+
+// ---------- カード写真のクレジットを自動で作る ----------
+// 映画の権利表記の候補：「© 公開年 製作会社」（Wikidata の製作会社、なければ配給会社）
+async function filmCopyright(movie, ctx) {
+  let hit = null;
+  for (const q of [movie.title, movie.original].filter(Boolean)) {
+    hit = (await search(q, ctx)).find((r) => r.year && Math.abs(r.year - movie.year) <= 1);
+    if (hit) break;
+  }
+  if (!hit) return "";
+  const { entities } = await wd({ action: "wbgetentities", ids: hit.id, props: "claims", languages: "ja|en" }, ctx);
+  const e = entities?.[hit.id];
+  if (!e) return "";
+  const who = ids(e, "P272").length ? ids(e, "P272").slice(0, 2) : ids(e, "P750").slice(0, 2);
+  if (!who.length) return "";
+  const r = await wd({ action: "wbgetentities", ids: who.join("|"), props: "labels", languages: "ja|en" }, ctx);
+  const names = who.map((x) => label(r.entities?.[x])).filter(Boolean);
+  return names.length ? `© ${movie.year} ${names.join("・")}` : "";
+}
+
+// ウィキメディア・コモンズの画像なら、作者とライセンスを読む
+function commonsFile(source) {
+  const s = String(source ?? "");
+  const page = /commons\.wikimedia\.org\/wiki\/((?:File|ファイル):[^?#\s]+)/i.exec(s)?.[1];
+  if (page) return decodeURIComponent(page).replace(/^ファイル:/, "File:").replace(/_/g, " ");
+  const up = /upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#\s]+)/i.exec(s)?.[1];
+  return up ? `File:${decodeURIComponent(up).replace(/_/g, " ")}` : null;
+}
+const stripHtml = (h) => String(h ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+async function commonsCredit(source, ctx) {
+  const file = commonsFile(source);
+  if (!file) return "";
+  const r = await getJson(COMMONS, { action: "query", titles: file, prop: "imageinfo", iiprop: "extmetadata" }, ctx);
+  const md = r.query?.pages?.[0]?.imageinfo?.[0]?.extmetadata;
+  if (!md) return "";
+  const artist = stripHtml(md.Artist?.value).slice(0, 50);
+  const license = stripHtml(md.LicenseShortName?.value).slice(0, 30);
+  if (!artist && !license) return "";
+  return [artist, license].filter(Boolean).join(" / ") + "（Wikimedia Commons）";
+}
+
+// { credit, how }。見つからなければ credit は空
+export async function autoCredit({ kind, movie, source, name }, ctx, env = {}) {
+  if (env.WIKIDATA_API) API = env.WIKIDATA_API;
+  if (env.COMMONS_API) COMMONS = env.COMMONS_API;
+  if (kind === "own") return { credit: `撮影：${(name || "名無しの映画好き").slice(0, 30)}`, how: "自分で撮影した写真なので、ニックネームを撮影者として表示します。" };
+  try {
+    if (kind === "free") {
+      const credit = await commonsCredit(source, ctx);
+      return credit
+        ? { credit, how: "ウィキメディア・コモンズの画像のページから、作者とライセンスを読み取りました。" }
+        : { credit: "", how: source ? "入手先から作者とライセンスを見つけられませんでした。作者名とライセンス名（例：CC BY 4.0）を記入してください。" : "入手先にウィキメディア・コモンズの画像ページのURLを入れると、作者とライセンスを自動で探します。" };
+    }
+    if (kind === "permitted" && movie) {
+      const credit = await filmCopyright(movie, ctx);
+      return credit
+        ? { credit, how: "作品の製作会社から作った表記です。許可をもらったときに表記の指定があれば、そのとおりに書き換えてください。" }
+        : { credit: "", how: "権利表記を自動で見つけられませんでした。許可をもらったときに指定された表記（例：© 2019 ○○）を記入してください。" };
+    }
+  } catch (e) {
+    console.error(e);
+    return { credit: "", how: "今は自動で探せませんでした。クレジットを記入してください。" };
+  }
+  return { credit: "", how: "" };
 }
 
 export async function handleLookup(url, ctx, env = {}) {

@@ -17,15 +17,55 @@
   const want = new URLSearchParams(location.search).get("movie");
   if (want && form.movie.querySelector(`option[value="${CSS.escape(want)}"]`)) form.movie.value = want;
 
-  // 「許可を得た」「ライセンス」のときは、クレジットと入手先を必須にする
+  // ---------- クレジットの自動入力 ----------
+  // 投稿者が自分で書き換えたら、自動では上書きしない（「自動で探し直す」で戻せる）
+  const how = form.querySelector("[data-credit-how]");
+  let creditEdited = false;
+  let seq = 0;
+  async function autoCredit() {
+    if (creditEdited || !form.movie.value) return;
+    const my = ++seq;
+    how.textContent = "クレジットを探しています…";
+    const q = new URLSearchParams({ movie: form.movie.value, kind: form.source_kind.value, source: form.source.value.trim(), name: form.name.value.trim() });
+    try {
+      const res = await fetch(`/api/card-credit?${q}`);
+      const r = await res.json();
+      if (my !== seq || creditEdited) return;
+      form.credit.value = r.credit || "";
+      form.credit.required = !r.credit;
+      form.credit.classList.toggle("is-autofilled", !!r.credit);
+      how.textContent = r.credit ? `自動で入力しました。${r.how}` : r.how || "クレジットを記入してください。";
+      how.classList.toggle("is-error", !r.credit);
+      drawPreview();
+    } catch {
+      if (my !== seq) return;
+      form.credit.required = true;
+      how.textContent = "今は自動で探せませんでした。クレジットを記入してください。";
+      how.classList.add("is-error");
+    }
+  }
+  let timer = null;
+  const autoSoon = () => { clearTimeout(timer); timer = setTimeout(autoCredit, 600); };
+  form.credit.addEventListener("input", (ev) => {
+    if (!ev.isTrusted) return;
+    creditEdited = form.credit.value.trim() !== "";
+    form.credit.classList.remove("is-autofilled");
+    how.classList.remove("is-error");
+    how.textContent = creditEdited ? "記入したクレジットを使います。" : "カードの左上に小さく表示されます。";
+  });
+  form.querySelector("[data-credit-auto]").addEventListener("click", () => { creditEdited = false; autoCredit(); });
+  form.source.addEventListener("input", autoSoon);
+  form.name.addEventListener("input", () => { if (form.source_kind.value === "own") autoSoon(); });
+  form.movie.addEventListener("change", autoCredit);
+
+  // 「許可を得た」「ライセンス」のときは、入手先を必須にする
   const updateKind = () => {
     const need = form.source_kind.value !== "own";
     rights.hidden = !need;
-    form.credit.required = need;
     form.source.required = need;
+    autoCredit();
   };
   form.querySelectorAll('input[name="source_kind"]').forEach((r) => r.addEventListener("change", updateKind));
-  updateKind();
 
   // カードと同じ形でプレビュー
   const drawPreview = () => {
@@ -40,6 +80,7 @@
   };
   form.movie.addEventListener("change", drawPreview);
   form.credit.addEventListener("input", drawPreview);
+  updateKind();
 
   async function shrink(file) {
     const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
@@ -94,6 +135,8 @@
       blob = null;
       drawPreview();
       msg.textContent = defaultMsg;
+      creditEdited = false;
+      form.credit.classList.remove("is-autofilled");
       updateKind();
       result.className = "notice notice-ok";
       result.textContent = "写真を受け付けました。ありがとうございます！ 管理人が確認してから、作品カードに使います（数日かかることがあります）。";

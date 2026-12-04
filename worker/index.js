@@ -9,7 +9,7 @@ import { html, fail } from "./lib.js";
 import { allMovies, countsByMovie, findMovie } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
-import { handleLookup } from "./lookup.js";
+import { handleLookup, autoCredit } from "./lookup.js";
 
 const PAGES = {
   "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env)),
@@ -43,7 +43,13 @@ export default {
         }
         return new Response(JSON.stringify(data), { headers: { "content-type": "application/json; charset=utf-8" } });
       }
-      if (path.startsWith("/api/")) return await handleApi(request, env, url);
+      if (path === "/api/card-credit" && request.method === "GET") {
+        const p = url.searchParams;
+        const movie = await findMovie(env, p.get("movie") ?? "");
+        const r = await autoCredit({ kind: p.get("kind"), movie, source: (p.get("source") ?? "").slice(0, 300), name: (p.get("name") ?? "").slice(0, 30) }, ctx, env);
+        return new Response(JSON.stringify(r), { headers: { "content-type": "application/json; charset=utf-8" } });
+      }
+      if (path.startsWith("/api/")) return await handleApi(request, env, url, ctx);
       if (request.method !== "GET" && request.method !== "HEAD") return fail(405, "この操作はできません。");
       if (PAGES[path]) return html(await PAGES[path](env, url));
       const movieSlug = /^\/movies\/([A-Za-z0-9-]+)\.html$/.exec(path)?.[1];

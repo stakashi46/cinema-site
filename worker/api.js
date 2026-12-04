@@ -7,6 +7,7 @@ const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“
 const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
+import { autoCredit } from "./lookup.js";
 
 const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館", link: "おすすめリンク" };
 // 今投稿できる種類（「映画館」は廃止。以前の投稿は管理ページでだけ見られる）
@@ -331,18 +332,21 @@ async function admin(env, request, url, parts) {
 
 // ---------- 作品カードの写真の申請（投稿者から） ----------
 const CARD_SOURCES = { own: "自分で撮影した写真", permitted: "権利者から使用の許可を得た画像", free: "自由に使えるライセンスの画像" };
-async function createCardRequest(env, request) {
+async function createCardRequest(env, request, ctx) {
   const form = await readForm(request);
   if (!form) return fail(400, "送信内容を読み取れませんでした。もう一度お試しください。");
   if (field(form, "website")) return json({ ok: true });
   const movie = field(form, "movie");
   const kind = field(form, "source_kind");
-  const credit = field(form, "credit");
+  let credit = field(form, "credit");
   const source = field(form, "source");
   const name = field(form, "name") || "名無しの映画好き";
-  if (!(await findMovie(env, movie))) return fail(400, "作品を選んでください。");
+  const movieObj = await findMovie(env, movie);
+  if (!movieObj) return fail(400, "作品を選んでください。");
   if (!(kind in CARD_SOURCES)) return fail(400, "写真の種類を選んでください。");
-  if (kind !== "own" && !credit) return fail(400, "クレジット（© 表記や撮影者名・ライセンス名）を入力してください。");
+  // クレジットが空なら自動で探す。見つからなければ記入してもらう
+  if (!credit) credit = (await autoCredit({ kind, movie: movieObj, source, name }, ctx, env)).credit;
+  if (!credit) return fail(400, "クレジットを自動で見つけられませんでした。© 表記や撮影者名・ライセンス名を記入してください。");
   if (kind !== "own" && !source) return fail(400, "許可の内容や、画像の入手先（ライセンスのページなど）を書いてください。");
   if (credit.length > 100 || source.length > 300 || name.length > LIMITS.name) return fail(400, "入力が長すぎる項目があります。");
   if (hasNgWord([credit, source, name].join(" "))) return fail(400, "使えない言葉が含まれています。");
@@ -426,7 +430,7 @@ async function adminCards(env, request, slug) {
 }
 
 // ---------- 振り分け ----------
-export async function handleApi(request, env, url) {
+export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
   await ensureSchema(env.DB);
   const parts = url.pathname.split("/").filter(Boolean); // ["api", ...]
@@ -438,7 +442,7 @@ export async function handleApi(request, env, url) {
     const row = await env.DB.prepare("SELECT image, image_type FROM posts WHERE id = ? AND status = 'approved' AND image IS NOT NULL").bind(Number(b)).first();
     return row ? imageResponse(row) : fail(404, "写真が見つかりません。");
   }
-  if (a === "card-requests" && !b && m === "POST") return createCardRequest(env, request);
+  if (a === "card-requests" && !b && m === "POST") return createCardRequest(env, request, ctx);
   if (a === "card-images" && b && m === "GET") {
     const row = await env.DB.prepare("SELECT image, image_type FROM card_images WHERE movie = ?").bind(decodeURIComponent(b)).first();
     if (!row) return fail(404, "写真が見つかりません。");

@@ -498,15 +498,19 @@ export function cardPhotoPage(movies) {
 
   <div data-rights hidden>
     <div class="field">
-      <label for="c-credit">クレジット <em>必須</em></label>
-      <input id="c-credit" name="credit" type="text" maxlength="100" placeholder="例：© 2019 ○○配給／撮影：○○／CC BY 4.0 ○○" autocomplete="off">
-      <p class="hint">カードの左上に小さく表示されます。許可やライセンスで決められた表記をそのまま書いてください。</p>
-    </div>
-    <div class="field">
       <label for="c-source">許可の内容・画像の入手先 <em>必須</em></label>
-      <textarea id="c-source" name="source" rows="3" maxlength="300" placeholder="例：○○配給の宣伝部から、このサイトでの使用許可をメールでもらいました。／ウィキメディア・コモンズの画像（ページのURL）"></textarea>
-      <p class="hint">管理人の確認にだけ使い、サイトには表示しません。</p>
+      <textarea id="c-source" name="source" rows="3" maxlength="300" placeholder="例：○○配給の宣伝部から、このサイトでの使用許可をメールでもらいました。／ウィキメディア・コモンズの画像ページのURL"></textarea>
+      <p class="hint">管理人の確認に使い、サイトには表示しません。ウィキメディア・コモンズの画像なら、そのページのURLを入れると作者とライセンスを自動で探します。</p>
     </div>
+  </div>
+
+  <div class="field">
+    <label for="c-credit">クレジット（自動で入力します）</label>
+    <div class="lookup-row">
+      <input id="c-credit" name="credit" type="text" maxlength="100" placeholder="例：© 2019 ○○／撮影：○○／作者名 / CC BY 4.0" autocomplete="off">
+      <button type="button" class="btn btn-ghost" data-credit-auto>自動で探し直す</button>
+    </div>
+    <p class="hint" data-credit-how aria-live="polite">カードの左上に小さく表示されます。自動で見つからないときは、記入してください。</p>
   </div>
 
   <div class="field">
