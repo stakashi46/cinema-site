@@ -18,8 +18,10 @@ function scoreNote(m) {
 const thisYear = () => new Date().getFullYear();
 
 // ---------- 部品 ----------
+// ポスター：写真があれば背景に敷き、作品名と公開年は白抜きの文字で重ねる
 export const poster = (m, cls = "") =>
-  `<div class="poster ${cls}" style="--h:${Number(m.hue) || 0}" aria-hidden="true"><span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
+  `<div class="poster ${cls}${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo
+    ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">${m.photoCredit ? `<span class="poster-credit">${esc(m.photoCredit)}</span>` : ""}` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
 
 // 作品カードの下に出すボタン。投稿がある種類だけ表示し、押すと作品ページの該当する場所へ移動する
 function factBadges(m, c = {}) {
@@ -802,12 +804,21 @@ export function adminPage() {
     <button type="button" class="chip" data-type-tab="movies" aria-pressed="true">作品の投稿</button>
     <button type="button" class="chip" data-type-tab="posts" aria-pressed="false">Fun fact・ロケ地・リンク</button>
     <button type="button" class="chip" data-type-tab="chat" aria-pressed="false">チャット</button>
+    <button type="button" class="chip" data-type-tab="cards" aria-pressed="false">カード写真</button>
   </div>
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">
     <button type="button" class="chip" data-status-tab="pending" aria-pressed="true">確認待ち</button>
     <button type="button" class="chip" data-status-tab="approved" aria-pressed="false">公開中</button>
   </div>
   <p class="empty" id="admin-msg" hidden></p>
+  <div class="notice notice-warn" id="cards-note" role="note" hidden>
+    <strong>カード写真に使えるのは、使ってよい写真だけです</strong>
+    <ul>
+      <li>自分で撮影した写真（ロケ地など）、または配給会社などから使用の許可を得た宣伝用の画像を使ってください。</li>
+      <li>カードの写真は文章のない「見せるための画像」なので、著作権法の「引用」にはあたりません。許可のない場面写真・ポスターは使えません。</li>
+      <li>許可の条件でクレジット（© 表記）が必要な場合は、「クレジット」に入力してください。カードの左上に小さく表示されます。</li>
+    </ul>
+  </div>
   <div class="post-list" id="admin-list"></div>
 </div>`;
   return layout({ title: "投稿の管理", path: "/admin.html", description: "管理ページ", body,

@@ -38,6 +38,11 @@ export function ensureSchema(db) {
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_movie ON chat (movie, hidden, id)"),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_chat_rater ON chat (movie, ip_hash, id)"),
+      // 作品カードの写真（管理人が登録）。movie は作品の slug
+      db.prepare(`CREATE TABLE IF NOT EXISTS card_images (
+        movie TEXT PRIMARY KEY, image BLOB NOT NULL, image_type TEXT NOT NULL,
+        credit TEXT NOT NULL DEFAULT '',
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
@@ -126,13 +131,25 @@ function withRatings(m, r) {
   return { ...m, ownScore: own, chatVotes, votes, score: votes ? Math.round((total / votes) * 10) / 10 : null };
 }
 
+// 作品カードの写真 { slug: { photo, photoCredit } }
+async function cardPhotos(env, slug) {
+  const q = slug
+    ? env.DB.prepare("SELECT movie, credit, updated_at FROM card_images WHERE movie = ?").bind(slug)
+    : env.DB.prepare("SELECT movie, credit, updated_at FROM card_images");
+  const { results } = await q.all();
+  return Object.fromEntries(results.map((r) => [r.movie, {
+    photo: `/api/card-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.updated_at)}`,
+    photoCredit: r.credit,
+  }]));
+}
+
 // 公開中の全作品（管理人の作品＋承認済みの投稿作品）
 export async function allMovies(env) {
   if (!env.DB) return ADMIN_MOVIES.map((m) => withRatings(m));
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
-  const ratings = await chatRatings(env);
-  return [...ADMIN_MOVIES, ...results.map(rowToMovie)].map((m) => withRatings(m, ratings[m.slug]));
+  const [ratings, photos] = await Promise.all([chatRatings(env), cardPhotos(env)]);
+  return [...ADMIN_MOVIES, ...results.map(rowToMovie)].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug] }));
 }
 
 export async function findMovie(env, slug) {
@@ -146,7 +163,8 @@ export async function findMovie(env, slug) {
     if (!r) return null;
     m = rowToMovie(r);
   }
-  return withRatings(m, (await chatRatings(env, slug))[slug]);
+  const [ratings, photos] = await Promise.all([chatRatings(env, slug), cardPhotos(env, slug)]);
+  return { ...withRatings(m, ratings[slug]), ...photos[slug] };
 }
 
 // 作品ごとの投稿数 { slug: { trivia, location, link, chat } }

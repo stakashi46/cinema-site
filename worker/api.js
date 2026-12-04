@@ -260,6 +260,7 @@ async function admin(env, request, url, parts) {
   if (!(await isAdmin(request, env))) return fail(401, "パスワードが違います。");
   const [, , type, idStr] = parts; // api/admin/<type>/<id>
   const id = Number(idStr);
+  if (type === "cards") return adminCards(env, request, idStr ? decodeURIComponent(idStr) : "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
   const action = body.action ?? null;
@@ -327,6 +328,43 @@ async function admin(env, request, url, parts) {
   return fail(404, "見つかりません。");
 }
 
+// ---------- 作品カードの写真（管理人だけが登録） ----------
+async function adminCards(env, request, slug) {
+  if (request.method === "GET") {
+    const { results } = await env.DB.prepare("SELECT movie, credit, updated_at FROM card_images").all();
+    const photos = Object.fromEntries(results.map((r) => [r.movie, r]));
+    const movies = await allMovies(env);
+    const items = movies
+      .sort((a, b) => String(b.added).localeCompare(String(a.added)))
+      .map((m) => ({ id: m.slug, slug: m.slug, title: m.title, year: m.year, hue: m.hue,
+        credit: photos[m.slug]?.credit ?? "", updated_at: photos[m.slug]?.updated_at ?? null }));
+    return json({ items });
+  }
+  if (!slug || !(await findMovie(env, slug))) return fail(404, "作品が見つかりません。");
+  const form = await readForm(request);
+  if (!form) return fail(400, "送信内容を読み取れませんでした。");
+  if (field(form, "action") === "remove") {
+    await env.DB.prepare("DELETE FROM card_images WHERE movie = ?").bind(slug).run();
+    return json({ ok: true });
+  }
+  const credit = field(form, "credit").slice(0, 100);
+  const photo = form.get("photo");
+  if (photo && typeof photo === "object" && photo.size > 0) {
+    if (photo.size > LIMITS.image) return fail(400, "写真のサイズが大きすぎます。");
+    const image = new Uint8Array(await photo.arrayBuffer());
+    const type = imageType(image);
+    if (!type) return fail(400, "写真は JPEG・PNG・WebP 形式にしてください。");
+    await env.DB.prepare(`INSERT INTO card_images (movie, image, image_type, credit, updated_at) VALUES (?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+        ON CONFLICT(movie) DO UPDATE SET image = excluded.image, image_type = excluded.image_type, credit = excluded.credit, updated_at = excluded.updated_at`)
+      .bind(slug, image, type, credit).run();
+  } else {
+    // 写真はそのままで、クレジットだけ直す
+    const r = await env.DB.prepare("UPDATE card_images SET credit = ? WHERE movie = ?").bind(credit, slug).run();
+    if (!r.meta.changes) return fail(400, "写真を選んでください。");
+  }
+  return json({ ok: true });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -339,6 +377,13 @@ export async function handleApi(request, env, url) {
   if (a === "images" && b && m === "GET") {
     const row = await env.DB.prepare("SELECT image, image_type FROM posts WHERE id = ? AND status = 'approved' AND image IS NOT NULL").bind(Number(b)).first();
     return row ? imageResponse(row) : fail(404, "写真が見つかりません。");
+  }
+  if (a === "card-images" && b && m === "GET") {
+    const row = await env.DB.prepare("SELECT image, image_type FROM card_images WHERE movie = ?").bind(decodeURIComponent(b)).first();
+    if (!row) return fail(404, "写真が見つかりません。");
+    const res = imageResponse(row);
+    res.headers.set("cache-control", "public, max-age=31536000, immutable"); // URL に更新日時が入っているので長く保存してよい
+    return res;
   }
   if (a === "counts" && m === "GET") return json({ counts: await countsByMovie(env) }, 200, "public, max-age=60");
   if (a === "movies" && !b && m === "POST") return createMovie(env, request);

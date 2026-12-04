@@ -48,7 +48,34 @@
   const btn = (action, label, ghost) => `<button class="btn${ghost ? " btn-ghost" : ""}${action === "delete" ? " btn-danger" : ""}" data-action="${action}">${label}</button>`;
   const publishButtons = (s) => (s === "pending" ? btn("approve", "公開する") : btn("unpublish", "非公開に戻す", true)) + btn("delete", "削除する", true);
 
+  // カード写真：ブラウザの中で縮小（長い辺 1200px・JPEG）
+  async function shrink(file) {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    for (const q of [0.85, 0.75, 0.6]) {
+      const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
+      if (blob && blob.size <= 1_400_000) return blob;
+    }
+    throw new Error("写真を小さくできませんでした。別の写真でお試しください。");
+  }
+  const cardPoster = (c) => `<div class="poster${c.updated_at ? " has-photo" : ""}" style="--h:${Number(c.hue) || 0}">${c.updated_at
+    ? `<img class="poster-img" src="/api/card-images/${encodeURIComponent(c.slug)}?v=${encodeURIComponent(c.updated_at)}" alt="">` : ""}<span class="poster-title">${esc(c.title)}</span><span class="poster-year">${esc(c.year)}</span></div>`;
+
   const RENDER = {
+    cards: (c) => `<article class="post admin-post admin-card" data-id="${esc(c.slug)}">
+      ${cardPoster(c)}
+      <form class="post-form" data-card-form>
+        <h3 class="post-title">${esc(c.title)}<span class="post-area">${esc(c.year)}年${c.updated_at ? "・写真あり" : "・写真なし"}</span></h3>
+        <label class="field"><span>写真を選ぶ（縦長がおすすめ）</span><input type="file" name="photo" accept="image/*"></label>
+        <label class="field"><span>クレジット（任意・例：© 2019 CJ ENM）</span><input type="text" name="credit" maxlength="100" value="${esc(c.credit)}"></label>
+        <p class="hint" data-card-msg aria-live="polite"></p>
+        <div class="admin-actions"><button class="btn" data-action="card-save">保存する</button>${c.updated_at ? btn("card-remove", "写真を外す", true) : ""}</div>
+      </form>
+    </article>`,
     movies: (m) => `<article class="post admin-post" data-id="${m.id}">
       <div class="post-head"><span class="kind kind-trivia">作品</span><span class="post-movie">${esc(m.year)}年</span></div>
       <h3 class="post-title">${esc(m.title)}<span class="post-area">${esc(m.yomi)}${m.original ? `／${esc(m.original)}` : ""}</span></h3>
@@ -86,11 +113,13 @@
     </article>`,
   };
   const STATUS_LABELS = {
+    cards: ["", ""],
     movies: ["確認待ち", "公開中"],
     posts: ["確認待ち", "公開中"],
     chat: ["通報・非表示", "最近のメッセージ"],
   };
   const EMPTY = {
+    cards: ["作品がありません。", "作品がありません。"],
     movies: ["確認待ちの作品はありません。", "公開中の投稿作品はありません。"],
     posts: ["確認待ちの投稿はありません。", "公開中の投稿はありません。"],
     chat: ["通報されたメッセージはありません。", "メッセージはまだありません。"],
@@ -105,6 +134,8 @@
     const tabs = document.querySelectorAll("[data-status-tab]");
     tabs[0].textContent = a;
     tabs[1].textContent = b;
+    $("status-tabs").hidden = type === "cards";
+    $("cards-note").hidden = type !== "cards";
     try {
       const res = await api(`/api/admin/${type}?status=${status}`);
       const data = await res.json().catch(() => ({}));
@@ -160,6 +191,36 @@
     const card = b.closest("[data-id]");
     const action = b.dataset.action;
     const item = items.get(card.dataset.id);
+    // カード写真の保存・取り外し
+    if (action === "card-save" || action === "card-remove") {
+      const form = card.querySelector("[data-card-form]");
+      const msg = form.querySelector("[data-card-msg]");
+      if (action === "card-remove" && b.dataset.armed !== "1") {
+        b.dataset.armed = "1";
+        b.textContent = "もう一度押すと外します";
+        return;
+      }
+      const fd = new FormData();
+      fd.append("credit", form.credit.value.trim());
+      if (action === "card-remove") fd.append("action", "remove");
+      b.disabled = true;
+      try {
+        const file = form.photo.files[0];
+        if (action === "card-save" && file) {
+          msg.textContent = "写真を準備しています…";
+          fd.append("photo", await shrink(file), "card.jpg");
+        }
+        const res = await api(`/api/admin/cards/${encodeURIComponent(card.dataset.id)}`, { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "保存できませんでした。");
+        refresh();
+      } catch (e) {
+        msg.textContent = e.message;
+        msg.classList.add("is-error");
+        b.disabled = false;
+      }
+      return;
+    }
     // 作品の編集（画面の中だけで切り替える）
     if (action === "edit") {
       card.querySelector(".admin-actions").hidden = true;
