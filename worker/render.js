@@ -35,7 +35,12 @@ const card = (m, counts, rank) => `
       <article class="card${rank ? ` is-ranked${rank <= 3 ? " is-top" : ""}` : ""}">
         <a class="card-link" href="${href(m)}">
         ${rank ? `<span class="rank-badge" aria-label="${rank}位">${rank}<small>位</small></span>` : ""}
-        ${poster(m)}
+        <div class="flip" style="--h:${Number(m.hue) || 0}">
+          <div class="flip-inner">
+            <div class="flip-front">${poster(m)}</div>
+            ${packageBack(m)}
+          </div>
+        </div>
         <h3 class="card-title">${esc(m.title)}</h3>
         <dl class="card-people">
           ${m.director ? `<div><dt>監督</dt><dd>${esc(m.director)}</dd></div>` : ""}
@@ -45,6 +50,22 @@ const card = (m, counts, rank) => `
         </a>
         ${factBadges(m, counts?.[m.slug])}
       </article>`;
+
+// パッケージの裏面：あらすじを少しだけ見せる（レンタルビデオの裏パッケージのイメージ）
+function packageBack(m) {
+  const text = String(m.synopsis || m.catch || m.review?.[0] || "").replace(/\s+/g, " ").trim();
+  const short = text.length > 110 ? `${text.slice(0, 108)}…` : text;
+  return `<div class="flip-back" aria-hidden="true">
+              <p class="pkg-label">STORY</p>
+              <p class="pkg-story">${short ? esc(short) : "あらすじはまだありません。"}</p>
+              <dl class="pkg-staff">
+                ${m.director ? `<div><dt>監督</dt><dd>${esc(m.director)}</dd></div>` : ""}
+                ${(m.cast ?? []).length ? `<div><dt>出演</dt><dd>${m.cast.slice(0, 2).map(esc).join("、")}</dd></div>` : ""}
+                ${m.runtime ? `<div><dt>時間</dt><dd>${esc(m.runtime)}分</dd></div>` : ""}
+              </dl>
+              <p class="pkg-go">作品ページへ ›</p>
+            </div>`;
+}
 
 const grid = (movies, counts) => `<div class="grid">${movies.map((m) => card(m, counts)).join("")}</div>`;
 
@@ -118,7 +139,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">${jsonLd}${head}
+<link rel="stylesheet" href="/style.css">
+<script src="/cards.js" defer></script>${jsonLd}${head}
 </head>
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
@@ -258,7 +280,33 @@ function chatBox(m) {
 }
 
 // ---------- ページ ----------
-export function indexPage(movies, counts) {
+// いま語られている作品（カード＋最新の書き込みの吹き出し）
+function trendingSection(movies, counts, trending) {
+  const bySlug = Object.fromEntries(movies.map((m) => [m.slug, m]));
+  const items = trending.filter((t) => bySlug[t.slug]).map((t) => {
+    const m = bySlug[t.slug];
+    const body = String(t.last?.body ?? "");
+    const said = /^※?ネタバレ/.test(body) ? "※ネタバレを含む書き込み" : (body.length > 40 ? `${body.slice(0, 39)}…` : body);
+    return `<div class="trend-item">
+      ${card(m, counts)}
+      <a class="trend-bubble" href="${href(m)}#chat">
+        <span class="trend-count">${t.days}日で <b>${t.n}</b> 件の書き込み</span>
+        ${said ? `<span class="trend-said"><b>${esc(t.last?.name ?? "")}</b>「${esc(said)}」</span>` : ""}
+      </a>
+    </div>`;
+  });
+  if (!items.length) return "";
+  return `
+<section class="trending" aria-labelledby="trend-h">
+  <div class="community-head index-head">
+    <h2 class="index-title" id="trend-h">いま語られている作品</h2>
+    <span class="hint">語り場の書き込みが多い順</span>
+  </div>
+  <div class="grid">${items.join("")}</div>
+</section>`;
+}
+
+export function indexPage(movies, counts, trending = []) {
   const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 24);
   const body = `
 <p class="page-title" style="margin-bottom:6px">${esc(config.tagline)}</p>
@@ -269,10 +317,11 @@ export function indexPage(movies, counts) {
     <li><b>作品ページは「事実」</b>：公開年・監督・主演・あらすじ・脚本・撮影・音楽・受賞歴など、客観的な情報を載せます。</li>
     <li><b>感想と点数は「語り場」へ</b>：点数はひとり1つ。みんなの点数の平均が、作品の点数になります。</li>
     <li><b>ネタバレは「※ネタバレ」から</b>書き始めてください。タップするまで隠れます。</li>
-    <li><b>写真は自分で撮ったものだけ</b>。リンクは「リンクを紹介」から投稿できます。</li>
+    <li><b>写真は自分で撮ったもの</b>か、引用・使用許可のルールを守ったものだけ。リンクは「リンクを紹介」から投稿できます。</li>
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </div>
+${trendingSection(movies, counts, trending)}
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>

@@ -6,14 +6,14 @@
 //   - D1 データベース : wrangler.jsonc の d1_databases（binding 名は DB）
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
 import { html, fail } from "./lib.js";
-import { allMovies, countsByMovie, findMovie } from "./data.js";
+import { allMovies, countsByMovie, findMovie, trendingMovies } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
 
 const PAGES = {
-  "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env)),
-  "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env)),
+  "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
+  "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/list.html": async (env, url) => page.listPage(await allMovies(env), await countsByMovie(env), url.searchParams),
   "/ranking.html": async (env) => page.rankingPage(await allMovies(env), await countsByMovie(env)),
   "/posts.html": async () => page.postsPage(),

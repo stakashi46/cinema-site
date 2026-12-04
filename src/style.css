@@ -584,3 +584,45 @@ figure.post-photo { margin: 0; }
 .chat-msg.is-flash { animation: chat-flash 1.6s ease; }
 @keyframes chat-flash { 0%, 40% { background: color-mix(in srgb, var(--gold) 25%, transparent); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .chat-msg.is-flash { animation: none; outline: 2px solid var(--gold); } }
+
+/* ---------- カードを裏返す（パッケージの裏面） ---------- */
+.flip { perspective: 1200px; }
+.flip-inner { position: relative; transition: transform .55s cubic-bezier(.2, .7, .2, 1); transform-style: preserve-3d; }
+.flip-front, .flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  border-radius: 6px; overflow: hidden; padding: 12px 12px 10px;
+  display: flex; flex-direction: column; gap: 6px;
+  background:
+    linear-gradient(160deg, hsl(var(--h, 220) 30% 16%), hsl(calc(var(--h, 220) + 40) 25% 9%));
+  color: #f4f1ea; font-size: 12px; line-height: 1.6;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.pkg-label { margin: 0; font-family: var(--font-display); font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+.pkg-story { margin: 0; flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.pkg-staff { margin: 0; display: grid; gap: 2px; font-size: 11px; }
+.pkg-staff div { display: flex; gap: 6px; min-width: 0; }
+.pkg-staff dt { color: rgb(244 241 234 / .6); flex: none; }
+.pkg-staff dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pkg-go { margin: 0; font-weight: 700; font-size: 11px; color: var(--gold); text-align: right; }
+@media (hover: hover) {
+  .card:hover .flip-inner, .card-link:focus-visible .flip-inner { transform: rotateY(180deg); transition-delay: .15s; }
+}
+.card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.card:hover .poster { transform: none; box-shadow: none; }
+.card:hover .flip { filter: drop-shadow(0 10px 18px rgb(0 0 0 / .18)); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+@media (max-width: 600px) { .flip-back { padding: 10px 9px 8px; font-size: 11px; } }
+
+/* ---------- いま語られている作品 ---------- */
+.trending { margin-bottom: 28px; }
+.trend-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.trend-bubble {
+  position: relative; display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 12px; line-height: 1.5;
+}
+.trend-bubble::before { content: ""; position: absolute; top: -6px; left: 18px; width: 10px; height: 10px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
+.trend-bubble:hover { border-color: var(--velvet); }
+.trend-count { color: var(--velvet); font-weight: 700; }
+.trend-said { color: var(--muted); overflow-wrap: anywhere; }
+.trend-said b { color: var(--ink); }

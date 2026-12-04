@@ -189,3 +189,21 @@ export async function countsByMovie(env) {
   for (const r of chat.results) get(r.movie).chat = r.n;
   return counts;
 }
+
+// いま語られている作品：最近（7日、なければ30日）の語り場の書き込みが多い順
+// [{ slug, n, days, last: { name, body } }]
+export async function trendingMovies(env, limit = 4) {
+  if (!env.DB) return [];
+  await ensureSchema(env.DB);
+  for (const days of [7, 30]) {
+    const { results } = await env.DB.prepare(`SELECT movie, COUNT(*) AS n, MAX(id) AS last_id FROM chat
+        WHERE hidden = 0 AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?)
+        GROUP BY movie ORDER BY n DESC, last_id DESC LIMIT ?`).bind(`-${days} days`, limit).all();
+    if (!results.length) continue;
+    const ids = results.map((r) => r.last_id);
+    const { results: last } = await env.DB.prepare(`SELECT id, name, body FROM chat WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all();
+    const byId = Object.fromEntries(last.map((r) => [r.id, r]));
+    return results.map((r) => ({ slug: r.movie, n: r.n, days, last: byId[r.last_id] }));
+  }
+  return [];
+}
