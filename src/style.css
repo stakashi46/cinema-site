@@ -679,3 +679,33 @@ figure.post-photo { margin: 0; }
 /* 監督・出演者で探す */
 .side-person { margin-bottom: 8px; }
 .side-person .search { width: 100%; padding: 8px 14px; font-size: 14px; }
+
+/* 今日の1本（くじ引き） */
+.lottery { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; margin: 0 0 28px; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); }
+.lot-poster .poster-title { font-size: 20px; }
+.lot-poster .poster-year { font-size: 26px; }
+.lottery.is-drawing .lot-poster { filter: saturate(.7); }
+.lottery.is-landed .lot-poster { animation: lot-land .5s cubic-bezier(.2, .9, .3, 1.4); }
+@keyframes lot-land { from { transform: scale(.9) rotate(-3deg); } to { transform: none; } }
+.lot-body { min-width: 0; display: grid; gap: 6px; }
+.lot-label { margin: 0; display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); color: var(--gold); letter-spacing: .1em; font-size: 15px; }
+.lot-label small { font-family: var(--font-body); letter-spacing: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.lot-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.25; }
+.lot-title a { text-decoration: none; color: inherit; }
+.lot-title a:hover { color: var(--velvet); }
+.lot-meta { margin: 0; font-size: 13px; color: var(--muted); }
+.lot-story { margin: 2px 0 6px; font-size: 14px; line-height: 1.7; }
+.lot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lot-draw { padding: 10px 24px; font-size: 15px; }
+.lot-from { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lot-from .chip { font-size: 12px; cursor: pointer; }
+.lot-msg { margin: 0; font-size: 12px; min-height: 0; }
+.lot-msg:empty { display: none; }
+@media (max-width: 600px) {
+  .lottery { grid-template-columns: 108px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .lot-poster .poster-title { font-size: 15px; }
+  .lot-poster .poster-year { font-size: 19px; }
+  .lot-story { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lot-actions, .lot-from, .lot-msg { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .lottery.is-landed .lot-poster { animation: none; } }

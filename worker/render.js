@@ -310,6 +310,54 @@ function chatBox(m) {
 
 // ---------- ページ ----------
 // いま語られている作品（カード＋最新の書き込みの吹き出し）
+// ---------- 今日の1本（くじ引き） ----------
+// 日本時間の日付から、その日の1本を決める（同じ日はだれが見ても同じ作品）
+function jstToday() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
+}
+function hashStr(s) {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return h;
+}
+const shortText = (s, n) => {
+  const t = String(s ?? "").replace(/\s+/g, " ").trim();
+  return t.length > n ? `${t.slice(0, n - 1)}…` : t;
+};
+const lotItem = (m) => ({
+  slug: m.slug, title: m.title, year: m.year, hue: Number(m.hue) || 0, photo: m.photo ?? null,
+  director: directorsOf(m).join("、"), genres: (m.genres ?? []).slice(0, 3), story: shortText(m.synopsis || m.catch, 90),
+});
+function lotterySection(movies) {
+  if (!movies.length) return "";
+  const today = jstToday();
+  const sorted = [...movies].sort((a, b) => a.slug.localeCompare(b.slug));
+  const m = sorted[hashStr(`ssb:${today.key}`) % sorted.length];
+  const it = lotItem(m);
+  const data = JSON.stringify(movies.map(lotItem)).replace(/</g, "\\u003c");
+  return `
+<section class="lottery" data-lottery aria-labelledby="lot-h">
+  <div class="lot-poster" data-lot-poster>${poster(m)}</div>
+  <div class="lot-body">
+    <p class="lot-label"><span id="lot-h" data-lot-label>今日の1本</span><small data-lot-date>${today.m}月${today.day}日（${today.w}）</small></p>
+    <h2 class="lot-title"><a href="${href(m)}" data-lot-link>${esc(it.title)}</a></h2>
+    <p class="lot-meta" data-lot-meta>${esc(it.year)}年${it.director ? `・監督 ${esc(it.director)}` : ""}${it.genres.length ? `・${it.genres.map(esc).join("／")}` : ""}</p>
+    <p class="lot-story" data-lot-story>${esc(it.story || "あらすじはまだありません。")}</p>
+    <div class="lot-actions">
+      <button type="button" class="btn lot-draw" data-lot-draw>くじを引く</button>
+      <a class="btn btn-ghost btn-small" href="${href(m)}" data-lot-go>作品ページへ</a>
+    </div>
+    <div class="lot-from" role="group" aria-label="くじを引く棚">
+      <button type="button" class="chip" data-lot-from="all" aria-pressed="true">全部の棚から</button>
+      <button type="button" class="chip" data-lot-from="want" aria-pressed="false">マイ棚の「観たい」から</button>
+    </div>
+    <p class="hint lot-msg" data-lot-msg aria-live="polite"></p>
+  </div>
+  <script type="application/json" data-lot-data>${data}</script>
+</section>`;
+}
+
 function trendingSection(movies, counts, trending) {
   const bySlug = Object.fromEntries(movies.map((m) => [m.slug, m]));
   const items = trending.filter((t) => bySlug[t.slug]).map((t) => {
@@ -350,13 +398,15 @@ export function indexPage(movies, counts, trending = []) {
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </div>
+${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
 ${grid(newest, counts)}`;
-  return layout({ current: "/index.html", path: "/", description: config.intro, body, side: sidebar(movies) });
+  return layout({ current: "/index.html", path: "/", description: config.intro, body, side: sidebar(movies),
+    head: `\n<script src="/lottery.js" defer></script>` });
 }
 
 export function listPage(movies, counts, params) {

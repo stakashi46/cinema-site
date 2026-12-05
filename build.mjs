@@ -29,7 +29,7 @@ if (problems.length) {
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js"];
+const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js", "lottery.js"];
 for (const f of files) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nDisallow: /admin.html\nDisallow: /api/\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
 
