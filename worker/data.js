@@ -162,7 +162,12 @@ export async function allMovies(env) {
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
   const [ratings, photos] = await Promise.all([chatRatings(env), cardPhotos(env)]);
-  return [...ADMIN_MOVIES, ...results.map(rowToMovie)].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug] }));
+  const users = results.map(rowToMovie);
+  // 投稿者がすでに載せている作品と同じものは、管理人側のカードを出さない（投稿者の作品を優先）
+  const norm = (s) => String(s ?? "").replace(/[\s・　]/g, "").toLowerCase();
+  const taken = users.map((m) => [norm(m.title), Number(m.year)]);
+  const admins = ADMIN_MOVIES.filter((a) => !taken.some(([t, y]) => t === norm(a.title) && Math.abs(y - a.year) <= 1));
+  return [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug] }));
 }
 
 export async function findMovie(env, slug) {
