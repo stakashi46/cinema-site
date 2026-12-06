@@ -8,11 +8,12 @@
   const msg = box.querySelector("[data-pop-msg]");
   const count = box.querySelector("[data-pop-count]");
   const NAME_KEY = "ssb-chat-name";
-  const COLORS = ["yellow", "pink", "green", "orange"];
   const TILTS = [-3, 2, -2, 3, -1];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   const defaultHint = msg.innerHTML;
   let pops = [];
+  let total = 0;
+  const more = box.querySelector("[data-pop-more]");
 
   const post = async (url, body) => {
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) });
@@ -22,10 +23,10 @@
   };
 
   const popHtml = (p, i) => `
-    <article class="pop-card pop-${COLORS[p.id % COLORS.length]}${i === 0 ? " is-top" : ""}" style="--tilt:${TILTS[p.id % TILTS.length]}deg" data-pop="${p.id}">
-      ${i === 0 ? `<span class="pop-badge">カードに掲載中</span>` : ""}
-      <p class="pop-body">${esc(p.body)}</p>
-      <p class="pop-by">${p.staff ? `<span class="pop-staff">${esc(p.name)}</span>` : `${esc(p.name)}`}</p>
+    <article class="pop-card${i === 0 ? " is-top" : ""}" style="--tilt:${TILTS[p.id % TILTS.length]}deg" data-pop="${p.id}">
+      ${i === 0 ? `<span class="pop-badge">カードに掲載中</span>` : p.fresh ? `<span class="pop-badge is-new">NEW</span>` : ""}
+      <p class="pop-body"><span class="pop-ul">${esc(p.body)}</span></p>
+      <p class="pop-by"><span class="pop-sign" aria-hidden="true">S.S.B/VIDEO</span><span>${p.staff ? `<span class="pop-staff">${esc(p.name)}</span>` : esc(p.name)}</span></p>
       <div class="pop-actions">
         <button type="button" class="pop-like" data-like aria-pressed="${p.liked ? "true" : "false"}" ${p.liked ? "disabled" : ""}>
           <span aria-hidden="true">♥</span> いいね <b>${p.likes}</b></button>
@@ -37,6 +38,9 @@
     wall.innerHTML = pops.length
       ? pops.map(popHtml).join("")
       : `<p class="empty">まだポップがありません。最初の1枚を貼ってみませんか？</p>`;
+    const rest = total - pops.length;
+    more.hidden = rest <= 0;
+    more.textContent = rest > 0 ? `ほかに ${rest} 枚のポップがあります（いいねが集まると上の3枚に入ります）。` : "";
   };
 
   const load = async () => {
@@ -45,6 +49,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
       pops = data.pops;
+      total = data.total ?? pops.length;
       render();
     } catch (e) {
       wall.innerHTML = `<p class="empty">${esc(e.message)}</p>`;
@@ -106,7 +111,7 @@
         movie, body: form.body.value, name: form.name.value, website: form.website.value,
       });
       try { localStorage.setItem(NAME_KEY, form.name.value.trim()); } catch {}
-      if (data.pop) pops.push(data.pop);
+      if (data.pop) { pops.push({ ...data.pop, fresh: true }); total++; }
       render();
       form.body.value = "";
       updateCount();

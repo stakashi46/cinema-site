@@ -571,7 +571,11 @@ const POP_MAX = 40;
 const POP_SELECT = "SELECT id, name, body, likes, seed IS NOT NULL AS staff, created_at FROM pops";
 async function listPops(env, request, url) {
   const movie = url.searchParams.get("movie") ?? "";
-  const { results } = await env.DB.prepare(`${POP_SELECT} WHERE movie = ? AND hidden = 0 ORDER BY likes DESC, id LIMIT 60`).bind(movie).all();
+  // 見せるのは、人気の3枚（いいね順）＋新しく貼られた2枚
+  const { results: all } = await env.DB.prepare(`${POP_SELECT} WHERE movie = ? AND hidden = 0 ORDER BY likes DESC, id LIMIT 300`).bind(movie).all();
+  const top = all.slice(0, 3);
+  const fresh = all.slice(3).sort((x, y) => y.id - x.id).slice(0, 2).map((r) => ({ ...r, fresh: true }));
+  const results = [...top, ...fresh];
   // 自分がいいねしたポップ（ボタンを「いいね済み」にするため）
   const ids = results.map((r) => r.id);
   let liked = [];
@@ -580,7 +584,7 @@ async function listPops(env, request, url) {
     const { results: l } = await env.DB.prepare(`SELECT pop_id FROM pop_likes WHERE ip_hash = ? AND pop_id IN (${ids.map(() => "?").join(",")})`).bind(ip, ...ids).all();
     liked = l.map((r) => r.pop_id);
   }
-  return json({ pops: results.map((r) => ({ ...r, staff: !!r.staff, liked: liked.includes(r.id) })) });
+  return json({ total: all.length, pops: results.map((r) => ({ ...r, staff: !!r.staff, liked: liked.includes(r.id) })) });
 }
 
 async function createPop(env, request) {

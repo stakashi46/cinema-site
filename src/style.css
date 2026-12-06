@@ -777,85 +777,75 @@ figure.post-photo { margin: 0; }
 .site-header .theme-switch button[aria-pressed="true"] { background: var(--hd-yellow); color: #120c20; }
 @media (max-width: 520px) { .site-header .logo { flex-wrap: wrap; row-gap: 0; } .logo-tv { width: 44px; height: 40px; } .site-header .logo-short { font-size: 14px; } }
 
-/* ---------- 推しポップ（レンタル店の手書きポップ風） ---------- */
-.pop-yellow { --pop-bg: #fff27a; --pop-edge: #e0c200; }
-.pop-pink { --pop-bg: #ffc2de; --pop-edge: #ff4f9a; }
-.pop-green { --pop-bg: #c8f5a6; --pop-edge: #5bbf2a; }
-.pop-orange { --pop-bg: #ffd3a1; --pop-edge: #ff8a1f; }
-/* 作品カードに貼るメモ */
+/* ---------- 推しポップ（雑貨屋・レンタル店の、蛍光イエローの紙に油性マーカーで書いたポップ） ---------- */
+.pop-note, .pop-card {
+  --pop-ink: #111;
+  position: relative; transform: rotate(var(--tilt, -2deg));
+  background: #fff21a; color: var(--pop-ink); border: 3px solid #111; border-radius: 2px;
+  box-shadow: 3px 4px 0 rgb(0 0 0 / .28);
+  font-family: "Yusei Magic", var(--font-body); overflow-wrap: anywhere;
+}
+/* 赤いマーカーの下線（行ごとに引く） */
+.pop-ul {
+  background-image: linear-gradient(transparent 72%, rgb(232 38 45 / .85) 72%, rgb(232 38 45 / .85) 88%, transparent 88%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 1px;
+}
+.pop-sign { font-family: var(--font-body); font-weight: 700; font-size: 9px; letter-spacing: -.02em; display: inline-block; transform: scaleY(1.35); transform-origin: left bottom; }
+/* 作品カードに貼るポップ */
 .pop-note {
-  position: relative; margin: -22px 6px 0; z-index: 2; transform: rotate(var(--tilt, -2deg));
-  background: var(--pop-bg); color: #1d1a14; border: 2px solid #1d1a14; border-radius: 3px;
-  box-shadow: 3px 3px 0 rgb(0 0 0 / .35);
-  font-family: "Hachi Maru Pop", var(--font-body); font-size: 12px; line-height: 1.55; padding: 8px 9px 7px;
-  -webkit-text-stroke: .5px currentColor;
-  overflow-wrap: anywhere;
+  margin: -20px 4px 0; z-index: 2; padding: 8px 9px 5px;
+  font-size: 14px; line-height: 1.5; -webkit-text-stroke: .35px currentColor;
 }
-.pop-note::before {
-  content: ""; position: absolute; top: -8px; left: 50%; width: 38px; height: 14px; transform: translateX(-50%) rotate(-4deg);
-  background: rgb(255 255 255 / .55); border: 1px solid rgb(0 0 0 / .12);
-}
+.pop-note .pop-sign { display: block; margin-top: 2px; width: max-content; }
 .card:hover .pop-note { transform: rotate(0deg) scale(1.02); }
 @media (prefers-reduced-motion: no-preference) { .pop-note { transition: transform .2s ease; } }
+@media (max-width: 600px) { .pop-note { font-size: 13px; } }
 
 /* 作品ページのポップの壁 */
 .pops { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .pop-wall {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px 18px;
-  padding: 22px 16px; border-radius: var(--radius); margin-bottom: 18px;
-  background: repeating-linear-gradient(45deg, rgb(0 0 0 / .035) 0 8px, transparent 8px 16px), var(--chip);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 26px 20px;
+  padding: 24px 16px; border-radius: var(--radius); margin-bottom: 10px; background: var(--chip);
 }
 .pop-wall .empty { grid-column: 1 / -1; margin: 0; }
-.pop-card {
-  position: relative; transform: rotate(var(--tilt, -2deg)); display: flex; flex-direction: column; gap: 6px;
-  background: var(--pop-bg); color: #1d1a14; border: 2px solid #1d1a14; border-radius: 3px;
-  box-shadow: 4px 4px 0 rgb(0 0 0 / .3); padding: 16px 14px 10px; min-width: 0;
-}
-.pop-card::before {
-  content: ""; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px; transform: translateX(-50%) rotate(3deg);
-  background: rgb(255 255 255 / .6); border: 1px solid rgb(0 0 0 / .12);
-}
-.pop-card.is-top { box-shadow: 4px 4px 0 var(--pop-edge), 7px 7px 0 #1d1a14; }
+.pop-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 10px; min-width: 0; }
+.pop-card.is-top { box-shadow: 5px 6px 0 #e8262d; }
 .pop-badge {
-  position: absolute; top: -12px; right: -8px; transform: rotate(8deg);
-  background: #ff4f9a; color: #fff; border: 2px solid #1d1a14; border-radius: 999px;
-  font-size: 11px; font-weight: 700; padding: 1px 8px; line-height: 1.6;
+  position: absolute; top: -13px; right: -8px; transform: rotate(8deg);
+  background: #e8262d; color: #fff; border: 2px solid #111; border-radius: 999px;
+  font-family: var(--font-body); font-size: 11px; font-weight: 700; padding: 1px 8px; line-height: 1.6;
 }
-.pop-body { font-family: "Hachi Maru Pop", var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; -webkit-text-stroke: .7px currentColor; }
-.pop-by { font-size: 12px; margin: 0; text-align: right; opacity: .8; }
-.pop-by::before { content: "— "; }
+.pop-badge.is-new { background: #111; color: #fff21a; }
+.pop-body { font-size: 21px; line-height: 1.55; margin: 0; -webkit-text-stroke: .5px currentColor; }
+.pop-by { font-family: var(--font-body); font-size: 12px; margin: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
 .pop-staff { font-weight: 700; }
-.pop-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; }
+.pop-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-body); }
 .pop-like {
-  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #1d1a14;
-  background: rgb(255 255 255 / .6); border: 2px solid #1d1a14; border-radius: 999px; padding: 4px 12px; min-height: 36px;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #111;
+  background: #fff; border: 2px solid #111; border-radius: 999px; padding: 4px 12px; min-height: 36px;
 }
-.pop-like span { color: #d6246e; }
-.pop-like[aria-pressed="true"] { background: #1d1a14; color: #fff; cursor: default; }
-.pop-like[aria-pressed="true"] span { color: #ff7ab3; }
-.pop-report { font: inherit; font-size: 11px; cursor: pointer; color: #1d1a14; opacity: .6; background: none; border: 0; padding: 6px 2px; text-decoration: underline; }
+.pop-like span { color: #e8262d; }
+.pop-like[aria-pressed="true"] { background: #111; color: #fff; cursor: default; }
+.pop-like[aria-pressed="true"] span { color: #ff6b70; }
+.pop-report { font: inherit; font-size: 11px; cursor: pointer; color: #111; opacity: .6; background: none; border: 0; padding: 6px 2px; text-decoration: underline; }
 .pop-like:focus-visible, .pop-report:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-/* 書き込みフォーム：黄色い紙に書く感じ */
+.pop-more { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+/* 書き込みフォーム：黄色い紙にマーカーで書く感じ */
 .pop-form { display: grid; gap: 10px; max-width: 520px; }
-.pop-form-paper { position: relative; background: #fff27a; border: 2px solid #1d1a14; border-radius: 3px; box-shadow: 3px 3px 0 rgb(0 0 0 / .3); padding: 10px 12px 4px; }
+.pop-form-paper { position: relative; background: #fff21a; border: 3px solid #111; border-radius: 2px; box-shadow: 3px 4px 0 rgb(0 0 0 / .28); padding: 10px 12px 4px; }
 .pop-form textarea {
-  width: 100%; border: 0; background: transparent; resize: vertical; color: #1d1a14;
-  font-family: "Hachi Maru Pop", var(--font-body); font-size: 17px; line-height: 1.6; -webkit-text-stroke: .6px currentColor;
+  width: 100%; border: 0; background: transparent; resize: vertical; color: #111;
+  font-family: "Yusei Magic", var(--font-body); font-size: 19px; line-height: 1.6; -webkit-text-stroke: .4px currentColor;
 }
-.pop-form textarea::placeholder { color: rgb(29 26 20 / .45); }
+.pop-form textarea::placeholder { color: rgb(17 17 17 / .4); -webkit-text-stroke: 0; }
 .pop-form textarea:focus { outline: none; }
 .pop-form-paper:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
-.pop-count { margin: 0; text-align: right; font-size: 12px; color: #5a5440; }
+.pop-count { margin: 0; text-align: right; font-size: 12px; color: #4a4630; }
 .pop-count.is-over { color: #c0161f; font-weight: 700; }
 
-/* ---------- トップの看板イラスト（マンガのコマ風） ---------- */
-.hero { display: grid; gap: 14px 28px; align-items: center; margin-bottom: 14px; }
+/* ---------- トップの看板：カウンターの向こうで働く管理人（背景なし） ---------- */
+.hero { display: grid; gap: 10px 24px; align-items: end; margin-bottom: 18px; }
 .hero-art { min-width: 0; }
-.shop-scene {
-  display: block; width: 100%; height: auto; border: 3px solid #120c20; border-radius: 6px;
-  box-shadow: 5px 5px 0 #ff4f9a, 9px 9px 0 #120c20; transform: rotate(-1deg); background: #2b1d4a;
-}
-@media (min-width: 1100px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-}
-@media (max-width: 1099px) { .hero-art { max-width: 560px; padding-right: 10px; } }
+.shop-scene { display: block; width: 100%; height: auto; }
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+@media (max-width: 999px) { .hero-art { max-width: 400px; } }
