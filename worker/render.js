@@ -377,6 +377,23 @@ const lotItem = (m) => ({
   slug: m.slug, title: m.title, year: m.year, hue: Number(m.hue) || 0, photo: m.photo ?? null,
   director: directorsOf(m).join("、"), genres: (m.genres ?? []).slice(0, 3), story: shortText(m.synopsis || m.catch, 90),
 });
+// レア店員（赤ちゃん）の日だけ出す「赤ちゃん映画」の棚。ふだんはCSSで隠しておく
+const BABY_SLUGS = ["three-men-and-a-baby", "look-whos-talking", "boss-baby", "babys-day-out", "raising-arizona", "baby-boom",
+  "tokyo-godfathers", "broker", "junior", "bringing-up-baby", "baby-driver", "monsters-inc"];
+function babyShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
+  let list = BABY_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
+  if (!list.length) return "";
+  return `
+<section class="baby-shelf" aria-labelledby="baby-h">
+  <div class="community-head index-head">
+    <h2 class="index-title" id="baby-h">本日の店員（バブ）のおすすめ</h2>
+    <span class="hint">赤ちゃんが主役の映画しかすすめません。バブ。</span>
+  </div>
+  ${grid(list, counts)}
+</section>`;
+}
+
 function lotterySection(movies) {
   if (!movies.length) return "";
   const today = jstToday();
@@ -587,6 +604,7 @@ export function indexPage(movies, counts, trending = []) {
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </div>
+${babyShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
 <div class="community-head index-head">
@@ -734,7 +752,8 @@ export function moviePage(m, movies) {
 ${popBox(m)}
 ${funFact(m)}
 ${chatBox(m)}
-${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}`;
+${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}
+${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m),
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,

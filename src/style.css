@@ -865,12 +865,14 @@ figure.post-photo { margin: 0; }
 :root[data-kp="5"] .hd-keeper .kp-5 { display: inline; }
 :root[data-kp="5"] .hd-keeper .kp-hand { display: none; }
 
-/* レア店員（赤ちゃん）の日は、ポップが全部「バブー」になる */
+/* レア店員（赤ちゃん）の日は、ポップが全部「サイコーバブ！」になる（その日のポップに意味はない） */
 :root[data-kp="5"] .pop-note .pop-ul, :root[data-kp="5"] .pop-body .pop-ul { display: none; }
 :root[data-kp="5"] .pop-note::before, :root[data-kp="5"] .pop-body::before {
-  content: "バブー！"; display: inline;
+  content: "サイコーバブ！"; display: inline;
   background-image: linear-gradient(transparent 72%, rgb(232 38 45 / .85) 72%, rgb(232 38 45 / .85) 88%, transparent 88%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 1px;
 }
-:root[data-kp="5"] :nth-child(3n+2) > .card-link .pop-note::before, :root[data-kp="5"] .pop-card:nth-child(3n+2) .pop-body::before { content: "バブバブ〜！！"; }
-:root[data-kp="5"] :nth-child(3n) > .card-link .pop-note::before, :root[data-kp="5"] .pop-card:nth-child(3n) .pop-body::before { content: "ばぶ…（名作）"; }
+/* 赤ちゃんの日は、おすすめが赤ちゃん映画だけになる */
+.baby-shelf { display: none; margin-bottom: 40px; }
+:root[data-kp="5"] .baby-shelf { display: block; }
+:root[data-kp="5"] .lottery, :root[data-kp="5"] .related { display: none; }
