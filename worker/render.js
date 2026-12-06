@@ -64,7 +64,7 @@ const card = (m, counts, rank) => `
 // 推しポップ：カードの下に、ナナメに貼った蛍光イエローの手書きポップ
 const POP_TILTS = [-3, 2, -2, 3, -1];
 function popNote(m) {
-  if (!m.pop?.body) return "";
+  if (!m.pop?.body || !m.popToday) return "";
   const k = Number(m.pop.id) || 0;
   return `<p class="pop-note" style="--tilt:${POP_TILTS[k % POP_TILTS.length]}deg"><span class="sr-only">推しポップ：</span><span class="pop-ul">${esc(m.pop.body)}</span><span class="pop-sign" aria-hidden="true">S.S.B/VIDEO</span></p>`;
 }
@@ -301,7 +301,7 @@ function popBox(m) {
 <section class="pops" id="pops" aria-labelledby="pops-h" data-pops data-movie="${esc(m.slug)}">
   <p class="section-label">Shop POP</p>
   <h2 id="pops-h" class="page-title">推しポップ</h2>
-  <p class="lead">レンタル店の手書きポップのように、この作品の「推しポイント」をひとことで書いてください。<b>いいねがいちばん多いポップ</b>が、作品カードに貼られます。ここには人気の3枚と、新しく貼られた2枚を並べます。ネタバレは書かないでください。</p>
+  <p class="lead">レンタル店の手書きポップのように、この作品の「推しポイント」をひとことで書いてください。<b>いいねがいちばん多いポップ</b>が、作品カードに貼られます（カードに貼られるのは、毎日えらばれる3作品だけ）。ここには人気の3枚と、新しく貼られた2枚を並べます。ネタバレは書かないでください。</p>
   <div class="pop-wall" data-pop-wall aria-live="polite"><p class="empty" data-pop-status>ポップを読み込んでいます…</p></div>
   <p class="pop-more" data-pop-more hidden></p>
   <form class="pop-form" data-pop-form>
@@ -1196,7 +1196,7 @@ export function guidelinesPage() {
   <li>作品の「ここが好き！」「こんな時に観てほしい」を、<b>40文字以内のひとこと</b>で書いてください。</li>
   <li><b>ネタバレは禁止</b>です。結末や犯人、どんでん返しの中身は書かないでください。</li>
   <li>悪口や、ほかの人・作品をけなす内容は書けません。通報が3件たまったポップは自動で非表示になります。</li>
-  <li>いいねがいちばん多いポップが、作品カードに貼られます。いいねはひとつのポップにつき1回までです。</li>
+  <li>いいねがいちばん多いポップが、その作品のカードに貼られます（カードに貼られるのは、毎日えらばれる3作品だけです）。いいねはひとつのポップにつき1回までです。</li>
   <li>「S.S.B店員」のポップは、運営が最初に貼ったものです。</li>
 </ul>
 

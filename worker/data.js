@@ -185,6 +185,12 @@ async function cardPhotos(env, slug) {
   }]));
 }
 
+function dayHash(s) {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return h;
+}
+
 // 作品ごとに、いちばん「いいね」が多い推しポップ（同じなら先に書かれたもの）{ slug: { id, name, body, likes } }
 async function topPops(env) {
   const { results } = await env.DB.prepare(`SELECT id, movie, name, body, likes FROM pops p WHERE hidden = 0
@@ -203,7 +209,13 @@ export async function allMovies(env) {
   const norm = (s) => String(s ?? "").replace(/[\s・　]/g, "").toLowerCase();
   const taken = users.map((m) => [norm(m.title), Number(m.year)]);
   const admins = ADMIN_MOVIES.filter((a) => !taken.some(([t, y]) => t === norm(a.title) && Math.abs(y - a.year) <= 1));
-  return [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug], pop: pops[m.slug] ?? null }));
+  const list = [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug], pop: pops[m.slug] ?? null }));
+  // カードにポップを貼るのは、その日の厳選3作品だけ（日本時間の日付で決まる。同じ日はだれが見ても同じ）
+  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const picks = new Set(list.filter((m) => m.pop).map((m) => m.slug)
+    .sort((a, b) => dayHash(`${day}:${a}`) - dayHash(`${day}:${b}`)).slice(0, 3));
+  for (const m of list) m.popToday = picks.has(m.slug);
+  return list;
 }
 
 export async function findMovie(env, slug) {

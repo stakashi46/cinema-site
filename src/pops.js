@@ -24,7 +24,7 @@
 
   const popHtml = (p, i) => `
     <article class="pop-card${i === 0 ? " is-top" : ""}" style="--tilt:${TILTS[p.id % TILTS.length]}deg" data-pop="${p.id}">
-      ${i === 0 ? `<span class="pop-badge">カードに掲載中</span>` : p.fresh ? `<span class="pop-badge is-new">NEW</span>` : ""}
+      ${i === 0 ? `<span class="pop-badge">人気No.1</span>` : p.fresh ? `<span class="pop-badge is-new">NEW</span>` : ""}
       <p class="pop-body"><span class="pop-ul">${esc(p.body)}</span></p>
       <p class="pop-by"><span class="pop-sign" aria-hidden="true">S.S.B/VIDEO</span><span>${p.staff ? `<span class="pop-staff">${esc(p.name)}</span>` : esc(p.name)}</span></p>
       <div class="pop-actions">
@@ -115,7 +115,7 @@
       render();
       form.body.value = "";
       updateCount();
-      msg.textContent = "ポップを貼りました！いいねが集まると、作品カードに貼られます。";
+      msg.textContent = "ポップを貼りました！いいねが集まると、この作品の代表ポップになります。";
       setTimeout(() => { msg.innerHTML = defaultHint; }, 6000);
     } catch (e) {
       msg.textContent = e.message;
