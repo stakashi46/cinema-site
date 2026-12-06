@@ -148,6 +148,17 @@ function sidebar(movies, current = {}) {
 }
 
 // ---------- 枠 ----------
+// 90年代の手描き風ロゴ：1文字ずつ少し傾けて、ガタガタした感じを出す
+const WOBBLE = [-6, 4, -3, 7, -5, 2, -8, 5, -2, 6, -4, 3, -7, 1, 5, -3, 4];
+function wobbly(text) {
+  let i = 0;
+  return [...String(text)].map((ch) => ch === " " ? '<span class="wb-gap"> </span>'
+    : `<span class="wb" style="--r:${WOBBLE[i++ % WOBBLE.length]}deg">${esc(ch)}</span>`).join("");
+}
+function logoTv() {
+  return `<svg class="logo-tv" viewBox="0 0 48 44" aria-hidden="true"><path d="M17 9 L11 2 M29 9 L37 1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M4 11 Q3 9 6 9 L43 10 Q46 10 45 13 L44 36 Q44 39 41 39 L7 40 Q4 40 4 37 Z" fill="#ff4f9a" stroke="#120c20" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 15 L35 14 L34 34 L10 35 Z" fill="#3fd0c9" stroke="#120c20" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 19 L28 24.5 L18 30 Z" fill="#f6d743" stroke="#120c20" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="19" r="2.2" fill="#120c20"/><circle cx="40" cy="27" r="2.2" fill="#120c20"/><path d="M10 40 L8 43 M38 39 L40 43" stroke="#120c20" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+}
+
 export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "" }) {
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
   const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
@@ -167,14 +178,14 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script src="/cards.js" defer></script>${jsonLd}${head}
 </head>
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="/index.html"><span class="logo-mark">▶</span>${esc(config.siteName)}<span class="logo-short">${esc(config.siteShort ?? "")}</span></a>
+  <a class="logo" href="/index.html" aria-label="${esc(config.siteName)}（トップへ）">${logoTv()}<span class="logo-name" aria-hidden="true">${wobbly(config.siteName)}</span><span class="logo-short" aria-hidden="true">${esc(config.siteShort ?? "")}</span></a>
   <div class="theme-switch" role="group" aria-label="背景の色">
     <button type="button" data-theme-set="light" aria-pressed="false">白</button><button type="button" data-theme-set="dark" aria-pressed="false">黒</button>
   </div>
