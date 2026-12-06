@@ -195,6 +195,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="/index.html" aria-label="${esc(config.siteName)}（トップへ）">${logoTv()}<span class="logo-name" aria-hidden="true">${wobbly(config.siteName)}</span><span class="logo-short" aria-hidden="true">${esc(config.siteShort ?? "")}</span></a>
+  ${shopKeeper()}
   <div class="theme-switch" role="group" aria-label="背景の色">
     <button type="button" data-theme-set="light" aria-pressed="false">白</button><button type="button" data-theme-set="dark" aria-pressed="false">黒</button>
   </div>
@@ -429,89 +430,54 @@ function trendingSection(movies, counts, trending) {
 </section>`;
 }
 
-// ---------- トップの看板イラスト：カウンターの向こうで熱く語る管理人（オリジナルキャラクター） ----------
-function shopScene() {
-  return `<svg class="shop-scene" viewBox="0 0 480 332" role="img" aria-label="レンタルビデオ店のカウンターで、ビデオを掲げて「この映画の元ネタはね…」と早口で語りだす、メガネに無精ひげ、少しお腹の出た管理人のイラスト。横には「VIDEO」のネオン看板">
-  <defs>
-    <pattern id="sc-stub" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#5d4a40"/><circle cx="4.5" cy="4" r=".9" fill="#5d4a40"/></pattern>
-    <clipPath id="sc-jaw"><ellipse cx="280" cy="150" rx="57" ry="55"/></clipPath>
-    <filter id="sc-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <!-- ネオン看板 -->
+// ---------- ヘッダーの看板キャラ：カウンターの向こうの管理人（ギャグマンガ風のオリジナルキャラクター） ----------
+function shopKeeper() {
+  return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンター越しにガハハと笑う、角刈りに青ヒゲ、メガネにランニングシャツの管理人">
+  <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <g>
-    <path d="M404 24 V4 M464 24 V4" stroke="#120c20" stroke-width="2"/>
-    <rect x="390" y="24" width="88" height="82" rx="8" fill="#1b1230" stroke="#120c20" stroke-width="3"/>
-    <g filter="url(#sc-glow)">
-      <rect x="398" y="32" width="72" height="66" rx="6" fill="none" stroke="#3fd0c9" stroke-width="2.5"/>
-      <text x="434" y="64" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="23" fill="#ffd1e6" stroke="#ff4f9a" stroke-width="1.6" paint-order="stroke">VIDEO</text>
-      <text x="434" y="88" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="14" fill="#c9fffb" stroke="#3fd0c9" stroke-width="1" paint-order="stroke">OPEN</text>
+    <path d="M18 14 V2 M62 14 V2" stroke="#c9bde6" stroke-width="1.5"/>
+    <rect x="6" y="14" width="68" height="50" rx="6" fill="#120c20" stroke="#000" stroke-width="2"/>
+    <g filter="url(#kp-glow)">
+      <rect x="11" y="19" width="58" height="40" rx="4" fill="none" stroke="#3fd0c9" stroke-width="2"/>
+      <text x="40" y="42" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="17" fill="#ffd1e6" stroke="#ff4f9a" stroke-width="1.2" paint-order="stroke">VIDEO</text>
+      <text x="40" y="54" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="9" fill="#c9fffb">OPEN</text>
     </g>
   </g>
-  <!-- 吹き出し -->
-  <g stroke="#120c20" stroke-width="3" stroke-linejoin="round">
-    <ellipse cx="96" cy="62" rx="90" ry="50" fill="#fff"/>
-    <path d="M160 86 L222 118 L172 70 Z" fill="#fff"/>
-    <ellipse cx="96" cy="62" rx="87.5" ry="47.5" fill="#fff" stroke="none"/>
-  </g>
-  <text x="96" y="52" text-anchor="middle" font-family="'Dela Gothic One', sans-serif" font-size="18" fill="#120c20">この映画の</text>
-  <text x="96" y="76" text-anchor="middle" font-family="'Dela Gothic One', sans-serif" font-size="18" fill="#120c20">元ネタはね…</text>
-  <text x="96" y="96" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-weight="700" font-size="11" fill="#e8262d">（ここから早口）</text>
-  <!-- 管理人 -->
-  <g stroke="#120c20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M176 332 Q178 236 236 220 L324 220 Q382 236 384 332 Z" fill="#26222e"/>
-    <ellipse cx="280" cy="292" rx="104" ry="46" fill="#26222e"/>
-    <path d="M214 262 Q280 238 346 262" fill="none" stroke="#4a4454" stroke-width="2.4"/>
-    <text x="280" y="278" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="15" fill="#f6d743" stroke="none">VHS 4EVER</text>
-    <path d="M236 220 Q186 234 176 332 L196 332 Q184 270 238 232 Z" fill="#ff8a1f"/>
-    <path d="M324 220 Q374 234 384 332 L364 332 Q376 270 322 232 Z" fill="#ff8a1f"/>
-    <path d="M238 220 L256 244 L262 222 Z M322 220 L304 244 L298 222 Z" fill="#ffb066"/>
-    <path d="M196 270 L212 266 M366 270 L350 266" stroke="#c45f0a" stroke-width="2.4"/>
-    <!-- ビデオを持ち上げる腕 -->
-    <path d="M346 236 L392 266" stroke="#120c20" stroke-width="40"/>
-    <path d="M346 236 L392 266" stroke="#ff8a1f" stroke-width="34"/>
-    <path d="M394 268 L382 186" stroke="#120c20" stroke-width="31"/>
-    <path d="M394 268 L382 186" stroke="#f0c09a" stroke-width="25"/>
-    <g transform="rotate(-12 378 156)">
-      <rect x="340" y="134" width="78" height="44" rx="3" fill="#1b1b22"/>
-      <rect x="352" y="141" width="54" height="16" fill="#f4eefc" stroke-width="2"/>
-      <circle cx="362" cy="167" r="5" fill="#3a3a44" stroke-width="2"/><circle cx="396" cy="167" r="5" fill="#3a3a44" stroke-width="2"/>
-    </g>
-    <ellipse cx="380" cy="184" rx="15" ry="12" fill="#f0c09a"/>
-    <path d="M370 180 H388 M371 187 H387" stroke-width="2"/>
-    <!-- 首と頭 -->
-    <rect x="250" y="196" width="60" height="30" fill="#f0c09a"/>
-    <g transform="translate(0 8)">
-    <ellipse cx="223" cy="156" rx="9" ry="14" fill="#f0c09a"/>
-    <ellipse cx="337" cy="156" rx="9" ry="14" fill="#f0c09a"/>
-    <ellipse cx="280" cy="150" rx="57" ry="55" fill="#f0c09a"/>
-    <ellipse cx="280" cy="186" rx="54" ry="32" fill="url(#sc-stub)" stroke="none" clip-path="url(#sc-jaw)"/>
-    <path d="M244 200 Q280 220 316 200" fill="none" stroke-width="2.4"/><path d="M256 208 Q280 218 304 208" fill="none" stroke-width="2"/>
-    <path d="M224 142 Q218 92 280 86 Q344 90 336 142 Q330 116 314 104 Q306 100 300 106 Q290 100 280 100 Q270 100 260 106 Q254 100 246 104 Q230 116 224 142 Z" fill="#2a2220"/>
-    <path d="M226 142 L225 160 M334 142 L335 160" stroke="#2a2220" stroke-width="5"/>
-    <path d="M247 127 Q259 118 273 124 M287 124 Q301 118 313 127" fill="none" stroke-width="5"/>
-    <rect x="245" y="136" width="31" height="23" rx="5" fill="#fff" fill-opacity=".3" stroke-width="4"/>
-    <rect x="284" y="136" width="31" height="23" rx="5" fill="#fff" fill-opacity=".3" stroke-width="4"/>
-    <path d="M276 145 H284 M245 142 L226 146 M315 142 L334 146" fill="none" stroke-width="3.5"/>
-    <circle cx="261" cy="148" r="3.2" fill="#120c20" stroke="none"/><circle cx="299" cy="148" r="3.2" fill="#120c20" stroke="none"/>
-    <path d="M281 154 Q270 172 284 174" fill="none" stroke-width="2.6"/>
-    <path d="M262 182 Q281 202 300 182 Q281 188 262 182 Z" fill="#7a2228" stroke-width="2.6"/>
-    <path d="M272 192 Q281 197 290 192" stroke="#e86a78" stroke-width="3" fill="none"/>
-    <path d="M338 118 Q344 128 340 134 Q334 134 334 128 Q334 124 338 118 Z" fill="#9fe3ff" stroke-width="2"/>
-    <path d="M214 136 L204 132 M212 148 L200 148 M346 104 L354 96" stroke-width="2.6"/>
-    </g>
+  <g stroke="#120c20" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- からだ：ランニングシャツとお腹 -->
+    <path d="M96 120 Q98 86 128 80 L174 80 Q204 86 206 120 Z" fill="#f0c09a"/>
+    <path d="M118 120 Q112 98 126 82 Q151 96 176 82 Q190 98 184 120 Z" fill="#f7f7f2"/>
+    <ellipse cx="151" cy="112" rx="40" ry="16" fill="#f7f7f2"/>
+    <path d="M140 94 Q151 99 162 94" fill="none" stroke-width="1.6"/>
+    <!-- 頭（大きめのギャグマンガ顔） -->
+    <ellipse cx="114" cy="50" rx="6" ry="9" fill="#f0c09a"/>
+    <ellipse cx="188" cy="50" rx="6" ry="9" fill="#f0c09a"/>
+    <path d="M114 34 Q114 8 151 8 Q188 8 188 34 L190 58 Q190 88 151 88 Q112 88 112 58 Z" fill="#f0c09a"/>
+    <path d="M114 36 Q112 8 151 7 Q190 8 188 36 L184 26 L118 26 Z" fill="#26222e"/>
+    <path d="M118 26 H184" stroke-width="2"/>
+    <path d="M116 62 Q118 86 151 88 Q184 86 186 62 Q176 72 151 72 Q126 72 116 62 Z" fill="#7f8fb8" fill-opacity=".55" stroke="none"/>
+    <path d="M124 36 L144 39 M158 39 L178 36" stroke-width="5"/>
+    <circle cx="136" cy="48" r="10" fill="#fff" fill-opacity=".35" stroke-width="3"/>
+    <circle cx="166" cy="48" r="10" fill="#fff" fill-opacity=".35" stroke-width="3"/>
+    <path d="M146 48 H156 M126 46 L115 44 M176 46 L187 44" fill="none" stroke-width="2.4"/>
+    <circle cx="136" cy="49" r="2.4" fill="#120c20" stroke="none"/><circle cx="166" cy="49" r="2.4" fill="#120c20" stroke="none"/>
+    <circle cx="151" cy="60" r="5.5" fill="#f5a98a" stroke-width="2.2"/>
+    <path d="M131 68 Q151 92 171 68 Z" fill="#7a2228"/>
+    <path d="M133 69 H169 L166 74 H136 Z" fill="#fff" stroke-width="1.8"/>
+    <path d="M144 82 Q151 86 158 82" stroke="#e86a78" stroke-width="3" fill="none"/>
+    <path d="M192 30 Q197 37 194 41 Q189 41 189 37 Q189 34 192 30 Z" fill="#9fe3ff" stroke-width="1.6"/>
+    <path d="M100 26 L94 22 M98 38 L90 38 M200 20 L206 14" stroke="#f6d743" stroke-width="2.4"/>
   </g>
   <!-- カウンター -->
-  <g stroke="#120c20" stroke-width="3" stroke-linejoin="round">
-    <rect x="132" y="290" width="346" height="14" rx="3" fill="#ff4f9a"/>
-    <rect x="140" y="304" width="330" height="30" fill="#3fd0c9"/>
-    <text x="200" y="327" font-family="'Permanent Marker', sans-serif" font-size="17" fill="#120c20" stroke="none" transform="rotate(-2 200 327)">RETURN HERE ▼</text>
-    <ellipse cx="222" cy="290" rx="17" ry="9" fill="#f0c09a"/>
-    <g transform="rotate(4 172 276)">
-      <rect x="144" y="268" width="62" height="20" rx="3" fill="#1b1b22"/>
-      <rect x="152" y="273" width="36" height="10" fill="#f6d743" stroke-width="2"/>
-      <rect x="148" y="248" width="62" height="20" rx="3" fill="#1b1b22"/>
-      <rect x="156" y="253" width="36" height="10" fill="#ff4f9a" stroke-width="2"/>
+  <g stroke="#120c20" stroke-width="2.6" stroke-linejoin="round">
+    <rect x="80" y="100" width="168" height="10" rx="2" fill="#ff4f9a"/>
+    <rect x="86" y="110" width="156" height="12" fill="#3fd0c9"/>
+    <ellipse cx="116" cy="100" rx="11" ry="6" fill="#f0c09a"/>
+    <g transform="rotate(-8 214 88)">
+      <rect x="188" y="80" width="50" height="17" rx="2" fill="#1b1b22"/>
+      <rect x="195" y="84" width="28" height="8" fill="#f6d743" stroke-width="1.6"/>
     </g>
+    <ellipse cx="194" cy="99" rx="11" ry="6" fill="#f0c09a"/>
   </g>
 </svg>`;
 }
@@ -525,7 +491,6 @@ export function indexPage(movies, counts, trending = []) {
     <p class="sub-tagline">${esc(config.subTagline)}</p>
     <p class="site-stat">現在の投稿作品数 <b>${movies.length.toLocaleString("ja-JP")}</b> 本</p>
   </div>
-  <div class="hero-art">${shopScene()}</div>
 </section>
 <div class="house-rules">
   <p class="house-rules-title">投稿のかんたんルール</p>

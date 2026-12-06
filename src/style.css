@@ -843,9 +843,17 @@ figure.post-photo { margin: 0; }
 .pop-count { margin: 0; text-align: right; font-size: 12px; color: #4a4630; }
 .pop-count.is-over { color: #c0161f; font-weight: 700; }
 
-/* ---------- トップの看板：カウンターの向こうで働く管理人（背景なし） ---------- */
-.hero { display: grid; gap: 10px 24px; align-items: end; margin-bottom: 18px; }
-.hero-art { min-width: 0; }
-.shop-scene { display: block; width: 100%; height: auto; }
-@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
-@media (max-width: 999px) { .hero-art { max-width: 400px; } }
+/* ---------- トップのキャッチフレーズ ---------- */
+.hero { margin-bottom: 18px; }
+
+/* ---------- ヘッダーの看板キャラ（カウンター越しの管理人） ---------- */
+.hd-keeper { display: block; height: 92px; width: auto; flex: none; }
+@media (min-width: 901px) {
+  .site-header .wrap { position: relative; }
+  .hd-keeper { position: absolute; right: 116px; bottom: 0; }
+  .site-header .nav { max-width: calc(100% - 340px); }
+}
+@media (max-width: 900px) {
+  .hd-keeper { order: 2; height: 62px; margin-left: auto; align-self: flex-end; margin-bottom: -6px; }
+  .site-header .nav { order: 3; }
+}
