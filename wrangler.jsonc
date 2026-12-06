@@ -16,6 +16,10 @@
   "observability": {
     "enabled": false
   },
+  // あらすじの自動作成に使う AI（Cloudflare Workers AI。毎日の無料枠の範囲で使う）
+  "ai": {
+    "binding": "AI"
+  },
   // 投稿を保存するデータベース（Cloudflare D1）
   "d1_databases": [
     {

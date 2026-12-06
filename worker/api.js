@@ -7,7 +7,27 @@ const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“
 const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
-import { autoCredit } from "./lookup.js";
+import { autoCredit, savedAutoInfo } from "./lookup.js";
+
+// 自動入力と比べる項目（よみがな・ジャンル・点数・ひとこと・レビューは比べない）
+export const CHECK_FIELDS = [["title", "作品名"], ["original", "原題"], ["year", "公開年"], ["director", "監督"], ["cast", "主演"],
+  ["writer", "脚本"], ["cinematographer", "撮影"], ["music", "音楽"], ["country", "製作国"], ["runtime", "上映時間"],
+  ["awards", "受賞歴"], ["synopsis", "あらすじ"]];
+const normField = (k, v) => {
+  if (v === null || v === undefined) return "";
+  if (k === "cast") return (Array.isArray(v) ? v : String(v).split(/[、,，]/)).map((x) => String(x).trim()).filter(Boolean).slice(0, 2).join("、");
+  return String(v).replace(/\r\n/g, "\n").split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+};
+// 自動入力のままか、どこを直したか。{ field: { label, auto, sent } }
+function diffFromAuto(auto, v) {
+  const changes = {};
+  for (const [k, label] of CHECK_FIELDS) {
+    const a = normField(k, auto[k]);
+    const b = normField(k, v[k]);
+    if (a !== b) changes[k] = { label, auto: a, sent: b };
+  }
+  return changes;
+}
 
 const KINDS = { trivia: "Fun fact（雑学）", location: "ロケ地", theater: "映画館", link: "おすすめリンク" };
 // 今投稿できる種類（「映画館」は廃止。以前の投稿は管理ページでだけ見られる）
@@ -196,14 +216,25 @@ async function createMovie(env, request) {
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM movies WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
   if (recent.n >= 10) return fail(429, "1時間に投稿できる作品は10本までです。1時間ほど空けてからお試しください。");
 
-  await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash,
-      synopsis, writer, cinematographer, music, awards)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+  // 作品名からの自動入力（Wikidata＋AIのあらすじ）を一つも直していなければ、そのまま公開する。
+  // 直した項目があれば、運営者が確認してから公開する（どこを直したかを残しておく）
+  const qid = field(form, "wikidata");
+  const auto = qid ? await savedAutoInfo(env, qid) : null;
+  const changes = auto ? diffFromAuto(auto, v) : null;
+  const publish = Boolean(auto && auto.synopsis && Object.keys(changes).length === 0);
+  const synopsisBy = auto?.synopsis && normField("synopsis", auto.synopsis) === normField("synopsis", v.synopsis) ? "ai" : "user";
+
+  const res = await env.DB.prepare(`INSERT INTO movies (title, yomi, original, year, director, cast_json, country, runtime, genres_json, score, catch, review, name, hue, ip_hash,
+      synopsis, writer, cinematographer, music, awards, status, wikidata, changes_json, synopsis_by)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime, JSON.stringify(v.genres),
       v.score, v.catch, v.review, v.name, Math.floor(Math.random() * 360), ip,
-      v.synopsis, v.writer, v.cinematographer, v.music, v.awards)
+      v.synopsis, v.writer, v.cinematographer, v.music, v.awards,
+      publish ? "approved" : "pending", auto ? qid : "", changes ? JSON.stringify(changes) : "", synopsisBy)
     .run();
-  return json({ ok: true });
+  const id = res.meta?.last_row_id;
+  return json({ ok: true, published: publish, url: publish && id ? `/movies/u${id}.html` : null,
+    changed: changes ? Object.values(changes).map((c) => c.label) : null });
 }
 
 // ---------- チャット ----------
@@ -312,10 +343,11 @@ async function admin(env, request, url, parts) {
       const v = checked.values;
       await env.DB.prepare(`UPDATE movies SET title = ?, yomi = ?, original = ?, year = ?, director = ?, cast_json = ?, country = ?,
           runtime = ?, genres_json = ?, score = ?, catch = ?, review = ?, name = ?,
-          synopsis = ?, writer = ?, cinematographer = ?, music = ?, awards = ? WHERE id = ?`)
+          synopsis = ?, writer = ?, cinematographer = ?, music = ?, awards = ?,
+          synopsis_by = CASE WHEN synopsis = ? THEN synopsis_by ELSE 'user' END WHERE id = ?`)
         .bind(v.title, v.yomi, v.original, v.year, v.director, JSON.stringify(v.cast), v.country, v.runtime,
           JSON.stringify(v.genres), v.score, v.catch, v.review, v.name,
-          v.synopsis, v.writer, v.cinematographer, v.music, v.awards, id).run();
+          v.synopsis, v.writer, v.cinematographer, v.music, v.awards, v.synopsis, id).run();
       const row = await env.DB.prepare("SELECT * FROM movies WHERE id = ?").bind(id).first();
       return json({ ok: true, item: { ...rowToMovie(row), ip_hash: row.ip_hash } });
     }

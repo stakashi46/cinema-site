@@ -30,6 +30,10 @@ export function ensureSchema(db) {
         status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_movies_status ON movies (status, id)"),
+      // 作品名から自動で作った情報（Wikidata＋AIのあらすじ）。同じ作品は作り直さずに使い回す
+      db.prepare(`CREATE TABLE IF NOT EXISTS auto_info (
+        qid TEXT PRIMARY KEY, movie_json TEXT NOT NULL, ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       // 作品ごとのチャット
       db.prepare(`CREATE TABLE IF NOT EXISTS chat (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,7 +67,8 @@ export function ensureSchema(db) {
     .then(async () => {
       const ADDED = {
         posts: { url: "TEXT NOT NULL DEFAULT ''", photo_kind: "TEXT NOT NULL DEFAULT ''", photo_source: "TEXT NOT NULL DEFAULT ''" },
-        movies: { synopsis: "TEXT NOT NULL DEFAULT ''", writer: "TEXT NOT NULL DEFAULT ''", cinematographer: "TEXT NOT NULL DEFAULT ''", music: "TEXT NOT NULL DEFAULT ''", awards: "TEXT NOT NULL DEFAULT ''" },
+        movies: { synopsis: "TEXT NOT NULL DEFAULT ''", writer: "TEXT NOT NULL DEFAULT ''", cinematographer: "TEXT NOT NULL DEFAULT ''", music: "TEXT NOT NULL DEFAULT ''", awards: "TEXT NOT NULL DEFAULT ''",
+          wikidata: "TEXT NOT NULL DEFAULT ''", changes_json: "TEXT NOT NULL DEFAULT ''", synopsis_by: "TEXT NOT NULL DEFAULT ''" },
         chat: { score: "REAL", reply_to: "INTEGER" },
       };
       for (const [table, cols] of Object.entries(ADDED)) {
@@ -114,6 +119,9 @@ export function rowToMovie(r) {
     cinematographer: r.cinematographer ?? "",
     music: r.music ?? "",
     awards: r.awards ?? "",
+    wikidata: r.wikidata ?? "",
+    changes: (() => { try { const v = JSON.parse(r.changes_json || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : null; } catch { return null; } })(),
+    synopsisBy: r.synopsis_by ?? "",
     recommend: [],
     trivia: [],
     author: r.name,

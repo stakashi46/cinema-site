@@ -32,7 +32,7 @@ export default {
     const path = url.pathname;
     try {
       if (path === "/api/lookup" && request.method === "GET") {
-        const res = await handleLookup(url, ctx, env);
+        const res = await handleLookup(url, ctx, env, request);
         if (!res.ok || url.searchParams.get("id")) return res;
         // すでにサイトにある作品には印を付ける
         const data = await res.json();

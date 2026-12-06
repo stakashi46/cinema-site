@@ -46,6 +46,20 @@
   }
 
   const btn = (action, label, ghost) => `<button class="btn${ghost ? " btn-ghost" : ""}${action === "delete" ? " btn-danger" : ""}" data-action="${action}">${label}</button>`;
+  // 自動入力からどこを直したか（直した項目は運営者が確認する）
+  const originBadge = (m) => {
+    if (!m.wikidata) return `<span class="origin-badge is-manual">手入力</span>`;
+    const n = m.changes ? Object.keys(m.changes).length : 0;
+    return n ? `<span class="origin-badge is-edited">自動入力から${n}か所修正</span>` : `<span class="origin-badge is-auto">自動入力のまま</span>`;
+  };
+  const changesBox = (m) => {
+    const list = Object.values(m.changes ?? {});
+    if (!list.length) return "";
+    return `<div class="changes-box"><p class="changes-title">投稿者が直した項目</p>${list.map((c) => `
+      <div class="change-row"><b>${esc(c.label)}</b>
+        <div class="change-pair"><span class="change-old"><small>自動入力</small>${esc(c.auto || "（空欄）")}</span><span class="change-new"><small>投稿された内容</small>${esc(c.sent || "（空欄）")}</span></div>
+      </div>`).join("")}</div>`;
+  };
   const publishButtons = (s) => (s === "pending" ? btn("approve", "公開する") : btn("unpublish", "非公開に戻す", true)) + btn("delete", "削除する", true);
 
   // カード写真：ブラウザの中で縮小（長い辺 1200px・JPEG）
@@ -98,14 +112,15 @@
       </form>
     </article>`,
     movies: (m) => `<article class="post admin-post" data-id="${m.id}">
-      <div class="post-head"><span class="kind kind-trivia">作品</span><span class="post-movie">${esc(m.year)}年</span></div>
+      <div class="post-head"><span class="kind kind-trivia">作品</span><span class="post-movie">${esc(m.year)}年</span>${originBadge(m)}</div>
+      ${changesBox(m)}
       <h3 class="post-title">${esc(m.title)}<span class="post-area">${esc(m.yomi)}${m.original ? `／${esc(m.original)}` : ""}</span></h3>
       <p class="post-foot">監督：${esc(m.director || "—")}　主演：${esc(m.cast.join("、") || "—")}<br>
         製作国：${esc(m.country || "—")}　上映時間：${m.runtime ? esc(m.runtime) + "分" : "—"}　ジャンル：${esc(m.genres.join("・") || "—")}<br>
         脚本：${esc(m.writer || "—")}　撮影：${esc(m.cinematographer || "—")}　音楽：${esc(m.music || "—")}<br>
         受賞歴：${esc(m.awards || "—")}<br>
         点数：${m.score ?? "なし"}　ひとこと：${esc(m.catch || "—")}</p>
-      ${m.synopsis ? `<p class="post-body"><b>あらすじ</b>\n${esc(m.synopsis)}</p>` : ""}
+      ${m.synopsis ? `<p class="post-body"><b>あらすじ</b>${m.synopsisBy === "ai" ? "（AIが作成）" : ""}\n${esc(m.synopsis)}</p>` : ""}
       ${m.review.length ? `<p class="post-body"><b>レビュー</b>\n${esc(m.review.join("\n\n"))}</p>` : ""}
       <p class="post-foot">${esc(m.author)}・${esc(when(m.created_at))}・投稿者ID ${esc((m.ip_hash || "").slice(0, 8))}</p>
       ${m.status === "approved" ? `<p><a href="/movies/${esc(m.slug)}.html" target="_blank">作品ページを開く</a></p>` : ""}

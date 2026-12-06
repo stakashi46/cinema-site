@@ -531,7 +531,8 @@ export function moviePage(m, movies) {
       ${(m.genres ?? []).length ? `<dt>ジャンル</dt><dd>${m.genres.map((g) => `<a href="${listHref({ genre: g })}">${esc(g)}</a>`).join("、")}</dd>` : ""}
       ${m.awards ? `<dt>受賞歴</dt><dd>${lines(m.awards).map(esc).join("<br>")}</dd>` : ""}
     </dl>
-    ${m.synopsis ? `<h2 class="movie-sub">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+    ${m.synopsis ? `<h2 class="movie-sub">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    ${m.synopsisBy === "ai" ? `<p class="hint ai-note">このあらすじは、公開されている情報をもとにAIが作成しました。間違いに気づいたら、語り場で教えてください。</p>` : ""}` : ""}
     ${m.source === "user" ? `<p class="reviewer">この作品は <b>${esc(m.author)}</b> さんが投稿しました</p>` : ""}
     ${m.catch || m.review.length ? `<h2 class="movie-sub">${m.source === "user" ? `${esc(m.author)} さんのレビュー` : "管理人のレビュー"}</h2>` : ""}
     ${m.catch ? `<p class="catch">${esc(m.catch)}</p>` : ""}
@@ -827,9 +828,15 @@ export function submitPage() {
 <div class="form-page">
 <p class="section-label">作品を投稿</p>
 <h1 class="page-title">観た映画を投稿する</h1>
-<p class="lead">サイトにまだない映画を投稿してください。作品ページには、公開年・監督・あらすじなどの<b>客観的な情報</b>を載せます。管理人が内容を確認してから公開します。感想や点数は、公開後に作品ページの「語り場」でも書き込めます。</p>
+<p class="lead">サイトにまだない映画を投稿してください。作品ページには、公開年・監督・あらすじなどの<b>客観的な情報</b>を載せます。</p>
+<ol class="flow-steps">
+  <li><b>作品名を入れて「作品情報を自動で入力」</b>を押すと、あらすじまで自動で入ります。</li>
+  <li><b>そのまま投稿</b>すると、すぐに作品ページとして公開されます。</li>
+  <li>内容を<b>直して投稿</b>した場合は、どこを直したかを運営者が確認してから公開します。</li>
+</ol>
 
 <form id="submit-form" class="post-form" data-endpoint="/api/movies" novalidate>
+  <input type="hidden" name="wikidata" value="">
   <h2 class="form-section">作品の情報</h2>
   <div class="field">
     <label for="m-title">作品名 <em>必須</em></label>
@@ -837,7 +844,7 @@ export function submitPage() {
       <input id="m-title" name="title" type="text" maxlength="80" required placeholder="例：ローマの休日">
       <button type="button" class="btn" data-lookup>作品情報を自動で入力</button>
     </div>
-    <p class="hint">作品名を入れてボタンを押すと、分かる範囲で公開年・監督・主演・脚本・撮影・音楽・受賞歴などを自動で入力します。入力された内容は自由に書き換えられます。</p>
+    <p class="hint">作品名を入れてボタンを押すと、分かる範囲で公開年・監督・主演・脚本・撮影・音楽・受賞歴・あらすじを自動で入力します。入力された内容は自由に書き換えられます（書き換えた場合は、運営者の確認後に公開）。</p>
     <div class="lookup-box" data-lookup-box hidden aria-live="polite"></div>
     <p class="hint" data-yomi-toggle-wrap>読み方は作品名から自動で判断します。読み方が特殊な作品は<button type="button" class="link-button" data-yomi-toggle>こちらから読み方を入力</button>してください。</p>
   </div>
@@ -900,7 +907,7 @@ export function submitPage() {
   <div class="field">
     <label for="m-synopsis">あらすじ <em>必須</em></label>
     <textarea id="m-synopsis" name="synopsis" rows="5" minlength="20" maxlength="600" required placeholder="例：ヨーロッパを訪れた某国の王女アンは、窮屈な日程に嫌気がさして大使館を抜け出す。ローマの街で新聞記者ジョーと出会い、一日だけの自由を楽しむが……"></textarea>
-    <p class="hint"><span data-count-for="m-synopsis">0 / 600</span>　<b>結末は書かないでください。</b>公式サイトやほかのサイトの文章をそのまま写さず、自分の言葉でまとめてください。</p>
+    <p class="hint"><span data-count-for="m-synopsis">0 / 600</span>　<b>結末は書かないでください。</b>公式サイトやほかのサイトの文章をそのまま写さず、自分の言葉でまとめてください。自動入力のあらすじは、公開情報をもとにAIが作った文章です。</p>
   </div>
   <div class="field">
     <label for="m-awards">受賞歴（任意）</label>
@@ -930,7 +937,8 @@ export function submitPage() {
   </div>
   <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
   <label class="consent"><input type="checkbox" name="consent" value="yes" required>
-    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、あらすじやレビューは自分の言葉で書いたものであることを確認しました。</span></label>
+    <span><a href="/guidelines.html" target="_blank">投稿ガイドライン</a>を読み、自分で書いたあらすじやレビューは、自分の言葉で書いたものであることを確認しました。</span></label>
+  <div class="publish-status" data-publish-status aria-live="polite" hidden></div>
   <div class="notice" data-result role="status" hidden></div>
   <button class="btn btn-large" type="submit">作品を投稿する</button>
 </form>

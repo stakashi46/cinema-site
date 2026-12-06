@@ -71,16 +71,66 @@
       lookupBtn.disabled = false;
     }
   });
+  // ---------- 自動入力のままか、直したか ----------
+  // 直した項目があると、運営者の確認後に公開。直していなければ、すぐに公開。
+  const CHECK = [["title", "作品名"], ["original", "原題"], ["year", "公開年"], ["director", "監督"], ["cast", "主演"],
+    ["writer", "脚本"], ["cinematographer", "撮影"], ["music", "音楽"], ["country", "製作国"], ["runtime", "上映時間"],
+    ["awards", "受賞歴"], ["synopsis", "あらすじ"]];
+  const statusBox = form.querySelector("[data-publish-status]");
+  let auto = null; // 自動入力の内容
+  const norm = (k, v) => {
+    const t = String(v ?? "");
+    if (k === "cast") return t.split(/[、,，]/).map((x) => x.trim()).filter(Boolean).slice(0, 2).join("、");
+    return t.replace(/\r\n/g, "\n").split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+  };
+  function updateStatus() {
+    statusBox.hidden = false;
+    if (!auto) {
+      statusBox.className = "publish-status is-review";
+      statusBox.innerHTML = "自動入力を使っていないため、<b>運営者が確認してから公開</b>します。作品名を入れて「作品情報を自動で入力」を押すと、すぐに公開できる場合があります。";
+      return;
+    }
+    const changed = [];
+    for (const [k, label] of CHECK) {
+      const el = form.elements[k];
+      if (!el) continue;
+      const diff = norm(k, el.value) !== norm(k, auto[k]);
+      el.classList.toggle("is-edited", diff);
+      el.classList.toggle("is-autofilled", !diff && el.value !== "");
+      if (diff) changed.push(label);
+    }
+    if (!auto.synopsis && changed.length === 1 && changed[0] === "あらすじ") {
+      statusBox.className = "publish-status is-review";
+      statusBox.innerHTML = "あらすじは自動で作れなかったため、書いていただいたあらすじを<b>運営者が確認してから公開</b>します。";
+    } else if (!auto.synopsis && !changed.length) {
+      statusBox.className = "publish-status is-review";
+      statusBox.innerHTML = "あらすじを自動で作れませんでした。<b>あらすじを書いてください</b>（運営者が確認してから公開します）。";
+    } else if (changed.length) {
+      statusBox.className = "publish-status is-review";
+      statusBox.innerHTML = `直した項目：<b>${changed.map(esc).join("、")}</b><br>直した内容は、<b>運営者が確認してから公開</b>します。`;
+    } else {
+      statusBox.className = "publish-status is-ok";
+      statusBox.innerHTML = "✓ 自動入力のままです。投稿すると、<b>すぐに作品ページとして公開</b>されます。";
+    }
+  }
+  updateStatus();
+
   lookupBox.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-pick]");
     if (!b) return;
     lookupBox.querySelectorAll("[data-pick]").forEach((x) => (x.disabled = true));
+    showBox(`<p class="lookup-msg">作品情報とあらすじを用意しています…（初めての作品は、あらすじ作りに十数秒かかることがあります）</p>`);
     try {
       const { movie: m } = await getJson(`/api/lookup?id=${encodeURIComponent(b.dataset.pick)}`);
       const filled = [];
       const set = (name, value) => {
         const el = form.elements[name];
-        if (!el || value === null || value === undefined || value === "") return;
+        if (!el) return;
+        // 自動入力では、分からなかった欄も空にそろえる（自動入力の内容と見比べるため）
+        if (value === null || value === undefined || value === "") {
+          if (CHECK.some(([k]) => k === name)) { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); }
+          return;
+        }
         el.value = value;
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.classList.add("is-autofilled");
@@ -97,6 +147,9 @@
       set("cinematographer", m.cinematographer);
       set("music", m.music);
       set("awards", m.awards);
+      set("synopsis", m.synopsis);
+      form.elements.wikidata.value = m.qid || "";
+      auto = m.qid ? m : null;
       if (m.yomi) { manual = true; set("yomi", m.yomi); }
       updateYomi();
       if (m.genres?.length) {
@@ -104,8 +157,12 @@
         const n = genres.filter((g) => g.checked).length;
         genres.forEach((g) => (g.disabled = !g.checked && n >= 3));
       }
-      showBox(`<p class="lookup-msg is-ok">「${esc(m.title)}」の情報を自動で入力しました（色の付いた欄）。間違いや足りないところは、自由に書き換えてください。<b>あらすじ</b>は、自分の言葉で書いてください。<br>
-        <small>出典：<a href="${esc(m.source)}" target="_blank" rel="noopener">Wikidata</a></small></p>`);
+      showBox(`<p class="lookup-msg is-ok">「${esc(m.title)}」の情報を自動で入力しました（色の付いた欄）。${m.synopsis
+        ? "あらすじは、公開情報をもとにAIが作りました。"
+        : "<b>あらすじは自動で作れなかったので、自分の言葉で書いてください。</b>"}<br>
+        このまま投稿すると、すぐに公開されます。直した場合は、運営者の確認後に公開します。<br>
+        <small>出典：<a href="${esc(m.source)}" target="_blank" rel="noopener">Wikidata</a>（作品情報）</small></p>`);
+      updateStatus();
       form.querySelector("#m-synopsis")?.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (e) {
       showBox(`<p class="lookup-msg is-error">${esc(e.message)}</p>`);
@@ -113,7 +170,8 @@
   });
   form.addEventListener("input", (ev) => {
     // 自分で書き換えた欄は色を戻す
-    if (ev.isTrusted) ev.target.classList?.remove("is-autofilled");
+    if (auto) updateStatus();
+    else if (ev.isTrusted) ev.target.classList?.remove("is-autofilled");
   });
 
   // ジャンルは3つまで
@@ -185,9 +243,20 @@
       manual = false;
       updateYomi();
       lookupBox.hidden = true;
-      form.querySelectorAll(".is-autofilled").forEach((el) => el.classList.remove("is-autofilled"));
+      form.querySelectorAll(".is-autofilled, .is-edited").forEach((el) => el.classList.remove("is-autofilled", "is-edited"));
+      auto = null;
+      form.elements.wikidata.value = "";
+      updateStatus();
       result.className = "notice notice-ok";
-      result.textContent = "投稿を受け付けました。ありがとうございます！ 管理人が内容を確認してから、作品ページとして公開します（数日かかることがあります）。";
+      if (data.published && data.url) {
+        result.textContent = "投稿ありがとうございます！ 作品ページを公開しました。";
+        const a = document.createElement("a");
+        a.href = data.url;
+        a.textContent = " 作品ページを見る ›";
+        result.append(a);
+      } else {
+        result.textContent = `投稿を受け付けました。ありがとうございます！ ${data.changed?.length ? `直した項目（${data.changed.join("、")}）を` : "内容を"}運営者が確認してから、作品ページとして公開します（数日かかることがあります）。`;
+      }
     } catch (e) {
       result.className = "notice notice-error";
       result.textContent = e.message.includes("fetch") ? "通信できませんでした。電波の良い場所でもう一度お試しください。" : e.message;
