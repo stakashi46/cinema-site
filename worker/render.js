@@ -50,6 +50,7 @@ const card = (m, counts, rank) => `
             ${packageBack(m)}
           </div>
         </div>
+        ${popNote(m)}
         <h3 class="card-title">${esc(m.title)}</h3>
         <dl class="card-people">
           ${m.director ? `<div><dt>監督</dt><dd>${esc(m.director)}</dd></div>` : ""}
@@ -59,6 +60,15 @@ const card = (m, counts, rank) => `
         </a>
         ${factBadges(m, counts?.[m.slug])}
       </article>`;
+
+// 推しポップ：カードの下に、ナナメに貼った手書き風のメモ
+const POP_COLORS = ["yellow", "pink", "green", "orange"];
+const POP_TILTS = [-3, 2, -2, 3, -1];
+function popNote(m) {
+  if (!m.pop?.body) return "";
+  const k = Number(m.pop.id) || 0;
+  return `<p class="pop-note pop-${POP_COLORS[k % POP_COLORS.length]}" style="--tilt:${POP_TILTS[k % POP_TILTS.length]}deg"><span class="sr-only">推しポップ：</span>${esc(m.pop.body)}</p>`;
+}
 
 // パッケージの裏面：あらすじを少しだけ見せる（レンタルビデオの裏パッケージのイメージ）
 function packageBack(m) {
@@ -178,7 +188,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hachi+Maru+Pop&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script src="/cards.js" defer></script>${jsonLd}${head}
 </head>
@@ -281,6 +291,31 @@ function funFact(m) {
     <p class="empty" data-status>投稿を読み込んでいます…</p>
     <div class="post-list" data-list></div>
   </div>
+</section>`;
+}
+
+// 推しポップの壁（作品ページ）
+function popBox(m) {
+  return `
+<section class="pops" id="pops" aria-labelledby="pops-h" data-pops data-movie="${esc(m.slug)}">
+  <p class="section-label">Shop POP</p>
+  <h2 id="pops-h" class="page-title">推しポップ</h2>
+  <p class="lead">レンタル店の手書きポップのように、この作品の「推しポイント」をひとことで書いてください。<b>いいねがいちばん多いポップ</b>が、作品カードに貼られます。ネタバレは書かないでください。</p>
+  <div class="pop-wall" data-pop-wall aria-live="polite"><p class="empty" data-pop-status>ポップを読み込んでいます…</p></div>
+  <form class="pop-form" data-pop-form>
+    <div class="pop-form-paper">
+      <label class="sr-only" for="pop-body">ポップの文章</label>
+      <textarea id="pop-body" name="body" rows="2" maxlength="40" placeholder="例：夏休みに観たい冒険映画No.1！" required></textarea>
+      <p class="pop-count"><span data-pop-count>0</span>/40</p>
+    </div>
+    <div class="chat-row">
+      <label class="sr-only" for="pop-name">ニックネーム</label>
+      <input id="pop-name" name="name" type="text" maxlength="20" placeholder="ニックネーム（任意）" autocomplete="nickname">
+      <button class="btn" type="submit">ポップを貼る</button>
+    </div>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="hint" data-pop-msg aria-live="polite">40文字まで・ひとつの作品に3枚まで。<a href="/guidelines.html#pops">ポップのルール</a></p>
+  </form>
 </section>`;
 }
 
@@ -554,13 +589,14 @@ export function moviePage(m, movies) {
     <ul class="recommend">${m.recommend.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
   </div>
 </article>
+${popBox(m)}
 ${funFact(m)}
 ${chatBox(m)}
 ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m),
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
-    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>`,
+    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>`,
   });
 }
 
@@ -994,6 +1030,15 @@ export function guidelinesPage() {
   <li>すでにサイトにある作品は、新しく投稿できません。その作品のページのチャットや Fun fact で感想を共有してください。</li>
 </ul>
 
+<h2 id="pops">推しポップ</h2>
+<ul>
+  <li>作品の「ここが好き！」「こんな時に観てほしい」を、<b>40文字以内のひとこと</b>で書いてください。</li>
+  <li><b>ネタバレは禁止</b>です。結末や犯人、どんでん返しの中身は書かないでください。</li>
+  <li>悪口や、ほかの人・作品をけなす内容は書けません。通報が3件たまったポップは自動で非表示になります。</li>
+  <li>いいねがいちばん多いポップが、作品カードに貼られます。いいねはひとつのポップにつき1回までです。</li>
+  <li>「S.S.B店員」のポップは、運営が最初に貼ったものです。</li>
+</ul>
+
 <h2>投稿できる写真</h2>
 <ul>
   <li>あなた自身が撮影した写真</li>
@@ -1094,6 +1139,7 @@ export function adminPage() {
     <button type="button" class="chip" data-type-tab="movies" aria-pressed="true">作品の投稿</button>
     <button type="button" class="chip" data-type-tab="posts" aria-pressed="false">Fun fact・ロケ地・リンク</button>
     <button type="button" class="chip" data-type-tab="chat" aria-pressed="false">チャット</button>
+    <button type="button" class="chip" data-type-tab="pops" aria-pressed="false">推しポップ</button>
     <button type="button" class="chip" data-type-tab="cards" aria-pressed="false">カード写真</button>
   </div>
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">

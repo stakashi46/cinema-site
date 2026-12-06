@@ -1,0 +1,124 @@
+// 推しポップ（作品ページ）：一覧・いいね・通報・書き込み
+(() => {
+  const box = document.querySelector("[data-pops]");
+  if (!box) return;
+  const movie = box.dataset.movie;
+  const wall = box.querySelector("[data-pop-wall]");
+  const form = box.querySelector("[data-pop-form]");
+  const msg = box.querySelector("[data-pop-msg]");
+  const count = box.querySelector("[data-pop-count]");
+  const NAME_KEY = "ssb-chat-name";
+  const COLORS = ["yellow", "pink", "green", "orange"];
+  const TILTS = [-3, 2, -2, 3, -1];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+  const defaultHint = msg.innerHTML;
+  let pops = [];
+
+  const post = async (url, body) => {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "うまく送れませんでした。時間をおいてお試しください。");
+    return data;
+  };
+
+  const popHtml = (p, i) => `
+    <article class="pop-card pop-${COLORS[p.id % COLORS.length]}${i === 0 ? " is-top" : ""}" style="--tilt:${TILTS[p.id % TILTS.length]}deg" data-pop="${p.id}">
+      ${i === 0 ? `<span class="pop-badge">カードに掲載中</span>` : ""}
+      <p class="pop-body">${esc(p.body)}</p>
+      <p class="pop-by">${p.staff ? `<span class="pop-staff">${esc(p.name)}</span>` : `${esc(p.name)}`}</p>
+      <div class="pop-actions">
+        <button type="button" class="pop-like" data-like aria-pressed="${p.liked ? "true" : "false"}" ${p.liked ? "disabled" : ""}>
+          <span aria-hidden="true">♥</span> いいね <b>${p.likes}</b></button>
+        <button type="button" class="pop-report" data-report>通報</button>
+      </div>
+    </article>`;
+
+  const render = () => {
+    wall.innerHTML = pops.length
+      ? pops.map(popHtml).join("")
+      : `<p class="empty">まだポップがありません。最初の1枚を貼ってみませんか？</p>`;
+  };
+
+  const load = async () => {
+    try {
+      const res = await fetch(`/api/pops?movie=${encodeURIComponent(movie)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
+      pops = data.pops;
+      render();
+    } catch (e) {
+      wall.innerHTML = `<p class="empty">${esc(e.message)}</p>`;
+    }
+  };
+
+  wall.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    const card = b.closest("[data-pop]");
+    const id = Number(card.dataset.pop);
+    const p = pops.find((x) => x.id === id);
+    if (b.matches("[data-like]")) {
+      b.disabled = true;
+      try {
+        const data = await post(`/api/pops/${id}/like`);
+        p.likes = data.likes;
+        p.liked = true;
+        b.setAttribute("aria-pressed", "true");
+        b.querySelector("b").textContent = data.likes;
+      } catch (e) {
+        b.disabled = false;
+        msg.textContent = e.message;
+        msg.classList.add("is-error");
+      }
+    }
+    if (b.matches("[data-report]")) {
+      if (b.dataset.armed !== "1") {
+        b.dataset.armed = "1";
+        b.textContent = "もう一度押すと通報";
+        return;
+      }
+      b.disabled = true;
+      try {
+        await post(`/api/pops/${id}/report`);
+        b.textContent = "通報しました";
+      } catch (e) {
+        b.textContent = e.message;
+      }
+    }
+  });
+
+  const updateCount = () => {
+    const n = form.body.value.replace(/\s+/g, " ").trim().length;
+    count.textContent = n;
+    count.parentElement.classList.toggle("is-over", n > 40);
+  };
+  form.body.addEventListener("input", updateCount);
+  try { form.name.value = localStorage.getItem(NAME_KEY) || ""; } catch {}
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    msg.classList.remove("is-error");
+    msg.textContent = "貼っています…";
+    try {
+      const data = await post("/api/pops", {
+        movie, body: form.body.value, name: form.name.value, website: form.website.value,
+      });
+      try { localStorage.setItem(NAME_KEY, form.name.value.trim()); } catch {}
+      if (data.pop) pops.push(data.pop);
+      render();
+      form.body.value = "";
+      updateCount();
+      msg.textContent = "ポップを貼りました！いいねが集まると、作品カードに貼られます。";
+      setTimeout(() => { msg.innerHTML = defaultHint; }, 6000);
+    } catch (e) {
+      msg.textContent = e.message;
+      msg.classList.add("is-error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  load();
+})();

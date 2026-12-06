@@ -1,5 +1,8 @@
 // データベース（Cloudflare D1）と作品データの読み込み
 import staticMovies from "../data/movies.json";
+import seedPops from "../data/pops.json";
+
+export const STAFF_NAME = "S.S.B店員";
 
 let schemaReady = null;
 export function ensureSchema(db) {
@@ -60,6 +63,18 @@ export function ensureSchema(db) {
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
         PRIMARY KEY (owner, movie, kind))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_marks_movie ON marks (movie, kind)"),
+      // 推しポップ（レンタル店の手書きポップ風のひとこと）。いいねがいちばん多いものがカードに貼られる
+      db.prepare(`CREATE TABLE IF NOT EXISTS pops (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        movie TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL,
+        likes INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
+        seed TEXT UNIQUE, ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      db.prepare("CREATE INDEX IF NOT EXISTS idx_pops_movie ON pops (movie, hidden, likes)"),
+      db.prepare(`CREATE TABLE IF NOT EXISTS pop_likes (
+        pop_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (pop_id, ip_hash))`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS pop_reports (
+        pop_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (pop_id, ip_hash))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
@@ -77,6 +92,12 @@ export function ensureSchema(db) {
           if (!results.some((c) => c.name === col)) await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`).run();
         }
       }
+      // 店員（運営）の最初のポップ。一度入れたものは seed で見分けて、二重に入れない（削除したものも戻さない）
+      const { results: done } = await db.prepare("SELECT seed FROM pops WHERE seed IS NOT NULL").all();
+      const have = new Set(done.map((r) => r.seed));
+      const todo = Object.entries(seedPops).filter(([slug]) => !have.has(`v1:${slug}`));
+      if (todo.length) await db.batch(todo.map(([slug, body]) =>
+        db.prepare("INSERT OR IGNORE INTO pops (movie, name, body, seed) VALUES (?, ?, ?, ?)").bind(slug, STAFF_NAME, body, `v1:${slug}`)));
     })
     .catch((e) => {
       schemaReady = null;
@@ -164,18 +185,25 @@ async function cardPhotos(env, slug) {
   }]));
 }
 
+// 作品ごとに、いちばん「いいね」が多い推しポップ（同じなら先に書かれたもの）{ slug: { id, name, body, likes } }
+async function topPops(env) {
+  const { results } = await env.DB.prepare(`SELECT id, movie, name, body, likes FROM pops p WHERE hidden = 0
+      AND id = (SELECT id FROM pops q WHERE q.movie = p.movie AND q.hidden = 0 ORDER BY likes DESC, id LIMIT 1)`).all();
+  return Object.fromEntries(results.map((r) => [r.movie, { id: r.id, name: r.name, body: r.body, likes: r.likes }]));
+}
+
 // 公開中の全作品（管理人の作品＋承認済みの投稿作品）
 export async function allMovies(env) {
   if (!env.DB) return ADMIN_MOVIES.map((m) => withRatings(m));
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
-  const [ratings, photos] = await Promise.all([chatRatings(env), cardPhotos(env)]);
+  const [ratings, photos, pops] = await Promise.all([chatRatings(env), cardPhotos(env), topPops(env)]);
   const users = results.map(rowToMovie);
   // 投稿者がすでに載せている作品と同じものは、管理人側のカードを出さない（投稿者の作品を優先）
   const norm = (s) => String(s ?? "").replace(/[\s・　]/g, "").toLowerCase();
   const taken = users.map((m) => [norm(m.title), Number(m.year)]);
   const admins = ADMIN_MOVIES.filter((a) => !taken.some(([t, y]) => t === norm(a.title) && Math.abs(y - a.year) <= 1));
-  return [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug] }));
+  return [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug], pop: pops[m.slug] ?? null }));
 }
 
 export async function findMovie(env, slug) {

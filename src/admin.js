@@ -147,18 +147,27 @@
       <p class="post-foot">${esc(c.name)}・${esc(when(c.created_at))}・投稿者ID ${esc((c.ip_hash || "").slice(0, 8))}</p>
       <div class="admin-actions">${c.hidden ? btn("show", "表示に戻す") : btn("hide", "非表示にする", true)}${btn("delete", "削除する", true)}</div>
     </article>`,
+    pops: (c) => `<article class="post admin-post" data-id="${c.id}">
+      <div class="post-head"><span class="kind ${c.hidden ? "kind-trivia" : "kind-theater"}">${c.hidden ? "非表示中" : "表示中"}</span>
+        <span class="post-movie">${c.movie_title ? `『${esc(c.movie_title)}』` : esc(c.movie)}</span><span class="post-movie">♥ ${c.likes}</span>${c.reports ? `<span class="post-movie">通報 ${c.reports}件</span>` : ""}${c.staff ? `<span class="post-movie">店員のポップ</span>` : ""}</div>
+      <p class="post-body">${esc(c.body)}</p>
+      <p class="post-foot">${esc(c.name)}・${esc(when(c.created_at))}${c.ip_hash ? `・投稿者ID ${esc(c.ip_hash.slice(0, 8))}` : ""}</p>
+      <div class="admin-actions">${c.hidden ? btn("show", "表示に戻す") : btn("hide", "非表示にする", true)}${c.staff ? "" : btn("delete", "削除する", true)}</div>
+    </article>`,
   };
   const STATUS_LABELS = {
     cards: ["申請（確認待ち）", "登録・差し替え"],
     movies: ["確認待ち", "公開中"],
     posts: ["確認待ち", "公開中"],
     chat: ["通報・非表示", "最近のメッセージ"],
+    pops: ["通報・非表示", "表示中のポップ"],
   };
   const EMPTY = {
     cards: ["確認待ちのカード写真はありません。", "作品がありません。"],
     movies: ["確認待ちの作品はありません。", "公開中の投稿作品はありません。"],
     posts: ["確認待ちの投稿はありません。", "公開中の投稿はありません。"],
     chat: ["通報されたメッセージはありません。", "メッセージはまだありません。"],
+    pops: ["通報されたポップはありません。", "ポップはまだありません。"],
   };
 
   async function refresh() {

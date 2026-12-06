@@ -6,7 +6,7 @@ import { json, fail, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, 
 const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“‘]+/u, "");
 const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
-import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies } from "./data.js";
+import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies, STAFF_NAME } from "./data.js";
 import { autoCredit, savedAutoInfo } from "./lookup.js";
 
 // 自動入力と比べる項目（よみがな・ジャンル・点数・ひとこと・レビューは比べない）
@@ -359,6 +359,7 @@ async function admin(env, request, url, parts) {
         env.DB.prepare("DELETE FROM movies WHERE id = ?").bind(id),
         env.DB.prepare("DELETE FROM posts WHERE movie = ?").bind(slug),
         env.DB.prepare("DELETE FROM chat WHERE movie = ?").bind(slug),
+        env.DB.prepare("DELETE FROM pops WHERE movie = ?").bind(slug),
       ]);
     } else return fail(400, "操作の種類が正しくありません。");
     return json({ ok: true });
@@ -375,6 +376,22 @@ async function admin(env, request, url, parts) {
     else if (action === "hide") await env.DB.prepare("UPDATE chat SET hidden = 1 WHERE id = ?").bind(id).run();
     else if (action === "show") await env.DB.prepare("UPDATE chat SET hidden = 0, reports = 0 WHERE id = ?").bind(id).run();
     else return fail(400, "操作の種類が正しくありません。");
+    return json({ ok: true });
+  }
+  if (type === "pops") {
+    if (request.method === "GET") {
+      const where = status === "pending" ? "reports > 0 OR hidden = 1" : "hidden = 0";
+      const { results } = await env.DB.prepare(`SELECT id, movie, name, body, likes, reports, hidden, seed IS NOT NULL AS staff, created_at, ip_hash FROM pops WHERE ${where} ORDER BY id DESC LIMIT 200`).all();
+      const titles = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m.title]));
+      return json({ items: results.map((r) => ({ ...r, movie_title: titles[r.movie] ?? null })) });
+    }
+    // 店員のポップは消すと次の起動で入れ直されるので、「削除」は非表示にする
+    if (action === "delete") await env.DB.prepare("DELETE FROM pops WHERE id = ? AND seed IS NULL").bind(id).run()
+      .then(() => env.DB.prepare("UPDATE pops SET hidden = 1 WHERE id = ?").bind(id).run());
+    else if (action === "hide") await env.DB.prepare("UPDATE pops SET hidden = 1 WHERE id = ?").bind(id).run();
+    else if (action === "show") await env.DB.prepare("UPDATE pops SET hidden = 0, reports = 0 WHERE id = ?").bind(id).run();
+    else return fail(400, "操作の種類が正しくありません。");
+    if (action === "delete") await env.DB.prepare("DELETE FROM pop_likes WHERE pop_id NOT IN (SELECT id FROM pops)").run();
     return json({ ok: true });
   }
   return fail(404, "見つかりません。");
@@ -549,6 +566,72 @@ async function handleMarks(env, request, url, sub) {
   return fail(404, "見つかりません。");
 }
 
+// ---------- 推しポップ ----------
+const POP_MAX = 40;
+const POP_SELECT = "SELECT id, name, body, likes, seed IS NOT NULL AS staff, created_at FROM pops";
+async function listPops(env, request, url) {
+  const movie = url.searchParams.get("movie") ?? "";
+  const { results } = await env.DB.prepare(`${POP_SELECT} WHERE movie = ? AND hidden = 0 ORDER BY likes DESC, id LIMIT 60`).bind(movie).all();
+  // 自分がいいねしたポップ（ボタンを「いいね済み」にするため）
+  const ids = results.map((r) => r.id);
+  let liked = [];
+  if (ids.length) {
+    const ip = await ipHash(request);
+    const { results: l } = await env.DB.prepare(`SELECT pop_id FROM pop_likes WHERE ip_hash = ? AND pop_id IN (${ids.map(() => "?").join(",")})`).bind(ip, ...ids).all();
+    liked = l.map((r) => r.pop_id);
+  }
+  return json({ pops: results.map((r) => ({ ...r, staff: !!r.staff, liked: liked.includes(r.id) })) });
+}
+
+async function createPop(env, request) {
+  const data = await request.json().catch(() => null);
+  if (!data) return fail(400, "送信内容を読み取れませんでした。");
+  if (data.website) return json({ ok: true });
+  const movie = String(data.movie ?? "");
+  const name = String(data.name ?? "").trim().slice(0, 20) || "名無しの映画好き";
+  const body = String(data.body ?? "").replace(/\s+/g, " ").trim();
+  if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
+  if (!body) return fail(400, "ポップの文章を入力してください。");
+  if (body.length > POP_MAX) return fail(400, `ポップは${POP_MAX}文字以内にしてください（いま${body.length}文字）。`);
+  if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
+  if (name.includes(STAFF_NAME) || /店員|運営|管理人/.test(name)) return fail(400, "その名前は使えません。ほかのニックネームにしてください。");
+  for (const [text, label] of [[body, "ポップ"], [name, "名前"]]) {
+    const words = findNgWords(text);
+    if (words.length) return fail(400, ngMessage(words, label), { ng: { field: label === "ポップ" ? "body" : "name", words } });
+  }
+  const ip = await ipHash(request);
+  const r = await env.DB.prepare(`SELECT
+      SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-10 seconds')) AS burst,
+      SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')) AS hour,
+      SUM(movie = ?) AS same FROM pops WHERE ip_hash = ?`).bind(movie, ip).first();
+  if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
+  if (r.hour >= 10) return fail(429, "短い時間にたくさん書かれています。しばらく待ってからお試しください。");
+  if (r.same >= 3) return fail(429, "ひとつの作品に書けるポップは3枚までです。");
+  const row = await env.DB.prepare(`INSERT INTO pops (movie, name, body, ip_hash) VALUES (?, ?, ?, ?)
+      RETURNING id, name, body, likes, 0 AS staff, created_at`).bind(movie, name, body, ip).first();
+  return json({ ok: true, pop: { ...row, staff: false, liked: false } });
+}
+
+async function likePop(env, request, id) {
+  const pop = await env.DB.prepare("SELECT id, ip_hash FROM pops WHERE id = ? AND hidden = 0").bind(id).first();
+  if (!pop) return fail(404, "ポップが見つかりません。");
+  const ip = await ipHash(request);
+  if (pop.ip_hash === ip) return fail(400, "自分のポップには、いいねできません。");
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO pop_likes (pop_id, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) await env.DB.prepare("UPDATE pops SET likes = likes + 1 WHERE id = ?").bind(id).run();
+  const { likes } = await env.DB.prepare("SELECT likes FROM pops WHERE id = ?").bind(id).first();
+  return json({ ok: true, likes, liked: true });
+}
+
+async function reportPop(env, request, id) {
+  const ip = await ipHash(request);
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO pop_reports (pop_id, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) {
+    await env.DB.prepare("UPDATE pops SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= 3 AND seed IS NULL THEN 1 ELSE hidden END WHERE id = ?").bind(id).run();
+  }
+  return json({ ok: true });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -576,6 +659,10 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "chat" && !b && m === "POST") return createChat(env, request);
   if (a === "chat" && b && c === "report" && m === "POST") return reportChat(env, request, Number(b));
   if (a === "marks") return handleMarks(env, request, url, b);
+  if (a === "pops" && !b && m === "GET") return listPops(env, request, url);
+  if (a === "pops" && !b && m === "POST") return createPop(env, request);
+  if (a === "pops" && b && c === "like" && m === "POST") return likePop(env, request, Number(b));
+  if (a === "pops" && b && c === "report" && m === "POST") return reportPop(env, request, Number(b));
   if (a === "admin") return admin(env, request, url, parts);
   return fail(404, "見つかりません。");
 }
