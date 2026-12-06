@@ -857,3 +857,8 @@ figure.post-photo { margin: 0; }
   .hd-keeper { order: 2; height: 62px; margin-left: auto; align-self: flex-end; margin-bottom: -6px; }
   .site-header .nav { order: 3; }
 }
+/* 来るたびにちがう店員：選ばれた1人だけ表示（スクリプトが動かないときは管理人） */
+.hd-keeper .kp { display: none; }
+:root:not([data-kp]) .hd-keeper .kp-0,
+:root[data-kp="0"] .hd-keeper .kp-0, :root[data-kp="1"] .hd-keeper .kp-1, :root[data-kp="2"] .hd-keeper .kp-2,
+:root[data-kp="3"] .hd-keeper .kp-3, :root[data-kp="4"] .hd-keeper .kp-4 { display: inline; }

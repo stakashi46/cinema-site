@@ -189,6 +189,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script>try{var k=sessionStorage.getItem("ssb-keeper");if(k===null){k=String(Math.floor(Math.random()*${KEEPER_COUNT}));sessionStorage.setItem("ssb-keeper",k);}document.documentElement.dataset.kp=k;}catch(e){document.documentElement.dataset.kp=String(Math.floor(Math.random()*${KEEPER_COUNT}));}</script>
 <script src="/cards.js" defer></script>${jsonLd}${head}
 </head>
 <body>
@@ -430,20 +431,10 @@ function trendingSection(movies, counts, trending) {
 </section>`;
 }
 
-// ---------- ヘッダーの看板キャラ：カウンターの向こうの管理人（ギャグマンガ風のオリジナルキャラクター） ----------
-function shopKeeper() {
-  return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンター越しにガハハと笑う、角刈りに青ヒゲ、メガネにランニングシャツの管理人">
-  <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <g>
-    <path d="M18 14 V2 M62 14 V2" stroke="#c9bde6" stroke-width="1.5"/>
-    <rect x="6" y="14" width="68" height="50" rx="6" fill="#120c20" stroke="#000" stroke-width="2"/>
-    <g filter="url(#kp-glow)">
-      <rect x="11" y="19" width="58" height="40" rx="4" fill="none" stroke="#3fd0c9" stroke-width="2"/>
-      <text x="40" y="42" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="17" fill="#ffd1e6" stroke="#ff4f9a" stroke-width="1.2" paint-order="stroke">VIDEO</text>
-      <text x="40" y="54" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="9" fill="#c9fffb">OPEN</text>
-    </g>
-  </g>
-  <g stroke="#120c20" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+// ---------- ヘッダーの看板キャラ：カウンターの向こうで働く店員（オリジナルキャラクター） ----------
+// 来るたびに、ちがう店員が働いている（どの店員かは <head> の小さなスクリプトが決める）
+const KEEPERS = [
+  ["管理人", `
     <!-- からだ：ランニングシャツとお腹 -->
     <path d="M96 120 Q98 86 128 80 L174 80 Q204 86 206 120 Z" fill="#f0c09a"/>
     <path d="M118 120 Q112 98 126 82 Q151 96 176 82 Q190 98 184 120 Z" fill="#f7f7f2"/>
@@ -467,7 +458,83 @@ function shopKeeper() {
     <path d="M144 82 Q151 86 158 82" stroke="#e86a78" stroke-width="3" fill="none"/>
     <path d="M192 30 Q197 37 194 41 Q189 41 189 37 Q189 34 192 30 Z" fill="#9fe3ff" stroke-width="1.6"/>
     <path d="M100 26 L94 22 M98 38 L90 38 M200 20 L206 14" stroke="#f6d743" stroke-width="2.4"/>
+`],
+  ["ニット帽の学生バイト", `
+    <path d="M100 120 Q102 86 132 80 L170 80 Q200 86 202 120 Z" fill="#8a8fa3"/>
+    <path d="M124 80 Q151 98 178 80 L172 74 Q151 88 130 74 Z" fill="#6f7488"/>
+    <path d="M141 88 L139 102 M161 88 L163 102" stroke="#f4eefc" stroke-width="2"/>
+    <rect x="138" y="70" width="26" height="12" fill="#f3c9a4"/>
+    <ellipse cx="120" cy="54" rx="5" ry="8" fill="#f3c9a4"/><ellipse cx="182" cy="54" rx="5" ry="8" fill="#f3c9a4"/>
+    <ellipse cx="151" cy="50" rx="32" ry="36" fill="#f3c9a4"/>
+    <path d="M120 40 L127 54 L134 42 L142 55 L150 42 L158 55 L166 42 L174 53 L182 40 Z" fill="#4a3424"/>
+    <path d="M117 40 Q117 4 151 4 Q185 4 185 40 Z" fill="#e8a33d"/>
+    <rect x="114" y="30" width="74" height="13" rx="4" fill="#d38a26"/>
+    <path d="M124 31 V42 M134 31 V42 M144 31 V42 M154 31 V42 M164 31 V42 M174 31 V42" stroke-width="1.4"/>
+    <path d="M133 58 H147 M155 58 H169" stroke-width="2.6"/>
+    <circle cx="140" cy="61" r="2.2" fill="#120c20" stroke="none"/><circle cx="162" cy="61" r="2.2" fill="#120c20" stroke="none"/>
+    <path d="M151 63 Q147 69 152 70" fill="none" stroke-width="1.8"/>
+    <path d="M146 76 Q151 74 156 76" fill="none" stroke-width="2"/>
+    <path d="M183 60 Q186 74 176 90" fill="none" stroke="#f4eefc" stroke-width="1.8"/>
+    <text x="196" y="30" font-family="'Permanent Marker', sans-serif" font-size="12" fill="#c9bde6" stroke="none">z z</text>`],
+  ["まじめな女の子", `
+    <path d="M112 86 Q108 18 151 12 Q194 18 190 86 Z" fill="#1d1a24"/>
+    <path d="M104 120 Q106 88 134 82 L168 82 Q196 88 198 120 Z" fill="#2f3a66"/>
+    <path d="M136 82 L151 98 L166 82 Z" fill="#fff"/>
+    <path d="M146 96 L151 92 L156 96 L151 100 Z" fill="#c8323c" stroke-width="1.6"/>
+    <rect x="140" y="72" width="22" height="12" fill="#f6d2b8"/>
+    <ellipse cx="151" cy="52" rx="30" ry="34" fill="#f6d2b8"/>
+    <path d="M121 46 L121 32 Q130 14 151 14 Q172 14 181 32 L181 46 Z" fill="#1d1a24"/>
+    <path d="M121 40 L117 80 L127 80 L126 44 Z M181 40 L185 80 L175 80 L176 44 Z" fill="#1d1a24"/>
+    <rect x="166" y="22" width="12" height="4" rx="1.5" fill="#f6d743" stroke-width="1.4" transform="rotate(-20 172 24)"/>
+    <circle cx="141" cy="57" r="8" fill="#fff" fill-opacity=".3" stroke-width="1.8"/><circle cx="161" cy="57" r="8" fill="#fff" fill-opacity=".3" stroke-width="1.8"/>
+    <path d="M149 57 H153" stroke-width="1.6"/>
+    <circle cx="141" cy="58" r="1.9" fill="#120c20" stroke="none"/><circle cx="161" cy="58" r="1.9" fill="#120c20" stroke="none"/>
+    <ellipse cx="133" cy="68" rx="5" ry="3" fill="#ff8cc0" fill-opacity=".55" stroke="none"/><ellipse cx="169" cy="68" rx="5" ry="3" fill="#ff8cc0" fill-opacity=".55" stroke="none"/>
+    <path d="M147 74 Q151 77 155 74" fill="none" stroke-width="1.8"/>`],
+  ["バンドマン", `
+    <path d="M116 50 Q112 6 151 6 Q192 6 188 50 L194 98 L178 98 L178 62 L124 62 L124 98 L108 98 Z" fill="#2a2232"/>
+    <path d="M98 120 Q100 84 130 78 L172 78 Q202 84 204 120 Z" fill="#1b1b22"/>
+    <path d="M136 80 L151 100 L166 80 Z" fill="#c8323c"/>
+    <path d="M130 78 L146 104 L140 120 M172 78 L156 104 L162 120" fill="none" stroke="#4a4454" stroke-width="2"/>
+    <circle cx="112" cy="94" r="2" fill="#c9c9d6" stroke="none"/><circle cx="118" cy="88" r="2" fill="#c9c9d6" stroke="none"/><circle cx="190" cy="94" r="2" fill="#c9c9d6" stroke="none"/><circle cx="184" cy="88" r="2" fill="#c9c9d6" stroke="none"/>
+    <path d="M146 92 L156 92 L151 101 Z" fill="#f6d743" stroke-width="1.4"/>
+    <rect x="140" y="70" width="22" height="12" fill="#efc3a0"/>
+    <ellipse cx="151" cy="50" rx="30" ry="35" fill="#efc3a0"/>
+    <path d="M118 44 Q120 8 151 8 Q184 8 184 46 Q172 30 160 34 Q150 52 134 64 Q132 46 118 44 Z" fill="#2a2232"/>
+    <path d="M163 12 Q150 30 140 58" fill="none" stroke="#ff4f9a" stroke-width="3"/>
+    <path d="M158 55 L170 53" stroke-width="2.6"/>
+    <circle cx="165" cy="57" r="2.2" fill="#120c20" stroke="none"/>
+    <path d="M147 73 Q155 75 161 69" fill="none" stroke-width="2"/>
+    <circle cx="181" cy="64" r="3" fill="none" stroke="#c9c9d6" stroke-width="1.6"/>`],
+  ["感じのいいおばさん", `
+    <path d="M98 120 Q100 86 130 80 L172 80 Q202 86 204 120 Z" fill="#b9a3e3"/>
+    <path d="M124 92 L178 92 L184 120 L118 120 Z" fill="#ff9fc4"/>
+    <path d="M126 92 L134 80 M176 92 L168 80" stroke-width="2"/>
+    <circle cx="136" cy="104" r="2.4" fill="#fff" stroke="none"/><circle cx="160" cy="110" r="2.4" fill="#fff" stroke="none"/><circle cx="172" cy="100" r="2.4" fill="#fff" stroke="none"/>
+    <rect x="139" y="72" width="24" height="12" fill="#f2c4a2"/>
+    <g fill="#7a4a3a"><circle cx="121" cy="42" r="10"/><circle cx="127" cy="25" r="11"/><circle cx="142" cy="14" r="11"/><circle cx="159" cy="13" r="11"/><circle cx="174" cy="21" r="11"/><circle cx="182" cy="38" r="10"/><circle cx="185" cy="54" r="8"/><circle cx="117" cy="56" r="8"/></g>
+    <ellipse cx="151" cy="52" rx="33" ry="35" fill="#f2c4a2"/>
+    <g fill="#7a4a3a"><circle cx="137" cy="25" r="8"/><circle cx="151" cy="22" r="8"/><circle cx="165" cy="25" r="8"/></g>
+    <path d="M134 55 Q140 49 146 55 M156 55 Q162 49 168 55" fill="none" stroke-width="2.6"/>
+    <circle cx="132" cy="65" r="5" fill="#ff8cc0" fill-opacity=".6" stroke="none"/><circle cx="170" cy="65" r="5" fill="#ff8cc0" fill-opacity=".6" stroke="none"/>
+    <path d="M151 58 Q148 64 152 65" fill="none" stroke-width="1.8"/>
+    <path d="M141 70 Q151 84 161 70 Z" fill="#7a2228" stroke-width="2.2"/>
+    <circle cx="119" cy="64" r="2.6" fill="#fff" stroke-width="1.2"/><circle cx="183" cy="64" r="2.6" fill="#fff" stroke-width="1.2"/>`],
+];
+export const KEEPER_COUNT = KEEPERS.length;
+function shopKeeper() {
+  return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンターの向こうで働く店員">
+  <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g>
+    <path d="M18 14 V2 M62 14 V2" stroke="#c9bde6" stroke-width="1.5"/>
+    <rect x="6" y="14" width="68" height="50" rx="6" fill="#120c20" stroke="#000" stroke-width="2"/>
+    <g filter="url(#kp-glow)">
+      <rect x="11" y="19" width="58" height="40" rx="4" fill="none" stroke="#3fd0c9" stroke-width="2"/>
+      <text x="40" y="42" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="17" fill="#ffd1e6" stroke="#ff4f9a" stroke-width="1.2" paint-order="stroke">VIDEO</text>
+      <text x="40" y="54" text-anchor="middle" font-family="'Permanent Marker', sans-serif" font-size="9" fill="#c9fffb">OPEN</text>
+    </g>
   </g>
+  ${KEEPERS.map(([name, art], i) => `<g class="kp kp-${i}" stroke="#120c20" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>${esc(name)}</title>${art}</g>`).join("\n  ")}
   <!-- カウンター -->
   <g stroke="#120c20" stroke-width="2.6" stroke-linejoin="round">
     <rect x="80" y="100" width="168" height="10" rx="2" fill="#ff4f9a"/>
