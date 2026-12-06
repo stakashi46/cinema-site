@@ -862,3 +862,5 @@ figure.post-photo { margin: 0; }
 :root:not([data-kp]) .hd-keeper .kp-0,
 :root[data-kp="0"] .hd-keeper .kp-0, :root[data-kp="1"] .hd-keeper .kp-1, :root[data-kp="2"] .hd-keeper .kp-2,
 :root[data-kp="3"] .hd-keeper .kp-3, :root[data-kp="4"] .hd-keeper .kp-4 { display: inline; }
+:root[data-kp="5"] .hd-keeper .kp-5 { display: inline; }
+:root[data-kp="5"] .hd-keeper .kp-hand { display: none; }

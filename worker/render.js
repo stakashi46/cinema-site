@@ -189,7 +189,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
-<script>try{var k=sessionStorage.getItem("ssb-keeper");if(k===null){k=String(Math.floor(Math.random()*${KEEPER_COUNT}));sessionStorage.setItem("ssb-keeper",k);}document.documentElement.dataset.kp=k;}catch(e){document.documentElement.dataset.kp=String(Math.floor(Math.random()*${KEEPER_COUNT}));}</script>
+<script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>${jsonLd}${head}
 </head>
 <body>
@@ -520,8 +520,26 @@ const KEEPERS = [
     <path d="M151 58 Q148 64 152 65" fill="none" stroke-width="1.8"/>
     <path d="M141 70 Q151 84 161 70 Z" fill="#7a2228" stroke-width="2.2"/>
     <circle cx="119" cy="64" r="2.6" fill="#fff" stroke-width="1.2"/><circle cx="183" cy="64" r="2.6" fill="#fff" stroke-width="1.2"/>`],
+  // レア店員：365回に1回だけ働いている赤ちゃん（カウンターにやっと届く）
+  ["レア店員・赤ちゃん", `
+    <path d="M126 104 Q128 88 151 86 Q174 88 176 104 Z" fill="#fff" stroke-width="2.2"/>
+    <path d="M131 98 Q151 106 171 98" fill="none" stroke="#ff4f9a" stroke-width="2"/>
+    <ellipse cx="122" cy="66" rx="5" ry="7" fill="#ffd9c0"/><ellipse cx="180" cy="66" rx="5" ry="7" fill="#ffd9c0"/>
+    <ellipse cx="151" cy="64" rx="30" ry="27" fill="#ffd9c0"/>
+    <path d="M150 38 Q143 28 152 25 Q160 25 157 32" fill="none" stroke-width="2.4"/>
+    <circle cx="139" cy="64" r="4.2" fill="#120c20" stroke="none"/><circle cx="163" cy="64" r="4.2" fill="#120c20" stroke="none"/>
+    <circle cx="140.5" cy="62.5" r="1.4" fill="#fff" stroke="none"/><circle cx="164.5" cy="62.5" r="1.4" fill="#fff" stroke="none"/>
+    <circle cx="131" cy="73" r="5" fill="#ff8cc0" fill-opacity=".6" stroke="none"/><circle cx="171" cy="73" r="5" fill="#ff8cc0" fill-opacity=".6" stroke="none"/>
+    <ellipse cx="151" cy="78" rx="9" ry="5" fill="#ff9fc4" stroke-width="2"/>
+    <circle cx="151" cy="83" r="5" fill="none" stroke="#3fd0c9" stroke-width="2.6"/>
+    <circle cx="131" cy="99" r="6" fill="#ffd9c0"/><circle cx="171" cy="99" r="6" fill="#ffd9c0"/>
+    <text x="190" y="44" font-family="'Dela Gothic One', sans-serif" font-size="13" fill="#f6d743" stroke="none" transform="rotate(10 190 44)">バブー</text>
+    <text x="96" y="30" font-family="'Permanent Marker', sans-serif" font-size="11" fill="#ff4f9a" stroke="none" transform="rotate(-10 96 30)">RARE!</text>
+    <path d="M116 44 l3 -7 l3 7 l-7 -4 h8 Z M186 72 l2 -5 l2 5 l-5 -3 h6 Z" fill="#f6d743" stroke="none"/>`],
 ];
-export const KEEPER_COUNT = KEEPERS.length;
+// ふつうの店員の人数（最後のレア店員は数えない）
+export const KEEPER_COUNT = KEEPERS.length - 1;
+export const RARE_KEEPER = KEEPERS.length - 1;
 function shopKeeper() {
   return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンターの向こうで働く店員">
   <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -539,12 +557,12 @@ function shopKeeper() {
   <g stroke="#120c20" stroke-width="2.6" stroke-linejoin="round">
     <rect x="80" y="100" width="168" height="10" rx="2" fill="#ff4f9a"/>
     <rect x="86" y="110" width="156" height="12" fill="#3fd0c9"/>
-    <ellipse cx="116" cy="100" rx="11" ry="6" fill="#f0c09a"/>
+    <g class="kp-hand"><ellipse cx="116" cy="100" rx="11" ry="6" fill="#f0c09a"/></g>
     <g transform="rotate(-8 214 88)">
       <rect x="188" y="80" width="50" height="17" rx="2" fill="#1b1b22"/>
       <rect x="195" y="84" width="28" height="8" fill="#f6d743" stroke-width="1.6"/>
     </g>
-    <ellipse cx="194" cy="99" rx="11" ry="6" fill="#f0c09a"/>
+    <g class="kp-hand"><ellipse cx="194" cy="99" rx="11" ry="6" fill="#f0c09a"/></g>
   </g>
 </svg>`;
 }
