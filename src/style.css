@@ -788,6 +788,7 @@ figure.post-photo { margin: 0; }
   background: var(--pop-bg); color: #1d1a14; border: 2px solid #1d1a14; border-radius: 3px;
   box-shadow: 3px 3px 0 rgb(0 0 0 / .35);
   font-family: "Hachi Maru Pop", var(--font-body); font-size: 12px; line-height: 1.55; padding: 8px 9px 7px;
+  -webkit-text-stroke: .5px currentColor;
   overflow-wrap: anywhere;
 }
 .pop-note::before {
@@ -820,7 +821,7 @@ figure.post-photo { margin: 0; }
   background: #ff4f9a; color: #fff; border: 2px solid #1d1a14; border-radius: 999px;
   font-size: 11px; font-weight: 700; padding: 1px 8px; line-height: 1.6;
 }
-.pop-body { font-family: "Hachi Maru Pop", var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.pop-body { font-family: "Hachi Maru Pop", var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; -webkit-text-stroke: .7px currentColor; }
 .pop-by { font-size: 12px; margin: 0; text-align: right; opacity: .8; }
 .pop-by::before { content: "— "; }
 .pop-staff { font-weight: 700; }
@@ -839,10 +840,22 @@ figure.post-photo { margin: 0; }
 .pop-form-paper { position: relative; background: #fff27a; border: 2px solid #1d1a14; border-radius: 3px; box-shadow: 3px 3px 0 rgb(0 0 0 / .3); padding: 10px 12px 4px; }
 .pop-form textarea {
   width: 100%; border: 0; background: transparent; resize: vertical; color: #1d1a14;
-  font-family: "Hachi Maru Pop", var(--font-body); font-size: 17px; line-height: 1.6;
+  font-family: "Hachi Maru Pop", var(--font-body); font-size: 17px; line-height: 1.6; -webkit-text-stroke: .6px currentColor;
 }
 .pop-form textarea::placeholder { color: rgb(29 26 20 / .45); }
 .pop-form textarea:focus { outline: none; }
 .pop-form-paper:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
 .pop-count { margin: 0; text-align: right; font-size: 12px; color: #5a5440; }
 .pop-count.is-over { color: #c0161f; font-weight: 700; }
+
+/* ---------- トップの看板イラスト（マンガのコマ風） ---------- */
+.hero { display: grid; gap: 14px 28px; align-items: center; margin-bottom: 14px; }
+.hero-art { min-width: 0; }
+.shop-scene {
+  display: block; width: 100%; height: auto; border: 3px solid #120c20; border-radius: 6px;
+  box-shadow: 5px 5px 0 #ff4f9a, 9px 9px 0 #120c20; transform: rotate(-1deg); background: #2b1d4a;
+}
+@media (min-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+@media (max-width: 1099px) { .hero-art { max-width: 560px; padding-right: 10px; } }
