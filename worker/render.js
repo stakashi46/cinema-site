@@ -627,12 +627,22 @@ function shopKeeper() {
 </svg>`;
 }
 
+// トップの看板：「・」の前は小さな手書き風サブキャッチ、後ろはビタミンカラーの大きな店名
+function heroTagline(text) {
+  const i = String(text).indexOf("・");
+  if (i < 0) return `<p class="page-title" style="margin-bottom:2px">${esc(text)}</p>`;
+  const sub = text.slice(0, i), main = text.slice(i + 1);
+  const chars = [...main].map((c, n) => `<span style="--c:var(--vc${n % 5})">${esc(c)}</span>`).join("");
+  return `<p class="hero-sub">${esc(sub)}</p>
+    <p class="hero-main">${chars}</p>`;
+}
+
 export function indexPage(movies, counts, trending = []) {
   const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 24);
   const body = `
 <section class="hero">
   <div class="hero-text">
-    <p class="page-title" style="margin-bottom:2px">${esc(config.tagline)}</p>
+    ${heroTagline(config.tagline)}
     <p class="sub-tagline">${esc(config.subTagline)}</p>
     <p class="site-stat">現在の投稿作品数 <b>${movies.length.toLocaleString("ja-JP")}</b> 本</p>
   </div>

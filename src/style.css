@@ -845,6 +845,19 @@ figure.post-photo { margin: 0; }
 
 /* ---------- トップのキャッチフレーズ ---------- */
 .hero { margin-bottom: 18px; }
+.hero-sub { font-family: "Yusei Magic", var(--font-body); font-size: clamp(14px, 2.2vw, 17px); color: var(--muted); letter-spacing: .08em; margin: 0 0 2px; }
+.hero-main {
+  --vc0: #ff6b1a; --vc1: #ffc400; --vc2: #7ccf2a; --vc3: #ff3d8b; --vc4: #1fc6d6;
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 7vw, 58px); line-height: 1.15; letter-spacing: .02em;
+  margin: 0 0 8px; display: flex; flex-wrap: wrap;
+}
+.hero-main span {
+  color: var(--c); display: inline-block;
+  -webkit-text-stroke: .06em #171a23; paint-order: stroke fill;
+  text-shadow: .06em .06em 0 #171a23;
+}
+.hero-main span:nth-child(odd) { transform: rotate(-3deg); }
+.hero-main span:nth-child(even) { transform: rotate(2deg) translateY(.03em); }
 
 /* ---------- ヘッダーの看板キャラ（カウンター越しの管理人） ---------- */
 .hd-keeper { display: block; height: 92px; width: auto; flex: none; }
