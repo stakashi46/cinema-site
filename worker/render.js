@@ -1,6 +1,7 @@
 // ページのHTMLを組み立てる
 import config from "../config.json";
 import shopItems from "../data/shop.json";
+import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
@@ -134,6 +135,11 @@ function sidebar(movies, current = {}) {
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
+  <a class="wh-door" href="/warehouse.html"${current.warehouse ? ' aria-current="page"' : ""}>
+    <span class="wh-door-sign">DOCUMENT<br>WAREHOUSE</span>
+    <span class="wh-door-shutter" aria-hidden="true"></span>
+    <span class="wh-door-label">映画賞の記録倉庫 ›<small>アカデミー賞・カンヌ・ヴェネツィア・ベルリン・日本アカデミー賞</small></span>
+  </a>
   <section class="side-box">
     <h2>五十音で探す</h2>
     <div class="kana-grid">${kana}</div>
@@ -771,6 +777,7 @@ export function moviePage(m, movies) {
       ${m.runtime ? `<dt>上映時間</dt><dd>${esc(m.runtime)}分</dd>` : ""}
       ${m.country ? `<dt>製作国</dt><dd>${esc(m.country)}</dd>` : ""}
       ${(m.genres ?? []).length ? `<dt>ジャンル</dt><dd>${m.genres.map((g) => `<a href="${listHref({ genre: g })}">${esc(g)}</a>`).join("、")}</dd>` : ""}
+      ${honorsFor(movies, m.slug).length ? `<dt>映画賞の記録</dt><dd class="wh-honors">${honorsFor(movies, m.slug).map((h) => `<a href="/warehouse/${h.award}.html#${h.anchor}">${esc(h.label)}（${esc(h.yearLabel)}）</a>`).join("<br>")}<br><small><a href="/warehouse.html">Document Warehouse で見る ›</a></small></dd>` : ""}
       ${m.awards ? `<dt>受賞歴</dt><dd>${lines(m.awards).map(esc).join("<br>")}</dd>` : ""}
     </dl>
     ${m.synopsis ? `<h2 class="movie-sub">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
@@ -1358,6 +1365,17 @@ export function adminPage() {
     head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/admin.js" defer></script>` });
 }
 
+// Document Warehouse（映画賞の記録倉庫）
+export function warehousePage(movies) {
+  return layout({ title: "Document Warehouse（映画賞の記録倉庫）", current: "/warehouse.html", path: "/warehouse.html",
+    description: "アカデミー賞・カンヌ・ヴェネツィア・ベルリン国際映画祭・日本アカデミー賞の歴代受賞作品と受賞者の一覧。", body: warehouseTop(movies), side: sidebar(movies, { warehouse: true }) });
+}
+export function warehouseAwardPage(id, movies) {
+  const page = warehouseAwardBody(id, movies);
+  if (!page) return null;
+  return layout({ title: page.title, current: "/warehouse.html", path: `/warehouse/${id}.html`, description: page.description, body: page.body, side: sidebar(movies, { warehouse: true }) });
+}
+
 export function notFoundPage() {
   const body = `
 <p class="section-label">404</p>
@@ -1368,7 +1386,7 @@ export function notFoundPage() {
 }
 
 export function sitemap(movies) {
-  const urls = ["/", "/list.html", "/ranking.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...movies.map(href)];
+  const urls = ["/", "/list.html", "/warehouse.html", ...AWARDS.map((a) => `/warehouse/${a.id}.html`), "/ranking.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...movies.map(href)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(config.siteUrl + u)}</loc></url>`).join("\n")}

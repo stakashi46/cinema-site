@@ -15,6 +15,7 @@ const PAGES = {
   "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/list.html": async (env, url) => page.listPage(await allMovies(env), await countsByMovie(env), url.searchParams),
+  "/warehouse.html": async (env) => page.warehousePage(await allMovies(env)),
   "/ranking.html": async (env) => page.rankingPage(await allMovies(env), await countsByMovie(env)),
   "/posts.html": async () => page.postsPage(),
   "/post.html": async (env) => page.postPage(await allMovies(env)),
@@ -57,6 +58,11 @@ export default {
       if (movieSlug) {
         const m = await findMovie(env, movieSlug);
         return m ? html(page.moviePage(m, await allMovies(env))) : html(page.notFoundPage(), 404);
+      }
+      const whId = /^\/warehouse\/([a-z-]+)\.html$/.exec(path)?.[1];
+      if (whId) {
+        const out = page.warehouseAwardPage(whId, await allMovies(env));
+        return out ? html(out) : html(page.notFoundPage(), 404);
       }
       if (path === "/sitemap.xml") {
         return new Response(page.sitemap(await allMovies(env)), { headers: { "content-type": "application/xml; charset=utf-8" } });
