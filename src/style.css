@@ -895,14 +895,6 @@ figure.post-photo { margin: 0; }
 
 /* ---------- Document Warehouse（映画賞の記録倉庫） ---------- */
 /* 左袖の入口：倉庫のシャッター風 */
-.wh-door { display: grid; text-decoration: none; color: #111; border: 3px solid #111; border-radius: 8px; overflow: hidden; background: #e9e4d6; box-shadow: 4px 4px 0 #111; transition: transform .12s, box-shadow .12s; }
-.wh-door:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #111; }
-.wh-door[aria-current="page"] { outline: 3px solid var(--velvet); outline-offset: 2px; }
-.wh-door-sign { display: block; padding: 14px 10px 7px; font-family: "Permanent Marker", var(--font-display); font-size: 16px; line-height: 1.05; letter-spacing: .06em; color: #111; background: repeating-linear-gradient(-45deg, #111 0 8px, #f6d743 8px 16px) top / 100% 7px no-repeat, #f6d743; }
-.wh-door-shutter { height: 34px; background: repeating-linear-gradient(180deg, #9aa1ad 0 5px, #6f7682 5px 7px); border-top: 2px solid #111; border-bottom: 2px solid #111; }
-.wh-door-label { display: block; padding: 8px 10px; font-weight: 700; font-size: 14px; background: #fff; }
-.wh-door-label small { display: block; font-weight: 400; font-size: 11px; color: #555; margin-top: 2px; line-height: 1.4; }
-:root[data-theme="dark"] .wh-door-label { background: #f4f1e8; }
 
 /* 倉庫のトップ */
 .wh-hero { position: relative; background: var(--surface); border: 3px solid #111; border-radius: var(--radius); padding: 22px 20px 18px; margin-bottom: 22px; box-shadow: 6px 6px 0 #f6d743, 6px 6px 0 2px #111; overflow: hidden; }

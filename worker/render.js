@@ -135,11 +135,6 @@ function sidebar(movies, current = {}) {
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
-  <a class="wh-door" href="/warehouse.html"${current.warehouse ? ' aria-current="page"' : ""}>
-    <span class="wh-door-sign">DOCUMENT<br>WAREHOUSE</span>
-    <span class="wh-door-shutter" aria-hidden="true"></span>
-    <span class="wh-door-label">映画賞の記録倉庫 ›<small>アカデミー賞・カンヌ・ヴェネツィア・ベルリン・日本アカデミー賞</small></span>
-  </a>
   <section class="side-box">
     <h2>五十音で探す</h2>
     <div class="kana-grid">${kana}</div>
@@ -154,6 +149,13 @@ function sidebar(movies, current = {}) {
   </section>
   ${personBox("director", "監督", directors, "黒澤明")}
   ${personBox("cast", "出演者", actors, "三船敏郎")}
+  <section class="side-box side-warehouse">
+    <h2>Document Warehouse</h2>
+    <ul class="side-list">
+      <li><a href="/warehouse.html"${current.warehouse === "top" ? ' aria-current="page"' : ""}>映画賞の記録倉庫</a></li>
+      ${AWARDS.map((a) => `<li><a href="/warehouse/${a.id}.html"${current.warehouse === a.id ? ' aria-current="page"' : ""}>${esc(a.name)}</a></li>`).join("")}
+    </ul>
+  </section>
   <section class="side-box side-all">
     <ul class="side-list">
       <li><a href="/list.html">すべての作品<span>${movies.length}</span></a></li>
@@ -1368,12 +1370,12 @@ export function adminPage() {
 // Document Warehouse（映画賞の記録倉庫）
 export function warehousePage(movies) {
   return layout({ title: "Document Warehouse（映画賞の記録倉庫）", current: "/warehouse.html", path: "/warehouse.html",
-    description: "アカデミー賞・カンヌ・ヴェネツィア・ベルリン国際映画祭・日本アカデミー賞の歴代受賞作品と受賞者の一覧。", body: warehouseTop(movies), side: sidebar(movies, { warehouse: true }) });
+    description: "アカデミー賞・カンヌ・ヴェネツィア・ベルリン国際映画祭・日本アカデミー賞の歴代受賞作品と受賞者の一覧。", body: warehouseTop(movies), side: sidebar(movies, { warehouse: "top" }) });
 }
 export function warehouseAwardPage(id, movies) {
   const page = warehouseAwardBody(id, movies);
   if (!page) return null;
-  return layout({ title: page.title, current: "/warehouse.html", path: `/warehouse/${id}.html`, description: page.description, body: page.body, side: sidebar(movies, { warehouse: true }) });
+  return layout({ title: page.title, current: "/warehouse.html", path: `/warehouse/${id}.html`, description: page.description, body: page.body, side: sidebar(movies, { warehouse: id }) });
 }
 
 export function notFoundPage() {
