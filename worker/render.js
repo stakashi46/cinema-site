@@ -1,5 +1,6 @@
 // ページのHTMLを組み立てる
 import config from "../config.json";
+import shopItems from "../data/shop.json";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
@@ -257,6 +258,30 @@ function watchBox(m) {
       </div>
     </aside>`;
 }
+
+// ---------- 販売コーナー（アフィリエイト・PR） ----------
+// data/shop.json の商品を、ビデオ屋の「販売コーナー」風の棚に並べる。genres があれば作品ページで同じジャンルの作品にだけ出す
+function shopShelf(items, { heading = "店内販売コーナー", note = "" } = {}) {
+  if (!items.length) return "";
+  const cards = items.map((it) => `
+    <li class="shop-item">
+      <a class="shop-img" href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow"><img src="${esc(it.img)}" alt="" width="120" height="120" loading="lazy"></a>
+      <div class="shop-body">
+        ${it.pop ? `<p class="shop-pop">${esc(it.pop)}</p>` : ""}
+        <p class="shop-title"><a href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.title)}</a></p>
+        <p class="shop-meta">${it.maker ? `${esc(it.maker)}・` : ""}${esc(it.store)}</p>
+        <a class="btn btn-small" href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.store)}で見る</a>
+      </div>
+      ${it.pixel ? `<img class="shop-px" src="${esc(it.pixel)}" alt="" width="1" height="1" loading="lazy">` : ""}
+    </li>`).join("");
+  return `
+<section class="shop" aria-labelledby="shop-h">
+  <h2 class="shop-head" id="shop-h"><span class="pr">PR</span>${esc(heading)}</h2>
+  <p class="shop-note">${note ? `${esc(note)} ` : ""}価格・在庫はリンク先でご確認ください。</p>
+  <ul class="shop-list">${cards}</ul>
+</section>`;
+}
+const shopFor = (m) => shopItems.filter((it) => !(it.genres ?? []).length || it.genres.some((g) => (m.genres ?? []).includes(g))).slice(0, 2);
 
 // ---------- 投稿（Fun fact・ロケ地・リンク） ----------
 const kindTabs = () => `
@@ -607,6 +632,7 @@ export function indexPage(movies, counts, trending = []) {
 ${babyShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
+${shopShelf(shopItems, { note: "店員が選んだ映画グッズ・ソフトです。" })}
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
@@ -745,6 +771,7 @@ export function moviePage(m, movies) {
     ${m.catch ? `<p class="catch">${esc(m.catch)}</p>` : ""}
     ${m.review.length ? `<div class="review">${m.review.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${watchBox(m)}
+    ${shopShelf(shopFor(m), { heading: "店内販売コーナー" })}
     ${(m.recommend ?? []).length ? `<h2 style="font-size:17px;margin:0">こんな人におすすめ</h2>
     <ul class="recommend">${m.recommend.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
   </div>
