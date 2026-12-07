@@ -32,7 +32,10 @@
     "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00upq44.2bo11f93.g00upq44.2bo12015%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fdiomart%252Fdio-0006j84vw%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fdiomart%252Fi%252F10197775%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
     "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/diomart/cabinet/diopic/systempic739/b0006j84vw-00.jpg?_ex=128x128",
     "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-    "pop": "レジ横に置きたいメカたち。走らせたくなる。"
+    "pop": "レジ横に置きたいメカたち。走らせたくなる。",
+    "movies": [
+      "thunderbirds-2004"
+    ]
   },
   {
     "id": "ff-dom-roadrunner",
@@ -41,6 +44,9 @@
     "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00tje44.2bo11a64.g00tje44.2bo121ee%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fcocohouse%252Fsb07cz61bxt%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fcocohouse%252Fi%252F11101075%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
     "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/cocohouse/cabinet/20260428-19-3/b07cz61bxt.jpg?_ex=128x128",
     "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-    "pop": "ファミリーの愛車、棚にも一台。"
+    "pop": "ファミリーの愛車、棚にも一台。",
+    "movies": [
+      "fast-and-furious"
+    ]
   }
 ]
