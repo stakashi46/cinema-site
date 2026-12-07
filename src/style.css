@@ -960,17 +960,35 @@ a.wh-film:hover { text-decoration: underline; }
 .wh-person:hover { color: var(--velvet); }
 .wh-note, .wh-none { color: var(--muted); font-size: 13px; }
 .wh-honors a { color: var(--ink); }
+/* 年の見出しボタン：パソコンでは普通の文字として見せる */
+.wh-year-btn { all: unset; display: block; cursor: default; }
+.wh-year-label small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.wh-peek, .wh-chev, .wh-openall { display: none; }
 @media (max-width: 700px) {
-  /* スマホでは1年ずつカードのように並べる */
+  /* スマホ：年ごとに並べ、押すと開く（もう一度押すまで開いたまま） */
   .wh-table thead { display: none; }
   .wh-table, .wh-table tbody, .wh-table tr, .wh-table td, .wh-table tbody th { display: block; width: auto; }
-  .wh-table tbody tr { padding: 10px 12px; border-top: 2px solid #111; }
+  .wh-table tbody tr { border-top: 2px solid #111; }
   .wh-table tbody tr:first-child { border-top: 0; }
-  .wh-table td, .wh-table tbody th { padding: 4px 0; border: 0; }
-  .wh-table tbody th.wh-year { font-size: 16px; }
-  .wh-table tbody th.wh-year small { display: inline; margin-left: 6px; }
-  .wh-table tbody tr.is-ssb th.wh-year { box-shadow: none; }
+  .wh-table td, .wh-table tbody th { border: 0; }
+  .wh-table tbody th.wh-year { padding: 0; white-space: normal; }
+  .wh-table tbody tr > th.wh-year:only-child, .wh-table tbody th.wh-year:not(:has(button)) { padding: 12px 14px 4px; }
+  .wh-year-btn { box-sizing: border-box; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) 20px; align-items: center; gap: 4px 12px; padding: 12px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wh-year-btn:focus-visible { outline: 3px solid var(--velvet); outline-offset: -3px; }
+  .wh-year-label { font-size: 16px; font-weight: 700; }
+  .wh-year-label small { display: inline; margin-left: 6px; }
+  .wh-peek { display: block; font-size: 13px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wh-chev { display: block; width: 10px; height: 10px; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(45deg); margin: -4px auto 0; transition: transform .15s; }
+  .wh-table tbody tr.is-open .wh-chev { transform: rotate(-135deg); margin-top: 4px; }
+  .wh-table tbody tr.is-open .wh-peek { visibility: hidden; }
+  .wh-table tbody tr.is-open { background: color-mix(in srgb, #f6d743 14%, var(--surface)); }
+  .wh-table td[data-label] { display: none; padding: 4px 14px 8px; }
+  .wh-table tbody tr.is-open td[data-label] { display: block; }
+  .wh-table tbody tr.is-open td[data-label]:last-child { padding-bottom: 14px; }
+  .wh-table td.wh-note { padding: 0 14px 12px; }
   .wh-table tbody tr.is-ssb { box-shadow: inset 4px 0 0 var(--velvet); }
+  .wh-table tbody tr.is-ssb th.wh-year { box-shadow: none; }
   .wh-table td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
   .wh-tools { position: static; }
+  .wh-openall { display: flex; gap: 8px; }
 }

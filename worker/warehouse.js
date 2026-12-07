@@ -140,8 +140,14 @@ export function warehouseAwardBody(id, movies) {
     const decAttr = seen.has(`d${dec}`) ? "" : ` data-dec="${dec}"`;
     seen.add(`d${dec}`);
     const sub = a.id === "academy" ? `第${r.n}回` : a.id === "japan-academy" ? `第${r.n}回` : "";
-    const yearCell = `<th scope="row" class="wh-year"${decAttr ? ` id="d${dec}"` : ""}>${esc(r.label)}${sub ? `<small>${sub}</small>` : ""}</th>`;
-    const cells = r.note && !a.cats.some(([cat]) => (r[cat] ?? []).length)
+    const isNote = r.note && !a.cats.some(([cat]) => (r[cat] ?? []).length);
+    // スマホでは年の見出しを押すと開く。閉じているときは、最初の部門の作品名をちらっと見せる
+    const first = (r[a.cats[0][0]] ?? [])[0];
+    const peek = isNote ? "" : first ? (first.title ? `『${first.title}』` : first.person ?? "") : "";
+    const yearCell = `<th scope="row" class="wh-year"${decAttr ? ` id="d${dec}"` : ""}>${isNote
+      ? `${esc(r.label)}${sub ? `<small>${sub}</small>` : ""}`
+      : `<button type="button" class="wh-year-btn" aria-expanded="false" data-wh-toggle><span class="wh-year-label">${esc(r.label)}${sub ? `<small>${sub}</small>` : ""}</span>${peek ? `<span class="wh-peek">${esc(peek)}${r.ssb ? '<span class="wh-badge">SSB</span>' : ""}</span>` : ""}<span class="wh-chev" aria-hidden="true"></span></button>`}</th>`;
+    const cells = isNote
       ? `<td colspan="${a.cats.length}" class="wh-note">${esc(r.note)}</td>`
       : a.cats.map(([cat, name]) => `<td data-label="${esc(name)}">${cell(cat, r[cat] ?? [])}</td>`).join("");
     return `<tr${idAttr}${r.ssb ? ' class="is-ssb"' : ""}>${yearCell}${cells}</tr>`;
@@ -162,6 +168,7 @@ export function warehouseAwardBody(id, movies) {
 <div class="wh-tools">
   <nav class="wh-decades" aria-label="年代へ移動">${decades.map((d) => `<a href="#d${d}">${d}年代</a>`).join("")}</nav>
   <label class="wh-filter"><input type="checkbox" data-wh-filter> S.S.B にある作品の年だけ表示</label>
+  <div class="wh-openall"><button type="button" class="btn btn-ghost btn-small" data-wh-all="open">すべて開く</button><button type="button" class="btn btn-ghost btn-small" data-wh-all="close">すべて閉じる</button></div>
 </div>
 <div class="wh-table-wrap">
 <table class="wh-table" data-wh-table>
@@ -177,6 +184,24 @@ export function warehouseAwardBody(id, movies) {
   try { box.checked = localStorage.getItem("ssb-wh-filter") === "1"; } catch (e) {}
   function apply() { table.classList.toggle("only-ssb", box.checked); try { localStorage.setItem("ssb-wh-filter", box.checked ? "1" : "0"); } catch (e) {} }
   box.addEventListener("change", apply); apply();
+  // スマホ：年を押すと開き、もう一度押すまで開いたまま（いくつでも同時に開ける）
+  function setOpen(tr, open) {
+    tr.classList.toggle("is-open", open);
+    var b = tr.querySelector("[data-wh-toggle]"); if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  table.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-wh-toggle]"); if (!b) return;
+    var tr = b.closest("tr"); setOpen(tr, !tr.classList.contains("is-open"));
+  });
+  document.querySelectorAll("[data-wh-all]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("data-wh-all") === "open";
+      table.querySelectorAll("tbody tr").forEach(function (tr) { if (tr.offsetParent !== null) setOpen(tr, open); });
+    });
+  });
+  // 作品ページなどから年を指定して来たときは、その年を開いておく
+  function openHash() { var id = location.hash.slice(1); var tr = id && document.getElementById(id); if (tr && tr.tagName === "TR") setOpen(tr, true); }
+  window.addEventListener("hashchange", openHash); openHash();
 })();
 </script>`,
   };
