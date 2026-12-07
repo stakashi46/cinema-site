@@ -281,7 +281,11 @@ function shopShelf(items, { heading = "店内販売コーナー", note = "" } = 
   <ul class="shop-list">${cards}</ul>
 </section>`;
 }
-const shopFor = (m) => shopItems.filter((it) => !(it.genres ?? []).length || it.genres.some((g) => (m.genres ?? []).includes(g))).slice(0, 2);
+// その作品専用の商品（movies に slug がある）を先に、次に同じジャンル向けの商品を出す
+const shopFor = (m) => [
+  ...shopItems.filter((it) => (it.movies ?? []).includes(m.slug)),
+  ...shopItems.filter((it) => !(it.movies ?? []).length && (it.genres ?? []).some((g) => (m.genres ?? []).includes(g))),
+].slice(0, 2);
 
 // ---------- 投稿（Fun fact・ロケ地・リンク） ----------
 const kindTabs = () => `
