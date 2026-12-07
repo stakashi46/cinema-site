@@ -281,6 +281,11 @@ function shopShelf(items, { heading = "店内販売コーナー", note = "" } = 
   <ul class="shop-list">${cards}</ul>
 </section>`;
 }
+// トップページ用：日本時間の日付ごとに並びが変わる、その日の商品 n 個
+const todaysShop = (n) => {
+  const key = jstToday().key;
+  return [...shopItems].sort((a, b) => hashStr(`shop:${key}:${a.id}`) - hashStr(`shop:${key}:${b.id}`)).slice(0, n);
+};
 // その作品専用の商品（movies に slug がある）を先に、次に同じジャンル向けの商品を出す
 const shopFor = (m) => [
   ...shopItems.filter((it) => (it.movies ?? []).includes(m.slug)),
@@ -636,7 +641,7 @@ export function indexPage(movies, counts, trending = []) {
 ${babyShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
-${shopShelf(shopItems, { note: "店員が選んだ映画グッズ・ソフトです。" })}
+${shopShelf(todaysShop(4), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
