@@ -7,7 +7,8 @@ export const AWARDS = data.awards;
 const FESTIVAL_IDS = new Set(["cannes", "venice", "berlin"]);
 
 // 題名・人名を比べるときは、記号や空白の違いを無視する
-const normTitle = (s) => String(s ?? "").normalize("NFKC").toLowerCase()
+// アクセント記号（é・ș など）の有無も無視する
+const normTitle = (s) => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").normalize("NFKC").toLowerCase()
   .replace(/[\s・･=.、,!?:;'"’“”「」『』()\[\]〈〉《》〜~\-–—―\/★☆&＆]/g, "");
 const normName = (s) => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[\s・･=.]/g, "");
 const splitPeople = (s) => String(s ?? "").split(/[、,]|(?<=[）)])\s*・/).map((x) => x.replace(/[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
@@ -23,7 +24,7 @@ export function warehouseIndex(movies) {
   if (cache.key === key) return cache.value;
   const byTitle = new Map();
   const add = (k, m) => { if (!k) return; if (!byTitle.has(k)) byTitle.set(k, []); byTitle.get(k).push(m); };
-  for (const m of movies) { add(normTitle(m.title), m); add(normTitle(m.original), m); }
+  for (const m of movies) { add(normTitle(m.title), m); add(normTitle(m.original), m); for (const t of m.aka ?? []) add(normTitle(t), m); }
   const directors = new Map();
   const cast = new Map();
   for (const m of movies) {
@@ -33,7 +34,9 @@ export function warehouseIndex(movies) {
   const findFilm = (award, title, original, y) => {
     const near = (list) => (list ?? []).filter((m) => yearOk(award, y, m)).sort((a, b) => Math.abs(a.year - y) - Math.abs(b.year - y) || (a.source === "user") - (b.source === "user"))[0];
     const t = normTitle(title);
-    let hit = near(byTitle.get(t)) ?? near(byTitle.get(normTitle(original)));
+    // 「原題（読み）」のような括弧書きは、括弧を外した題名でも探す
+    const bare = normTitle(String(title ?? "").replace(/[（(][^）)]*[）)]\s*$/, ""));
+    let hit = near(byTitle.get(t)) ?? near(byTitle.get(normTitle(original))) ?? near(byTitle.get(bare));
     if (!hit && t.length >= 4) {
       // 副題の有無が違うだけのとき（例：「ロッキー」と「ロッキー（字幕版）」）
       hit = near(movies.filter((m) => { const s = normTitle(m.title); return s.length >= 4 && (s.startsWith(t) || t.startsWith(s)); }));
