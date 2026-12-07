@@ -82,12 +82,12 @@ const titleHtml = (w) => w.film
   ? `<a class="wh-film is-ssb" href="${movieHref(w.film)}" title="S.S.B の作品ページへ">『${esc(w.title)}』<span class="wh-badge">SSB</span></a>`
   : `<span class="wh-film">『${esc(w.title)}』</span>`;
 
-function cell(cat, list) {
-  if (!list.length) return "<span class=\"wh-none\">—</span>";
+function cell(cat, list, note) {
+  if (!list.length) return note ? `<span class="wh-none">${esc(note)}</span>` : "<span class=\"wh-none\">—</span>";
   return list.map((w) => {
     if (cat === "picture") return `<div class="wh-entry">${titleHtml(w)}${w.people.length ? `<span class="wh-sub">監督 ${personHtml(w.people)}</span>` : ""}</div>`;
-    if (cat === "top") return `<div class="wh-entry">${titleHtml(w)}${w.original ? `<span class="wh-orig">${esc(w.original)}</span>` : ""}${w.people.length ? `<span class="wh-sub">監督 ${personHtml(w.people)}</span>` : ""}</div>`;
-    return `<div class="wh-entry"><span class="wh-name">${personHtml(w.people)}</span>${w.title ? `<span class="wh-sub">${titleHtml(w)}</span>` : ""}</div>`;
+    if (cat === "top" || cat === "grand") return `<div class="wh-entry">${titleHtml(w)}${w.original ? `<span class="wh-orig">${esc(w.original)}</span>` : ""}${w.people.length ? `<span class="wh-sub">監督 ${personHtml(w.people)}</span>` : ""}</div>`;
+    return `<div class="wh-entry">${w.prize ? `<span class="wh-prize">${esc(w.prize)}</span>` : ""}<span class="wh-name">${personHtml(w.people)}</span>${w.title ? `<span class="wh-sub">${titleHtml(w)}</span>` : ""}</div>`;
   }).join("");
 }
 
@@ -149,7 +149,7 @@ export function warehouseAwardBody(id, movies) {
       : `<button type="button" class="wh-year-btn" aria-expanded="false" data-wh-toggle><span class="wh-year-label">${esc(r.label)}${sub ? `<small>${sub}</small>` : ""}</span>${peek ? `<span class="wh-peek">${esc(peek)}${r.ssb ? '<span class="wh-badge">SSB</span>' : ""}</span>` : ""}<span class="wh-chev" aria-hidden="true"></span></button>`}</th>`;
     const cells = isNote
       ? `<td colspan="${a.cats.length}" class="wh-note">${esc(r.note)}</td>`
-      : a.cats.map(([cat, name]) => `<td data-label="${esc(name)}">${cell(cat, r[cat] ?? [])}</td>`).join("");
+      : a.cats.map(([cat, name]) => `<td data-label="${esc(name)}">${cell(cat, r[cat] ?? [], cat === a.cats[0][0] ? r.note : "")}</td>`).join("");
     return `<tr${idAttr}${r.ssb ? ' class="is-ssb"' : ""}>${yearCell}${cells}</tr>`;
   }).join("");
   const others = awards.filter((x) => x.id !== id).map((x) => `<a href="/warehouse/${x.id}.html">${esc(x.name)}</a>`).join("");

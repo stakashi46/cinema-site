@@ -992,3 +992,4 @@ a.wh-film:hover { text-decoration: underline; }
   .wh-tools { position: static; }
   .wh-openall { display: flex; gap: 8px; }
 }
+.wh-prize { display: inline-block; margin-bottom: 2px; padding: 0 6px; border: 1px solid var(--muted); border-radius: 3px; font-size: 11px; color: var(--muted); }

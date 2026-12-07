@@ -2802,11 +2802,27 @@
    "name": "カンヌ国際映画祭",
    "en": "Festival de Cannes",
    "place": "フランス・カンヌ",
-   "note": "最高賞はパルム・ドール（1964〜74年は「グランプリ」の名で授与）。毎年5月に開かれます。",
+   "note": "最高賞はパルム・ドール（1964〜74年は「グランプリ」の名で授与）。グランプリは第2席の賞（1967年〜）。毎年5月に開かれます。",
    "cats": [
     [
      "top",
-     "パルム・ドール（最高賞）"
+     "パルム・ドール"
+    ],
+    [
+     "grand",
+     "グランプリ"
+    ],
+    [
+     "director",
+     "監督賞"
+    ],
+    [
+     "actor",
+     "男優賞"
+    ],
+    [
+     "actress",
+     "女優賞"
     ]
    ],
    "rows": [
@@ -2819,7 +2835,17 @@
        "original": "Fjord",
        "person": "クリスティアン・ムンジウ"
       }
-     ]
+     ],
+     "actress": [
+      {
+       "title": "急に具合が悪くなる",
+       "original": "SOUDAIN",
+       "person": "岡本多緒、ヴィルジニー・エフィラ"
+      }
+     ],
+     "grand": [],
+     "director": [],
+     "actor": []
     },
     {
      "year": 2025,
@@ -2829,6 +2855,34 @@
        "title": "シンプル・アクシデント/偶然",
        "original": "یک تصادف ساده",
        "person": "ジャファール・パナヒ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "センチメンタル・バリュー",
+       "original": "Affeksjonsverdi",
+       "person": "ヨアキム・トリアー"
+      }
+     ],
+     "director": [
+      {
+       "title": "シークレット・エージェント",
+       "original": "O Agente Secreto",
+       "person": "クレベール・メンドンサ・フィリオ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "シークレット・エージェント",
+       "original": "O Agente Secreto",
+       "person": "ヴァグネル・モウラ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "リトル・シスター 秘密",
+       "original": "La petite dernière",
+       "person": "ナディア・メリッティ"
       }
      ]
     },
@@ -2841,6 +2895,34 @@
        "original": "Anora",
        "person": "ショーン・ベイカー"
       }
+     ],
+     "grand": [
+      {
+       "title": "私たちが光と想うすべて",
+       "original": "All We Imagine as Light",
+       "person": "パヤル・カパーリヤー"
+      }
+     ],
+     "director": [
+      {
+       "title": "グランド・ツアー",
+       "original": "Grand Tour",
+       "person": "ミゲル・ゴメス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "憐れみの3章",
+       "original": "Kinds of Kindness",
+       "person": "ジェシー・プレモンス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "エミリア・ペレス",
+       "original": "Emilia Pérez",
+       "person": "カルラ・ソフィア・ガスコン、セレーナ・ゴメス、アドリアーナ・パス、ゾーイ・サルダナ"
+      }
      ]
     },
     {
@@ -2851,6 +2933,34 @@
        "title": "落下の解剖学",
        "original": "Anatomie d'une chute",
        "person": "ジュスティーヌ・トリエ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "関心領域",
+       "original": "The Zone of Interest",
+       "person": "ジョナサン・グレイザー"
+      }
+     ],
+     "director": [
+      {
+       "title": "ポトフ 美食家と料理人",
+       "original": "The Taste of Things",
+       "person": "トラン・アン・ユン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "PERFECT DAYS",
+       "original": "Perfect Days",
+       "person": "役所広司"
+      }
+     ],
+     "actress": [
+      {
+       "title": "二つの季節しかない村",
+       "original": "Kuru Otlar Ustune",
+       "person": "メルヴェ・ディズダル"
       }
      ]
     },
@@ -2863,6 +2973,39 @@
        "original": "Triangle of Sadness",
        "person": "リューベン・オストルンド"
       }
+     ],
+     "grand": [
+      {
+       "title": "CLOSE/クロース",
+       "original": "Close",
+       "person": "ルーカス・ドン"
+      },
+      {
+       "title": "Stars at Noon",
+       "original": "",
+       "person": "クレール・ドニ"
+      }
+     ],
+     "director": [
+      {
+       "title": "別れる決心",
+       "original": "헤어질 결심",
+       "person": "パク・チャヌク"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ベイビー・ブローカー",
+       "original": "브로커",
+       "person": "ソン・ガンホ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "聖地には蜘蛛が巣を張る",
+       "original": "Holy Spider",
+       "person": "ザーラ・アミル・エブラヒミ"
+      }
      ]
     },
     {
@@ -2874,13 +3017,50 @@
        "original": "Titane",
        "person": "ジュリア・デュクルノー"
       }
+     ],
+     "grand": [
+      {
+       "title": "英雄の証明",
+       "original": "قهرمان",
+       "person": "アスガル・ファルハーディー"
+      },
+      {
+       "title": "コンパートメントNo.6",
+       "original": "Hytti nro 6",
+       "person": "ユホ・クオスマネン"
+      }
+     ],
+     "director": [
+      {
+       "title": "アネット",
+       "original": "Annette",
+       "person": "レオス・カラックス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ニトラム/NITRAM",
+       "original": "Nitram",
+       "person": "ケイレブ・ランドリー・ジョーンズ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "わたしは最悪。",
+       "original": "Verdens verste menneske",
+       "person": "レナーテ・レインスヴェ"
+      }
      ]
     },
     {
      "year": 2020,
      "label": "2020年",
-     "note": "新型コロナウイルス感染症の世界的流行に伴い、実施なし。",
-     "top": []
+     "top": [],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": [],
+     "note": "新型コロナウイルス感染症の世界的流行に伴い、実施なし。"
     },
     {
      "year": 2019,
@@ -2890,6 +3070,34 @@
        "title": "パラサイト 半地下の家族",
        "original": "기생충",
        "person": "ポン・ジュノ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "アトランティックス",
+       "original": "Atlantique",
+       "person": "マティ・ディオプ"
+      }
+     ],
+     "director": [
+      {
+       "title": "その手に触れるまで",
+       "original": "Le Jeune Ahmed",
+       "person": "ジャン＝ピエール&リュック・ダルデンヌ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ペイン・アンド・グローリー",
+       "original": "Dolor y Gloria",
+       "person": "アントニオ・バンデラス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "リトル・ジョー",
+       "original": "Little Joe",
+       "person": "エミリー・ビーチャム"
       }
      ]
     },
@@ -2902,6 +3110,34 @@
        "original": "",
        "person": "是枝裕和"
       }
+     ],
+     "grand": [
+      {
+       "title": "ブラック・クランズマン",
+       "original": "BlacKkKlansman",
+       "person": "スパイク・リー"
+      }
+     ],
+     "director": [
+      {
+       "title": "COLD WAR あの歌、2つの心",
+       "original": "Cold War",
+       "person": "パヴェウ・パヴリコフスキ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ドッグマン",
+       "original": "Dogman",
+       "person": "マルチェロ・フォンテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アイカ",
+       "original": "Ayka",
+       "person": "サマル・イスリャモヴァ"
+      }
      ]
     },
     {
@@ -2912,6 +3148,34 @@
        "title": "ザ・スクエア 思いやりの聖域",
        "original": "The Square",
        "person": "リューベン・オストルンド"
+      }
+     ],
+     "grand": [
+      {
+       "title": "BPM ビート・パー・ミニット",
+       "original": "120 Beats per Minute",
+       "person": "ロバン・カンピヨ"
+      }
+     ],
+     "director": [
+      {
+       "title": "The Beguiled/ビガイルド 欲望のめざめ",
+       "original": "The Beguiled",
+       "person": "ソフィア・コッポラ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ビューティフル・デイ",
+       "original": "You Were Never Really Here",
+       "person": "ホアキン・フェニックス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女は二度決断する",
+       "original": "Aus dem Nichts",
+       "person": "ダイアン・クルーガー"
       }
      ]
     },
@@ -2924,6 +3188,39 @@
        "original": "I, Daniel Blake",
        "person": "ケン・ローチ"
       }
+     ],
+     "grand": [
+      {
+       "title": "たかが世界の終わり",
+       "original": "Juste la fin du monde",
+       "person": "グザヴィエ・ドラン"
+      }
+     ],
+     "director": [
+      {
+       "title": "エリザのために",
+       "original": "Bacalaureat",
+       "person": "クリスティアン・ムンジウ"
+      },
+      {
+       "title": "パーソナル・ショッパー",
+       "original": "Personal Shopper",
+       "person": "オリヴィエ・アサイヤス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "セールスマン",
+       "original": "فروشنده",
+       "person": "シャハブ・ホセイニ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ローサは密告された",
+       "original": "Ma Rosa",
+       "person": "ジャクリン・ホセ"
+      }
      ]
     },
     {
@@ -2934,6 +3231,39 @@
        "title": "ディーパンの闘い",
        "original": "Dheepan",
        "person": "ジャック・オーディアール"
+      }
+     ],
+     "grand": [
+      {
+       "title": "サウルの息子",
+       "original": "Saul fia",
+       "person": "ネメシュ・ラースロー"
+      }
+     ],
+     "director": [
+      {
+       "title": "黒衣の刺客",
+       "original": "聶影娘",
+       "person": "ホウ・シャオシェン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ティエリー・トグルドーの憂鬱",
+       "original": "La Loi du marché",
+       "person": "ヴァンサン・ランドン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "キャロル",
+       "original": "Carol",
+       "person": "ルーニー・マーラ"
+      },
+      {
+       "title": "モン・ロワ 愛を巡るそれぞれの理由",
+       "original": "Mon roi",
+       "person": "エマニュエル・ベルコ"
       }
      ]
     },
@@ -2946,6 +3276,34 @@
        "original": "Kış Uykusu",
        "person": "ヌリ・ビルゲ・ジェイラン"
       }
+     ],
+     "grand": [
+      {
+       "title": "夏をゆく人々",
+       "original": "Le meraviglie",
+       "person": "アリーチェ・ロルヴァケル"
+      }
+     ],
+     "director": [
+      {
+       "title": "フォックスキャッチャー",
+       "original": "Foxcatcher",
+       "person": "ベネット・ミラー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ターナー、光に愛を求めて",
+       "original": "Mr. Turner",
+       "person": "ティモシー・スポール"
+      }
+     ],
+     "actress": [
+      {
+       "title": "マップ・トゥ・ザ・スターズ",
+       "original": "Maps to the Stars",
+       "person": "ジュリアン・ムーア"
+      }
      ]
     },
     {
@@ -2956,6 +3314,34 @@
        "title": "アデル、ブルーは熱い色",
        "original": "La Vie d'Adèle",
        "person": "アブデラティフ・ケシシュ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "インサイド・ルーウィン・デイヴィス 名もなき男の歌",
+       "original": "Inside Llewyn Davis",
+       "person": "コーエン兄弟"
+      }
+     ],
+     "director": [
+      {
+       "title": "エリ",
+       "original": "Heli",
+       "person": "アマト・エスカランテ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ネブラスカ ふたつの心をつなぐ旅",
+       "original": "Nebraska",
+       "person": "ブルース・ダーン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ある過去の行方",
+       "original": "Le Passé",
+       "person": "ベレニス・ベジョ"
       }
      ]
     },
@@ -2968,6 +3354,34 @@
        "original": "Amour",
        "person": "ミヒャエル・ハネケ"
       }
+     ],
+     "grand": [
+      {
+       "title": "リアリティー",
+       "original": "Reality",
+       "person": "マッテオ・ガローネ"
+      }
+     ],
+     "director": [
+      {
+       "title": "闇のあとの光",
+       "original": "Post Tenebras Lux",
+       "person": "カルロス・レイガダス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "偽りなき者",
+       "original": "Jagten",
+       "person": "マッツ・ミケルセン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "汚れなき祈り",
+       "original": "După dealuri",
+       "person": "コスミナ・ストラタン、クリスティナ・フルトゥル"
+      }
      ]
     },
     {
@@ -2978,6 +3392,39 @@
        "title": "ツリー・オブ・ライフ",
        "original": "The Tree of Life",
        "person": "テレンス・マリック"
+      }
+     ],
+     "grand": [
+      {
+       "title": "昔々、アナトリアで",
+       "original": "Bir Zamanlar Anadolu'da",
+       "person": "ヌリ・ビルゲ・ジェイラン"
+      },
+      {
+       "title": "少年と自転車",
+       "original": "Le Gamin au Vélo",
+       "person": "ジャン＝ピエール&リュック・ダルデンヌ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ドライヴ",
+       "original": "Drive",
+       "person": "ニコラス・ウィンディング・レフン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "アーティスト",
+       "original": "The Artist",
+       "person": "ジャン・デュジャルダン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "メランコリア",
+       "original": "Melancholia",
+       "person": "キルスティン・ダンスト"
       }
      ]
     },
@@ -2990,6 +3437,39 @@
        "original": "ลุงบุญมีระลึกชาติ",
        "person": "アピチャッポン・ウィーラセタクン"
       }
+     ],
+     "grand": [
+      {
+       "title": "神々と男たち",
+       "original": "Des hommes et des dieux",
+       "person": "グザヴィエ・ボーヴォワ"
+      }
+     ],
+     "director": [
+      {
+       "title": "さすらいの女神たち",
+       "original": "Tournée",
+       "person": "マチュー・アマルリック"
+      }
+     ],
+     "actor": [
+      {
+       "title": "BIUTIFUL ビューティフル",
+       "original": "Biutiful",
+       "person": "ハビエル・バルデム"
+      },
+      {
+       "title": "我らの生活",
+       "original": "La nostra vita",
+       "person": "エリオ・ジェルマーノ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "トスカーナの贋作",
+       "original": "Copie conforme",
+       "person": "ジュリエット・ビノシュ"
+      }
      ]
     },
     {
@@ -3000,6 +3480,34 @@
        "title": "白いリボン",
        "original": "Das weiße Band – Eine deutsche Kindergeschichte",
        "person": "ミヒャエル・ハネケ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "預言者",
+       "original": "Un prophète",
+       "person": "ジャック・オーディアール"
+      }
+     ],
+     "director": [
+      {
+       "title": "キナタイ-マニラ・アンダーグラウンド-",
+       "original": "Kinatay",
+       "person": "ブリランテ・メンドーサ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "イングロリアス・バスターズ",
+       "original": "Inglourious Basterds",
+       "person": "クリストフ・ヴァルツ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アンチクライスト",
+       "original": "Antichrist",
+       "person": "シャルロット・ゲンズブール"
       }
      ]
     },
@@ -3012,6 +3520,34 @@
        "original": "Entre Les Murs",
        "person": "ローラン・カンテ"
       }
+     ],
+     "grand": [
+      {
+       "title": "ゴモラ",
+       "original": "Gomorra",
+       "person": "マッテオ・ガローネ"
+      }
+     ],
+     "director": [
+      {
+       "title": "スリー・モンキーズ",
+       "original": "Üç Maymun",
+       "person": "ヌリ・ビルゲ・ジェイラン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "チェ 28歳の革命 / 39歳 別れの手紙",
+       "original": "Che",
+       "person": "ベニチオ・デル・トロ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Linha de Passe",
+       "original": "",
+       "person": "サンドラ・コルベローニ"
+      }
      ]
     },
     {
@@ -3022,6 +3558,34 @@
        "title": "4ヶ月、3週と2日",
        "original": "4 luni, 3 saptamâni si 2 zile",
        "person": "クリスティアン・ムンジウ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "殯の森",
+       "original": "",
+       "person": "河瀬直美"
+      }
+     ],
+     "director": [
+      {
+       "title": "潜水服は蝶の夢を見る",
+       "original": "The Diving Bell and the Butterfly",
+       "person": "ジュリアン・シュナーベル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ヴェラの祈り",
+       "original": "Izgnanie",
+       "person": "コンスタンチン・ラヴロネンコ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "シークレット・サンシャイン",
+       "original": "밀양",
+       "person": "チョン・ドヨン"
       }
      ]
     },
@@ -3034,6 +3598,34 @@
        "original": "The Wind That Shakes the Barley",
        "person": "ケン・ローチ"
       }
+     ],
+     "grand": [
+      {
+       "title": "フランドル",
+       "original": "Flandres",
+       "person": "ブリュノ・デュモン"
+      }
+     ],
+     "director": [
+      {
+       "title": "バベル",
+       "original": "Babel",
+       "person": "アレハンドロ・ゴンサレス・イニャリトゥ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "デイズ・オブ・グローリー",
+       "original": "Indigènes",
+       "person": "ジャメル・ドゥブーズ、サミー・ナセリ、ロシュディ・ゼム、サミ・ブアジラ、ベルナール・ブランカン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ボルベール〈帰郷〉",
+       "original": "Volver",
+       "person": "ペネロペ・クルス、カルメン・マウラ、ロラ・ドゥエニャス、チュス・ランプレアヴェ、ブランカ・ポルティージョ、ヨハナ・コボ"
+      }
      ]
     },
     {
@@ -3044,6 +3636,34 @@
        "title": "ある子供",
        "original": "L'Enfant",
        "person": "ジャン＝ピエール&リュック・ダルデンヌ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ブロークン・フラワーズ",
+       "original": "Broken Flowers",
+       "person": "ジム・ジャームッシュ"
+      }
+     ],
+     "director": [
+      {
+       "title": "隠された記憶",
+       "original": "Caché",
+       "person": "ミヒャエル・ハネケ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "メルキアデス・エストラーダの3度の埋葬",
+       "original": "The Three Burials of Melquiades Estrada",
+       "person": "トミー・リー・ジョーンズ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "フリー・ゾーン 〜明日が見える場所〜",
+       "original": "Free Zone",
+       "person": "ハンナ・ラズロ"
       }
      ]
     },
@@ -3056,6 +3676,34 @@
        "original": "Fahrenheit 9/11",
        "person": "マイケル・ムーア"
       }
+     ],
+     "grand": [
+      {
+       "title": "オールド・ボーイ",
+       "original": "올드 보이",
+       "person": "パク・チャヌク"
+      }
+     ],
+     "director": [
+      {
+       "title": "愛より強い旅",
+       "original": "Exils",
+       "person": "トニー・ガトリフ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "誰も知らない",
+       "original": "",
+       "person": "柳楽優弥"
+      }
+     ],
+     "actress": [
+      {
+       "title": "クリーン",
+       "original": "Clean",
+       "person": "マギー・チャン"
+      }
      ]
     },
     {
@@ -3066,6 +3714,34 @@
        "title": "エレファント",
        "original": "Elephant",
        "person": "ガス・ヴァン・サント"
+      }
+     ],
+     "grand": [
+      {
+       "title": "冬の街",
+       "original": "Uzak",
+       "person": "ヌリ・ビルゲ・ジェイラン"
+      }
+     ],
+     "director": [
+      {
+       "title": "エレファント",
+       "original": "Elephant",
+       "person": "ガス・ヴァン・サント"
+      }
+     ],
+     "actor": [
+      {
+       "title": "冬の街",
+       "original": "Uzak",
+       "person": "ムザフェア・オズデミル、エミン・トプラク"
+      }
+     ],
+     "actress": [
+      {
+       "title": "みなさん、さようなら",
+       "original": "Les Invasions barbares",
+       "person": "マリ＝ジョゼ・クローズ"
       }
      ]
     },
@@ -3078,6 +3754,39 @@
        "original": "The Pianist",
        "person": "ロマン・ポランスキー"
       }
+     ],
+     "grand": [
+      {
+       "title": "過去のない男",
+       "original": "Mies vailla menneisyyttä",
+       "person": "アキ・カウリスマキ"
+      }
+     ],
+     "director": [
+      {
+       "title": "酔画仙",
+       "original": "취화선",
+       "person": "イム・グォンテク"
+      },
+      {
+       "title": "パンチドランク・ラブ",
+       "original": "Punch-Drunk Love",
+       "person": "ポール・トーマス・アンダーソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "息子のまなざし",
+       "original": "Le Fils",
+       "person": "オリヴィエ・グルメ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "過去のない男",
+       "original": "Mies vailla menneisyyttä",
+       "person": "カティ・オウティネン"
+      }
      ]
     },
     {
@@ -3088,6 +3797,39 @@
        "title": "息子の部屋",
        "original": "La stanza del figlio",
        "person": "ナンニ・モレッティ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ピアニスト",
+       "original": "La Pianiste",
+       "person": "ミヒャエル・ハネケ"
+      }
+     ],
+     "director": [
+      {
+       "title": "バーバー",
+       "original": "The Man Who Wasn't There",
+       "person": "ジョエル・コーエン"
+      },
+      {
+       "title": "マルホランド・ドライブ",
+       "original": "Mulholland Drive",
+       "person": "デヴィッド・リンチ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ピアニスト",
+       "original": "La Pianiste",
+       "person": "ブノワ・マジメル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ピアニスト",
+       "original": "La Pianiste",
+       "person": "イザベル・ユペール"
       }
      ]
     },
@@ -3100,6 +3842,34 @@
        "original": "Dancer in the Dark",
        "person": "ラース・フォン・トリアー"
       }
+     ],
+     "grand": [
+      {
+       "title": "鬼が来た!",
+       "original": "鬼子来了",
+       "person": "チアン・ウェン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ヤンヤン 夏の想い出",
+       "original": "一一",
+       "person": "エドワード・ヤン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "花様年華",
+       "original": "花樣年華",
+       "person": "トニー・レオン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ダンサー・イン・ザ・ダーク",
+       "original": "Dancer in the Dark",
+       "person": "ビョーク"
+      }
      ]
     },
     {
@@ -3111,6 +3881,39 @@
        "original": "Rosetta",
        "person": "ジャン＝ピエール&リュック・ダルデンヌ"
       }
+     ],
+     "grand": [
+      {
+       "title": "ユマニテ",
+       "original": "Humanité",
+       "person": "ブリュノ・デュモン"
+      }
+     ],
+     "director": [
+      {
+       "title": "オール・アバウト・マイ・マザー",
+       "original": "Todo sobre mi madre",
+       "person": "ペドロ・アルモドバル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ユマニテ",
+       "original": "L'humanité",
+       "person": "エマニュエル・ショッテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ユマニテ",
+       "original": "L'humanité",
+       "person": "セヴリーヌ・カネル"
+      },
+      {
+       "title": "ロゼッタ",
+       "original": "Rosetta",
+       "person": "エミリー・ドゥケンヌ"
+      }
      ]
     },
     {
@@ -3121,6 +3924,34 @@
        "title": "永遠と一日",
        "original": "",
        "person": "テオ・アンゲロプロス"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ライフ・イズ・ビューティフル",
+       "original": "La vita è bella",
+       "person": "ロベルト・ベニーニ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ジェネラル 天国は血の匂い",
+       "original": "The General",
+       "person": "ジョン・ブアマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "マイ・ネーム・イズ・ジョー",
+       "original": "My Name Is Joe",
+       "person": "ピーター・ミュラン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "天使が見た夢",
+       "original": "La Vie rêvée des anges",
+       "person": "エロディ・ブシェーズ、ナターシャ・レニエ"
       }
      ]
     },
@@ -3138,6 +3969,34 @@
        "original": "",
        "person": "今村昌平"
       }
+     ],
+     "grand": [
+      {
+       "title": "スウィート ヒアアフター",
+       "original": "The Sweet Hereafter",
+       "person": "アトム・エゴヤン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ブエノスアイレス",
+       "original": "春光乍洩",
+       "person": "ウォン・カーウァイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "シーズ・ソー・ラヴリー",
+       "original": "She's So Lovely",
+       "person": "ショーン・ペン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ニル・バイ・マウス",
+       "original": "Nil by Mouth",
+       "person": "キャシー・バーク"
+      }
      ]
     },
     {
@@ -3148,6 +4007,34 @@
        "title": "秘密と嘘",
        "original": "Secrets & Lies",
        "person": "マイク・リー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "奇跡の海",
+       "original": "Breaking the Waves",
+       "person": "ラース・フォン・トリアー"
+      }
+     ],
+     "director": [
+      {
+       "title": "ファーゴ",
+       "original": "Fargo",
+       "person": "ジョエル・コーエン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "八日目",
+       "original": "Le huitième jour",
+       "person": "ダニエル・オートゥイユ、パスカル・デュケンヌ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "秘密と嘘",
+       "original": "Secrets & Lies",
+       "person": "ブレンダ・ブレッシン"
       }
      ]
     },
@@ -3160,6 +4047,34 @@
        "original": "Underground",
        "person": "エミール・クストリッツァ"
       }
+     ],
+     "grand": [
+      {
+       "title": "ユリシーズの瞳",
+       "original": "",
+       "person": "テオ・アンゲロプロス"
+      }
+     ],
+     "director": [
+      {
+       "title": "憎しみ",
+       "original": "La Haine",
+       "person": "マチュー・カソヴィッツ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "キャリントン",
+       "original": "Carrington",
+       "person": "ジョナサン・プライス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "英国万歳!",
+       "original": "The Madness of King George",
+       "person": "ヘレン・ミレン"
+      }
      ]
     },
     {
@@ -3170,6 +4085,39 @@
        "title": "パルプ・フィクション",
        "original": "Pulp Fiction",
        "person": "クエンティン・タランティーノ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "太陽に灼かれて",
+       "original": "Утомлённые солнцем",
+       "person": "ニキータ・ミハルコフ"
+      },
+      {
+       "title": "活きる",
+       "original": "活着",
+       "person": "チャン・イーモウ"
+      }
+     ],
+     "director": [
+      {
+       "title": "親愛なる日記",
+       "original": "Caro diario",
+       "person": "ナンニ・モレッティ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "活きる",
+       "original": "活着",
+       "person": "グォ・ヨウ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "王妃マルゴ",
+       "original": "La Reine Margot",
+       "person": "ヴィルナ・リージ"
       }
      ]
     },
@@ -3187,6 +4135,34 @@
        "original": "The Piano",
        "person": "ジェーン・カンピオン"
       }
+     ],
+     "grand": [
+      {
+       "title": "時の翼にのって/ファラウェイ・ソー・クロース!",
+       "original": "In weiter Ferne, so nah!",
+       "person": "ヴィム・ヴェンダース"
+      }
+     ],
+     "director": [
+      {
+       "title": "ネイキッド 快感に満ちた苦痛",
+       "original": "Naked",
+       "person": "マイク・リー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ネイキッド 快感に満ちた苦痛",
+       "original": "Naked",
+       "person": "デヴィッド・シューリス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ピアノ・レッスン",
+       "original": "The Piano",
+       "person": "ホリー・ハンター"
+      }
      ]
     },
     {
@@ -3197,6 +4173,34 @@
        "title": "愛の風景",
        "original": "Den gode vilje",
        "person": "ビレ・アウグスト"
+      }
+     ],
+     "grand": [
+      {
+       "title": "小さな旅人",
+       "original": "Il Ladro di bambini",
+       "person": "ジャンニ・アメリオ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ザ・プレイヤー",
+       "original": "The Player",
+       "person": "ロバート・アルトマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ザ・プレイヤー",
+       "original": "The Player",
+       "person": "ティム・ロビンス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "愛の風景",
+       "original": "Den goda viljan",
+       "person": "ペルニラ・アウグスト"
       }
      ]
     },
@@ -3209,6 +4213,34 @@
        "original": "Barton Fink",
        "person": "コーエン兄弟"
       }
+     ],
+     "grand": [
+      {
+       "title": "美しき諍い女",
+       "original": "La Belle Noiseuse",
+       "person": "ジャック・リヴェット"
+      }
+     ],
+     "director": [
+      {
+       "title": "バートン・フィンク",
+       "original": "Barton Fink",
+       "person": "ジョエル・コーエン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "バートン・フィンク",
+       "original": "Barton Fink",
+       "person": "ジョン・タトゥーロ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ふたりのベロニカ",
+       "original": "Podwójne życie Weroniki",
+       "person": "イレーヌ・ジャコブ"
+      }
      ]
     },
     {
@@ -3219,6 +4251,39 @@
        "title": "ワイルド・アット・ハート",
        "original": "Wild at Heart",
        "person": "デヴィッド・リンチ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "死の棘",
+       "original": "",
+       "person": "小栗康平"
+      },
+      {
+       "title": "掟",
+       "original": "Tilaï",
+       "person": "イドリッサ・ウエドラオゴ"
+      }
+     ],
+     "director": [
+      {
+       "title": "タクシー・ブルース",
+       "original": "Taxi Blues",
+       "person": "パーヴェル・ルンギン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "シラノ・ド・ベルジュラック",
+       "original": "Cyrano de Bergerac",
+       "person": "ジェラール・ドパルデュー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "尋問",
+       "original": "Przesłuchanie",
+       "person": "クリスティナ・ヤンダ"
       }
      ]
     },
@@ -3231,6 +4296,39 @@
        "original": "Sex, Lies, and Videotape",
        "person": "スティーヴン・ソダーバーグ"
       }
+     ],
+     "grand": [
+      {
+       "title": "美しすぎて",
+       "original": "Trop belle pour toi",
+       "person": "ベルトラン・ブリエ"
+      },
+      {
+       "title": "ニュー・シネマ・パラダイス",
+       "original": "Nuovo Cinema Paradiso",
+       "person": "ジュゼッペ・トルナトーレ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ジプシーのとき",
+       "original": "Time of the Gypsies",
+       "person": "エミール・クストリッツァ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "セックスと嘘とビデオテープ",
+       "original": "Sex, Lies, and Videotape",
+       "person": "ジェームズ・スペイダー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "A Cry In the Dark",
+       "original": "",
+       "person": "メリル・ストリープ"
+      }
      ]
     },
     {
@@ -3241,6 +4339,34 @@
        "title": "ペレ",
        "original": "Pelle Erobreren",
        "person": "ビレ・アウグスト"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ワールド・アパート",
+       "original": "A World Apart",
+       "person": "クリス・メンゲス"
+      }
+     ],
+     "director": [
+      {
+       "title": "スール/その先は…愛",
+       "original": "Sur",
+       "person": "フェルナンド・E・ソラナス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "バード",
+       "original": "Bird",
+       "person": "フォレスト・ウィテカー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ワールド・アパート",
+       "original": "A World Apart",
+       "person": "バーバラ・ハーシー、ジョディ・メイ、リンダ・ムブシ"
       }
      ]
     },
@@ -3253,6 +4379,34 @@
        "original": "Sous le soleil de Satan",
        "person": "モーリス・ピアラ"
       }
+     ],
+     "grand": [
+      {
+       "title": "懺悔",
+       "original": "მონანიება",
+       "person": "テンギズ・アブラゼ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ベルリン・天使の詩",
+       "original": "Der Himmel über Berlin",
+       "person": "ヴィム・ヴェンダース"
+      }
+     ],
+     "actor": [
+      {
+       "title": "黒い瞳",
+       "original": "Очи чёрные",
+       "person": "マルチェロ・マストロヤンニ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "或る人々",
+       "original": "Shy People",
+       "person": "バーバラ・ハーシー"
+      }
      ]
     },
     {
@@ -3263,6 +4417,44 @@
        "title": "ミッション",
        "original": "The Mission",
        "person": "ローランド・ジョフィ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "サクリファイス",
+       "original": "Offret",
+       "person": "アンドレイ・タルコフスキー"
+      }
+     ],
+     "director": [
+      {
+       "title": "アフター・アワーズ",
+       "original": "After Hours",
+       "person": "マーティン・スコセッシ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "タキシード",
+       "original": "Tenue de soirée",
+       "person": "ミシェル・ブラン"
+      },
+      {
+       "title": "モナリザ",
+       "original": "Mona Lisa",
+       "person": "ボブ・ホスキンス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ローザ・ルクセンブルク",
+       "original": "Die Geduld der Rosa Luxemburg",
+       "person": "バルバラ・スコヴァ"
+      },
+      {
+       "title": "Eu Sei Que Vou Te Amar",
+       "original": "",
+       "person": "フェルナンダ・トーレス"
       }
      ]
     },
@@ -3275,6 +4467,39 @@
        "original": "Otac na sluzbenom putu",
        "person": "エミール・クストリッツァ"
       }
+     ],
+     "grand": [
+      {
+       "title": "バーディ",
+       "original": "Birdy",
+       "person": "アラン・パーカー"
+      }
+     ],
+     "director": [
+      {
+       "title": "ランデヴー",
+       "original": "Rendez-vous",
+       "person": "アンドレ・テシネ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "蜘蛛女のキス",
+       "original": "O Beijo da Mulher Aranha",
+       "person": "ウィリアム・ハート"
+      }
+     ],
+     "actress": [
+      {
+       "title": "オフィシャル・ストーリー",
+       "original": "La historia oficial",
+       "person": "ノルマ・アレアンドロ"
+      },
+      {
+       "title": "マスク",
+       "original": "Mask",
+       "person": "シェール"
+      }
      ]
     },
     {
@@ -3286,6 +4511,34 @@
        "original": "Paris,Texas",
        "person": "ヴィム・ヴェンダース"
       }
+     ],
+     "grand": [
+      {
+       "title": "日記",
+       "original": "Napló gyermekeimnek",
+       "person": "マルタ・メーサーロシュ"
+      }
+     ],
+     "director": [
+      {
+       "title": "田舎の日曜日",
+       "original": "Un dimanche à la campagne",
+       "person": "ベルトラン・タヴェルニエ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "無垢なる聖者",
+       "original": "Los santos inocentes",
+       "person": "アルフレード・ランダ、フランシスコ・ラバル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "キャル",
+       "original": "Cal",
+       "person": "ヘレン・ミレン"
+      }
      ]
     },
     {
@@ -3296,6 +4549,39 @@
        "title": "楢山節考",
        "original": "",
        "person": "今村昌平"
+      }
+     ],
+     "grand": [
+      {
+       "title": "人生狂騒曲",
+       "original": "Monty Python's The Meaning of Life",
+       "person": "テリー・ジョーンズ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ラルジャン",
+       "original": "L'Argent",
+       "person": "ロベール・ブレッソン"
+      },
+      {
+       "title": "ノスタルジア",
+       "original": "Nostalghia",
+       "person": "アンドレイ・タルコフスキー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "La Mort de Mario Ricci",
+       "original": "",
+       "person": "ジャン・マリア・ヴォロンテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ピエラ 愛の遍歴",
+       "original": "Storia di Piera",
+       "person": "ハンナ・シグラ"
       }
      ]
     },
@@ -3313,6 +4599,34 @@
        "original": "Yol",
        "person": "ユルマズ・ギュネイ"
       }
+     ],
+     "grand": [
+      {
+       "title": "サン★ロレンツォの夜",
+       "original": "La Notte di San Lorenzo",
+       "person": "パオロ&ヴィットリオ・タヴィアーニ"
+      }
+     ],
+     "director": [
+      {
+       "title": "フィツカラルド",
+       "original": "Fitzcarraldo",
+       "person": "ヴェルナー・ヘルツォーク"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ミッシング",
+       "original": "Missing",
+       "person": "ジャック・レモン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アナザウェイ",
+       "original": "Egymásra nézve",
+       "person": "ヤドヴィガ・ヤンコフスカ＝チェースラック"
+      }
      ]
     },
     {
@@ -3324,7 +4638,29 @@
        "original": "Czlowiek z zelaza",
        "person": "アンジェイ・ワイダ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "光年のかなた",
+       "original": "Les Années lumière",
+       "person": "アラン・タネール"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ある愚か者の悲劇",
+       "original": "La tragedia di un uomo ridicolo",
+       "person": "ウーゴ・トニャッツィ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ポゼッション",
+       "original": "Possession",
+       "person": "イザベル・アジャーニ"
+      }
+     ],
+     "director": []
     },
     {
      "year": 1980,
@@ -3340,7 +4676,29 @@
        "original": "",
        "person": "黒澤明"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "アメリカの伯父さん",
+       "original": "Mon oncle d'Amérique",
+       "person": "アラン・レネ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Salto nel vuoto",
+       "original": "",
+       "person": "ミシェル・ピッコリ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Salto nel vuoto",
+       "original": "",
+       "person": "アヌーク・エーメ"
+      }
+     ],
+     "director": []
     },
     {
      "year": 1979,
@@ -3356,6 +4714,34 @@
        "original": "Die Blechtrommel",
        "person": "フォルカー・シュレンドルフ"
       }
+     ],
+     "grand": [
+      {
+       "title": "シベリアーダ",
+       "original": "Сибириада",
+       "person": "アンドレイ・コンチャロフスキー"
+      }
+     ],
+     "director": [
+      {
+       "title": "天国の日々",
+       "original": "Days of Heaven",
+       "person": "テレンス・マリック"
+      }
+     ],
+     "actor": [
+      {
+       "title": "チャイナ・シンドローム",
+       "original": "The China Syndrome",
+       "person": "ジャック・レモン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ノーマ・レイ",
+       "original": "Norma Rae",
+       "person": "サリー・フィールド"
+      }
      ]
     },
     {
@@ -3366,6 +4752,44 @@
        "title": "木靴の樹",
        "original": "L'Albero degli zoccoli",
        "person": "エルマンノ・オルミ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ザ・シャウト/さまよえる幻響",
+       "original": "The Shout",
+       "person": "イエジー・スコリモフスキー"
+      },
+      {
+       "title": "バイバイ・モンキー/コーネリアスの夢",
+       "original": "Ciao maschio",
+       "person": "マルコ・フェレーリ"
+      }
+     ],
+     "director": [
+      {
+       "title": "愛の亡霊",
+       "original": "",
+       "person": "大島渚"
+      }
+     ],
+     "actor": [
+      {
+       "title": "帰郷",
+       "original": "Coming Home",
+       "person": "ジョン・ヴォイト"
+      }
+     ],
+     "actress": [
+      {
+       "title": "結婚しない女",
+       "original": "An Unmarried Woman",
+       "person": "ジル・クレイバーグ"
+      },
+      {
+       "title": "Violette Nozière",
+       "original": "",
+       "person": "イザベル・ユペール"
       }
      ]
     },
@@ -3378,7 +4802,28 @@
        "original": "Padre Padrone",
        "person": "パオロ・タヴィアーニ、ヴィットリオ・タヴィアーニ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "Elisa, vida mía",
+       "original": "",
+       "person": "フェルナンド・レイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "三人の女",
+       "original": "3 Women",
+       "person": "シェリー・デュヴァル"
+      },
+      {
+       "title": "J.A. Martin Photographe",
+       "original": "",
+       "person": "モニーク・メルキューレ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1976,
@@ -3388,6 +4833,44 @@
        "title": "タクシードライバー",
        "original": "Taxi Driver",
        "person": "マーティン・スコセッシ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "カラスの飼育",
+       "original": "Cría cuervos",
+       "person": "カルロス・サウラ"
+      },
+      {
+       "title": "O侯爵夫人",
+       "original": "The Marquise of O",
+       "person": "エリック・ロメール"
+      }
+     ],
+     "director": [
+      {
+       "title": "醜い奴、汚い奴、悪い奴",
+       "original": "Brutti, sporchi e cattivi",
+       "person": "エットーレ・スコラ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Pascual Duarte",
+       "original": "",
+       "person": "ホセ・ルイス・ゴメス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "沈黙の官能",
+       "original": "L'eredità Ferramonti",
+       "person": "ドミニク・サンダ"
+      },
+      {
+       "title": "Déryné hol van?",
+       "original": "",
+       "person": "マリ・テレシク"
       }
      ]
     },
@@ -3400,6 +4883,39 @@
        "original": "Chronique des annés de braise",
        "person": "モハメッド・ラクダル＝ハミナ"
       }
+     ],
+     "grand": [
+      {
+       "title": "カスパー・ハウザーの謎",
+       "original": "Jeder für sich und Gott gegen alle",
+       "person": "ヴェルナー・ヘルツォーク"
+      }
+     ],
+     "director": [
+      {
+       "title": "Les Ordres",
+       "original": "",
+       "person": "ミシェル・ブロー"
+      },
+      {
+       "title": "Section spéciale",
+       "original": "",
+       "person": "コスタ＝ガヴラス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "女の香り",
+       "original": "Profumo di donna",
+       "person": "ヴィットリオ・ガスマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "レニー・ブルース",
+       "original": "Lenny",
+       "person": "ヴァレリー・ペリン"
+      }
      ]
     },
     {
@@ -3411,7 +4927,29 @@
        "original": "The Conversation",
        "person": "フランシス・フォード・コッポラ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "アラビアンナイト",
+       "original": "Il fiore delle Mille e una notte",
+       "person": "ピエル・パオロ・パゾリーニ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "さらば冬のかもめ",
+       "original": "The Last Detail",
+       "person": "ジャック・ニコルソン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Les violons du bal",
+       "original": "",
+       "person": "マリー＝ジョゼ・ナット"
+      }
+     ],
+     "director": []
     },
     {
      "year": 1973,
@@ -3427,7 +4965,23 @@
        "original": "Scarecrow",
        "person": "ジェリー・シャッツバーグ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "ママと娼婦",
+       "original": "La maman et la putain",
+       "person": "ジャン・ユスターシュ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "まだらキンセンカにあらわれるガンマ線の影響",
+       "original": "The Effect of Gamma Rays on Man-in-the-Moon Marigolds",
+       "person": "ジョアン・ウッドワード"
+      }
+     ],
+     "director": [],
+     "actor": []
     },
     {
      "year": 1972,
@@ -3443,6 +4997,34 @@
        "original": "Il caso Mattei",
        "person": "フランチェスコ・ロージ"
       }
+     ],
+     "grand": [
+      {
+       "title": "惑星ソラリス",
+       "original": "Солярис",
+       "person": "アンドレイ・タルコフスキー"
+      }
+     ],
+     "director": [
+      {
+       "title": "Még kér a nép",
+       "original": "",
+       "person": "ミクロシュ・ヤンチョー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Nous ne vieillirons pas ensemble",
+       "original": "",
+       "person": "ジャン・ヤンヌ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ロバート・アルトマンのイメージズ",
+       "original": "Images",
+       "person": "スザンナ・ヨーク"
+      }
      ]
     },
     {
@@ -3454,7 +5036,34 @@
        "original": "The Go-Between",
        "person": "ジョゼフ・ロージー"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "ジョニーは戦場へ行った",
+       "original": "Johnny Got His Gun",
+       "person": "ダルトン・トランボ"
+      },
+      {
+       "title": "パパ/ずれてるゥ!",
+       "original": "Taking Off",
+       "person": "ミロス・フォアマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "死刑台のメロディ",
+       "original": "Sacco e Vanzetti",
+       "person": "リカルド・クッチョーラ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "哀しみの街かど",
+       "original": "The Panic in Needle Park",
+       "person": "キティ・ウィン"
+      }
+     ],
+     "director": []
     },
     {
      "year": 1970,
@@ -3464,6 +5073,34 @@
        "title": "M★A★S★H マッシュ",
        "original": "M*A*S*H",
        "person": "ロバート・アルトマン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "殺人捜査",
+       "original": "Indagine su un cittadino al di sopra di ogni sospetto",
+       "person": "エリオ・ペトリ"
+      }
+     ],
+     "director": [
+      {
+       "title": "最後の栄光",
+       "original": "Leo the Last",
+       "person": "ジョン・ブアマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ジェラシー",
+       "original": "Dramma della gelosia - Tutti i particolari in cronaca",
+       "person": "マルチェロ・マストロヤンニ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "わが青春のフロレンス",
+       "original": "Metello",
+       "person": "オッタヴィア・ピッコロ"
       }
      ]
     },
@@ -3476,13 +5113,50 @@
        "original": "If....",
        "person": "リンゼイ・アンダーソン"
       }
+     ],
+     "grand": [
+      {
+       "title": "Ådalen 31",
+       "original": "",
+       "person": "ボー・ヴィーデルベリ"
+      }
+     ],
+     "director": [
+      {
+       "title": "アントニオ・ダス・モルテス",
+       "original": "Antônio das Mortes",
+       "person": "グラウベル・ローシャ"
+      },
+      {
+       "title": "Všichni dobří rodáci",
+       "original": "",
+       "person": "ヴォイチェフ・ヤスニー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Z",
+       "original": "",
+       "person": "ジャン＝ルイ・トランティニャン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "裸足のイサドラ",
+       "original": "Isadora",
+       "person": "ヴァネッサ・レッドグレイヴ"
+      }
      ]
     },
     {
      "year": 1968,
      "label": "1968年",
-     "note": "五月革命で中止",
-     "top": []
+     "top": [],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": [],
+     "note": "五月革命で中止"
     },
     {
      "year": 1967,
@@ -3492,6 +5166,39 @@
        "title": "欲望",
        "original": "BLOW-UP",
        "person": "ミケランジェロ・アントニオーニ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "できごと",
+       "original": "Accident",
+       "person": "ジョゼフ・ロージー"
+      },
+      {
+       "title": "ジプシーの唄をきいた",
+       "original": "Skupljači perja",
+       "person": "アレクサンドル・ペトロヴィッチ"
+      }
+     ],
+     "director": [
+      {
+       "title": "一万の太陽",
+       "original": "Tízezer nap",
+       "person": "コーシャ・フェレンツ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Shlosha Yamim Veyeled",
+       "original": "",
+       "person": "Odded Kotler"
+      }
+     ],
+     "actress": [
+      {
+       "title": "みじかくも美しく燃え",
+       "original": "Elvira Madigan",
+       "person": "ピア・デゲルマルク"
       }
      ]
     },
@@ -3509,7 +5216,29 @@
        "original": "Signore e Signori",
        "person": "ピエトロ・ジェルミ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "ウラジミール・レーニンの想い出",
+       "original": "Lenin v Polshe",
+       "person": "セルゲイ・ユトケーヴィッチ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Sult",
+       "original": "",
+       "person": "ペール・オスカルソン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "モーガン",
+       "original": "Morgan – A Suitable Case for Treatment",
+       "person": "ヴァネッサ・レッドグレイヴ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1965,
@@ -3520,7 +5249,29 @@
        "original": "The Knack ...and How to Get It",
        "person": "リチャード・レスター"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "Padurea spânzuratilor",
+       "original": "",
+       "person": "リヴィウ・チュレイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "コレクター",
+       "original": "The Collector",
+       "person": "テレンス・スタンプ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "コレクター",
+       "original": "The Collector",
+       "person": "サマンサ・エッガー"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1964,
@@ -3531,7 +5282,33 @@
        "original": "Les Parapluies de Cherbourg",
        "person": "ジャック・ドゥミ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "Pacsirta",
+       "original": "",
+       "person": "Antal Páger"
+      },
+      {
+       "title": "誘惑されて棄てられて",
+       "original": "Sedotta e abbandonata",
+       "person": "サロ・ウルツイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女が愛情に渇くとき",
+       "original": "The Pumpkin Eater",
+       "person": "アン・バンクロフト"
+      },
+      {
+       "title": "わかれ道",
+       "original": "One Potato, Two Potato",
+       "person": "バーバラ・バリー"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1963,
@@ -3542,7 +5319,23 @@
        "original": "Il gattopardo",
        "person": "ルキノ・ヴィスコンティ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "孤独の報酬",
+       "original": "This Sporting Life",
+       "person": "リチャード・ハリス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女王蜂",
+       "original": "L'ape regina",
+       "person": "マリナ・ブラディ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1962,
@@ -3553,7 +5346,33 @@
        "original": "O Pagador de Promessas",
        "person": "アンセルモ・デュアルテ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "夜への長い旅路",
+       "original": "Long Day's Journey into Night",
+       "person": "ディーン・ストックウェル、ジェイソン・ロバーズ、ラルフ・リチャードソン"
+      },
+      {
+       "title": "蜜の味",
+       "original": "A Taste of Honey",
+       "person": "マーレイ・メルヴィン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "夜への長い旅路",
+       "original": "Long Day's Journey into Night",
+       "person": "キャサリン・ヘプバーン"
+      },
+      {
+       "title": "蜜の味",
+       "original": "A Taste of Honey",
+       "person": "リタ・トゥシンハム"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1961,
@@ -3569,7 +5388,29 @@
        "original": "Viridiana",
        "person": "ルイス・ブニュエル"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "戦場",
+       "original": "Povest plamennykh let",
+       "person": "ユーリア・ソーンツェワ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "さよならをもう一度",
+       "original": "Goodbye Again",
+       "person": "アンソニー・パーキンス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ふたりの女",
+       "original": "La ciociara",
+       "person": "ソフィア・ローレン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1960,
@@ -3580,7 +5421,22 @@
        "original": "La dolce vita",
        "person": "フェデリコ・フェリーニ"
       }
-     ]
+     ],
+     "actress": [
+      {
+       "title": "雨のしのび逢い",
+       "original": "Moderato cantabile",
+       "person": "ジャンヌ・モロー"
+      },
+      {
+       "title": "日曜はダメよ",
+       "original": "Ποτέ Την Κυριακή",
+       "person": "メリナ・メルクーリ"
+      }
+     ],
+     "grand": [],
+     "director": [],
+     "actor": []
     },
     {
      "year": 1959,
@@ -3591,7 +5447,29 @@
        "original": "Orfeu Negro",
        "person": "マルセル・カミュ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "大人は判ってくれない",
+       "original": "Les quatre cents coups",
+       "person": "フランソワ・トリュフォー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "強迫/ロープ殺人事件",
+       "original": "Compulsion",
+       "person": "オーソン・ウェルズ、ディーン・ストックウェル、ブラッドフォード・ディルマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "年上の女",
+       "original": "Room at the Top",
+       "person": "シモーヌ・シニョレ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1958,
@@ -3602,7 +5480,29 @@
        "original": "Летят журавли",
        "person": "ミハイル・カラトーゾフ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "女はそれを待っている",
+       "original": "Nära livet",
+       "person": "イングマール・ベルイマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "長く熱い夜",
+       "original": "The Long, Hot Summer",
+       "person": "ポール・ニューマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女はそれを待っている",
+       "original": "Nära livet",
+       "person": "イングリッド・チューリン、ビビ・アンデルセン、エヴァ・ダールベック、バルブロ・ヒオルト・アフ・オルネス"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1957,
@@ -3613,7 +5513,29 @@
        "original": "Friendly Persuasion",
        "person": "ウィリアム・ワイラー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "抵抗 -死刑囚の手記より-",
+       "original": "Un condamné à mort s'est échappé ou Le vent souffle où il veut",
+       "person": "ロベール・ブレッソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "平和の谷",
+       "original": "Dolina miru",
+       "person": "ジョン・キッツミラー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "カビリアの夜",
+       "original": "Le notti di Cabiria",
+       "person": "ジュリエッタ・マシーナ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1956,
@@ -3624,7 +5546,23 @@
        "original": "Le Monde du silence",
        "person": "ジャック＝イヴ・クストー、ルイ・マル"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "オセロ",
+       "original": "Othello",
+       "person": "セルゲイ・ユトケーヴィッチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "明日泣く",
+       "original": "I'll Cry Tomorrow",
+       "person": "スーザン・ヘイワード"
+      }
+     ],
+     "grand": [],
+     "actor": []
     },
     {
      "year": 1955,
@@ -3635,7 +5573,34 @@
        "original": "Marty",
        "person": "デルバート・マン"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "男の争い",
+       "original": "Rififi",
+       "person": "ジュールズ・ダッシン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "日本人の勲章",
+       "original": "Bad Day at Black Rock",
+       "person": "スペンサー・トレイシー"
+      },
+      {
+       "title": "Bolshaya semya",
+       "original": "",
+       "person": "出演者全員"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Bolshaya semya",
+       "original": "",
+       "person": "出演者全員"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1954,
@@ -3646,7 +5611,11 @@
        "original": "",
        "person": "衣笠貞之助"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1953,
@@ -3657,7 +5626,23 @@
        "original": "Le Salaire de la peur",
        "person": "アンリ＝ジョルジュ・クルーゾー"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "恐怖の報酬",
+       "original": "Le Salaire de la peur",
+       "person": "シャルル・ヴァネル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "愛しのシバよ帰れ",
+       "original": "Come Back, Little Sheba",
+       "person": "シャーリー・ブース"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1952,
@@ -3673,7 +5658,29 @@
        "original": "Due soldi di speranza",
        "person": "レナート・カステラーニ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "花咲ける騎士道",
+       "original": "Fanfan la Tulipe",
+       "person": "クリスチャン＝ジャック"
+      }
+     ],
+     "actor": [
+      {
+       "title": "革命児サパタ",
+       "original": "Viva Zapata!",
+       "person": "マーロン・ブランド"
+      }
+     ],
+     "actress": [
+      {
+       "title": "探偵物語",
+       "original": "Detective Story",
+       "person": "リー・グラント"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1951,
@@ -3689,7 +5696,29 @@
        "original": "Miracolo a Milano",
        "person": "ヴィットリオ・デ・シーカ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "忘れられた人々",
+       "original": "Los olvidados",
+       "person": "ルイス・ブニュエル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "The Browning Version",
+       "original": "",
+       "person": "マイケル・レッドグレイヴ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "イヴの総て",
+       "original": "All About Eve",
+       "person": "ベティ・デイヴィス"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1949,
@@ -3700,13 +5729,39 @@
        "original": "The Third Man",
        "person": "キャロル・リード"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "鉄格子の彼方",
+       "original": "Le mura di Malapaga",
+       "person": "ルネ・クレマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "他人の家",
+       "original": "House of Strangers",
+       "person": "エドワード・G・ロビンソン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "鉄格子の彼方",
+       "original": "Le mura di Malapaga",
+       "person": "イザ・ミランダ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1947,
      "label": "1947年",
-     "note": "受賞作なし",
-     "top": []
+     "top": [],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": [],
+     "note": "受賞作なし"
     },
     {
      "year": 1946,
@@ -3767,7 +5822,29 @@
        "original": "Roma, città aperta",
        "person": "ロベルト・ロッセリーニ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "鉄路の闘い",
+       "original": "La Bataille du rail",
+       "person": "ルネ・クレマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "失われた週末",
+       "original": "The Lost Weekend",
+       "person": "レイ・ミランド"
+      }
+     ],
+     "actress": [
+      {
+       "title": "田園交響楽",
+       "original": "La Symphonie Pastorale",
+       "person": "ミシェル・モルガン"
+      }
+     ],
+     "grand": []
     }
    ]
   },
@@ -3776,11 +5853,27 @@
    "name": "ヴェネツィア国際映画祭",
    "en": "Venice Film Festival",
    "place": "イタリア・ヴェネツィア",
-   "note": "世界最古の国際映画祭。最高賞は金獅子賞（1969〜79年は授与なし）。毎年8〜9月に開かれます。",
+   "note": "世界最古の国際映画祭。最高賞は金獅子賞（1969〜79年は授与なし）。銀獅子賞は時代によって第2席の作品賞だったこともあり、現在は監督賞。審査員大賞は2013年〜。男優賞・女優賞は「ヴォルピ杯」。毎年8〜9月に開かれます。",
    "cats": [
     [
      "top",
-     "金獅子賞（最高賞）"
+     "金獅子賞"
+    ],
+    [
+     "grand",
+     "審査員大賞"
+    ],
+    [
+     "director",
+     "銀獅子賞（監督賞）"
+    ],
+    [
+     "actor",
+     "男優賞"
+    ],
+    [
+     "actress",
+     "女優賞"
     ]
    ],
    "rows": [
@@ -3793,6 +5886,34 @@
        "original": "Father Mother Sister Brother",
        "person": "ジム・ジャームッシュ"
       }
+     ],
+     "grand": [
+      {
+       "title": "ヒンド・ラジャブの声",
+       "original": "The Voice of Hind Rajab",
+       "person": "カウテール・ベン・ハニア"
+      }
+     ],
+     "director": [
+      {
+       "title": "スマッシング・マシーン",
+       "original": "The Smashing Machine",
+       "person": "ベニー・サフディ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "太陽は我らの上に",
+       "original": "日掛中天",
+       "person": "シン・ジーレイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "La grazia",
+       "original": "La grazia",
+       "person": "トニ・セルヴィッロ"
+      }
      ]
     },
     {
@@ -3803,6 +5924,34 @@
        "title": "ザ・ルーム・ネクスト・ドア",
        "original": "The Room Next Door",
        "person": "ペドロ・アルモドバル"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ヴェルミリオ",
+       "original": "Vermiɡlio",
+       "person": "マウラ・デルペロ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ブルータリスト",
+       "original": "The Brutalist",
+       "person": "ブラディ・コーベット"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ベイビーガール",
+       "original": "Babygirl",
+       "person": "ニコール・キッドマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "The Quiet Son",
+       "original": "Jouer avec le feu",
+       "person": "ヴァンサン・ランドン"
       }
      ]
     },
@@ -3815,6 +5964,34 @@
        "original": "Poor Things",
        "person": "ヨルゴス・ランティモス"
       }
+     ],
+     "grand": [
+      {
+       "title": "悪は存在しない",
+       "original": "Evil Does Not Exist",
+       "person": "濱口竜介"
+      }
+     ],
+     "director": [
+      {
+       "title": "Io Capitano",
+       "original": "",
+       "person": "マッテオ・ガローネ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "プリシラ",
+       "original": "Priscilla",
+       "person": "ケイリー・スピーニー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Memory",
+       "original": "Memory",
+       "person": "ピーター・サースガード"
+      }
      ]
     },
     {
@@ -3825,6 +6002,34 @@
        "title": "美と殺戮のすべて",
        "original": "All the Beauty and the Bloodshed",
        "person": "ローラ・ポイトラス"
+      }
+     ],
+     "grand": [
+      {
+       "title": "サントメール ある被告",
+       "original": "Saint Omer",
+       "person": "アリス・ディオップ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ボーンズ アンド オール",
+       "original": "Bones and All",
+       "person": "ルカ・グァダニーノ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "TAR/ター",
+       "original": "Tár",
+       "person": "ケイト・ブランシェット"
+      }
+     ],
+     "actor": [
+      {
+       "title": "イニシェリン島の精霊",
+       "original": "The Banshees of Inisherin",
+       "person": "コリン・ファレル"
       }
      ]
     },
@@ -3837,6 +6042,34 @@
        "original": "L’Événement",
        "person": "オードレイ・ディヴァン"
       }
+     ],
+     "grand": [
+      {
+       "title": "Hand of God -神の手が触れた日-",
+       "original": "È stata la mano di Dio",
+       "person": "パオロ・ソレンティーノ"
+      }
+     ],
+     "director": [
+      {
+       "title": "パワー・オブ・ザ・ドッグ",
+       "original": "The Power of the Dog",
+       "person": "ジェーン・カンピオン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "On the Job 2: The Missing 8",
+       "original": "",
+       "person": "ジョン・アルシラ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "パラレル・マザーズ",
+       "original": "Madres paralelas",
+       "person": "ペネロペ・クルス"
+      }
      ]
     },
     {
@@ -3847,6 +6080,34 @@
        "title": "ノマドランド",
        "original": "Nomadland",
        "person": "クロエ・ジャオ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ニューオーダー",
+       "original": "Nuevo Orden",
+       "person": "ミシェル・フランコ"
+      }
+     ],
+     "director": [
+      {
+       "title": "スパイの妻〈劇場版〉",
+       "original": "",
+       "person": "黒沢清"
+      }
+     ],
+     "actor": [
+      {
+       "title": "我らの父よ",
+       "original": "Padrenostro",
+       "person": "ピエルフランチェスコ・ファヴィーノ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "私というパズル",
+       "original": "Pieces of a Woman",
+       "person": "ヴァネッサ・カービー"
       }
      ]
     },
@@ -3859,6 +6120,34 @@
        "original": "Joker",
        "person": "トッド・フィリップス"
       }
+     ],
+     "grand": [
+      {
+       "title": "オフィサー・アンド・スパイ",
+       "original": "J'accuse",
+       "person": "ロマン・ポランスキー"
+      }
+     ],
+     "director": [
+      {
+       "title": "ホモ・サピエンスの涙",
+       "original": "Om det oändliga",
+       "person": "ロイ・アンダーソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "マーティン・エデン",
+       "original": "Martin Eden",
+       "person": "ルカ・マリネッリ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Gloria Mundi",
+       "original": "",
+       "person": "アリアンヌ・アスカリッド"
+      }
      ]
     },
     {
@@ -3869,6 +6158,34 @@
        "title": "ROMA/ローマ",
        "original": "Roma",
        "person": "アルフォンソ・キュアロン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "女王陛下のお気に入り",
+       "original": "The Favourite",
+       "person": "ヨルゴス・ランティモス"
+      }
+     ],
+     "director": [
+      {
+       "title": "ゴールデン・リバー",
+       "original": "Les Frères Sisters",
+       "person": "ジャック・オーディアール"
+      }
+     ],
+     "actor": [
+      {
+       "title": "永遠の門 ゴッホの見た未来",
+       "original": "At Eternity's Gate",
+       "person": "ウィレム・デフォー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女王陛下のお気に入り",
+       "original": "The Favourite",
+       "person": "オリヴィア・コールマン"
       }
      ]
     },
@@ -3881,6 +6198,34 @@
        "original": "The Shape of Water",
        "person": "ギレルモ・デル・トロ"
       }
+     ],
+     "grand": [
+      {
+       "title": "運命は踊る",
+       "original": "פוֹקְסטְרוֹט",
+       "person": "サミュエル・マオズ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ジュリアン",
+       "original": "Jusqu'à la garde",
+       "person": "グザヴィエ・ルグラン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "判決、ふたつの希望",
+       "original": "قضية رقم ٢٣",
+       "person": "カメル・エル・バシャ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ともしび",
+       "original": "Hannah",
+       "person": "シャーロット・ランプリング"
+      }
      ]
     },
     {
@@ -3891,6 +6236,39 @@
        "title": "立ち去った女",
        "original": "Ang Babaeng Humayo",
        "person": "ラヴ・ディアス"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ノクターナル・アニマルズ",
+       "original": "Nocturnal Animals",
+       "person": "トム・フォード"
+      }
+     ],
+     "director": [
+      {
+       "title": "触手",
+       "original": "La Region Salvaje",
+       "person": "アマト・エスカランテ"
+      },
+      {
+       "title": "パラダイス",
+       "original": "Рай",
+       "person": "アンドレイ・コンチャロフスキー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "笑う故郷",
+       "original": "El ciudadano ilustre",
+       "person": "オスカル・マルティネス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ラ・ラ・ランド",
+       "original": "La La Land",
+       "person": "エマ・ストーン"
       }
      ]
     },
@@ -3903,6 +6281,34 @@
        "original": "Desde Alla",
        "person": "ロレンソ・ビガス"
       }
+     ],
+     "grand": [
+      {
+       "title": "アノマリサ",
+       "original": "Anomalisa",
+       "person": "デューク・ジョンソン、チャーリー・カウフマン"
+      }
+     ],
+     "director": [
+      {
+       "title": "エル・クラン",
+       "original": "El Clan",
+       "person": "パブロ・トラペロ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "アムール、愛の法廷",
+       "original": "L’hermine",
+       "person": "ファブリス・ルキーニ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "あなたたちのために",
+       "original": "Per amor vostro",
+       "person": "ヴァレリア・ゴリノ"
+      }
      ]
     },
     {
@@ -3913,6 +6319,34 @@
        "title": "さよなら、人類",
        "original": "En duva satt på en gren och funderade på tillvaron",
        "person": "ロイ・アンダーソン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ルック・オブ・サイレンス",
+       "original": "The Look of Silence",
+       "person": "ジョシュア・オッペンハイマー"
+      }
+     ],
+     "director": [
+      {
+       "title": "白夜と配達人",
+       "original": "",
+       "person": "アンドレイ・コンチャロフスキー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ハングリー・ハーツ",
+       "original": "Hungry Hearts",
+       "person": "アダム・ドライバー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ハングリー・ハーツ",
+       "original": "Hungry Hearts",
+       "person": "アルバ・ロルヴァケル"
       }
      ]
     },
@@ -3925,6 +6359,34 @@
        "original": "Sacro GRA",
        "person": "ジャンフランコ・ロージ"
       }
+     ],
+     "grand": [
+      {
+       "title": "郊遊",
+       "original": "効遊",
+       "person": "ツァイ・ミンリャン"
+      }
+     ],
+     "director": [
+      {
+       "title": "Miss Violence",
+       "original": "",
+       "person": "アレクサンドロス・アブラナス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Miss Violence",
+       "original": "",
+       "person": "テミス・パヌ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "シチリアの裏通り",
+       "original": "Via Castellana Bandiera",
+       "person": "エレナ・コッタ"
+      }
      ]
     },
     {
@@ -3936,7 +6398,29 @@
        "original": "",
        "person": "キム・ギドク"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "ザ・マスター",
+       "original": "The Master",
+       "person": "ポール・トーマス・アンダーソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ザ・マスター",
+       "original": "The Master",
+       "person": "ホアキン・フェニックス、フィリップ・シーモア・ホフマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "למלא את החלל(lemale et ha'ḥalal)",
+       "original": "",
+       "person": "ハダス・ヤロン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2011,
@@ -3947,7 +6431,29 @@
        "original": "Faust",
        "person": "アレクサンドル・ソクーロフ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "天山人海",
+       "original": "人山人海",
+       "person": "ツァイ・シャンチュン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "SHAME -シェイム-",
+       "original": "Shame",
+       "person": "マイケル・ファスベンダー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "桃さんのしあわせ",
+       "original": "桃姐",
+       "person": "ディニー・イップ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2010,
@@ -3958,7 +6464,29 @@
        "original": "Somewhere",
        "person": "ソフィア・コッポラ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "気狂いピエロの決闘",
+       "original": "Balada triste de trompeta",
+       "person": "アレックス・デ・ラ・イグレシア"
+      }
+     ],
+     "actor": [
+      {
+       "title": "エッセンシャル・キリング",
+       "original": "Essential Killing",
+       "person": "ヴィンセント・ギャロ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Attenberg",
+       "original": "",
+       "person": "アリアン・ラベド"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2009,
@@ -3969,7 +6497,29 @@
        "original": "",
        "person": "サミュエル・マオス"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "Women Without Men",
+       "original": "",
+       "person": "シリン・ネシャット"
+      }
+     ],
+     "actor": [
+      {
+       "title": "シングルマン",
+       "original": "A Single Man",
+       "person": "コリン・ファース"
+      }
+     ],
+     "actress": [
+      {
+       "title": "時の重なる女",
+       "original": "La doppia ora",
+       "person": "クセニア・ラパポルト"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2008,
@@ -3980,7 +6530,29 @@
        "original": "The Wrestler",
        "person": "ダーレン・アロノフスキー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "宇宙飛行士の医者",
+       "original": "Bumažnyj Soldat",
+       "person": "アレクセイ・ゲルマン・ジュニア"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ボローニャの夕暮れ",
+       "original": "Il papà di Giovanna",
+       "person": "シルヴィオ・オルランド"
+      }
+     ],
+     "actress": [
+      {
+       "title": "L'Autre",
+       "original": "",
+       "person": "ドミニク・ブラン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2007,
@@ -3991,7 +6563,29 @@
        "original": "",
        "person": "アン・リー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "リダクテッド 真実の価値",
+       "original": "Redacted",
+       "person": "ブライアン・デ・パルマ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ジェシー・ジェームズの暗殺",
+       "original": "The Assassination of Jesse James by the Coward Robert Ford",
+       "person": "ブラッド・ピット"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アイム・ノット・ゼア",
+       "original": "I'm Not There",
+       "person": "ケイト・ブランシェット"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2006,
@@ -4002,7 +6596,29 @@
        "original": "",
        "person": "ジャ・ジャンクー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "六つの心",
+       "original": "Cœurs",
+       "person": "アラン・レネ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ハリウッドランド",
+       "original": "Hollywoodland",
+       "person": "ベン・アフレック"
+      }
+     ],
+     "actress": [
+      {
+       "title": "クィーン",
+       "original": "The Queen",
+       "person": "ヘレン・ミレン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2005,
@@ -4013,7 +6629,29 @@
        "original": "Brokeback Mountain",
        "person": "アン・リー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "恋人たちの失われた革命",
+       "original": "Les amants réguliers",
+       "person": "フィリップ・ガレル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "グッドナイト&グッドラック",
+       "original": "Good Night, and Good Luck.",
+       "person": "デヴィッド・ストラザーン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "心の中の獣",
+       "original": "La bestia nel cuore",
+       "person": "ジョヴァンナ・メッツォジョルノ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2004,
@@ -4024,7 +6662,29 @@
        "original": "Vera Drake",
        "person": "マイク・リー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "うつせみ",
+       "original": "빈집",
+       "person": "キム・ギドク"
+      }
+     ],
+     "actor": [
+      {
+       "title": "海を飛ぶ夢",
+       "original": "Mar adentro",
+       "person": "ハビエル・バルデム"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ヴェラ・ドレイク",
+       "original": "Vera Drake",
+       "person": "イメルダ・スタウントン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2003,
@@ -4035,7 +6695,29 @@
        "original": "",
        "person": "アンドレイ・ズビャギンツェフ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "座頭市",
+       "original": "",
+       "person": "北野武"
+      }
+     ],
+     "actor": [
+      {
+       "title": "21グラム",
+       "original": "21 Grams",
+       "person": "ショーン・ペン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ローゼンシュトラッセ",
+       "original": "Rosenstrasse",
+       "person": "カーチャ・リーマン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2002,
@@ -4046,7 +6728,29 @@
        "original": "The Magdalene Sisters",
        "person": "ピーター・マラン"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "オアシス",
+       "original": "오아시스",
+       "person": "イ・チャンドン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "愛という名の旅",
+       "original": "Un viaggio chiamato amore",
+       "person": "ステファノ・アコルシ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "エデンより彼方に",
+       "original": "Far from Heaven",
+       "person": "ジュリアン・ムーア"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2001,
@@ -4057,7 +6761,29 @@
        "original": "Monsoon Wedding",
        "person": "ミーラー・ナーイル"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "رأی مخفی",
+       "original": "",
+       "person": "ババク・パヤミ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ぼくの瞳の光",
+       "original": "Luce dei miei occhi",
+       "person": "ルイジ・ロ・カーショ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ぼくの瞳の光",
+       "original": "Luce dei miei occhi",
+       "person": "サンドラ・チェッカレッリ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 2000,
@@ -4068,7 +6794,29 @@
        "original": "",
        "person": "ジャファール・パナヒ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "উত্তরা",
+       "original": "",
+       "person": "ブッダデーブ・ダースグプタ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "夜になるまえに",
+       "original": "Before Night Falls",
+       "person": "ハビエル・バルデム"
+      }
+     ],
+     "actress": [
+      {
+       "title": "The Goddess of 1967",
+       "original": "",
+       "person": "ローズ・バーン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1999,
@@ -4079,7 +6827,29 @@
        "original": "",
        "person": "チャン・イーモウ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "ただいま",
+       "original": "过年回家",
+       "person": "チャン・ユアン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "トプシー・ターヴィー",
+       "original": "Topsy-Turvy",
+       "person": "ジム・ブロードベント"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ポルノグラフィックな関係",
+       "original": "Une liaison pornographique",
+       "person": "ナタリー・バイ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1998,
@@ -4090,7 +6860,29 @@
        "original": "Così ridevano",
        "person": "ジャンニ・アメリオ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "黒猫・白猫",
+       "original": "Crna macka, beli macor",
+       "person": "エミール・クストリッツァ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "キャスティング・ディレクター",
+       "original": "Hurlyburly",
+       "person": "ショーン・ペン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ヴァンドーム広場",
+       "original": "Place Vendôme",
+       "person": "カトリーヌ・ドヌーヴ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1997,
@@ -4101,7 +6893,23 @@
        "original": "",
        "person": "北野武"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "ワン・ナイト・スタンド",
+       "original": "One Night Stand",
+       "person": "ウェズリー・スナイプス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Niagara Niagara",
+       "original": "",
+       "person": "ロビン・タニー"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1996,
@@ -4112,7 +6920,23 @@
        "original": "Michael Collins",
        "person": "ニール・ジョーダン"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "マイケル・コリンズ",
+       "original": "Michael Collins",
+       "person": "リーアム・ニーソン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ポネット",
+       "original": "Ponette",
+       "person": "ヴィクトワール・ティヴィソル"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1995,
@@ -4123,7 +6947,23 @@
        "original": "Xích Lô",
        "person": "トラン・アン・ユン"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "Der Totmacher",
+       "original": "",
+       "person": "ゴッツ・ジョージ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "沈黙の女/ロウフィールド館の惨劇",
+       "original": "La Cérémonie",
+       "person": "サンドリーヌ・ボネール、イザベル・ユペール"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1994,
@@ -4139,7 +6979,39 @@
        "original": "Before the Rain",
        "person": "ミルチョ・マンチェフスキ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "Il Toro",
+       "original": "",
+       "person": "カルロ・マッツァクラティ"
+      },
+      {
+       "title": "乙女の祈り",
+       "original": "Heavenly Creatures",
+       "person": "ピーター・ジャクソン"
+      },
+      {
+       "title": "リトル・オデッサ",
+       "original": "Little Odessa",
+       "person": "ジェームズ・グレイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "太陽の少年",
+       "original": "阳光灿烂的日子",
+       "person": "シア・ユイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Três irmãos",
+       "original": "",
+       "person": "マリア・デ・メディロス"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1993,
@@ -4155,7 +7027,29 @@
        "original": "Short Cuts",
        "person": "ロバート・アルトマン"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "コシュ・バ・コシュ/恋はロープウェイに乗って",
+       "original": "Kosh ba kosh",
+       "person": "バフティヤル・フドイナザーロフ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Un'anima divisa in due",
+       "original": "",
+       "person": "ファブリッツィオ・ベンティヴォリオ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "トリコロール/青の愛",
+       "original": "Trois couleurs: Bleu",
+       "person": "ジュリエット・ビノシュ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1992,
@@ -4166,7 +7060,39 @@
        "original": "",
        "person": "チャン・イーモウ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "愛を弾く女",
+       "original": "Un cœur en hiver",
+       "person": "クロード・ソーテ"
+      },
+      {
+       "title": "Hotel de Lux",
+       "original": "",
+       "person": "ダン・ピタ"
+      },
+      {
+       "title": "ハモンハモン",
+       "original": "Jamón Jamón",
+       "person": "ビガス・ルナ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "摩天楼を夢みて",
+       "original": "Glengarry Glen Ross",
+       "person": "ジャック・レモン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "秋菊の物語",
+       "original": "秋菊打官司",
+       "person": "コン・リー"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1991,
@@ -4177,7 +7103,39 @@
        "original": "Урга — территория любви",
        "person": "ニキータ・ミハルコフ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "紅夢",
+       "original": "大红灯笼高高挂",
+       "person": "チャン・イーモウ"
+      },
+      {
+       "title": "フィッシャー・キング",
+       "original": "The Fisher King",
+       "person": "テリー・ギリアム"
+      },
+      {
+       "title": "ギターはもう聞こえない",
+       "original": "J'entends plus la guitare",
+       "person": "フィリップ・ガレル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "マイ・プライベート・アイダホ",
+       "original": "My Own Private Idaho",
+       "person": "リヴァー・フェニックス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "エドワードII",
+       "original": "Edward II",
+       "person": "ティルダ・スウィントン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1990,
@@ -4188,7 +7146,29 @@
        "original": "Rosencrantz & Guildenstern Are Dead",
        "person": "トム・ストッパード"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "グッドフェローズ",
+       "original": "Goodfellas",
+       "person": "マーティン・スコセッシ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Edinstvenijat Suidetel",
+       "original": "",
+       "person": "オレグ・ボリーソフ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "La Luna en el Espejo",
+       "original": "",
+       "person": "Gloria Münchmeyer"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1989,
@@ -4199,7 +7179,34 @@
        "original": "",
        "person": "ホウ・シャオシェン"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "千利休 本覺坊遺文",
+       "original": "",
+       "person": "熊井啓"
+      },
+      {
+       "title": "黄色い家の記憶",
+       "original": "Recordações da Casa Amarela",
+       "person": "ジョアン・セーザル・モンテイロ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "BARに灯ともる頃",
+       "original": "Che ora è?",
+       "person": "マルチェロ・マストロヤンニ、マッシモ・トロイージ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "おかえりなさい、リリアン",
+       "original": "She's Been Away",
+       "person": "ペギー・アシュクロフト、ジェラルディン・ジェームズ"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1988,
@@ -4210,7 +7217,34 @@
        "original": "La leggenda del santo bevitore",
        "person": "エルマンノ・オルミ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "霧の中の風景",
+       "original": "",
+       "person": "テオ・アンゲロプロス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "週末はマフィアと!",
+       "original": "Things Change",
+       "person": "ドン・アメチー、ジョー・マンテーニャ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "主婦マリーがしたこと",
+       "original": "Une affaire de femmes",
+       "person": "イザベル・ユペール"
+      },
+      {
+       "title": "マダム・スザーツカ",
+       "original": "Madame Sousatzka",
+       "person": "シャーリー・マクレーン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1987,
@@ -4221,7 +7255,34 @@
        "original": "Au revoir les enfants",
        "person": "ルイ・マル"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "偽りの晩餐",
+       "original": "Lunga vita alla signora",
+       "person": "エルマンノ・オルミ"
+      },
+      {
+       "title": "モーリス",
+       "original": "Maurice",
+       "person": "ジェームズ・アイヴォリー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "モーリス",
+       "original": "Maurice",
+       "person": "ヒュー・グラント、ジェームズ・ウィルビー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "シバジ",
+       "original": "씨받이",
+       "person": "カン・スヨン"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1986,
@@ -4232,7 +7293,23 @@
        "original": "Le Rayon vert",
        "person": "エリック・ロメール"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "クリスマス・プレゼント",
+       "original": "Regalo di Natale",
+       "person": "カルロ・デッレ・ピアーネ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Storia d'amore",
+       "original": "",
+       "person": "ヴァレリア・ゴリノ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1985,
@@ -4243,7 +7320,17 @@
        "original": "Sans toit ni loi",
        "person": "アニエス・ヴァルダ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "ソフィー・マルソーの刑事物語",
+       "original": "Police",
+       "person": "ジェラール・ドパルデュー"
+      }
+     ],
+     "grand": [],
+     "director": [],
+     "actress": []
     },
     {
      "year": 1984,
@@ -4254,7 +7341,23 @@
        "original": "Rok spokojnego słońca",
        "person": "クシシュトフ・ザヌーシ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "渡河",
+       "original": "Paar",
+       "person": "ナシールッディーン・シャー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "満月の夜",
+       "original": "Les Nuits de la pleine lune",
+       "person": "パスカル・オジェ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1983,
@@ -4265,7 +7368,17 @@
        "original": "Prénom Carmen",
        "person": "ジャン＝リュック・ゴダール"
       }
-     ]
+     ],
+     "actress": [
+      {
+       "title": "マルチニックの少年",
+       "original": "Rue Cases-Nègres",
+       "person": "ダーリン・レジティム"
+      }
+     ],
+     "grand": [],
+     "director": [],
+     "actor": []
     },
     {
      "year": 1982,
@@ -4276,7 +7389,11 @@
        "original": "Der Stand der Dinge",
        "person": "ヴィム・ヴェンダース"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1981,
@@ -4287,7 +7404,11 @@
        "original": "Die bleierne Zeit",
        "person": "マルガレーテ・フォン・トロッタ"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1980,
@@ -4303,13 +7424,21 @@
        "original": "Atlantic City",
        "person": "ルイ・マル"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1969,
      "label": "1969年",
-     "note": "1969〜79年は授与なし",
-     "top": []
+     "top": [],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": [],
+     "note": "1969〜79年は金獅子賞の授与なし"
     },
     {
      "year": 1968,
@@ -4320,7 +7449,23 @@
        "original": "Die Artisten in der Zirkuskuppel: Ratlos",
        "person": "アレクサンダー・クルーゲ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "フェイシズ",
+       "original": "Faces",
+       "person": "ジョン・マーリー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "テオレマ",
+       "original": "Teorema",
+       "person": "ラウラ・ベッティ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1967,
@@ -4331,7 +7476,23 @@
        "original": "Belle de Jour",
        "person": "ルイス・ブニュエル"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "Jutro",
+       "original": "",
+       "person": "リュピサ・サマンジック"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Dutchman",
+       "original": "",
+       "person": "シャーリー・ナイト"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1966,
@@ -4342,7 +7503,23 @@
        "original": "La battaglia di Algeri",
        "person": "ジッロ・ポンテコルヴォ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "半人前の男",
+       "original": "Un Uomo a Metà",
+       "person": "ジャック・ペラン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Первый учитель(Pervyj Uchitel)",
+       "original": "",
+       "person": "ナターリヤ・アリンバサロワ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1965,
@@ -4353,7 +7530,23 @@
        "original": "Vaghe stelle dell'Orsa",
        "person": "ルキノ・ヴィスコンティ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "赤ひげ",
+       "original": "",
+       "person": "三船敏郎"
+      }
+     ],
+     "actress": [
+      {
+       "title": "マンハッタンの哀愁",
+       "original": "Trois chambres à Manhattan",
+       "person": "アニー・ジラルド"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1964,
@@ -4364,7 +7557,23 @@
        "original": "Il deserto rosso",
        "person": "ミケランジェロ・アントニオーニ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "銃殺",
+       "original": "King and Country",
+       "person": "トム・コートネイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "愛する",
+       "original": "Älskande par",
+       "person": "ハリエット・アンデルセン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1963,
@@ -4375,7 +7584,23 @@
        "original": "Le mani sulla città",
        "person": "フランチェスコ・ロージ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "トム・ジョーンズの華麗な冒険",
+       "original": "Tom Jones",
+       "person": "アルバート・フィニー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ミュリエル",
+       "original": "Muriel ou le Temps d'un retour",
+       "person": "デルフィーヌ・セリッグ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1962,
@@ -4391,7 +7616,23 @@
        "original": "Cronaca familiare",
        "person": "ヴァレリオ・ズルリーニ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "終身犯",
+       "original": "Birdman of Alcatraz",
+       "person": "バート・ランカスター"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Thérèse Desqueyroux",
+       "original": "",
+       "person": "エマニュエル・リヴァ"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1961,
@@ -4402,7 +7643,23 @@
        "original": "L'Année dernière à Marienbad",
        "person": "アラン・レネ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "用心棒",
+       "original": "",
+       "person": "三船敏郎"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Tu ne tueras point",
+       "original": "",
+       "person": "シュザンヌ・フロン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1960,
@@ -4413,7 +7670,23 @@
        "original": "Le Passage du Rhin",
        "person": "アンドレ・カイヤット"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "Tunes of Glory",
+       "original": "",
+       "person": "ジョン・ミルズ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アパートの鍵貸します",
+       "original": "The Apartment",
+       "person": "シャーリー・マクレーン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1959,
@@ -4429,7 +7702,23 @@
        "original": "La grande guerra",
        "person": "マリオ・モニチェリ"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "或る殺人",
+       "original": "Anatomy of a Murder",
+       "person": "ジェームズ・ステュアート"
+      }
+     ],
+     "actress": [
+      {
+       "title": "二重の鍵",
+       "original": "À double tour",
+       "person": "マドレーヌ・ロバンソン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1958,
@@ -4440,7 +7729,23 @@
        "original": "",
        "person": "稲垣浩"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "The Horse's Mouth",
+       "original": "",
+       "person": "アレック・ギネス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "黒い蘭",
+       "original": "The Black Orchid",
+       "person": "ソフィア・ローレン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1957,
@@ -4451,13 +7756,51 @@
        "original": "অপরাজিত",
        "person": "サタジット・レイ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "白夜",
+       "original": "Le notti bianche",
+       "person": "ルキノ・ヴィスコンティ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "夜を逃れて",
+       "original": "A Hatful of Rain",
+       "person": "アンソニー・フランシオサ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Malva",
+       "original": "",
+       "person": "Dzidra Ritenberga"
+      }
+     ],
+     "grand": []
     },
     {
      "year": 1956,
      "label": "1956年",
-     "note": "受賞作なし",
-     "top": []
+     "actor": [
+      {
+       "title": "La Traversée de Paris",
+       "original": "",
+       "person": "ブールヴィル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "居酒屋",
+       "original": "Gervaise",
+       "person": "マリア・シェル"
+      }
+     ],
+     "top": [],
+     "grand": [],
+     "director": [],
+     "note": "受賞作なし"
     },
     {
      "year": 1955,
@@ -4468,7 +7811,38 @@
        "original": "Ordet",
        "person": "カール・テオドール・ドライヤー"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "女ともだち",
+       "original": "Le amiche",
+       "person": "ミケランジェロ・アントニオーニ"
+      },
+      {
+       "title": "Ciske de Rat",
+       "original": "",
+       "person": "ヴォルフガング・シュタウテ"
+      },
+      {
+       "title": "悪徳",
+       "original": "The Big Knife",
+       "person": "ロバート・アルドリッチ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "悪の決算",
+       "original": "Les Héros Sont Fatigués",
+       "person": "クルト・ユルゲンス"
+      },
+      {
+       "title": "愛情は深い海のごとく",
+       "original": "The Deep Blue Sea",
+       "person": "ケネス・モア"
+      }
+     ],
+     "grand": [],
+     "actress": []
     },
     {
      "year": 1954,
@@ -4479,13 +7853,91 @@
        "original": "Romeo and Juliet",
        "person": "レナート・カステラーニ"
       }
-     ]
+     ],
+     "director": [
+      {
+       "title": "山椒大夫",
+       "original": "",
+       "person": "溝口健二"
+      },
+      {
+       "title": "七人の侍",
+       "original": "",
+       "person": "黒澤明"
+      },
+      {
+       "title": "波止場",
+       "original": "On the Waterfront",
+       "person": "エリア・カザン"
+      },
+      {
+       "title": "道",
+       "original": "La Strada",
+       "person": "フェデリコ・フェリーニ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "われら巴里ッ子",
+       "original": "L'Air de Paris",
+       "person": "ジャン・ギャバン"
+      }
+     ],
+     "grand": [],
+     "actress": []
     },
     {
      "year": 1953,
      "label": "1953年",
-     "note": "受賞作なし",
-     "top": []
+     "director": [
+      {
+       "title": "嘆きのテレーズ",
+       "original": "Thérèse Raquin",
+       "person": "マルセル・カルネ"
+      },
+      {
+       "title": "雨月物語",
+       "original": "",
+       "person": "溝口健二"
+      },
+      {
+       "title": "赤い風車",
+       "original": "Moulin Rouge",
+       "person": "ジョン・ヒューストン"
+      },
+      {
+       "title": "青春群像",
+       "original": "I vitelloni",
+       "person": "フェデリコ・フェリーニ"
+      },
+      {
+       "title": "虹の世界のサトコ",
+       "original": "",
+       "person": "アレクサンドル・プトゥシコ"
+      },
+      {
+       "title": "小さな逃亡者",
+       "original": "Little Fugitive",
+       "person": "レイ・アシュレー、モリス・エンゲル、ルース・オーキン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Le Bon Dieu Sans Confession",
+       "original": "",
+       "person": "アンリ・ヴィルベール"
+      }
+     ],
+     "actress": [
+      {
+       "title": "The Four Poster",
+       "original": "",
+       "person": "リリー・パルマー"
+      }
+     ],
+     "top": [],
+     "grand": [],
+     "note": "受賞作なし"
     },
     {
      "year": 1952,
@@ -4496,7 +7948,23 @@
        "original": "Jeux interdits",
        "person": "ルネ・クレマン"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "セールスマンの死",
+       "original": "Death of a Salesman",
+       "person": "フレデリック・マーチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ヨーロッパ一九五一年",
+       "original": "Europe '51",
+       "person": "イングリッド・バーグマン"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1951,
@@ -4507,7 +7975,23 @@
        "original": "",
        "person": "黒澤明"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "夜は我がもの",
+       "original": "La nuit est mon royaume",
+       "person": "ジャン・ギャバン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "欲望という名の電車",
+       "original": "A Streetcar Named Desire",
+       "person": "ヴィヴィアン・リー"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1950,
@@ -4518,7 +8002,23 @@
        "original": "Justice est faite",
        "person": "アンドレ・カイヤット"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "アスファルト・ジャングル",
+       "original": "The Asphalt Jungle",
+       "person": "サム・ジャッフェ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女囚の掟",
+       "original": "Caged",
+       "person": "エリノア・パーカー"
+      }
+     ],
+     "grand": [],
+     "director": []
     },
     {
      "year": 1949,
@@ -4529,7 +8029,23 @@
        "original": "Manon",
        "person": "アンリ＝ジョルジュ・クルーゾー"
       }
-     ]
+     ],
+     "actor": [
+      {
+       "title": "ジェニイの肖像",
+       "original": "Portrait of Jennie",
+       "person": "ジョゼフ・コットン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "蛇の穴",
+       "original": "The Snake Pit",
+       "person": "オリヴィア・デ・ハヴィランド"
+      }
+     ],
+     "grand": [],
+     "director": []
     }
    ]
   },
@@ -4538,11 +8054,27 @@
    "name": "ベルリン国際映画祭",
    "en": "Berlinale",
    "place": "ドイツ・ベルリン",
-   "note": "最高賞は金熊賞。毎年2月に開かれます。",
+   "note": "最高賞は金熊賞、第2席は銀熊賞 審査員グランプリ。2021年からは男優賞・女優賞が性別を分けない「主演俳優賞」になり、ここでは受賞者を男優賞・女優賞の欄に分けて載せています。毎年2月に開かれます。",
    "cats": [
     [
      "top",
-     "金熊賞（最高賞）"
+     "金熊賞"
+    ],
+    [
+     "grand",
+     "審査員グランプリ"
+    ],
+    [
+     "director",
+     "監督賞"
+    ],
+    [
+     "actor",
+     "男優賞"
+    ],
+    [
+     "actress",
+     "女優賞"
     ]
    ],
    "rows": [
@@ -4555,7 +8087,11 @@
        "original": "",
        "person": "イルケル・チャタク"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 2025,
@@ -4565,6 +8101,29 @@
        "title": "ドリームス",
        "original": "Dreams (Sex Love)",
        "person": "ダーグ・ヨハン・ハウゲルード"
+      }
+     ],
+     "grand": [
+      {
+       "title": "The Blue Trail",
+       "original": "O Último Azul",
+       "person": "ガブリエル・マスカロ"
+      }
+     ],
+     "director": [
+      {
+       "title": "大地に生きる",
+       "original": "生息之地",
+       "person": "フオ・モン"
+      }
+     ],
+     "actor": [],
+     "actress": [
+      {
+       "title": "If I Had Legs I'd Kick You",
+       "original": "",
+       "person": "ローズ・バーン",
+       "prize": "主演俳優賞"
       }
      ]
     },
@@ -4577,7 +8136,30 @@
        "original": "Dahomey",
        "person": "マティ・ディオプ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "A Traveler's Needs",
+       "original": "여행자의 필요",
+       "person": "ホン・サンス"
+      }
+     ],
+     "director": [
+      {
+       "title": "ペペ",
+       "original": "Pepe",
+       "person": "ネルソン・カルロス・デ・ロス・サントス・アリアス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "顔を捨てた男",
+       "original": "A Different Man",
+       "person": "セバスチャン・スタン",
+       "prize": "主演俳優賞"
+      }
+     ],
+     "actress": []
     },
     {
      "year": 2023,
@@ -4587,6 +8169,29 @@
        "title": "アダマン号に乗って",
        "original": "Sur l’Adamant",
        "person": "ニコラ・フィリベール"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Afire",
+       "original": "Roter Himmel",
+       "person": "クリスティアン・ペツォールト"
+      }
+     ],
+     "director": [
+      {
+       "title": "ある人形使い一家の肖像",
+       "original": "Le grand chariot",
+       "person": "フィリップ・ガレル"
+      }
+     ],
+     "actor": [],
+     "actress": [
+      {
+       "title": "ミツバチと私",
+       "original": "20.000 especies de abejas",
+       "person": "ソフィア・オテロ",
+       "prize": "主演俳優賞"
       }
      ]
     },
@@ -4599,6 +8204,29 @@
        "original": "Alcarràs",
        "person": "カルラ・シモン"
       }
+     ],
+     "grand": [
+      {
+       "title": "小説家の映画",
+       "original": "소설가의 영화",
+       "person": "ホン・サンス"
+      }
+     ],
+     "director": [
+      {
+       "title": "愛と激しさをもって",
+       "original": "Avec amour et acharnement",
+       "person": "クレール・ドニ"
+      }
+     ],
+     "actor": [],
+     "actress": [
+      {
+       "title": "Rabiye Kurnaz vs. George W. Bush",
+       "original": "",
+       "person": "メルテム・カプタン",
+       "prize": "主演俳優賞"
+      }
      ]
     },
     {
@@ -4609,6 +8237,29 @@
        "title": "アンラッキー・セックスまたはイカれたポルノ",
        "original": "Babardeală cu bucluc sau porno balamuc",
        "person": "ラドゥ・ジューデ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "偶然と想像",
+       "original": "",
+       "person": "濱口竜介"
+      }
+     ],
+     "director": [
+      {
+       "title": "Természetes fény",
+       "original": "",
+       "person": "デネス・ナギー"
+      }
+     ],
+     "actor": [],
+     "actress": [
+      {
+       "title": "アイム・ユア・マン 恋人はアンドロイド",
+       "original": "Ich bin dein Mensch",
+       "person": "マーレン・エッガート",
+       "prize": "主演俳優賞"
       }
      ]
     },
@@ -4621,6 +8272,34 @@
        "original": "شیطان وجود ندارد",
        "person": "モハマド・ラスロフ"
       }
+     ],
+     "grand": [
+      {
+       "title": "17歳の瞳に映る世界",
+       "original": "Never Rarely Sometimes Always",
+       "person": "エリザ・ヒットマン"
+      }
+     ],
+     "director": [
+      {
+       "title": "逃げた女",
+       "original": "도망친여자",
+       "person": "ホン・サンス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "私は隠れてしまいたかった",
+       "original": "Volevo nascondermi",
+       "person": "エリオ・ジェルマーノ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "水を抱く女",
+       "original": "Undine",
+       "person": "パウラ・ベーア"
+      }
      ]
     },
     {
@@ -4631,6 +8310,34 @@
        "title": "シノニムズ",
        "original": "Synonyms",
        "person": "ナダヴ・ラピド"
+      }
+     ],
+     "grand": [
+      {
+       "title": "グレース・オブ・ゴッド 告発の時",
+       "original": "Grâce à Dieu",
+       "person": "フランソワ・オゾン"
+      }
+     ],
+     "director": [
+      {
+       "title": "Ich war zuhause, aber",
+       "original": "",
+       "person": "アンゲラ・シャーネレク"
+      }
+     ],
+     "actor": [
+      {
+       "title": "在りし日の歌",
+       "original": "地久天長",
+       "person": "ワン・ジンチュン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "在りし日の歌",
+       "original": "地久天長",
+       "person": "ヨン・メイ"
       }
      ]
     },
@@ -4643,6 +8350,34 @@
        "original": "Touch Me Not",
        "person": "アディナ・ピンティリエ"
       }
+     ],
+     "grand": [
+      {
+       "title": "Twarz",
+       "original": "",
+       "person": "マウゴジャタ・シュモフスカ"
+      }
+     ],
+     "director": [
+      {
+       "title": "犬ヶ島",
+       "original": "Isle of Dogs",
+       "person": "ウェス・アンダーソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "La Prière",
+       "original": "",
+       "person": "アントニー・バジョン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "相続人",
+       "original": "Las herederas",
+       "person": "アナ・ブルン"
+      }
      ]
     },
     {
@@ -4653,6 +8388,34 @@
        "title": "心と体と",
        "original": "Testről és lélekről",
        "person": "イルディゴ・エンエディ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "わたしは、幸福",
+       "original": "Félicité",
+       "person": "アラン・ゴミス"
+      }
+     ],
+     "director": [
+      {
+       "title": "希望のかなた",
+       "original": "Toivon tuolla puolen",
+       "person": "アキ・カウリスマキ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ブライト・ナイツ",
+       "original": "Helle Nächte",
+       "person": "ゲオルク・フリードリヒ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "夜の浜辺でひとり",
+       "original": "밤의 해변에서 혼자",
+       "person": "キム・ミニ"
       }
      ]
     },
@@ -4665,6 +8428,34 @@
        "original": "Fuocoammare",
        "person": "ジャンフランコ・ロージ"
       }
+     ],
+     "grand": [
+      {
+       "title": "サラエヴォの銃声",
+       "original": "Death in Sarajevo",
+       "person": "ダニス・タノヴィッチ"
+      }
+     ],
+     "director": [
+      {
+       "title": "未来よ こんにちは",
+       "original": "Things to Come",
+       "person": "ミア・ハンセン＝ラヴ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Hedi",
+       "original": "",
+       "person": "マジッド・マストゥラ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ザ・コミューン",
+       "original": "Kollektivet",
+       "person": "トリーヌ・ディルホム"
+      }
      ]
     },
     {
@@ -4675,6 +8466,39 @@
        "title": "人生タクシー",
        "original": "Taxi",
        "person": "ジャファール・パナヒ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ザ・クラブ",
+       "original": "El Club",
+       "person": "パブロ・ラライン"
+      }
+     ],
+     "director": [
+      {
+       "title": "Aferim!",
+       "original": "",
+       "person": "ラドゥ・ジューデ"
+      },
+      {
+       "title": "君はひとりじゃない",
+       "original": "Body",
+       "person": "マルゴスカ・シュモウスカ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "さざなみ",
+       "original": "45 Years",
+       "person": "トム・コートネイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "さざなみ",
+       "original": "45 Years",
+       "person": "シャーロット・ランプリング"
       }
      ]
     },
@@ -4687,6 +8511,34 @@
        "original": "白日焰火",
        "person": "ディアオ・イーナン"
       }
+     ],
+     "grand": [
+      {
+       "title": "グランド・ブダペスト・ホテル",
+       "original": "The Grand Budapest Hotel",
+       "person": "ウェス・アンダーソン"
+      }
+     ],
+     "director": [
+      {
+       "title": "6才のボクが、大人になるまで。",
+       "original": "Boyhood",
+       "person": "リチャード・リンクレイター"
+      }
+     ],
+     "actor": [
+      {
+       "title": "薄氷の殺人",
+       "original": "白日焰火",
+       "person": "リャオ・ファン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "小さいおうち",
+       "original": "",
+       "person": "黒木華"
+      }
      ]
     },
     {
@@ -4697,6 +8549,34 @@
        "title": "私の、息子",
        "original": "Poziţia Copilului",
        "person": "カリン・ピーター・ネッツァー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "鉄くず拾いの物語",
+       "original": "Epizoda u životu berača željeza",
+       "person": "ダニス・タノヴィッチ"
+      }
+     ],
+     "director": [
+      {
+       "title": "セルフィッシュ・サマー",
+       "original": "Prince Avalanche",
+       "person": "デヴィッド・ゴードン・グリーン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "鉄くず拾いの物語",
+       "original": "Epizoda u životu berača željeza",
+       "person": "ナジフ・ムジッチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "グロリアの青春",
+       "original": "Gloria",
+       "person": "パウリナ・ガルシア"
       }
      ]
     },
@@ -4709,6 +8589,34 @@
        "original": "Cesare deve morire",
        "person": "パオロ・タヴィアーニ、ヴィットリオ・タヴィアーニ"
       }
+     ],
+     "grand": [
+      {
+       "title": "Csak a szél",
+       "original": "",
+       "person": "ベンス・フリーガウフ"
+      }
+     ],
+     "director": [
+      {
+       "title": "東ベルリンから来た女",
+       "original": "Barbara",
+       "person": "クリスティアン・ペツォールト"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ロイヤル・アフェア 愛と欲望の王宮",
+       "original": "En kongelig affære",
+       "person": "ミケル・ボー・フォルスゴー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "魔女と呼ばれた少女",
+       "original": "Rebelle",
+       "person": "レイチェル・ムワンザ"
+      }
      ]
     },
     {
@@ -4719,6 +8627,34 @@
        "title": "別離",
        "original": "جدایی نادر از سیمین",
        "person": "アスガル・ファルハーディー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ニーチェの馬",
+       "original": "A torinói ló",
+       "person": "タル・ベーラ"
+      }
+     ],
+     "director": [
+      {
+       "title": "スリーピング・シックネス",
+       "original": "Schlafkrankheit",
+       "person": "ウルリッヒ・コーラー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "別離",
+       "original": "جدایی نادر از سیمین",
+       "person": "ペイマン・モアディ、シャハブ・ホセイニ、アリ＝アスガル・シャーバズィ、ババク・キャリミ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "別離",
+       "original": "جدایی نادر از سیمین",
+       "person": "レイラ・ハタミ、サレー・バヤト、サリナ・ファルハーディー、キミア・ホセイニ"
       }
      ]
     },
@@ -4731,6 +8667,34 @@
        "original": "Bal",
        "person": "セミフ・カプランオール"
       }
+     ],
+     "grand": [
+      {
+       "title": "俺の笛を聞け",
+       "original": "Eu când vreau să fluier, fluier",
+       "person": "フローリン・サーバン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ゴーストライター",
+       "original": "The Ghost Writer",
+       "person": "ロマン・ポランスキー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Как я провёл этим летом",
+       "original": "",
+       "person": "グリゴリ・ドブルイギン、セルゲイ・プスケパリス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "キャタピラー",
+       "original": "",
+       "person": "寺島しのぶ"
+      }
      ]
     },
     {
@@ -4741,6 +8705,39 @@
        "title": "悲しみのミルク",
        "original": "La Teta Asustada",
        "person": "クラウディア・リョサ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "恋愛社会学のススメ",
+       "original": "Alle Anderen",
+       "person": "マーレン・アデ"
+      },
+      {
+       "title": "Gigante",
+       "original": "",
+       "person": "Adrián Biniez"
+      }
+     ],
+     "director": [
+      {
+       "title": "彼女が消えた浜辺",
+       "original": "درباره الی",
+       "person": "アスガル・ファルハーディー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "London River",
+       "original": "",
+       "person": "ソティギ・クヤテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "恋愛社会学のススメ",
+       "original": "Alle Anderen",
+       "person": "ビルギット・ミニヒマイアー"
       }
      ]
     },
@@ -4753,6 +8750,34 @@
        "original": "Tropa de Elite",
        "person": "ジョゼ・パジーリャ"
       }
+     ],
+     "grand": [
+      {
+       "title": "スタンダード・オペレーティング・プロシージャー",
+       "original": "Standard Operating Procedure",
+       "person": "エロール・モリス"
+      }
+     ],
+     "director": [
+      {
+       "title": "ゼア・ウィル・ビー・ブラッド",
+       "original": "There Will Be Blood",
+       "person": "ポール・トーマス・アンダーソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Avaze gonjeshk-ha",
+       "original": "",
+       "person": "レザ・ナジエ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ハッピー・ゴー・ラッキー",
+       "original": "Happy-Go-Lucky",
+       "person": "サリー・ホーキンス"
+      }
      ]
     },
     {
@@ -4763,6 +8788,34 @@
        "title": "トゥヤーの結婚",
        "original": "图雅的婚事",
        "person": "ワン・チュアンアン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "El Otro",
+       "original": "",
+       "person": "アリエル・ロッター"
+      }
+     ],
+     "director": [
+      {
+       "title": "ボーフォート レバノンからの撤退",
+       "original": "Beaufort",
+       "person": "ヨセフ・シダー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Los Otros",
+       "original": "",
+       "person": "フリオ・チャベス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "イェラ",
+       "original": "Yella",
+       "person": "ニーナ・ホス"
       }
      ]
     },
@@ -4775,6 +8828,39 @@
        "original": "Grbavica",
        "person": "ヤスミラ・ジュバニッチ"
       }
+     ],
+     "grand": [
+      {
+       "title": "オフサイド・ガールズ",
+       "original": "آفساید",
+       "person": "ジャファール・パナヒ"
+      },
+      {
+       "title": "En Sopa",
+       "original": "",
+       "person": "ペルニッレ・フィッシャー・クリステンセン"
+      }
+     ],
+     "director": [
+      {
+       "title": "グアンタナモ、僕達が見た真実",
+       "original": "The Road to Guantanamo",
+       "person": "マイケル・ウィンターボトム、マット・ホワイトクロス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "素粒子",
+       "original": "Elementarteilchen",
+       "person": "モーリッツ・ブライブトロイ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "レクイエム〜ミカエラの肖像",
+       "original": "Requiem",
+       "person": "ザンドラ・ヒュラー"
+      }
      ]
     },
     {
@@ -4785,6 +8871,34 @@
        "title": "U-Carmen eKhayelitsha",
        "original": "",
        "person": "マーク・ドーンフォードメイ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "孔雀 我が家の風景",
+       "original": "孔雀",
+       "person": "グー・チャンウェイ"
+      }
+     ],
+     "director": [
+      {
+       "title": "白バラの祈り ゾフィー・ショル、最期の日々",
+       "original": "Sophie Scholl - Die letzten Tage",
+       "person": "マルク・ローテムント"
+      }
+     ],
+     "actor": [
+      {
+       "title": "サムサッカー",
+       "original": "Thumbsucker",
+       "person": "ルー・テイラー・プッチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "白バラの祈り ゾフィー・ショル、最期の日々",
+       "original": "Sophie Scholl - Die letzten Tage",
+       "person": "ユリア・イェンチ"
       }
      ]
     },
@@ -4797,6 +8911,39 @@
        "original": "Gegen die Wand",
        "person": "ファティ・アーキン"
       }
+     ],
+     "grand": [
+      {
+       "title": "僕と未来とブエノスアイレス",
+       "original": "El abrazo partido",
+       "person": "ダニエル・ブルマン"
+      }
+     ],
+     "director": [
+      {
+       "title": "サマリア",
+       "original": "사마리아",
+       "person": "キム・ギドク"
+      }
+     ],
+     "actor": [
+      {
+       "title": "僕と未来とブエノスアイレス",
+       "original": "El abrazo partido",
+       "person": "ダニエル・エンドレール"
+      }
+     ],
+     "actress": [
+      {
+       "title": "モンスター",
+       "original": "Monster",
+       "person": "シャーリーズ・セロン"
+      },
+      {
+       "title": "そして、ひと粒のひかり",
+       "original": "Maria Full of Grace",
+       "person": "カタリーナ・サンディノ・モレノ"
+      }
      ]
     },
     {
@@ -4807,6 +8954,34 @@
        "title": "イン・ディス・ワールド",
        "original": "In This World",
        "person": "マイケル・ウィンターボトム"
+      }
+     ],
+     "grand": [
+      {
+       "title": "アダプテーション",
+       "original": "Adaptation.",
+       "person": "スパイク・ジョーンズ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ソン・フレール -兄との約束-",
+       "original": "Son frère",
+       "person": "パトリス・シェロー"
+      }
+     ],
+     "actor": [
+      {
+       "title": "コンフェッション",
+       "original": "Confessions of a Dangerous Mind",
+       "person": "サム・ロックウェル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "めぐりあう時間たち",
+       "original": "The Hours",
+       "person": "メリル・ストリープ、ニコール・キッドマン、ジュリアン・ムーア"
       }
      ]
     },
@@ -4824,6 +8999,34 @@
        "original": "Bloody Sunday",
        "person": "ポール・グリーングラス"
       }
+     ],
+     "grand": [
+      {
+       "title": "階段の途中で",
+       "original": "Halbe Treppe",
+       "person": "アンドレアス・ドレーゼン"
+      }
+     ],
+     "director": [
+      {
+       "title": "月曜日に乾杯!",
+       "original": "Lundi matin",
+       "person": "オタール・イオセリアーニ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "レセ・パセ 自由への通行許可証",
+       "original": "Laissez-passer",
+       "person": "ジャック・ガンブラン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "チョコレート",
+       "original": "Monster's Ball",
+       "person": "ハル・ベリー"
+      }
      ]
     },
     {
@@ -4834,6 +9037,34 @@
        "title": "インティマシー/親密",
        "original": "Intimacy",
        "person": "パトリス・シェロー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "十七岁的单车",
+       "original": "",
+       "person": "ワン・シャオシュアイ"
+      }
+     ],
+     "director": [
+      {
+       "title": "Ai ni ai wo",
+       "original": "愛你愛我",
+       "person": "リン・チェンシン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "トラフィック",
+       "original": "Traffic",
+       "person": "ベニチオ・デル・トロ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "インティマシー/親密",
+       "original": "Intimacy",
+       "person": "ケリー・フォックス"
       }
      ]
     },
@@ -4846,6 +9077,34 @@
        "original": "Magnolia",
        "person": "ポール・トーマス・アンダーソン"
       }
+     ],
+     "grand": [
+      {
+       "title": "初恋のきた道",
+       "original": "我的父亲母亲",
+       "person": "チャン・イーモウ"
+      }
+     ],
+     "director": [
+      {
+       "title": "マン・オン・ザ・ムーン",
+       "original": "Man on the Moon",
+       "person": "ミロス・フォアマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ザ・ハリケーン",
+       "original": "The Hurricane",
+       "person": "デンゼル・ワシントン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Die Stille nach dem Schuß (Legend of Rita)",
+       "original": "",
+       "person": "ビビアナ・ベグロー、ナディヤ・ウール"
+      }
      ]
     },
     {
@@ -4856,6 +9115,34 @@
        "title": "シン・レッド・ライン",
        "original": "The Thin Red Line",
        "person": "テレンス・マリック"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ミフネ",
+       "original": "Mifunes sidste sang",
+       "person": "ソーレン・クラーク＝ヤコブセン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ハイロー・カントリー",
+       "original": "The Hi-Lo Country",
+       "person": "スティーヴン・フリアーズ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Nachtgestalten",
+       "original": "",
+       "person": "ミヒャエル・グヴィスデク"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Aimée und Jaguar",
+       "original": "",
+       "person": "ユリアーネ・ケーラー、マリア・シュラーダー"
       }
      ]
     },
@@ -4868,6 +9155,34 @@
        "original": "Central do Brasil",
        "person": "ヴァルテル・サレス"
       }
+     ],
+     "grand": [
+      {
+       "title": "ウワサの真相/ワグ・ザ・ドッグ",
+       "original": "Wag the Dog",
+       "person": "バリー・レヴィンソン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ブッチャー・ボーイ",
+       "original": "The Butcher Boy",
+       "person": "ニール・ジョーダン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ジャッキー・ブラウン",
+       "original": "Jackie Brown",
+       "person": "サミュエル・L・ジャクソン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "セントラル・ステーション",
+       "original": "Central do Brasil",
+       "person": "フェルナンダ・モンテネグロ"
+      }
      ]
     },
     {
@@ -4878,6 +9193,34 @@
        "title": "ラリー・フリント",
        "original": "The People vs. Larry Flynt",
        "person": "ミロス・フォアマン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "河",
+       "original": "河流",
+       "person": "ツァイ・ミンリャン"
+      }
+     ],
+     "director": [
+      {
+       "title": "ポート・ドジェマ",
+       "original": "Port Djema",
+       "person": "エリック・ホイマン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ロミオ+ジュリエット",
+       "original": "Romeo + Juliet",
+       "person": "レオナルド・ディカプリオ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "イングリッシュ・ペイシェント",
+       "original": "The English Patient",
+       "person": "ジュリエット・ビノシュ"
       }
      ]
     },
@@ -4890,6 +9233,39 @@
        "original": "Sense and Sensibility",
        "person": "アン・リー"
       }
+     ],
+     "grand": [
+      {
+       "title": "あこがれ美しく燃え",
+       "original": "Lust och fägring stor, literally",
+       "person": "ボー・ヴィデルベルイ"
+      }
+     ],
+     "director": [
+      {
+       "title": "太陽に暴かれて",
+       "original": "太陽有耳",
+       "person": "イム・ホー"
+      },
+      {
+       "title": "リチャード三世",
+       "original": "Richard III",
+       "person": "リチャード・ロンクレイン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "デッドマン・ウォーキング",
+       "original": "Dead Man Walking",
+       "person": "ショーン・ペン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "私の男",
+       "original": "Mon homme",
+       "person": "アヌーク・グランベール"
+      }
      ]
     },
     {
@@ -4901,6 +9277,34 @@
        "original": "L'Appât",
        "person": "ベルトラン・タヴェルニエ"
       }
+     ],
+     "grand": [
+      {
+       "title": "スモーク",
+       "original": "Smoke",
+       "person": "ウェイン・ワン"
+      }
+     ],
+     "director": [
+      {
+       "title": "恋人までの距離",
+       "original": "Before Sunrise",
+       "person": "リチャード・リンクレイター"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ノーバディーズ・フール",
+       "original": "Nobody's Fool",
+       "person": "ポール・ニューマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女人、四十。",
+       "original": "女人四十",
+       "person": "ジョセフィン・シャオ"
+      }
      ]
     },
     {
@@ -4911,6 +9315,34 @@
        "title": "父の祈りを",
        "original": "In the Name of the Father",
        "person": "ジム・シェリダン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "苺とチョコレート",
+       "original": "Fresa y chocolate",
+       "person": "トマス・グティエレス・アレア"
+      }
+     ],
+     "director": [
+      {
+       "title": "トリコロール/白の愛",
+       "original": "Trzy kolory: Bialy",
+       "person": "クシシュトフ・キェシロフスキ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "フィラデルフィア",
+       "original": "Philadelphia",
+       "person": "トム・ハンクス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "レディバード・レディバード",
+       "original": "Ladybird Ladybird",
+       "person": "クリシー・ロック"
       }
      ]
     },
@@ -4928,6 +9360,34 @@
        "original": "喜宴",
        "person": "アン・リー"
       }
+     ],
+     "grand": [
+      {
+       "title": "アリゾナ・ドリーム",
+       "original": "Arizona Dream",
+       "person": "エミール・クストリッツァ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ルナティック・ラブ/禁断の姉弟",
+       "original": "The Cement Garden",
+       "person": "アンドリュー・バーキン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "マルコムX",
+       "original": "Malcolm X",
+       "person": "デンゼル・ワシントン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ラブ・フィールド",
+       "original": "Love Field",
+       "person": "ミシェル・ファイファー"
+      }
      ]
     },
     {
@@ -4939,6 +9399,34 @@
        "original": "Grand Canyon",
        "person": "ローレンス・カスダン"
       }
+     ],
+     "grand": [
+      {
+       "title": "Édes Emma, drága Böbe - vázlatok, aktok",
+       "original": "",
+       "person": "イシュトヴァン・サボー"
+      }
+     ],
+     "director": [
+      {
+       "title": "Il Capitano",
+       "original": "",
+       "person": "ヤン・トロエル"
+      }
+     ],
+     "actor": [
+      {
+       "title": "マイセン幻影",
+       "original": "Utz",
+       "person": "アーミン・ミューラー＝スタール"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ロアン・リンユィ 阮玲玉",
+       "original": "阮玲玉",
+       "person": "マギー・チャン"
+      }
      ]
     },
     {
@@ -4949,6 +9437,44 @@
        "title": "La casa del sorriso",
        "original": "",
        "person": "マルコ・フェレーリ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "La Condanna",
+       "original": "",
+       "person": "マルコ・ベロッキオ"
+      },
+      {
+       "title": "Satan",
+       "original": "",
+       "person": "Viktor Aristow"
+      }
+     ],
+     "director": [
+      {
+       "title": "羊たちの沈黙",
+       "original": "The Silence of the Lambs",
+       "person": "ジョナサン・デミ"
+      },
+      {
+       "title": "Ultrà",
+       "original": "",
+       "person": "リッキー・トニャッツィ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ジョンソンの生き方",
+       "original": "Mister Johnson",
+       "person": "メイナード・エジアシー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "アマンテス/愛人",
+       "original": "Amantes",
+       "person": "ビクトリア・アブリル"
       }
      ]
     },
@@ -4966,7 +9492,29 @@
        "original": "Skřivánci na niti",
        "person": "イジー・メンツェル"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "Астенический синдром",
+       "original": "",
+       "person": "キラ・ムラートワ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ナスティ・ガール",
+       "original": "Das schreckliche Mädchen",
+       "person": "ミヒャエル・フェアヘーフェン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Silent Scream",
+       "original": "",
+       "person": "イアン・グレン"
+      }
+     ],
+     "actress": []
     },
     {
      "year": 1989,
@@ -4976,6 +9524,34 @@
        "title": "レインマン",
        "original": "Rain Man",
        "person": "バリー・レヴィンソン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "晩鐘",
+       "original": "",
+       "person": "ウー・ツーニウ"
+      }
+     ],
+     "director": [
+      {
+       "title": "Ja milujem, ty miluješ",
+       "original": "",
+       "person": "ドゥシャン・ハナック"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ミシシッピー・バーニング",
+       "original": "Mississippi Burning",
+       "person": "ジーン・ハックマン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "カミーユ・クローデル",
+       "original": "Camille Claudel",
+       "person": "イザベル・アジャーニ"
       }
      ]
     },
@@ -4988,6 +9564,34 @@
        "original": "红高粱",
        "person": "チャン・イーモウ"
       }
+     ],
+     "grand": [
+      {
+       "title": "Комиссар",
+       "original": "",
+       "person": "Alexander Askoldow"
+      }
+     ],
+     "director": [
+      {
+       "title": "月の輝く夜に",
+       "original": "Moonstruck",
+       "person": "ノーマン・ジュイソン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Einer trage des anderen Last...",
+       "original": "",
+       "person": "Manfred Möck Jörg Pose"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ブロードキャスト・ニュース",
+       "original": "Broadcast News",
+       "person": "ホリー・ハンター"
+      }
      ]
     },
     {
@@ -4999,6 +9603,34 @@
        "original": "",
        "person": "グレブ・パンフィーロフ"
       }
+     ],
+     "grand": [
+      {
+       "title": "海と毒薬",
+       "original": "",
+       "person": "熊井啓"
+      }
+     ],
+     "director": [
+      {
+       "title": "プラトーン",
+       "original": "Platoon",
+       "person": "オリヴァー・ストーン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "首相暗殺",
+       "original": "Il caso Moro",
+       "person": "ジャン・マリア・ヴォロンテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Vera",
+       "original": "",
+       "person": "アナ・ベアトリス・ノグエイラ"
+      }
      ]
     },
     {
@@ -5009,6 +9641,39 @@
        "title": "Stammheim",
        "original": "",
        "person": "ラインハルト・ハウフ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ジュリオの当惑",
+       "original": "La messa è finita",
+       "person": "ナンニ・モレッティ"
+      }
+     ],
+     "director": [
+      {
+       "title": "若き作曲家の旅",
+       "original": "Akhalgazrda kompozitoris mogzauroba",
+       "person": "ゲオルギー・シェンゲラーヤ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Hiuh hagdi",
+       "original": "",
+       "person": "トゥンジェル・クルティズ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ルージュ・ベーゼ/15才の恋",
+       "original": "Rouge baiser",
+       "person": "シャルロット・ヴァランドレイ"
+      },
+      {
+       "title": "A hora da estrela",
+       "original": "",
+       "person": "マルセリア・カルタショ"
       }
      ]
     },
@@ -5026,6 +9691,34 @@
        "original": "Wetherby",
        "person": "デヴィッド・ヘアー"
       }
+     ],
+     "grand": [
+      {
+       "title": "Szirmok, virágok, koszorúk",
+       "original": "",
+       "person": "László Lugossy"
+      }
+     ],
+     "director": [
+      {
+       "title": "プレイス・イン・ザ・ハート",
+       "original": "Places in the Heart",
+       "person": "ロバート・ベントン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Stico",
+       "original": "",
+       "person": "フェルナンド・フェルナン・ゴメス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Wrong World",
+       "original": "",
+       "person": "ジョー・ケネディ"
+      }
      ]
     },
     {
@@ -5036,6 +9729,34 @@
        "title": "ラヴ・ストリームス",
        "original": "Love Streams",
        "person": "ジョン・カサヴェテス"
+      }
+     ],
+     "grand": [
+      {
+       "title": "No habrá más penas ni olvido",
+       "original": "",
+       "person": "ヘクター・オリヴェラ"
+      }
+     ],
+     "director": [
+      {
+       "title": "ル・バル",
+       "original": "Le Bal",
+       "person": "エットーレ・スコラ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ドレッサー",
+       "original": "The Dresser",
+       "person": "アルバート・フィニー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ワッサ",
+       "original": "Voenno-polevoy roman",
+       "person": "インナ・チュリコワ"
       }
      ]
     },
@@ -5053,6 +9774,34 @@
        "original": "",
        "person": "マリオ・カムス"
       }
+     ],
+     "grand": [
+      {
+       "title": "ハッカリの季節",
+       "original": "Hakkâri'de Bir Mevsim",
+       "person": "エルデン・キラル"
+      }
+     ],
+     "director": [
+      {
+       "title": "海辺のポーリーヌ",
+       "original": "Pauline à la plage",
+       "person": "エリック・ロメール"
+      }
+     ],
+     "actor": [
+      {
+       "title": "栄光の季節",
+       "original": "That Championship Season",
+       "person": "ブルース・ダーン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Wljubljon po sobstvennomu zhelaniju",
+       "original": "",
+       "person": "エフゲニヤ・グルシェンコ"
+      }
      ]
     },
     {
@@ -5064,6 +9813,39 @@
        "original": "Die Sehnsucht der Veronika Voss",
        "person": "ライナー・ヴェルナー・ファスビンダー"
       }
+     ],
+     "grand": [
+      {
+       "title": "Dreszcze",
+       "original": "",
+       "person": "ヴォィチェフ・マルチェフスキ"
+      }
+     ],
+     "director": [
+      {
+       "title": "Il Marchese del Grillo",
+       "original": "",
+       "person": "マリオ・モニチェリ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "安易な殺人者",
+       "original": "Den enfaldige Mördaren",
+       "person": "ステラン・スカルスガルド"
+      },
+      {
+       "title": "Une étrange affaire",
+       "original": "",
+       "person": "ミシェル・ピコリ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Bürgschaft für ein Jahr",
+       "original": "",
+       "person": "カトリン・ザース"
+      }
      ]
     },
     {
@@ -5074,6 +9856,39 @@
        "title": "急げ、急げ",
        "original": "Deprisa, deprisa",
        "person": "カルロス・サウラ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Akaler Sandhane",
+       "original": "",
+       "person": "ムリナール・セーン"
+      }
+     ],
+     "director": [
+      {
+       "title": "Das Boot ist voll",
+       "original": "",
+       "person": "マルクス・インホフ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "ドストエフスキーの生涯の26日",
+       "original": "Dvadtsat shest dney iz zhizni Dostoevskogo",
+       "person": "アナトリー・ソロニーツィン"
+      },
+      {
+       "title": "マイ・ハート・マイ・ラブ",
+       "original": "Tribute",
+       "person": "ジャック・レモン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Goraczka",
+       "original": "",
+       "person": "バーバラ・グラボフスカ"
       }
      ]
     },
@@ -5091,6 +9906,34 @@
        "original": "Palermo oder Wolfsburg",
        "person": "ヴェルナー・シュレーター"
       }
+     ],
+     "grand": [
+      {
+       "title": "マイ・ワンダフル・ライフ",
+       "original": "Chiedo asilo",
+       "person": "マルコ・フェレーリ"
+      }
+     ],
+     "director": [
+      {
+       "title": "コンフィデンス/信頼",
+       "original": "Bizalom",
+       "person": "サボー・イシュトヴァーン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Dyrygent",
+       "original": "",
+       "person": "アンジェイ・セヴェリン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "ソロシンガー",
+       "original": "Solo Sunny",
+       "person": "レナーテ・クレスナー"
+      }
      ]
     },
     {
@@ -5101,6 +9944,34 @@
        "title": "David",
        "original": "",
        "person": "ペーター・リリエンタール"
+      }
+     ],
+     "grand": [
+      {
+       "title": "アレキサンドリアWHY?",
+       "original": "إسكندرية ليه",
+       "person": "ユーセフ・シャヒーン"
+      }
+     ],
+     "director": [
+      {
+       "title": "冬生まれの子ら",
+       "original": "Vinterbørn",
+       "person": "アストリズ・ヘニング＝イエンセン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "美しき少年/エルネスト",
+       "original": "Ernesto",
+       "person": "ミケーレ・プラチド"
+      }
+     ],
+     "actress": [
+      {
+       "title": "マリア・ブラウンの結婚",
+       "original": "Die Ehe der Maria Braun",
+       "person": "ハンナ・シグラ"
       }
      ]
     },
@@ -5123,6 +9994,34 @@
        "original": "Las palabras de Max",
        "person": "エミリオ・マルティネス・ラザロ"
       }
+     ],
+     "grand": [
+      {
+       "title": "A Queda",
+       "original": "",
+       "person": "ルイ・グエッラ、ネルソン・ハビエル"
+      }
+     ],
+     "director": [
+      {
+       "title": "Avantazh",
+       "original": "Авантаж",
+       "person": "ゲオルギ・ジュルゲロフ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Outrageous!",
+       "original": "",
+       "person": "クレイグ・ラッセル"
+      }
+     ],
+     "actress": [
+      {
+       "title": "オープニング・ナイト",
+       "original": "Opening Night",
+       "person": "ジーナ・ローランズ"
+      }
      ]
     },
     {
@@ -5133,6 +10032,34 @@
        "title": "処刑の丘",
        "original": "Восхождение",
        "person": "ラリーサ・シェピチコ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "たぶん悪魔が",
+       "original": "Le diable probablement",
+       "person": "ロベール・ブレッソン"
+      }
+     ],
+     "director": [
+      {
+       "title": "Camada negra",
+       "original": "",
+       "person": "マヌエル・グティエレス・アラゴン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "El Anacoreta",
+       "original": "",
+       "person": "フェルナンド・フェルナン・ゴメス"
+      }
+     ],
+     "actress": [
+      {
+       "title": "レイト・ショー",
+       "original": "The Late Show",
+       "person": "リリー・トムリン"
       }
      ]
     },
@@ -5145,6 +10072,34 @@
        "original": "Buffalo Bill and the Indians, or Sitting Bull's History Lesson",
        "person": "ロバート・アルトマン"
       }
+     ],
+     "grand": [
+      {
+       "title": "Canoa",
+       "original": "",
+       "person": "Filepe Cazals"
+      }
+     ],
+     "director": [
+      {
+       "title": "親愛なるミケーレ",
+       "original": "Caro Michele",
+       "person": "マリオ・モニチェリ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Verlorenes Leben",
+       "original": "",
+       "person": "Gerd Olschewski"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Noce i dnie",
+       "original": "",
+       "person": "ヤドヴィガ・バランスカ"
+      }
      ]
     },
     {
@@ -5155,6 +10110,39 @@
        "title": "Adoption",
        "original": "Örökbefogadás",
        "person": "マールタ・メーサーロス"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Dupont Lajoie",
+       "original": "",
+       "person": "イヴ・ボワッセ"
+      },
+      {
+       "title": "兵士トーマス",
+       "original": "Overlord",
+       "person": "スチュアート・クーパー"
+      }
+     ],
+     "director": [
+      {
+       "title": "想い出の夏休み",
+       "original": "Sto dney posle detstva",
+       "person": "セルゲイ・ソロヴィヨフ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "嘘つきヤコブ",
+       "original": "Jakob der Lügner",
+       "person": "ブラスティミール・ブロドスキー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "サンダカン八番娼館 望郷",
+       "original": "",
+       "person": "田中絹代"
       }
      ]
     },
@@ -5167,7 +10155,17 @@
        "original": "The Apprenticeship of Duddy Kravitz",
        "person": "テッド・コッチェフ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "サン・ポールの時計台",
+       "original": "L'Horloger de Saint-Paul",
+       "person": "ベルトラン・タヴェルニエ"
+      }
+     ],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1973,
@@ -5178,7 +10176,17 @@
        "original": "অশনি সংকেত",
        "person": "サタジット・レイ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "Il n'y a pas de fumée sans feu",
+       "original": "",
+       "person": "アンドレ・カイヤット"
+      }
+     ],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1972,
@@ -5188,6 +10196,34 @@
        "title": "カンタベリー物語",
        "original": "I racconti di Canterbury",
        "person": "ピエル・パオロ・パゾリーニ"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ホスピタル",
+       "original": "The Hospital",
+       "person": "アーサー・ヒラー"
+      }
+     ],
+     "director": [
+      {
+       "title": "La Vieille fille",
+       "original": "",
+       "person": "ジャン＝ピエール・ブラン"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Detenuto in attesa di giudizio",
+       "original": "",
+       "person": "アルベルト・ソルディ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Hammersmith Is Out",
+       "original": "",
+       "person": "エリザベス・テイラー"
       }
      ]
     },
@@ -5200,13 +10236,44 @@
        "original": "Il giardino dei Finzi-Contini",
        "person": "ヴィットリオ・デ・シーカ"
       }
-     ]
+     ],
+     "grand": [
+      {
+       "title": "デカメロン",
+       "original": "Il Decameron",
+       "person": "ピエル・パオロ・パゾリーニ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Le Chat",
+       "original": "",
+       "person": "ジャン・ギャバン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Le Chat",
+       "original": "",
+       "person": "シモーヌ・シニョレ"
+      },
+      {
+       "title": "Desperate Characters",
+       "original": "",
+       "person": "シャーリー・マクレーン"
+      }
+     ],
+     "director": []
     },
     {
      "year": 1970,
      "label": "1970年",
-     "note": "なし",
-     "top": []
+     "top": [],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": [],
+     "note": "なし"
     },
     {
      "year": 1969,
@@ -5217,7 +10284,11 @@
        "original": "Rani radovi",
        "person": "ジェリミール・ジルニク"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1968,
@@ -5227,6 +10298,44 @@
        "title": "Ole dole doff",
        "original": "（Who Saw Him Die?）",
        "person": "ヤン・トロエル"
+      }
+     ],
+     "grand": [
+      {
+       "title": "保護なき純潔",
+       "original": "Nevinost bez zaštite",
+       "person": "ドゥシャン・マカヴェイエフ"
+      },
+      {
+       "title": "生の証明",
+       "original": "Lebenszeichen",
+       "person": "ヴェルナー・ヘルツォーク"
+      },
+      {
+       "title": "Come l'amore",
+       "original": "",
+       "person": "Enzo Muzii"
+      }
+     ],
+     "director": [
+      {
+       "title": "ペパーミント・フラッペ",
+       "original": "Peppermint Frappé",
+       "person": "カルロス・サウラ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "消される男",
+       "original": "L'homme qui ment",
+       "person": "ジャン＝ルイ・トランティニャン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女鹿",
+       "original": "Les biches",
+       "person": "ステファーヌ・オードラン"
       }
      ]
     },
@@ -5239,6 +10348,39 @@
        "original": "Le départ",
        "person": "イエジー・スコリモフスキー"
       }
+     ],
+     "grand": [
+      {
+       "title": "コレクションする女",
+       "original": "La Collectionneuse",
+       "person": "エリック・ロメール"
+      },
+      {
+       "title": "Alle Jahre wieder",
+       "original": "",
+       "person": "ウルリッヒ・シャモニ"
+      }
+     ],
+     "director": [
+      {
+       "title": "Buđenje pacova",
+       "original": "",
+       "person": "ジヴォジン・パウロヴィッチ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "老人と子供",
+       "original": "Le vieil homme et l'enfant",
+       "person": "ミシェル・シモン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "哀愁の旅路",
+       "original": "The Whisperers",
+       "person": "イーディス・エヴァンス"
+      }
      ]
     },
     {
@@ -5249,6 +10391,34 @@
        "title": "袋小路",
        "original": "Cul-de-sac",
        "person": "ロマン・ポランスキー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Schonzeit für Füchs",
+       "original": "",
+       "person": "ペーター・シャモニ"
+      }
+     ],
+     "director": [
+      {
+       "title": "狩り",
+       "original": "La caza",
+       "person": "カルロス・サウラ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "男性・女性",
+       "original": "Masculin, féminin:5 faits précis",
+       "person": "ジャン＝ピエール・レオ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "スター誕生の夢",
+       "original": "Lord Love a Duck",
+       "person": "ローラ・オルブライト"
       }
      ]
     },
@@ -5261,6 +10431,39 @@
        "original": "Alphaville, une étrange aventure de Lemmy Caution",
        "person": "ジャン＝リュック・ゴダール"
       }
+     ],
+     "grand": [
+      {
+       "title": "幸福",
+       "original": "Le bonheur",
+       "person": "アニエス・ヴァルダ"
+      },
+      {
+       "title": "反撥",
+       "original": "Repulsion",
+       "person": "ロマン・ポランスキー"
+      }
+     ],
+     "director": [
+      {
+       "title": "チャルラータ",
+       "original": "Charulata",
+       "person": "サタジット・レイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "キャット・バルー",
+       "original": "Cat Ballou",
+       "person": "リー・マーヴィン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "インドのシェイクスピア",
+       "original": "Shakespeare-Wallah",
+       "person": "マドハール・ジャフリー"
+      }
      ]
     },
     {
@@ -5271,6 +10474,34 @@
        "title": "野性のもだえ",
        "original": "Susuz Yaz",
        "person": "イスマイル・メチン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Os Fuzis",
+       "original": "",
+       "person": "ルイ・ゲーハ"
+      }
+     ],
+     "director": [
+      {
+       "title": "大都会",
+       "original": "Mahanagar",
+       "person": "サタジット・レイ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "質屋",
+       "original": "The Pawnbroker",
+       "person": "ロッド・スタイガー"
+      }
+     ],
+     "actress": [
+      {
+       "title": "にっぽん昆虫記",
+       "original": "彼女と彼",
+       "person": "左幸子"
       }
      ]
     },
@@ -5288,6 +10519,34 @@
        "original": "",
        "person": "今井正"
       }
+     ],
+     "grand": [
+      {
+       "title": "The Caretaker",
+       "original": "",
+       "person": "クライヴ・ドナー"
+      }
+     ],
+     "director": [
+      {
+       "title": "春のめざめ",
+       "original": "(Young Aphrodites)",
+       "person": "ニコス・コンドゥロス"
+      }
+     ],
+     "actor": [
+      {
+       "title": "野のユリ",
+       "original": "Lilies of the Field",
+       "person": "シドニー・ポワチエ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Älskarinnan",
+       "original": "",
+       "person": "ビビ・アンデショーン"
+      }
      ]
     },
     {
@@ -5298,6 +10557,34 @@
        "title": "或る種の愛情",
        "original": "A Kind of Loving",
        "person": "ジョン・シュレシンジャー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Isaengmyeong dahadorok",
+       "original": "",
+       "person": "申相玉"
+      }
+     ],
+     "director": [
+      {
+       "title": "シシリーの黒い霧",
+       "original": "Salvatore Giuliano",
+       "person": "フランチェスコ・ロージ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "H氏のバケーション",
+       "original": "Mr. Hobbs Takes a Vacation",
+       "person": "ジェームズ・スチュワート"
+      }
+     ],
+     "actress": [
+      {
+       "title": "No Exit",
+       "original": "",
+       "person": "リタ・ガム、ヴィヴェカ・リンドフォース"
       }
      ]
     },
@@ -5310,6 +10597,44 @@
        "original": "La Notte",
        "person": "ミケランジェロ・アントニオーニ"
       }
+     ],
+     "grand": [
+      {
+       "title": "女は女である",
+       "original": "Une femme est une femme",
+       "person": "ジャン＝リュック・ゴダール"
+      },
+      {
+       "title": "Makkers Staakt uw Wild Geraas",
+       "original": "",
+       "person": "フォンス・ラデメーカーズ"
+      },
+      {
+       "title": "Mabu",
+       "original": "",
+       "person": "カン・デジン"
+      }
+     ],
+     "director": [
+      {
+       "title": "The Miracle of Father Malachia",
+       "original": "Das Wunder des Malachias",
+       "person": "ベルンハルト・ヴィッキ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "No Love For Johnnie",
+       "original": "",
+       "person": "ピーター・フィンチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "女は女である",
+       "original": "Une femme est une femme",
+       "person": "アンナ・カリーナ"
+      }
      ]
     },
     {
@@ -5320,6 +10645,34 @@
        "title": "ラサリーリョ・デ・トルメスの生涯",
        "original": "El Lazarillo de Tormes",
        "person": "チェザーレ・アルダヴィン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "Les Jeux de l'amour",
+       "original": "",
+       "person": "フィリップ・ド・ブロカ"
+      }
+     ],
+     "director": [
+      {
+       "title": "勝手にしやがれ",
+       "original": "À bout de souffle",
+       "person": "ジャン＝リュック・ゴダール"
+      }
+     ],
+     "actor": [
+      {
+       "title": "風の遺産",
+       "original": "Inherit the Wind",
+       "person": "フレデリック・マーチ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Kirmes",
+       "original": "",
+       "person": "ジュリエット・メニエル"
       }
      ]
     },
@@ -5332,6 +10685,34 @@
        "original": "Les Cousins",
        "person": "クロード・シャブロル"
       }
+     ],
+     "grand": [
+      {
+       "title": "追いつめられて…",
+       "original": "Tiger Bay",
+       "person": "J・リー・トンプソン"
+      }
+     ],
+     "director": [
+      {
+       "title": "隠し砦の三悪人",
+       "original": "",
+       "person": "黒澤明"
+      }
+     ],
+     "actor": [
+      {
+       "title": "放浪者アルシメード",
+       "original": "Archimède, le clochard",
+       "person": "ジャン・ギャバン"
+      }
+     ],
+     "actress": [
+      {
+       "title": "恋の売り込み作戦",
+       "original": "Ask Any Girl",
+       "person": "シャーリー・マクレーン"
+      }
      ]
     },
     {
@@ -5342,6 +10723,34 @@
        "title": "野いちご",
        "original": "Smultronstället",
        "person": "イングマール・ベルイマン"
+      }
+     ],
+     "grand": [
+      {
+       "title": "ふたつの目、 12本の手",
+       "original": "Do ankhen barah haath",
+       "person": "ラジャラム・ヴァンクドレ・シャンタラム"
+      }
+     ],
+     "director": [
+      {
+       "title": "純愛物語",
+       "original": "",
+       "person": "今井正"
+      }
+     ],
+     "actor": [
+      {
+       "title": "手錠のまゝの脱獄",
+       "original": "The Defiant Ones",
+       "person": "シドニー・ポワチエ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "野性の息吹き",
+       "original": "Wild Is the Wind",
+       "person": "アンナ・マニャーニ"
       }
      ]
     },
@@ -5354,6 +10763,39 @@
        "original": "12 Angry Men",
        "person": "シドニー・ルメット"
       }
+     ],
+     "grand": [
+      {
+       "title": "Amanecer en Puerta Oscura",
+       "original": "",
+       "person": "ホセ・マリア・フォルケ"
+      },
+      {
+       "title": "Kabuliwala",
+       "original": "",
+       "person": "タパン・シンハ"
+      }
+     ],
+     "director": [
+      {
+       "title": "父と息子たち",
+       "original": "Padri e figli",
+       "person": "マリオ・モニチェリ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "Tizoc",
+       "original": "",
+       "person": "ペドロ・インファンテ"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Woman In A Dressing Gown",
+       "original": "",
+       "person": "イヴォンヌ・ミッチェル"
+      }
      ]
     },
     {
@@ -5364,6 +10806,34 @@
        "title": "舞踏への招待",
        "original": "Invitation to the Dance",
        "person": "ジーン・ケリー"
+      }
+     ],
+     "grand": [
+      {
+       "title": "リチャード三世",
+       "original": "Richard III",
+       "person": "ローレンス・オリヴィエ"
+      }
+     ],
+     "director": [
+      {
+       "title": "枯葉",
+       "original": "Autumn Leaves",
+       "person": "ロバート・アルドリッチ"
+      }
+     ],
+     "actor": [
+      {
+       "title": "空中ぶらんこ",
+       "original": "Trapeze",
+       "person": "バート・ランカスター"
+      }
+     ],
+     "actress": [
+      {
+       "title": "Donatella",
+       "original": "",
+       "person": "エルザ・マルティネッリ"
       }
      ]
     },
@@ -5376,7 +10846,11 @@
        "original": "",
        "person": "ロバート・シオドマク"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1954,
@@ -5387,7 +10861,11 @@
        "original": "Hobson's Choice",
        "person": "デヴィッド・リーン"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1953,
@@ -5398,7 +10876,11 @@
        "original": "Le Salaire de la peur",
        "person": "アンリ＝ジョルジュ・クルーゾー"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1952,
@@ -5409,12 +10891,21 @@
        "original": "Hon dansade en sommar",
        "person": "アルネ・マットソン"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     },
     {
      "year": 1951,
      "label": "1951年",
      "top": [
+      {
+       "title": "In Beaver Valley",
+       "original": "",
+       "person": "ジェームズ・アルガー"
+      },
       {
        "title": "シンデレラ",
        "original": "Cinderella",
@@ -5435,7 +10926,11 @@
        "original": "Die Vier im Jeep",
        "person": "レオポルド・リントベルク"
       }
-     ]
+     ],
+     "grand": [],
+     "director": [],
+     "actor": [],
+     "actress": []
     }
    ]
   },

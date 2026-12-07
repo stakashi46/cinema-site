@@ -56,19 +56,38 @@ export function japan(file, kind) {
   }
   return out;
 }
+// 映画祭の表：{ 開催年: [{ title, original, person }] }
+// 列の並び（作品が先か、受賞者が先か）は表の見出し行から判断する
 export function festival(file) {
   const t = fs.readFileSync(`${dir}/${file}`, "utf8");
   const out = {};
-  let last = null;
-  for (const r of t.split(/\n\|-/)) {
-    const y = r.match(/\|\s*(?:label=)?(\d{4})年\s*(?:\]\]|\}\})/);
-    let after;
-    if (y) { last = y[1]; after = r.slice(y.index + y[0].length); }
-    else if (last && /^[^\n]*\n\|/.test(r)) after = r;
+  let cols = null, last = null;
+  for (let r of t.split(/\n\|-/)) {
+    r = r.replace(/^(\s*\n)\|\|(?!\})/, "$1|");
+    const head = r.match(/\n!([^\n]*開催年[^\n]*)/) ?? r.match(/^\s*!([^\n]*開催年[^\n]*)/);
+    if (head) {
+      const names = head[1].split("!!").map((x) => x.replace(/^[^|]*\|(?!\|)/, (m) => /style/.test(m) ? "" : m).trim()).slice(1);
+      const find = (re) => names.findIndex((n) => re.test(n));
+      const ti = find(/受賞作|邦題|題名|出演作品|作品/), pi = find(/受賞者|監督/);
+      cols = { title: ti < 0 ? 0 : ti, person: pi < 0 ? 1 : pi };
+    }
+    const m = r.match(/^\s*\n\|([^\n]*?)(\|\||\n|$)/);
+    if (!m) { if (/\n\|\}/.test(r)) last = null; continue; }
+    const firstCell = m[1].replace(/^\s*(?:rowspan|style|align)[^|]*\|(?!\|)/, "");
+    const lab = /^\s*\{\{[^{}]*?label=(\d{4})年?[|}]/.exec(firstCell);
+    const y = /^\s*(?:\[\[[^\]|]*\||\{\{[^{}|]*\|[^{}]*?label=)?\s*'*(\d{4})年?'*\s*(?:\]\]|\}\})?\s*(?:<ref[\s\S]*)?$/.exec(firstCell);
+    let cells;
+    const yy = y?.[1] ?? lab?.[1];
+    if (yy) { last = yy; cells = r.slice(m.index + 2 + m[1].length).split(/\|\||\n\|/); }
+    else if (last) cells = r.replace(/^\s*\n\|/, "").split(/\|\||\n\|/);
     else continue;
-    const year = y ? y[1] : last;
-    const cells = after.split(/\|\||\n\|/).map((c) => c.replace(/^[^|\[{]*?\|(?!\|)/, (m) => /style|rowspan|colspan|align/.test(m) ? "" : m));
-    out[year] = (out[year] ?? []).concat([cells.map((c) => c.trim()).filter((c) => c !== "")]);
+    cells = cells.map((c) => c.replace(/^\s*(?:rowspan|colspan|style|align)[^|\[{]*\|(?!\|)/, "").replace(/^\s*\|+\s*/, "").trim()).filter((c) => c !== "" && !/^\}/.test(c));
+    const year = yy ?? last;
+    const c = cols ?? { title: 0, person: 1 };
+    const titleCell = cells[c.title] ?? "", personCell = cells[c.person] ?? "";
+    const [tt, oo = ""] = titleCell.split(/<br\s*\/?>/i);
+    const entry = { title: clean(tt), original: clean(oo).replace(/［.*?］/g, "").trim(), person: clean(personCell), raw: cells.length };
+    if (entry.title || entry.person) (out[year] ??= []).push(entry);
     if (/\n\|\}/.test(r)) last = null;
   }
   return out;
