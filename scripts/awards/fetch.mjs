@@ -9,7 +9,7 @@ export const PAGES = [
 ];
 const dir = process.env.AWARDS_CACHE ?? new URL("../../.awards-cache", import.meta.url).pathname;
 fs.mkdirSync(dir, { recursive: true });
-const UA = "ScreenSearchBox/1.0 (https://cinema-site.stakashi46.workers.dev)";
+const UA = "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const title of PAGES) {
   let text = "";

@@ -6,7 +6,7 @@ import { ensureSchema } from "./data.js";
 
 let API = "https://www.wikidata.org/w/api.php"; // 試験のときだけ env.WIKIDATA_API で差し替え
 let COMMONS = "https://commons.wikimedia.org/w/api.php"; // 試験のときだけ env.COMMONS_API で差し替え
-const UA = "ScreenSearchBox/1.0 (https://cinema-site.stakashi46.workers.dev)";
+const UA = "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)";
 
 // 「映画」とみなす種類（instance of）
 const FILM_TYPES = new Set(["Q11424", "Q202866", "Q24869", "Q229390", "Q93204", "Q20650540", "Q506240", "Q24862", "Q17123180", "Q118189123"]);
