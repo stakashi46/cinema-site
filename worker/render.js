@@ -199,7 +199,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}document.documentElement.dataset.kp=k;})();</script>
-<script src="/cards.js" defer></script>${jsonLd}${head}
+<script src="/cards.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cloudflareAnalyticsToken }))}'></script>` : ""}
 </head>
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
