@@ -649,7 +649,7 @@ export function indexPage(movies, counts, trending = []) {
 ${babyShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
-${shopShelf(todaysShop(4), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
+${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
 <div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
