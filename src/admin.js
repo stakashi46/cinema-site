@@ -170,6 +170,12 @@
     pops: ["通報されたポップはありません。", "ポップはまだありません。"],
   };
 
+  // カード写真が入った作品の「写真入りシェア用カード画像」を、足りない分だけ作る（src/share-card.js）
+  function syncShareCards() {
+    const out = $("share-msg");
+    window.ssbShareCards?.sync(api, (t) => { if (out) { out.textContent = t; out.hidden = !t; } });
+  }
+
   async function refresh() {
     const list = $("admin-list");
     const msg = $("admin-msg");
@@ -196,6 +202,7 @@
         msg.hidden = false;
       }
       if (type === "posts") loadImages(list);
+      syncShareCards();
     } catch (e) {
       if (e.auth) {
         try { sessionStorage.removeItem(KEY); } catch {}
@@ -316,6 +323,7 @@
         body: JSON.stringify({ action }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "操作できませんでした。");
+      if (action === "approve" && card.hasAttribute("data-request")) syncShareCards();
       card.remove();
       if (!$("admin-list").children.length) refresh();
     } catch (e) {

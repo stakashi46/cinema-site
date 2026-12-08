@@ -50,6 +50,10 @@ export function ensureSchema(db) {
         movie TEXT PRIMARY KEY, image BLOB NOT NULL, image_type TEXT NOT NULL,
         credit TEXT NOT NULL DEFAULT '',
         updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      // シェア用カード画像（写真入り）。管理ページのブラウザが作って保存する。photo_v は元にした写真の updated_at
+      db.prepare(`CREATE TABLE IF NOT EXISTS share_images (
+        movie TEXT PRIMARY KEY, image BLOB NOT NULL, photo_v TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       // 作品カードの写真の申請（投稿者から。管理人が承認すると card_images に入る）
       db.prepare(`CREATE TABLE IF NOT EXISTS card_requests (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -175,13 +179,15 @@ function withRatings(m, r) {
 
 // 作品カードの写真 { slug: { photo, photoCredit } }
 async function cardPhotos(env, slug) {
-  const q = slug
-    ? env.DB.prepare("SELECT movie, credit, updated_at FROM card_images WHERE movie = ?").bind(slug)
-    : env.DB.prepare("SELECT movie, credit, updated_at FROM card_images");
+  // 写真入りのシェア用カード画像は、いまの写真から作ったもの（photo_v が一致）だけ使う
+  const sql = `SELECT c.movie, c.credit, c.updated_at, s.updated_at AS share_v FROM card_images c
+    LEFT JOIN share_images s ON s.movie = c.movie AND s.photo_v = c.updated_at`;
+  const q = slug ? env.DB.prepare(`${sql} WHERE c.movie = ?`).bind(slug) : env.DB.prepare(sql);
   const { results } = await q.all();
   return Object.fromEntries(results.map((r) => [r.movie, {
     photo: `/api/card-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.updated_at)}`,
     photoCredit: r.credit,
+    shareImage: r.share_v ? `/api/share-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.share_v)}` : null,
   }]));
 }
 

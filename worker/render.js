@@ -900,7 +900,9 @@ ${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m), ogType: "video.movie",
     // 投稿作品（u＋数字）にはカード画像がないので、お店の看板を使う
-    ogImage: m.source === "user" ? null : { src: `/og/${encodeURIComponent(m.slug)}.jpg`, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` },
+    // 写真入りのカード画像があればそれを、なければ色のポスターのカード画像（投稿作品はお店の看板）
+    ogImage: m.shareImage ? { src: m.shareImage, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` }
+      : m.source === "user" ? null : { src: `/og/${encodeURIComponent(m.slug)}.jpg`, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` },
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
     head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>`,
   });
@@ -1447,6 +1449,7 @@ export function adminPage(movies = []) {
     <button type="button" class="chip" data-type-tab="pops" aria-pressed="false">推しポップ</button>
     <button type="button" class="chip" data-type-tab="cards" aria-pressed="false">カード写真</button>
   </div>
+  <p class="hint" id="share-msg" aria-live="polite" hidden></p>
   ${xPostBox(movies)}
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">
     <button type="button" class="chip" data-status-tab="pending" aria-pressed="true">確認待ち</button>
@@ -1465,7 +1468,7 @@ export function adminPage(movies = []) {
   <div class="post-list" id="admin-list"></div>
 </div>`;
   return layout({ title: "投稿の管理", path: "/admin.html", description: "管理ページ", body,
-    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/admin.js" defer></script>` });
+    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/admin.js" defer></script>` });
 }
 
 // Document Warehouse（映画賞の記録倉庫）

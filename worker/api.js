@@ -312,6 +312,7 @@ async function admin(env, request, url, parts) {
   const id = Number(idStr);
   if (type === "cards") return adminCards(env, request, idStr ? decodeURIComponent(idStr) : "");
   if (type === "card-requests") return adminCardRequests(env, request, idStr ? id : 0);
+  if (type === "share-images") return adminShareImages(env, request, idStr ? decodeURIComponent(idStr) : "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
   const action = body.action ?? null;
@@ -476,7 +477,10 @@ async function adminCards(env, request, slug) {
   const form = await readForm(request);
   if (!form) return fail(400, "送信内容を読み取れませんでした。");
   if (field(form, "action") === "remove") {
-    await env.DB.prepare("DELETE FROM card_images WHERE movie = ?").bind(slug).run();
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM card_images WHERE movie = ?").bind(slug),
+      env.DB.prepare("DELETE FROM share_images WHERE movie = ?").bind(slug),
+    ]);
     return json({ ok: true });
   }
   const credit = field(form, "credit").slice(0, 100);
@@ -494,6 +498,36 @@ async function adminCards(env, request, slug) {
     const r = await env.DB.prepare("UPDATE card_images SET credit = ? WHERE movie = ?").bind(credit, slug).run();
     if (!r.meta.changes) return fail(400, "写真を選んでください。");
   }
+  return json({ ok: true });
+}
+
+// ---------- 写真入りのシェア用カード画像 ----------
+// 作るのは管理ページのブラウザ（src/share-card.js）。サーバーは「まだ作っていない作品」を教えて、届いた画像を保存するだけ
+async function adminShareImages(env, request, slug) {
+  if (request.method === "GET") {
+    const { results } = await env.DB.prepare(`SELECT c.movie, c.credit, c.updated_at FROM card_images c
+      LEFT JOIN share_images s ON s.movie = c.movie AND s.photo_v = c.updated_at WHERE s.movie IS NULL`).all();
+    const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+    const items = results.filter((r) => movies[r.movie]).map((r) => {
+      const m = movies[r.movie];
+      return { slug: m.slug, title: m.title, original: m.original ?? "", year: m.year, director: m.director ?? "", genres: (m.genres ?? []).slice(0, 3),
+        score: m.score ?? null, hue: Number(m.hue) || 0, credit: r.credit, photo: `/api/card-images/${encodeURIComponent(m.slug)}?v=${encodeURIComponent(r.updated_at)}`, photo_v: r.updated_at };
+    });
+    return json({ items });
+  }
+  const form = await readForm(request);
+  const file = form?.get("image");
+  if (!file || typeof file !== "object" || !file.size) return fail(400, "画像がありません。");
+  if (file.size > LIMITS.image) return fail(400, "画像が大きすぎます。");
+  const image = new Uint8Array(await file.arrayBuffer());
+  if (imageType(image) !== "image/jpeg") return fail(400, "画像は JPEG にしてください。");
+  const photoV = field(form, "photo_v");
+  const card = await env.DB.prepare("SELECT updated_at FROM card_images WHERE movie = ?").bind(slug).first();
+  if (!card) return fail(404, "この作品にはカード写真がありません。");
+  if (card.updated_at !== photoV) return fail(409, "カード写真が変わったので、作り直してください。");
+  await env.DB.prepare(`INSERT INTO share_images (movie, image, photo_v, updated_at) VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+      ON CONFLICT(movie) DO UPDATE SET image = excluded.image, photo_v = excluded.photo_v, updated_at = excluded.updated_at`)
+    .bind(slug, image, photoV).run();
   return json({ ok: true });
 }
 
@@ -655,6 +689,13 @@ export async function handleApi(request, env, url, ctx) {
     if (!row) return fail(404, "写真が見つかりません。");
     const res = imageResponse(row);
     res.headers.set("cache-control", "public, max-age=31536000, immutable"); // URL に更新日時が入っているので長く保存してよい
+    return res;
+  }
+  if (a === "share-images" && b && m === "GET") {
+    const row = await env.DB.prepare("SELECT image FROM share_images WHERE movie = ?").bind(decodeURIComponent(b)).first();
+    if (!row) return fail(404, "画像が見つかりません。");
+    const res = imageResponse({ image: row.image, image_type: "image/jpeg" });
+    res.headers.set("cache-control", "public, max-age=31536000, immutable"); // URL に作った日時が入っているので長く保存してよい
     return res;
   }
   if (a === "counts" && m === "GET") return json({ counts: await countsByMovie(env) }, 200, "public, max-age=60");

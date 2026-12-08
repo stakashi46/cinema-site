@@ -29,7 +29,7 @@ if (problems.length) {
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js", "lottery.js", "pops.js"];
+const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js", "lottery.js", "pops.js", "share-card.js"];
 for (const f of files) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 copyFileSync("src/og.jpg", `${OUT}/og.jpg`); // SNSでシェアしたときに出る画像（1200×630）
 cpSync("src/og", `${OUT}/og`, { recursive: true }); // 作品ごとのシェア用カード画像（900×473）
