@@ -11,7 +11,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/*", "!/style.css", "!/*.js", "!/robots.txt"]
+    "run_worker_first": ["/*", "!/style.css", "!/*.js", "!/robots.txt", "!/og.jpg", "!/og/*"]
   },
   "observability": {
     "enabled": false

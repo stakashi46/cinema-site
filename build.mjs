@@ -2,7 +2,7 @@
 // ページの HTML は worker/（Cloudflare Workers）がアクセスのたびに組み立てます。
 // ここでは、配信するファイル（CSS・JavaScript）を dist/ にそろえ、作品データの書き間違いを確認します。
 // 使い方: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync, existsSync } from "node:fs";
 
 const config = JSON.parse(readFileSync("config.json", "utf8"));
 const movies = JSON.parse(readFileSync("data/movies.json", "utf8"));
@@ -32,6 +32,9 @@ mkdirSync(OUT, { recursive: true });
 const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js", "lottery.js", "pops.js"];
 for (const f of files) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 copyFileSync("src/og.jpg", `${OUT}/og.jpg`); // SNSでシェアしたときに出る画像（1200×630）
+cpSync("src/og", `${OUT}/og`, { recursive: true }); // 作品ごとのシェア用カード画像（900×473）
+const noCard = movies.filter((m) => !existsSync(`src/og/${m.slug}.jpg`)).map((m) => m.slug);
+if (noCard.length) warnings.push(`シェア用カード画像がない作品が ${noCard.length} 本あります（node scripts/og/make-cards.cjs で作れます）: ${noCard.slice(0, 5).join(", ")}`);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nDisallow: /admin.html\nDisallow: /api/\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
 
 console.log(`✔ 作品 ${movies.length} 本のデータを確認し、${files.length + 1} 個のファイルを ${OUT}/ に書き出しました`);

@@ -178,7 +178,9 @@ function logoTv() {
   return `<svg class="logo-tv" viewBox="0 0 48 44" aria-hidden="true"><path d="M17 9 L11 2 M29 9 L37 1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M4 11 Q3 9 6 9 L43 10 Q46 10 45 13 L44 36 Q44 39 41 39 L7 40 Q4 40 4 37 Z" fill="#ff4f9a" stroke="#120c20" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 15 L35 14 L34 34 L10 35 Z" fill="#3fd0c9" stroke="#120c20" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 19 L28 24.5 L18 30 Z" fill="#f6d743" stroke="#120c20" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="19" r="2.2" fill="#120c20"/><circle cx="40" cy="27" r="2.2" fill="#120c20"/><path d="M10 40 L8 43 M38 39 L40 43" stroke="#120c20" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 }
 
-export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website" }) {
+export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website", ogImage = null }) {
+  // シェアしたときの画像：作品ページは作品のカード画像（900×473）、それ以外はお店の看板（1200×630）
+  const img = ogImage ?? { src: "/og.jpg", w: 1200, h: 630, alt: `${config.siteName}｜空想レンタルビデオ店` };
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
   const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
     .map(([h, label]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${label}</a>`).join("");
@@ -198,14 +200,14 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <meta property="og:url" content="${esc(config.siteUrl + path)}">
 <meta property="og:site_name" content="${esc(config.siteName)}">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="${esc(config.siteUrl)}/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(config.siteName)}｜空想レンタルビデオ店">
+<meta property="og:image" content="${esc(config.siteUrl + img.src)}">
+<meta property="og:image:width" content="${img.w}">
+<meta property="og:image:height" content="${img.h}">
+<meta property="og:image:alt" content="${esc(img.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${esc(config.siteUrl)}/og.jpg">
+<meta name="twitter:image" content="${esc(config.siteUrl + img.src)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -897,6 +899,8 @@ ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="s
 ${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m), ogType: "video.movie",
+    // 投稿作品（u＋数字）にはカード画像がないので、お店の看板を使う
+    ogImage: m.source === "user" ? null : { src: `/og/${encodeURIComponent(m.slug)}.jpg`, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` },
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
     head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>`,
   });
