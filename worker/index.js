@@ -24,7 +24,7 @@ const PAGES = {
   "/guidelines.html": async () => page.guidelinesPage(),
   "/about.html": async () => page.aboutPage(),
   "/my.html": async () => page.myPage(),
-  "/admin.html": async () => page.adminPage(),
+  "/admin.html": async (env) => page.adminPage(await allMovies(env)),
   "/features.html": async (env) => page.featuresPage(await allMovies(env)),
 };
 

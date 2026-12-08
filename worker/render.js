@@ -449,11 +449,77 @@ function babyShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
 </section>`;
 }
 
+// その日（"2026-12-08" の形）の1本。トップの「今日の1本」とXのおすすめ投稿で同じ作品になる
+function pickOfDay(movies, key) {
+  const sorted = [...movies].sort((a, b) => a.slug.localeCompare(b.slug));
+  return sorted[hashStr(`ssb:${key}`) % sorted.length];
+}
+
+// ---------- X（旧Twitter）の「今日の1本」投稿文 ----------
+// X の文字数の数え方：半角英数などは1、日本語は2、URLはどんな長さでも23。上限は280
+const xWeight = (s) => [...String(s)].reduce((n, ch) => {
+  const c = ch.codePointAt(0);
+  return n + ((c <= 0x10ff || (c >= 0x2000 && c <= 0x200d) || (c >= 0x2010 && c <= 0x201f) || (c >= 0x2032 && c <= 0x2037)) ? 1 : 2);
+}, 0);
+const xLength = (text) => {
+  const urls = text.match(/https?:\/\/\S+/g) ?? [];
+  return xWeight(urls.reduce((t, u) => t.replace(u, ""), text)) + urls.length * 23;
+};
+function xPostText(m, d) {
+  const url = config.siteUrl + href(m);
+  const tags = [...new Set((m.genres ?? []).slice(0, 2).map((g) => `#${genreNoun(g)}`)), "#今日の1本", "#映画好きな人と繋がりたい"];
+  const head = `🎬 今日の1本（${d.m}月${d.day}日）\n『${m.title}』（${m.year}年${m.director ? `／${directorsOf(m).join("・")}監督` : ""}）\n`;
+  const tail = `\n\n${tags.join(" ")}\n${url}`;
+  // ひとこと（なければあらすじ）を、280の枠に収まる長さに切る
+  let story = String(m.catch || m.synopsis || "").replace(/\s+/g, " ").trim();
+  if (m.score !== null && m.score !== undefined && m.catch) story += `（${score(m.score)}点）`;
+  const room = 280 - xLength(head + tail) - 4;
+  while (story && xWeight(story) > room) story = `${[...story].slice(0, -2).join("")}…`.replace(/……$/, "…");
+  return head + story + tail;
+}
+function xPostBox(movies) {
+  if (!movies.length) return "";
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() + 9 * 3600 * 1000 + i * 86400000);
+    return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
+  });
+  return `
+<section class="x-post" aria-labelledby="x-post-h">
+  <h2 id="x-post-h">X に「今日の1本」を投稿</h2>
+  <p class="hint">トップページの「今日の1本」と同じ作品です。文章は自由に書き直せます。「Xで投稿する」を押すと、文章が入った状態でXの投稿画面が開くので、確認して「ポスト」を押してください。</p>
+  ${days.map((d, i) => {
+    const m = pickOfDay(movies, d.key);
+    return `<details class="x-day"${i === 0 ? " open" : ""}>
+    <summary><b>${d.m}月${d.day}日（${d.w}）${i === 0 ? "・今日" : ""}</b>『${esc(m.title)}』</summary>
+    <textarea class="x-text" rows="8" data-x-text>${esc(xPostText(m, d))}</textarea>
+    <div class="x-actions"><span class="hint" data-x-count></span><button type="button" class="btn" data-x-go>Xで投稿する</button></div>
+  </details>`;
+  }).join("")}
+</section>
+<script>
+(function () {
+  function len(t) {
+    var n = 0, urls = t.match(/https?:\\/\\/\\S+/g) || [];
+    urls.forEach(function (u) { t = t.replace(u, ""); });
+    for (var ch of t) { var c = ch.codePointAt(0); n += (c <= 0x10ff || (c >= 0x2000 && c <= 0x200d) || (c >= 0x2010 && c <= 0x201f) || (c >= 0x2032 && c <= 0x2037)) ? 1 : 2; }
+    return n + urls.length * 23;
+  }
+  document.querySelectorAll(".x-day").forEach(function (box) {
+    var ta = box.querySelector("[data-x-text]"), out = box.querySelector("[data-x-count]");
+    function show() { var n = len(ta.value); out.textContent = "文字数 " + n + " / 280" + (n > 280 ? "（長すぎます。少し削ってください）" : ""); out.style.color = n > 280 ? "var(--velvet)" : ""; }
+    ta.addEventListener("input", show); show();
+    box.querySelector("[data-x-go]").addEventListener("click", function () {
+      window.open("https://x.com/intent/post?text=" + encodeURIComponent(ta.value), "_blank", "noopener");
+    });
+  });
+})();
+</script>`;
+}
+
 function lotterySection(movies) {
   if (!movies.length) return "";
   const today = jstToday();
-  const sorted = [...movies].sort((a, b) => a.slug.localeCompare(b.slug));
-  const m = sorted[hashStr(`ssb:${today.key}`) % sorted.length];
+  const m = pickOfDay(movies, today.key);
   const it = lotItem(m);
   const data = JSON.stringify(movies.map(lotItem)).replace(/</g, "\\u003c");
   return `
@@ -1357,7 +1423,7 @@ export function guidelinesPage() {
     description: `${config.siteName}への投稿とチャットのルール、写真の著作権についての注意。`, body });
 }
 
-export function adminPage() {
+export function adminPage(movies = []) {
   const body = `
 <p class="section-label">管理</p>
 <h1 class="page-title">投稿の管理</h1>
@@ -1377,6 +1443,7 @@ export function adminPage() {
     <button type="button" class="chip" data-type-tab="pops" aria-pressed="false">推しポップ</button>
     <button type="button" class="chip" data-type-tab="cards" aria-pressed="false">カード写真</button>
   </div>
+  ${xPostBox(movies)}
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">
     <button type="button" class="chip" data-status-tab="pending" aria-pressed="true">確認待ち</button>
     <button type="button" class="chip" data-status-tab="approved" aria-pressed="false">公開中</button>
