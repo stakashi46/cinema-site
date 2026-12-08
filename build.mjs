@@ -31,6 +31,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const files = ["style.css", "posts.js", "post-form.js", "admin.js", "chat.js", "submit.js", "card-photo.js", "cards.js", "marks.js", "lottery.js", "pops.js"];
 for (const f of files) copyFileSync(`src/${f}`, `${OUT}/${f}`);
+copyFileSync("src/og.jpg", `${OUT}/og.jpg`); // SNSでシェアしたときに出る画像（1200×630）
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nDisallow: /admin.html\nDisallow: /api/\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
 
 console.log(`✔ 作品 ${movies.length} 本のデータを確認し、${files.length + 1} 個のファイルを ${OUT}/ に書き出しました`);

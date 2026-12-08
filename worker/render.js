@@ -158,6 +158,7 @@ function sidebar(movies, current = {}) {
   </section>
   <section class="side-box side-all">
     <ul class="side-list">
+      <li><a href="/features.html"${current.features ? ' aria-current="page"' : ""}>特集（ジャンル・年代・監督別）</a></li>
       <li><a href="/list.html">すべての作品<span>${movies.length}</span></a></li>
       <li><a href="${listHref({ ff: 1 })}"${current.ff ? ' aria-current="page"' : ""}>Fun fact がある作品</a></li>
     </ul>
@@ -177,9 +178,9 @@ function logoTv() {
   return `<svg class="logo-tv" viewBox="0 0 48 44" aria-hidden="true"><path d="M17 9 L11 2 M29 9 L37 1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M4 11 Q3 9 6 9 L43 10 Q46 10 45 13 L44 36 Q44 39 41 39 L7 40 Q4 40 4 37 Z" fill="#ff4f9a" stroke="#120c20" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 15 L35 14 L34 34 L10 35 Z" fill="#3fd0c9" stroke="#120c20" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 19 L28 24.5 L18 30 Z" fill="#f6d743" stroke="#120c20" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="19" r="2.2" fill="#120c20"/><circle cx="40" cy="27" r="2.2" fill="#120c20"/><path d="M10 40 L8 43 M38 39 L40 43" stroke="#120c20" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 }
 
-export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "" }) {
+export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website" }) {
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
-  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
+  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
     .map(([h, label]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   return `<!doctype html>
 <html lang="ja">
@@ -193,7 +194,18 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="canonical" href="${esc(config.siteUrl + path)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${esc(config.siteUrl + path)}">
+<meta property="og:site_name" content="${esc(config.siteName)}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="${esc(config.siteUrl)}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(config.siteName)}｜空想レンタルビデオ店">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(config.siteUrl)}/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -758,7 +770,13 @@ export function moviePage(m, movies) {
   const jsonLd = `
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Movie", name: m.title, dateCreated: String(m.year),
-    ...(m.director ? { director: { "@type": "Person", name: m.director } } : {}),
+    url: config.siteUrl + href(m),
+    ...(m.original ? { alternateName: m.original } : {}),
+    ...(m.director ? { director: directorsOf(m).map((n) => ({ "@type": "Person", name: n })) } : {}),
+    ...(castOf(m).length ? { actor: castOf(m).map((n) => ({ "@type": "Person", name: n })) } : {}),
+    ...((m.genres ?? []).length ? { genre: m.genres } : {}),
+    ...(m.country ? { countryOfOrigin: { "@type": "Country", name: m.country } } : {}),
+    ...(m.runtime ? { duration: `PT${Number(m.runtime)}M` } : {}),
     ...(m.synopsis ? { description: m.synopsis } : {}),
     ...(m.votes ? { aggregateRating: { "@type": "AggregateRating", ratingValue: m.score, ratingCount: m.votes, bestRating: 10, worstRating: 0 } } : {}),
   }).replace(/</g, "\\u003c")}</script>`;
@@ -808,10 +826,11 @@ export function moviePage(m, movies) {
 ${popBox(m)}
 ${funFact(m)}
 ${chatBox(m)}
+<section class="related" aria-labelledby="feat-h"><p class="section-label" id="feat-h">この作品が載っている特集</p>${featureChips(featuresFor(m, movies))}</section>
 ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}
 ${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
-    title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m),
+    title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m), ogType: "video.movie",
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
     head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>`,
   });
@@ -1398,8 +1417,213 @@ export function notFoundPage() {
   return layout({ title: "ページが見つかりません", path: "/404", description: "ページが見つかりません", body });
 }
 
+// ---------- 特集ページ（検索で見つけてもらうための、ジャンル・年代・監督ごとのページ） ----------
+// URL：/features.html（一覧）、/genre/horror.html、/decade/1980s.html、/genre/horror-1980s.html、/director/黒澤明.html
+const GENRE_SLUGS = { "ドラマ": "drama", "コメディ": "comedy", "アクション": "action", "SF": "sf", "ファンタジー": "fantasy", "ホラー": "horror",
+  "サスペンス": "suspense", "ミステリー": "mystery", "恋愛": "romance", "アニメ": "anime", "ミュージカル": "musical", "時代劇": "jidaigeki",
+  "戦争": "war", "ドキュメンタリー": "documentary", "家族": "family", "青春": "youth", "音楽": "music", "犯罪": "crime", "西部劇": "western" };
+const SLUG_GENRES = Object.fromEntries(Object.entries(GENRE_SLUGS).map(([g, s]) => [s, g]));
+// 「ホラー映画」のように呼ぶ。時代劇・西部劇はそのまま
+const genreNoun = (g) => (["時代劇", "西部劇"].includes(g) ? g : `${g}映画`);
+const COMBO_MIN = 6;    // 年代×ジャンルの特集を作る最低本数
+const DIRECTOR_MIN = 3; // 監督の特集を作る最低本数
+const genreHref = (g, d) => `/genre/${GENRE_SLUGS[g]}${d ? `-${d}s` : ""}.html`;
+const decadeHref = (d) => `/decade/${d}s.html`;
+const directorHref = (n) => `/director/${encodeURIComponent(n)}.html`;
+// 点数の高い順。点数のない作品は後ろに、新しい順で並べる
+const byScore = (a, b) => (b.score ?? -1) - (a.score ?? -1) || b.year - a.year || byYomi(a, b);
+const hasGenre = (m, g) => (m.genres ?? []).includes(g);
+
+// 作品データから、作れる特集の一覧を数える
+function featureIndex(movies) {
+  const genres = new Map(), decades = new Map(), combos = new Map(), dirs = new Map();
+  for (const m of movies) {
+    const d = decadeOf(m.year);
+    decades.set(d, (decades.get(d) ?? 0) + 1);
+    for (const g of m.genres ?? []) {
+      if (!GENRE_SLUGS[g]) continue;
+      genres.set(g, (genres.get(g) ?? 0) + 1);
+      combos.set(`${g}|${d}`, (combos.get(`${g}|${d}`) ?? 0) + 1);
+    }
+    for (const n of new Set(directorsOf(m))) {
+      const k = normName(n);
+      const e = dirs.get(k) ?? { name: n, n: 0 };
+      e.n++;
+      dirs.set(k, e);
+    }
+  }
+  return {
+    genres: [...genres].sort((a, b) => b[1] - a[1]).map(([g, n]) => ({ g, n })),
+    decades: [...decades].sort((a, b) => b[0] - a[0]).map(([d, n]) => ({ d, n })),
+    combos: [...combos].filter(([, n]) => n >= COMBO_MIN).map(([k, n]) => { const [g, d] = k.split("|"); return { g, d: Number(d), n }; })
+      .sort((a, b) => b.d - a.d || b.n - a.n),
+    directors: [...dirs.values()].filter((e) => e.n >= DIRECTOR_MIN).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "ja")),
+  };
+}
+
+// 作品が載っている特集（作品ページの下に出す）
+function featuresFor(m, movies) {
+  const idx = featureIndex(movies);
+  const d = decadeOf(m.year);
+  const out = [];
+  for (const g of m.genres ?? []) {
+    if (idx.combos.some((c) => c.g === g && c.d === d)) out.push([genreHref(g, d), `${d}年代の${genreNoun(g)}`]);
+    if (GENRE_SLUGS[g]) out.push([genreHref(g), `${genreNoun(g)}のおすすめ`]);
+  }
+  for (const n of directorsOf(m)) {
+    const e = idx.directors.find((x) => normName(x.name) === normName(n));
+    if (e) out.push([directorHref(e.name), `${e.name}監督の映画`]);
+  }
+  out.push([decadeHref(d), `${d}年代の映画`]);
+  return out;
+}
+
+function featureChips(links) {
+  return `<div class="chips">${links.map(([h, l, n]) => `<a class="chip" href="${h}">${esc(l)}${n ? `<small> ${n}本</small>` : ""}</a>`).join("")}</div>`;
+}
+
+// 一覧の中で多い監督・ジャンル・年代を、紹介文用に数える
+const topOf = (list) => {
+  const c = new Map();
+  for (const x of list) c.set(x, (c.get(x) ?? 0) + 1);
+  return [...c].sort((a, b) => b[1] - a[1])[0];
+};
+
+function featureBody({ label, kind, list, counts, crumbs, related, intro }) {
+  const best = list[0];
+  const years = list.map((m) => m.year);
+  const hasScore = (m) => m.score !== null && m.score !== undefined && m.score !== "";
+  const facts = hasScore(best) ? [`いちばん点数が高いのは『${best.title}』（${best.year}年・${score(best.score)}点）です。`] : [];
+  if (kind !== "decade" && kind !== "combo") facts.push(`公開年は${Math.min(...years)}年から${Math.max(...years)}年まで。`);
+  if (kind !== "director") {
+    const td = topOf(list.flatMap(directorsOf));
+    if (td && td[1] >= 2) facts.push(`この中で作品が多い監督は、${td[0]}（${td[1]}本）です。`);
+  } else {
+    const tg = topOf(list.flatMap((m) => m.genres ?? []));
+    if (tg) facts.push(`いちばん多いジャンルは「${tg[0]}」（${tg[1]}本）です。`);
+  }
+  const top = list.slice(0, 5);
+  return `
+<nav class="crumbs" aria-label="パンくず"><a href="/features.html">特集</a> ／ ${crumbs}</nav>
+<p class="section-label">特集</p>
+<h1 class="page-title">${esc(label)}<span class="count-badge">${list.length}本</span></h1>
+<p class="lead">${esc(intro)}${esc(facts.join(""))}</p>
+<section class="feat-top" aria-labelledby="feat-top-h">
+  <h2 class="group-title" id="feat-top-h">まずはこの${top.length}本</h2>
+  <ol class="feat-picks">${top.map((m) => `
+    <li><a href="${href(m)}"><b>${esc(m.title)}</b><span>（${esc(m.year)}年${m.director ? `・${esc(m.director)}監督` : ""}）</span></a>
+      ${hasScore(m) ? `<span class="feat-score">${score(m.score)}点</span>` : ""}${m.catch ? `<p>${esc(m.catch)}</p>` : ""}</li>`).join("")}
+  </ol>
+</section>
+<section class="group">
+  <h2 class="group-title">点数の高い順に${list.length}本<span>${list.length}本</span></h2>
+  <ol class="grid rank-grid">${list.map((m, i) => `<li>${card(m, counts, i + 1)}</li>`).join("")}</ol>
+</section>
+${related.length ? `<section class="group"><h2 class="group-title">ほかの特集</h2>${featureChips(related)}</section>` : ""}
+<p class="hint" style="margin-top:24px"><a href="/features.html">特集の一覧へ ›</a></p>`;
+}
+
+function featureLayout({ label, description, path, body, movies, list }) {
+  const jsonLd = `
+<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "ItemList", name: label,
+    itemListElement: list.slice(0, 20).map((m, i) => ({ "@type": "ListItem", position: i + 1, url: config.siteUrl + href(m), name: m.title })),
+  }).replace(/</g, "\\u003c")}</script>`;
+  return layout({ title: label, path, description, body, jsonLd, side: sidebar(movies), current: "/features.html" });
+}
+
+export function genreFeaturePage(slug, decade, movies, counts) {
+  const g = SLUG_GENRES[slug];
+  if (!g) return null;
+  const idx = featureIndex(movies);
+  if (decade) {
+    const d = Number(decade);
+    const list = movies.filter((m) => hasGenre(m, g) && decadeOf(m.year) === d).sort(byScore);
+    if (list.length < COMBO_MIN) return null;
+    const label = `${d}年代の${genreNoun(g)}おすすめ${list.length}本`;
+    const related = [
+      ...idx.combos.filter((c) => c.g === g && c.d !== d).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
+      ...idx.combos.filter((c) => c.d === d && c.g !== g).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
+      [genreHref(g), `${genreNoun(g)}（全年代）`], [decadeHref(d), `${d}年代の映画（全ジャンル）`],
+    ];
+    const body = featureBody({ label, kind: "combo", list, counts, related,
+      crumbs: `<a href="${genreHref(g)}">${esc(genreNoun(g))}</a> ／ ${d}年代`,
+      intro: `${d}年代（${d}〜${d + 9}年）に公開された${genreNoun(g)}${list.length}本を、点数の高い順に紹介します。` });
+    return featureLayout({ label, path: genreHref(g, d), body, movies, list,
+      description: `${d}年代の${genreNoun(g)}のおすすめ名作${list.length}本を点数順に紹介。1位は『${list[0].title}』。あらすじ・レビュー・みんなの点数つき。` });
+  }
+  const list = movies.filter((m) => hasGenre(m, g)).sort(byScore);
+  if (!list.length) return null;
+  const label = `${genreNoun(g)}のおすすめ名作${list.length}本`;
+  const related = [
+    ...idx.combos.filter((c) => c.g === g).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
+    ...idx.genres.filter((x) => x.g !== g).map((x) => [genreHref(x.g), genreNoun(x.g), x.n]),
+  ];
+  const body = featureBody({ label, kind: "genre", list, counts, related, crumbs: esc(genreNoun(g)),
+    intro: `${config.siteName}に並んでいる${genreNoun(g)}${list.length}本を、点数の高い順に紹介します。` });
+  return featureLayout({ label, path: genreHref(g), body, movies, list,
+    description: `${genreNoun(g)}のおすすめ名作${list.length}本を点数順に紹介。1位は『${list[0].title}』。年代別の特集もあります。` });
+}
+
+export function decadeFeaturePage(decade, movies, counts) {
+  const d = Number(decade);
+  const list = movies.filter((m) => decadeOf(m.year) === d).sort(byScore);
+  if (!list.length) return null;
+  const idx = featureIndex(movies);
+  const label = `${d}年代の映画おすすめ名作${list.length}本`;
+  const related = [
+    ...idx.combos.filter((c) => c.d === d).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
+    ...idx.decades.filter((x) => x.d !== d).map((x) => [decadeHref(x.d), `${x.d}年代の映画`, x.n]),
+  ];
+  const body = featureBody({ label, kind: "decade", list, counts, related, crumbs: `${d}年代`,
+    intro: `${d}年代（${d}〜${d + 9}年）に公開された映画${list.length}本を、点数の高い順に紹介します。` });
+  return featureLayout({ label, path: decadeHref(d), body, movies, list,
+    description: `${d}年代の映画のおすすめ名作${list.length}本を点数順に紹介。1位は『${list[0].title}』。ジャンル別の特集もあります。` });
+}
+
+export function directorFeaturePage(name, movies, counts) {
+  const want = normName(name);
+  const list = movies.filter((m) => directorsOf(m).map(normName).includes(want)).sort(byScore);
+  if (list.length < DIRECTOR_MIN) return null;
+  const idx = featureIndex(movies);
+  const shown = idx.directors.find((x) => normName(x.name) === want)?.name ?? name;
+  const label = `${shown}監督の映画${list.length}本（おすすめ順）`;
+  const genres = [...new Set(list.flatMap((m) => m.genres ?? []))].filter((g) => GENRE_SLUGS[g]);
+  const related = [
+    ...genres.map((g) => [genreHref(g), genreNoun(g)]),
+    ...idx.directors.filter((x) => normName(x.name) !== want).slice(0, 24).map((x) => [directorHref(x.name), `${x.name}監督`, x.n]),
+  ];
+  const body = featureBody({ label, kind: "director", list, counts, related, crumbs: `<a href="/features.html#directors">監督</a> ／ ${esc(shown)}`,
+    intro: `${shown}監督の作品${list.length}本を、点数の高い順に紹介します。` });
+  return featureLayout({ label, path: directorHref(shown), body, movies, list,
+    description: `${shown}監督の映画${list.length}本をおすすめ順に紹介。1位は『${list[0].title}』。あらすじ・レビュー・みんなの点数つき。` });
+}
+
+export function featuresPage(movies) {
+  const idx = featureIndex(movies);
+  const byDecade = idx.decades.map(({ d }) => [d, idx.combos.filter((c) => c.d === d)]).filter(([, l]) => l.length);
+  const body = `
+<p class="section-label">特集</p>
+<h1 class="page-title">特集</h1>
+<p class="lead">ジャンル・年代・監督ごとに、おすすめの作品を点数の高い順に並べた特集ページです。作品が増えると、特集も自動で増えます。</p>
+<section class="group"><h2 class="group-title">ジャンル別</h2>${featureChips(idx.genres.map((x) => [genreHref(x.g), genreNoun(x.g), x.n]))}</section>
+<section class="group"><h2 class="group-title">年代別</h2>${featureChips(idx.decades.map((x) => [decadeHref(x.d), `${x.d}年代の映画`, x.n]))}</section>
+<section class="group"><h2 class="group-title">年代 × ジャンル</h2>
+${byDecade.map(([d, l]) => `<h3 class="feat-sub">${d}年代</h3>${featureChips(l.map((c) => [genreHref(c.g, c.d), genreNoun(c.g), c.n]))}`).join("")}
+</section>
+<section class="group" id="directors"><h2 class="group-title">監督別</h2>${featureChips(idx.directors.map((x) => [directorHref(x.name), x.name, x.n]))}</section>`;
+  return layout({ title: "特集（ジャンル・年代・監督別のおすすめ映画）", current: "/features.html", path: "/features.html",
+    description: `ジャンル・年代・監督ごとのおすすめ映画特集。${idx.genres.length}ジャンル、${idx.decades.length}年代、${idx.directors.length}人の監督の特集があります。`, body, side: sidebar(movies) });
+}
+
+export function featureUrls(movies) {
+  const idx = featureIndex(movies);
+  return ["/features.html", ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
+    ...idx.combos.map((c) => genreHref(c.g, c.d)), ...idx.directors.map((x) => directorHref(x.name))];
+}
+
 export function sitemap(movies) {
-  const urls = ["/", "/list.html", "/warehouse.html", ...AWARDS.map((a) => `/warehouse/${a.id}.html`), "/ranking.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...movies.map(href)];
+  const urls = ["/", "/list.html", "/warehouse.html", ...AWARDS.map((a) => `/warehouse/${a.id}.html`), "/ranking.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...featureUrls(movies), ...movies.map(href)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(config.siteUrl + u)}</loc></url>`).join("\n")}

@@ -25,6 +25,7 @@ const PAGES = {
   "/about.html": async () => page.aboutPage(),
   "/my.html": async () => page.myPage(),
   "/admin.html": async () => page.adminPage(),
+  "/features.html": async (env) => page.featuresPage(await allMovies(env)),
 };
 
 export default {
@@ -62,6 +63,19 @@ export default {
       const whId = /^\/warehouse\/([a-z-]+)\.html$/.exec(path)?.[1];
       if (whId) {
         const out = page.warehouseAwardPage(whId, await allMovies(env));
+        return out ? html(out) : html(page.notFoundPage(), 404);
+      }
+      // 特集ページ（ジャンル・年代・監督）
+      const fg = /^\/genre\/([a-z]+)(?:-(\d{4})s)?\.html$/.exec(path);
+      const fd = /^\/decade\/(\d{4})s\.html$/.exec(path);
+      const fp = /^\/director\/([^/]+)\.html$/.exec(path);
+      if (fg || fd || fp) {
+        let name = "";
+        if (fp) { try { name = decodeURIComponent(fp[1]); } catch { name = ""; } }
+        const movies = await allMovies(env), counts = await countsByMovie(env);
+        const out = fg ? page.genreFeaturePage(fg[1], fg[2], movies, counts)
+          : fd ? page.decadeFeaturePage(fd[1], movies, counts)
+          : name ? page.directorFeaturePage(name, movies, counts) : null;
         return out ? html(out) : html(page.notFoundPage(), 404);
       }
       if (path === "/sitemap.xml") {
