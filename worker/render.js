@@ -921,18 +921,33 @@ export function myPage() {
   const body = `
 <p class="section-label">マイ棚</p>
 <h1 class="page-title">マイ棚</h1>
-<p class="lead">作品ページの「観た！」「観たい！」を押した作品が、ここに並びます。ログインは不要です。</p>
+<p class="lead">作品ページの「観た！」「観たい！」を押した作品が、押した日ごとに並びます。これまで観た作品と、これから観たい作品を作品名で振り返れます。ログインは不要です。</p>
 <div data-my>
   <div class="my-stats">
     <div class="my-stat"><b data-total="seen">0</b><span>観た作品</span></div>
     <div class="my-stat"><b data-total="want">0</b><span>観たい作品</span></div>
   </div>
+  <section class="my-profile" data-my-profile hidden aria-labelledby="profile-h">
+    <h2 id="profile-h" class="movie-sub">あなたの映画データ</h2>
+    <dl class="my-facts">
+      <div><dt>観た作品の合計時間</dt><dd data-fact="time">—</dd></div>
+      <div><dt>よく観るジャンル</dt><dd data-fact="genre">—</dd></div>
+      <div><dt>よく観る年代</dt><dd data-fact="decade">—</dd></div>
+      <div><dt>いちばん古い作品</dt><dd data-fact="oldest">—</dd></div>
+    </dl>
+  </section>
   <p class="empty" data-my-status>読み込んでいます…</p>
-  <div class="chips" role="group" aria-label="表示する棚" data-my-tabs hidden>
-    <button type="button" class="chip" data-shelf="seen" aria-pressed="true">観た</button>
-    <button type="button" class="chip" data-shelf="want" aria-pressed="false">観たい</button>
+  <div class="my-controls" data-my-tabs hidden>
+    <div class="chips" role="group" aria-label="表示する棚">
+      <button type="button" class="chip" data-shelf="seen" aria-pressed="true">観た</button>
+      <button type="button" class="chip" data-shelf="want" aria-pressed="false">観たい</button>
+    </div>
+    <div class="chips" role="group" aria-label="表示のしかた">
+      <button type="button" class="chip" data-view="list" aria-pressed="true">作品名の一覧</button>
+      <button type="button" class="chip" data-view="grid" aria-pressed="false">ポスター</button>
+    </div>
   </div>
-  <div class="grid my-grid" data-my-list></div>
+  <div data-my-list></div>
 
   <section class="my-code" aria-labelledby="code-h">
     <h2 id="code-h" class="movie-sub">引き継ぎコード</h2>

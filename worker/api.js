@@ -593,7 +593,7 @@ async function handleMarks(env, request, url, sub) {
     const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
     const items = results.filter((r) => movies[r.movie]).map((r) => {
       const m = movies[r.movie];
-      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "" };
+      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "", runtime: Number(m.runtime) || 0 };
     });
     return json({ items });
   }

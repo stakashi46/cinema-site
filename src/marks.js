@@ -1,4 +1,4 @@
-// 「観た！」「観たい！」とマイ棚。ログインなし：ブラウザが作る引き継ぎコードで記録する。
+// 「観た！」「観たい！」とマイ棚（観た日ごとの一覧・集計つき）。ログインなし：ブラウザが作る引き継ぎコードで記録する。
 (() => {
   const KEY = "ssb-my-code";
   const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -71,6 +71,9 @@
     const formMsg = my.querySelector("[data-code-msg]");
     let items = [];
     let shelf = "seen";
+    const profile = my.querySelector("[data-my-profile]");
+    const VIEW_KEY = "ssb-my-view";
+    let view = (() => { try { return localStorage.getItem(VIEW_KEY) === "grid" ? "grid" : "list"; } catch { return "list"; } })();
     let revealed = false;
 
     const cardHtml = (m) => `
@@ -80,18 +83,53 @@
         <div class="card-meta"><span>${esc(m.director)}</span></div>
       </a></article>`;
 
+    // 記録日は日本時間で表示する
+    const jst = (iso) => {
+      const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
+      return isNaN(d) ? null : { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+    };
+    const rowsHtml = (shown) => {
+      let out = "", cur = "";
+      for (const m of shown) {
+        const t = jst(m.created_at);
+        const key = t ? `${t.y}年${t.m}月` : "日付不明";
+        if (key !== cur) { out += `${cur ? "</ol>" : ""}<h3 class="my-month">${key}</h3><ol class="my-rows">`; cur = key; }
+        out += `<li><span class="my-day">${t ? `${t.m}/${t.d}` : ""}</span><span><a href="/movies/${encodeURIComponent(m.slug)}.html">${esc(m.title)}</a><span class="my-sub">${esc(m.year)}年・${esc(m.director)}${m.genres?.length ? "・" + esc(m.genres.join("／")) : ""}</span></span></li>`;
+      }
+      return out + (cur ? "</ol>" : "");
+    };
+    const top = (arr) => {
+      const c = new Map();
+      arr.forEach((x) => c.set(x, (c.get(x) || 0) + 1));
+      return [...c].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k}（${n}本）`).join("、");
+    };
+    const renderProfile = () => {
+      const seen = items.filter((i) => i.kind === "seen");
+      profile.hidden = seen.length === 0;
+      if (!seen.length) return;
+      const min = seen.reduce((a, m) => a + (Number(m.runtime) || 0), 0);
+      const set = (k, v) => (profile.querySelector(`[data-fact="${k}"]`).textContent = v || "—");
+      set("time", min ? `${Math.floor(min / 60)}時間${min % 60}分（${seen.length}本）` : "");
+      set("genre", top(seen.flatMap((m) => m.genres || [])));
+      set("decade", top(seen.filter((m) => m.year).map((m) => `${Math.floor(m.year / 10) * 10}年代`)));
+      const old = seen.filter((m) => m.year).sort((a, b) => a.year - b.year)[0];
+      set("oldest", old ? `${old.title}（${old.year}年）` : "");
+    };
     const render = () => {
       const counts = { seen: 0, want: 0 };
       items.forEach((i) => counts[i.kind]++);
       for (const k of ["seen", "want"]) my.querySelector(`[data-total="${k}"]`).textContent = counts[k];
       tabs.querySelectorAll("[data-shelf]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.shelf === shelf ? "true" : "false"));
+      tabs.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"));
       const shown = items.filter((i) => i.kind === shelf);
       tabs.hidden = items.length === 0;
-      list.innerHTML = shown.map(cardHtml).join("");
+      list.className = view === "grid" && shown.length ? "grid my-grid" : "";
+      list.innerHTML = view === "grid" ? shown.map(cardHtml).join("") : rowsHtml(shown);
       status.hidden = shown.length > 0;
       status.innerHTML = items.length === 0
         ? `まだ棚は空っぽです。<a href="/list.html">作品をさがす</a>から、気になる作品の「観た！」「観たい！」を押してみてください。`
         : `「${shelf === "seen" ? "観た" : "観たい"}」の作品はまだありません。`;
+      renderProfile();
     };
     const showCode = () => {
       const c = myCode(false);
@@ -110,7 +148,9 @@
 
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("[data-shelf]");
-      if (b) { shelf = b.dataset.shelf; render(); }
+      if (b) { shelf = b.dataset.shelf; render(); return; }
+      const v = e.target.closest("[data-view]");
+      if (v) { view = v.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch { /* 保存できない環境 */ } render(); }
     });
     showBtn.addEventListener("click", () => { revealed = !revealed; showCode(); });
     copyBtn.addEventListener("click", async () => {
