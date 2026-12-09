@@ -656,6 +656,15 @@ figure.post-photo { margin: 0; }
 .mark-btn[aria-pressed="true"] { background: var(--velvet); border-color: var(--velvet); color: var(--velvet-ink); }
 .mark-btn[aria-pressed="true"] b { color: inherit; }
 .mark-btn[data-mark="want"][aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--surface); }
+.my-rate { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.my-rate-label { font-size: 13px; color: var(--muted); }
+.stars { display: inline-flex; }
+.star { font: inherit; font-size: 24px; line-height: 1; padding: 6px 3px; min-width: 32px; min-height: 40px; background: none; border: 0; color: var(--line); cursor: pointer; }
+.star.on { color: var(--gold); }
+.star:disabled { cursor: progress; }
+.my-card-stars { color: var(--gold); white-space: nowrap; }
+.my-rows .stars { margin-top: 2px; }
+.my-rows .star { font-size: 20px; min-height: 36px; padding: 4px 2px; min-width: 28px; }
 .mark-msg { grid-column: 1 / -1; margin: 0; font-size: 12px; }
 
 /* マイ棚 */

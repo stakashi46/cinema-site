@@ -27,17 +27,42 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
+  // ★の見た目をそろえる（el の中の [data-star] を n 個まで点ける）
+  const paintStars = (el, n) => {
+    el.dataset.stars = n;
+    el.querySelectorAll("[data-star]").forEach((b) => {
+      const on = Number(b.dataset.star) <= n;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", Number(b.dataset.star) === n ? "true" : "false");
+    });
+  };
+  const starsHtml = (slug, n) => `<span class="stars" role="group" aria-label="あなたの評価" data-rate-slug="${esc(slug)}" data-stars="${n}">${[1, 2, 3, 4, 5].map((i) => `<button type="button" class="star${i <= n ? " on" : ""}" data-star="${i}" aria-pressed="${i === n}" aria-label="★${i}">★</button>`).join("")}</span>`;
+
   // ---- 作品ページのボタン ----
   const box = document.querySelector("[data-marks]");
   if (box) {
     const movie = box.dataset.movie;
     const msg = box.querySelector("[data-mark-msg]");
+    const rate = box.querySelector("[data-my-rate]");
     const show = ({ counts, mine }) => {
       for (const k of ["seen", "want"]) {
         box.querySelector(`[data-count="${k}"]`).textContent = counts?.[k] ?? 0;
         box.querySelector(`[data-mark="${k}"]`).setAttribute("aria-pressed", mine?.[k] ? "true" : "false");
       }
+      if (rate) { rate.hidden = !mine?.seen; paintStars(rate, mine?.stars || 0); }
     };
+    rate?.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-star]");
+      if (!b || b.disabled) return;
+      const n = Number(b.dataset.star);
+      const stars = n === Number(rate.dataset.stars) ? 0 : n; // 同じ★をもう一度押すと消える
+      rate.querySelectorAll("[data-star]").forEach((x) => (x.disabled = true));
+      try {
+        show(await post("/api/marks/rate", { code: myCode(true), movie, stars }));
+        msg.innerHTML = stars ? `★${stars}で記録しました（自分だけに見えます）。<a href="/my.html">マイ棚</a>で振り返れます。` : "評価を消しました。";
+      } catch (err) { msg.textContent = err.message; }
+      finally { rate.querySelectorAll("[data-star]").forEach((x) => (x.disabled = false)); }
+    });
     post("/api/marks/state", { movie, code: myCode(false) }).then(show).catch(() => {});
     box.addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-mark]");
@@ -80,7 +105,7 @@
       <article class="card"><a class="card-link" href="/movies/${encodeURIComponent(m.slug)}.html">
         <div class="poster${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>
         <h3 class="card-title">${esc(m.title)}</h3>
-        <div class="card-meta"><span>${esc(m.director)}</span></div>
+        <div class="card-meta"><span>${esc(m.director)}</span>${m.stars ? `<span class="my-card-stars">${"★".repeat(m.stars)}</span>` : ""}</div>
       </a></article>`;
 
     // 記録日は日本時間で表示する
@@ -94,7 +119,7 @@
         const t = jst(m.created_at);
         const key = t ? `${t.y}年${t.m}月` : "日付不明";
         if (key !== cur) { out += `${cur ? "</ol>" : ""}<h3 class="my-month">${key}</h3><ol class="my-rows">`; cur = key; }
-        out += `<li><span class="my-day">${t ? `${t.m}/${t.d}` : ""}</span><span><a href="/movies/${encodeURIComponent(m.slug)}.html">${esc(m.title)}</a><span class="my-sub">${esc(m.year)}年・${esc(m.director)}${m.genres?.length ? "・" + esc(m.genres.join("／")) : ""}</span></span></li>`;
+        out += `<li><span class="my-day">${t ? `${t.m}/${t.d}` : ""}</span><span><a href="/movies/${encodeURIComponent(m.slug)}.html">${esc(m.title)}</a><span class="my-sub">${esc(m.year)}年・${esc(m.director)}${m.genres?.length ? "・" + esc(m.genres.join("／")) : ""}</span>${m.kind === "seen" ? starsHtml(m.slug, m.stars || 0) : ""}</span></li>`;
       }
       return out + (cur ? "</ol>" : "");
     };
@@ -114,6 +139,10 @@
       set("decade", top(seen.filter((m) => m.year).map((m) => `${Math.floor(m.year / 10) * 10}年代`)));
       const old = seen.filter((m) => m.year).sort((a, b) => a.year - b.year)[0];
       set("oldest", old ? `${old.title}（${old.year}年）` : "");
+      const rated = seen.filter((m) => m.stars > 0);
+      set("avg", rated.length ? `★${(rated.reduce((a, m) => a + m.stars, 0) / rated.length).toFixed(1)}（${rated.length}本に評価）` : "観た作品に★をつけると出ます");
+      const best = rated.filter((m) => m.stars === 5).map((m) => m.title);
+      set("best", best.length ? best.slice(0, 5).join("、") + (best.length > 5 ? ` ほか${best.length - 5}本` : "") : "");
     };
     const render = () => {
       const counts = { seen: 0, want: 0 };
@@ -151,6 +180,22 @@
       if (b) { shelf = b.dataset.shelf; render(); return; }
       const v = e.target.closest("[data-view]");
       if (v) { view = v.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch { /* 保存できない環境 */ } render(); }
+    });
+    list.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-star]");
+      const group = b?.closest("[data-rate-slug]");
+      if (!group || b.disabled) return;
+      const n = Number(b.dataset.star);
+      const stars = n === Number(group.dataset.stars) ? 0 : n;
+      group.querySelectorAll("[data-star]").forEach((x) => (x.disabled = true));
+      try {
+        await post("/api/marks/rate", { code: myCode(false), movie: group.dataset.rateSlug, stars });
+        const it = items.find((i) => i.slug === group.dataset.rateSlug && i.kind === "seen");
+        if (it) it.stars = stars;
+        paintStars(group, stars);
+        renderProfile();
+      } catch (err) { status.hidden = false; status.textContent = err.message; }
+      finally { group.querySelectorAll("[data-star]").forEach((x) => (x.disabled = false)); }
     });
     showBtn.addEventListener("click", () => { revealed = !revealed; showCode(); });
     copyBtn.addEventListener("click", async () => {

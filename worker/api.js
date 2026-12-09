@@ -545,6 +545,17 @@ async function markCounts(env, movie) {
   return c;
 }
 
+async function myStars(env, owner, movie) {
+  const r = await env.DB.prepare("SELECT stars FROM my_ratings WHERE owner = ? AND movie = ?").bind(owner, movie).first();
+  return r?.stars || 0;
+}
+async function myState(env, owner, movie) {
+  const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(owner, movie).all();
+  const mine = { seen: false, want: false, stars: await myStars(env, owner, movie) };
+  for (const r of results) mine[r.kind] = true;
+  return mine;
+}
+
 async function handleMarks(env, request, url, sub) {
   // 作品ごとの人数と、自分の状態
   if (sub === "state" && request.method === "POST") {
@@ -553,8 +564,10 @@ async function handleMarks(env, request, url, sub) {
     const code = cleanCode(data.code);
     const mine = { seen: false, want: false };
     if (validCode(code)) {
-      const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(await ownerOf(code), movie).all();
+      const owner = await ownerOf(code);
+      const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(owner, movie).all();
       for (const r of results) mine[r.kind] = true;
+      mine.stars = await myStars(env, owner, movie);
     }
     return json({ counts: await markCounts(env, movie), mine });
   }
@@ -577,23 +590,49 @@ async function handleMarks(env, request, url, sub) {
       if (kind === "seen") stmts.push(env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = 'want'").bind(owner, movie));
       await env.DB.batch(stmts);
     } else {
-      await env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = ?").bind(owner, movie, kind).run();
+      const stmts = [env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = ?").bind(owner, movie, kind)];
+      // 「観た」を外したら、その作品の★評価も消す
+      if (kind === "seen") stmts.push(env.DB.prepare("DELETE FROM my_ratings WHERE owner = ? AND movie = ?").bind(owner, movie));
+      await env.DB.batch(stmts);
     }
-    const { results } = await env.DB.prepare("SELECT kind FROM marks WHERE owner = ? AND movie = ?").bind(owner, movie).all();
-    const mine = { seen: false, want: false };
-    for (const r of results) mine[r.kind] = true;
-    return json({ ok: true, counts: await markCounts(env, movie), mine });
+    return json({ ok: true, counts: await markCounts(env, movie), mine: await myState(env, owner, movie) });
+  }
+  // 自分だけの★評価（1〜5、0で消す）。★を付けた作品は「観た」にも入れる
+  if (sub === "rate" && request.method === "POST") {
+    const data = await request.json().catch(() => ({}));
+    const code = cleanCode(data.code);
+    const movie = String(data.movie ?? "");
+    const stars = Number(data.stars);
+    if (!validCode(code)) return fail(400, "コードが正しくありません。");
+    if (!Number.isInteger(stars) || stars < 0 || stars > 5) return fail(400, "評価は★1〜5で選んでください。");
+    if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
+    const owner = await ownerOf(code);
+    if (stars === 0) {
+      await env.DB.prepare("DELETE FROM my_ratings WHERE owner = ? AND movie = ?").bind(owner, movie).run();
+    } else {
+      const ip = await ipHash(request);
+      const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM marks WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
+      if (r.n >= 300) return fail(429, "短い時間にたくさん操作されています。しばらく待ってからお試しください。");
+      await env.DB.batch([
+        env.DB.prepare("INSERT OR IGNORE INTO marks (owner, movie, kind, ip_hash) VALUES (?, ?, 'seen', ?)").bind(owner, movie, ip),
+        env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = 'want'").bind(owner, movie),
+        env.DB.prepare("INSERT INTO my_ratings (owner, movie, stars) VALUES (?, ?, ?) ON CONFLICT (owner, movie) DO UPDATE SET stars = excluded.stars, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')").bind(owner, movie, stars),
+      ]);
+    }
+    return json({ ok: true, counts: await markCounts(env, movie), mine: await myState(env, owner, movie) });
   }
   // 自分の棚（マイ棚）。コードはURLに載せないよう POST で受け取る
   if (sub === "mine" && request.method === "POST") {
     const data = await request.json().catch(() => ({}));
     const code = cleanCode(data.code);
     if (!validCode(code)) return fail(400, "引き継ぎコードが正しくありません。16文字の英数字を確かめてください。");
-    const { results } = await env.DB.prepare("SELECT movie, kind, created_at FROM marks WHERE owner = ? ORDER BY created_at DESC").bind(await ownerOf(code)).all();
+    const { results } = await env.DB.prepare(`SELECT m.movie, m.kind, m.created_at, r.stars FROM marks m
+      LEFT JOIN my_ratings r ON r.owner = m.owner AND r.movie = m.movie AND m.kind = 'seen'
+      WHERE m.owner = ? ORDER BY m.created_at DESC`).bind(await ownerOf(code)).all();
     const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
     const items = results.filter((r) => movies[r.movie]).map((r) => {
       const m = movies[r.movie];
-      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "", runtime: Number(m.runtime) || 0 };
+      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "", runtime: Number(m.runtime) || 0, stars: r.stars || 0 };
     });
     return json({ items });
   }

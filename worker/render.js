@@ -859,6 +859,10 @@ export function moviePage(m, movies) {
     <div class="mark-box" data-marks data-movie="${esc(m.slug)}">
       <button type="button" class="mark-btn" data-mark="seen" aria-pressed="false"><span class="mark-icon" aria-hidden="true">✓</span>観た！<b data-count="seen">–</b></button>
       <button type="button" class="mark-btn" data-mark="want" aria-pressed="false"><span class="mark-icon" aria-hidden="true">＋</span>観たい！<b data-count="want">–</b></button>
+      <div class="my-rate" data-my-rate hidden>
+        <span class="my-rate-label">あなたの評価</span>
+        <span class="stars" role="group" aria-label="あなたの評価（自分だけに見えます）">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star" data-star="${n}" aria-pressed="false" aria-label="★${n}">★</button>`).join("")}</span>
+      </div>
       <p class="hint mark-msg" data-mark-msg aria-live="polite">押すと<a href="/my.html">マイ棚</a>に入ります（ログイン不要）。</p>
     </div>
     <a class="btn btn-ghost btn-small rate-link" href="#chat">語り場で点数をつける</a>
@@ -921,7 +925,7 @@ export function myPage() {
   const body = `
 <p class="section-label">マイ棚</p>
 <h1 class="page-title">マイ棚</h1>
-<p class="lead">作品ページの「観た！」「観たい！」を押した作品が、押した日ごとに並びます。これまで観た作品と、これから観たい作品を作品名で振り返れます。ログインは不要です。</p>
+<p class="lead">作品ページの「観た！」「観たい！」を押した作品が、押した日ごとに並びます。これまで観た作品と、これから観たい作品を作品名で振り返れます。観た作品には、自分だけの★評価もつけられます。ログインは不要です。</p>
 <div data-my>
   <div class="my-stats">
     <div class="my-stat"><b data-total="seen">0</b><span>観た作品</span></div>
@@ -934,6 +938,8 @@ export function myPage() {
       <div><dt>よく観るジャンル</dt><dd data-fact="genre">—</dd></div>
       <div><dt>よく観る年代</dt><dd data-fact="decade">—</dd></div>
       <div><dt>いちばん古い作品</dt><dd data-fact="oldest">—</dd></div>
+      <div><dt>あなたの平均評価</dt><dd data-fact="avg">—</dd></div>
+      <div><dt>★5をつけた作品</dt><dd data-fact="best">—</dd></div>
     </dl>
   </section>
   <p class="empty" data-my-status>読み込んでいます…</p>

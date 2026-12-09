@@ -67,6 +67,11 @@ export function ensureSchema(db) {
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
         PRIMARY KEY (owner, movie, kind))`),
       db.prepare("CREATE INDEX IF NOT EXISTS idx_marks_movie ON marks (movie, kind)"),
+      // 自分だけの★評価（1〜5）。「観た」作品に付ける。ほかの人には見せない
+      db.prepare(`CREATE TABLE IF NOT EXISTS my_ratings (
+        owner TEXT NOT NULL, movie TEXT NOT NULL, stars INTEGER NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        PRIMARY KEY (owner, movie))`),
       // 推しポップ（レンタル店の手書きポップ風のひとこと）。いいねがいちばん多いものがカードに貼られる
       db.prepare(`CREATE TABLE IF NOT EXISTS pops (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
