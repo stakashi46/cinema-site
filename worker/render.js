@@ -14,7 +14,9 @@ const peopleOf = (s) => String(s ?? "").split(/[、,，\/／]|\s+and\s+|(?<=[）
 const directorsOf = (m) => peopleOf(m.director);
 const castOf = (m) => (m.cast ?? []).flatMap(peopleOf);
 // 検索用に、空白や「・」「=」の違いを無視して比べる
-const normName = (s) => String(s ?? "").toLowerCase().replace(/[\s・･=＝.．]/g, "");
+const normName = (s) => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[\s・･·=.,、。:;!?'"’“”「」『』()\[\]〜~\-‐–—]/g, "");
+// 検索窓の右端に付ける「虫メガネ」の検索ボタン
+const searchBtn = `<button class="search-btn" type="submit" aria-label="検索する"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
 const personLinks = (names, key) => names.map((n) => `<a href="${listHref({ [key]: n })}">${esc(n)}</a>`).join("、");
 const lines = (s) => String(s ?? "").split(/\n/).map((x) => x.trim()).filter(Boolean);
 const paras = (s) => String(s ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
@@ -109,7 +111,7 @@ function sidebar(movies, current = {}) {
   <section class="side-box side-people">
     <h2>${label}で探す</h2>
     <form class="side-person" action="/list.html" method="get" role="search">
-      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="${label}名（例：${example}）" aria-label="${label}名で探す">
+      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="${label}名（例：${example}）" aria-label="${label}名で探す">${searchBtn}
       <datalist id="dl-${key}">${list.map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
     </form>
     <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
@@ -131,7 +133,7 @@ function sidebar(movies, current = {}) {
   return `
 <aside class="side" aria-label="作品を探す">
   <form class="side-search" action="/list.html" method="get" role="search">
-    <input class="search" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="タイトル・監督・俳優" aria-label="作品を検索">
+    <input class="search" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="タイトル・監督・俳優" aria-label="作品を検索">${searchBtn}
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
@@ -779,8 +781,9 @@ export function listPage(movies, counts, params) {
     shown = hit.sort((a, b) => b.year - a.year || byYomi(a, b));
     heading = `${key === "director" ? "監督" : "出演"}「${p[key]}」の作品`;
   } else if (p.q) {
-    const t = p.q.toLowerCase();
-    shown = shown.filter((m) => [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].join(" ").toLowerCase().includes(t)).sort(byYomi);
+    // 「・」や空白、全角・半角の違いを無視して比べる（ピンクフラミンゴ → ピンク・フラミンゴ）
+    const t = normName(p.q);
+    shown = shown.filter((m) => [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].some((x) => normName(x).includes(t))).sort(byYomi);
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
     shown = shown.filter((m) => counts[m.slug]?.trivia > 0).sort(byYomi);
