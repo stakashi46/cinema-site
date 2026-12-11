@@ -907,6 +907,8 @@ figure.post-photo { margin: 0; }
 :root[data-kp="5"] .hd-keeper .kp-5 { display: inline; }
 :root[data-kp="5"] .hd-keeper .kp-hand { display: none; }
 :root[data-kp="6"] .hd-keeper .kp-6 { display: inline; }
+:root[data-kp="7"] .hd-keeper .kp-7 { display: inline; }
+:root[data-kp="7"] .hd-keeper .kp-hand { display: none; }
 
 /* レア店員（赤ちゃん）の日は、ポップが全部「サイコーバブ！」になる（その日のポップに意味はない） */
 :root[data-kp="5"] .pop-note .pop-ul, :root[data-kp="5"] .pop-body .pop-ul { display: none; }
@@ -923,6 +925,10 @@ figure.post-photo { margin: 0; }
 .f13-shelf { display: none; margin-bottom: 40px; }
 :root[data-kp="6"] .f13-shelf { display: block; }
 :root[data-kp="6"] .lottery, :root[data-kp="6"] .related { display: none; }
+/* 10月最後の週は動く死体が働く。おすすめはゾンビ映画とハロウィン映画だけになる */
+.hw-shelf { display: none; margin-bottom: 40px; }
+:root[data-kp="7"] .hw-shelf { display: block; }
+:root[data-kp="7"] .lottery, :root[data-kp="7"] .related { display: none; }
 
 /* 店内販売コーナー（PR） */
 .shop { background: var(--surface); border: 3px solid #111; border-radius: var(--radius); padding: 16px 18px; margin: 28px 0; box-shadow: 5px 5px 0 #6b2bd9; }

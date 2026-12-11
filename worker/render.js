@@ -214,7 +214,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
-<script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
+<script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cloudflareAnalyticsToken }))}'></script>` : ""}
 </head>
@@ -466,6 +466,25 @@ function friday13Shelf(movies, counts, { limit = 0, exclude = "" } = {}) {
   <div class="community-head index-head">
     <h2 class="index-title" id="f13-h">本日の店長（13日の金曜日）のおすすめ</h2>
     <span class="hint">今日はホッケーマスクで店に立つ日。スプラッターとホラーしかすすめません。</span>
+  </div>
+  ${grid(list, counts)}
+</section>`;
+}
+
+// 10月最後の週（動く死体が働く週）だけ出す「ゾンビ・ハロウィン映画」の棚。ふだんはCSSで隠しておく
+const HALLOWEEN_SLUGS = ["night-of-the-living-dead", "dawn-of-the-dead", "zombi-2", "the-return-of-the-living-dead", "braindead",
+  "28-days-later", "shaun-of-the-dead", "zombieland", "train-to-busan", "one-cut-of-the-dead", "rec", "alive", "army-of-the-dead",
+  "halloween-1978", "hocus-pocus", "nightmare-before-christmas", "corpse-bride", "paranorman", "coraline", "the-addams-family",
+  "beetlejuice", "sleepy-hollow", "casper", "hotel-transylvania"];
+function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
+  let list = HALLOWEEN_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
+  if (!list.length) return "";
+  return `
+<section class="hw-shelf" aria-labelledby="hw-h">
+  <div class="community-head index-head">
+    <h2 class="index-title" id="hw-h">ハロウィン週の店員（動く死体）のおすすめ</h2>
+    <span class="hint">10月最後の週だけ働く店員です。ゾンビ映画とハロウィン映画しかすすめません。ウ〜…</span>
   </div>
   ${grid(list, counts)}
 </section>`;
@@ -723,11 +742,45 @@ const KEEPERS = [
     <path d="M149 50 L151 56 L153 50" fill="none" stroke-width="1.6"/>
     <text x="196" y="40" font-family="'Dela Gothic One', sans-serif" font-size="12" fill="#e8262d" stroke="none" transform="rotate(10 196 40)">FRI.13</text>
     <path d="M104 30 l3 -6 l3 6 l-6 -3 h7 Z" fill="#c9bde6" stroke="none"/>`],
+  // 10月最後の週（25〜31日）だけ：動く死体の店員（ハロウィン。オリジナルデザイン）
+  ["ハロウィン週の店員・動く死体", `
+    <path d="M100 120 Q102 86 132 80 L170 80 Q200 86 202 120 Z" fill="#6c5a86"/>
+    <path d="M132 80 L140 92 L146 84 L151 96 L157 84 L163 92 L170 80" fill="#9fc48a" stroke-width="2"/>
+    <path d="M110 104 L118 98 L114 112 M186 96 L192 106 L182 104" fill="none" stroke="#3a2f4a" stroke-width="2"/>
+    <rect x="148" y="86" width="22" height="11" rx="2" fill="#fff" stroke-width="1.6" transform="rotate(14 159 91)"/>
+    <text x="159" y="94.5" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none" transform="rotate(14 159 91)">店員</text>
+    <rect x="140" y="70" width="22" height="12" fill="#9fc48a"/>
+    <ellipse cx="120" cy="54" rx="5" ry="8" fill="#9fc48a"/><ellipse cx="182" cy="56" rx="5" ry="7" fill="#9fc48a"/>
+    <path d="M121 40 Q120 14 151 12 Q182 14 181 40 L183 62 Q182 86 151 86 Q120 86 119 62 Z" fill="#9fc48a"/>
+    <path d="M119 44 Q112 22 126 14 L128 4 L138 12 L146 0 L152 10 L162 2 L166 12 L178 6 L178 18 Q190 26 183 44 Q176 30 166 34 Q156 24 146 32 Q134 26 126 36 Z" fill="#4a3a5c"/>
+    <path d="M126 22 L184 34" stroke="#f4f1e6" stroke-width="7"/>
+    <path d="M126 22 L184 34" stroke="#d9d3c2" stroke-width="1.2"/>
+    <path d="M160 44 L176 47 M164 41 L163 48 M170 42 L169 49" fill="none" stroke="#3a2f4a" stroke-width="1.8"/>
+    <circle cx="138" cy="54" r="9" fill="#fffbe6" stroke-width="2.2"/>
+    <circle cx="140" cy="56" r="2.2" fill="#120c20" stroke="none"/>
+    <path d="M160 52 L170 60 M170 52 L160 60" stroke-width="2.6"/>
+    <path d="M151 60 Q148 66 153 67" fill="none" stroke-width="1.8"/>
+    <path d="M136 74 L142 71 L148 75 L154 71 L160 75 L166 72" fill="none" stroke-width="2.2"/>
+    <path d="M147 74 L149 79 L151 74 Z" fill="#fff" stroke-width="1.2"/>
+    <ellipse cx="130" cy="66" rx="5" ry="3" fill="#6f9a5c" fill-opacity=".7" stroke="none"/>
+    <ellipse cx="128" cy="100" rx="11" ry="6" fill="#9fc48a"/>
+    <path d="M120 98 L116 92 M126 96 L124 89 M132 96 L132 89" stroke-width="2"/>
+    <ellipse cx="180" cy="100" rx="11" ry="6" fill="#9fc48a"/>
+    <path d="M174 96 L172 89 M180 95 L180 88 M186 96 L188 89" stroke-width="2"/>
+    <text x="194" y="30" font-family="'Dela Gothic One', sans-serif" font-size="12" fill="#b6f27a" stroke="none" transform="rotate(10 194 30)">ウ〜…</text>
+    <g transform="translate(86 83)">
+      <path d="M10 2 Q12 -4 15 -3" fill="none" stroke="#3b4a36" stroke-width="2.4"/>
+      <ellipse cx="12" cy="10" rx="12" ry="9" fill="#ff8a1f"/>
+      <path d="M12 2 V18 M5 4 Q2 10 5 17 M19 4 Q22 10 19 17" fill="none" stroke="#b85a0a" stroke-width="1.4"/>
+      <path d="M6 8 L9 5 L10 9 Z M14 9 L15 5 L18 8 Z" fill="#120c20" stroke="none"/>
+      <path d="M6 12 Q12 17 18 12 L15 13 L12 12 L9 13 Z" fill="#120c20" stroke="none"/>
+    </g>`],
 ];
-// ふつうの店員は最初の5人。6人目（5番）がレア店員の赤ちゃん、7人目（6番）が13日の金曜日の店長
+// ふつうの店員は最初の5人。6人目（5番）がレア店員の赤ちゃん、7人目（6番）が13日の金曜日の店長、8人目（7番）が10月最後の週の動く死体
 export const KEEPER_COUNT = 5;
 export const RARE_KEEPER = 5;
 export const FRIDAY13_KEEPER = 6;
+export const HALLOWEEN_KEEPER = 7;
 function shopKeeper() {
   return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンターの向こうで働く店員">
   <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -787,6 +840,7 @@ export function indexPage(movies, counts, trending = []) {
 </div>
 ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
+${halloweenShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
@@ -951,7 +1005,8 @@ ${chatBox(m)}
 <section class="related" aria-labelledby="feat-h"><p class="section-label" id="feat-h">この作品が載っている特集</p>${featureChips(featuresFor(m, movies))}</section>
 ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}
 ${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}
-${friday13Shelf(movies, {}, { limit: 4, exclude: m.slug })}`;
+${friday13Shelf(movies, {}, { limit: 4, exclude: m.slug })}
+${halloweenShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m), ogType: "video.movie",
     // 投稿作品（u＋数字）にはカード画像がないので、お店の看板を使う
