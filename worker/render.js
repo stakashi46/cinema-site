@@ -214,7 +214,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
-<script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}document.documentElement.dataset.kp=k;})();</script>
+<script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cloudflareAnalyticsToken }))}'></script>` : ""}
 </head>
@@ -453,6 +453,24 @@ function babyShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
 </section>`;
 }
 
+// 13日の金曜日（店長がホッケーマスクの日）だけ出す「スプラッター・ホラー」の棚。ふだんはCSSで隠しておく
+const FRIDAY13_SLUGS = ["friday-the-13th", "the-evil-dead", "evil-dead-ii", "braindead", "the-texas-chain-saw-massacre", "dawn-of-the-dead",
+  "the-return-of-the-living-dead", "re-animator", "bad-taste", "zombi-2", "halloween-1978", "a-nightmare-on-elm-street", "the-thing",
+  "dead-snow", "evil-dead-rise", "the-hills-have-eyes", "audition", "ichi-the-killer", "x", "the-cabin-in-the-woods", "scream", "saw"];
+function friday13Shelf(movies, counts, { limit = 0, exclude = "" } = {}) {
+  let list = FRIDAY13_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
+  if (!list.length) return "";
+  return `
+<section class="f13-shelf" aria-labelledby="f13-h">
+  <div class="community-head index-head">
+    <h2 class="index-title" id="f13-h">本日の店長（13日の金曜日）のおすすめ</h2>
+    <span class="hint">今日はホッケーマスクで店に立つ日。スプラッターとホラーしかすすめません。</span>
+  </div>
+  ${grid(list, counts)}
+</section>`;
+}
+
 // その日（"2026-12-08" の形）の1本。トップの「今日の1本」とXのおすすめ投稿で同じ作品になる
 function pickOfDay(movies, key) {
   const sorted = [...movies].sort((a, b) => a.slug.localeCompare(b.slug));
@@ -678,10 +696,38 @@ const KEEPERS = [
     <text x="190" y="44" font-family="'Dela Gothic One', sans-serif" font-size="13" fill="#f6d743" stroke="none" transform="rotate(10 190 44)">バブー</text>
     <text x="96" y="30" font-family="'Permanent Marker', sans-serif" font-size="11" fill="#ff4f9a" stroke="none" transform="rotate(-10 96 30)">RARE!</text>
     <path d="M116 44 l3 -7 l3 7 l-7 -4 h8 Z M186 72 l2 -5 l2 5 l-5 -3 h6 Z" fill="#f6d743" stroke="none"/>`],
+  // 13日の金曜日だけ：ホッケーマスクをかぶって働く店長（カレンダーで決まる。オリジナルデザイン）
+  ["13日の金曜日の店長", `
+    <path d="M96 120 Q98 86 128 80 L174 80 Q204 86 206 120 Z" fill="#f0c09a"/>
+    <path d="M118 120 Q112 98 126 82 Q151 96 176 82 Q190 98 184 120 Z" fill="#3a3346"/>
+    <ellipse cx="151" cy="112" rx="40" ry="16" fill="#3a3346"/>
+    <rect x="128" y="86" width="22" height="11" rx="2" fill="#fff" stroke-width="1.6"/>
+    <text x="139" y="94.5" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none">店長</text>
+    <ellipse cx="114" cy="50" rx="6" ry="9" fill="#f0c09a"/>
+    <ellipse cx="188" cy="50" rx="6" ry="9" fill="#f0c09a"/>
+    <path d="M114 34 Q114 8 151 8 Q188 8 188 34 L190 58 Q190 88 151 88 Q112 88 112 58 Z" fill="#f0c09a"/>
+    <path d="M114 36 Q112 8 151 7 Q190 8 188 36 L184 26 L118 26 Z" fill="#26222e"/>
+    <path d="M113 44 Q151 36 189 44" fill="none" stroke="#5a5266" stroke-width="3"/>
+    <path d="M151 12 Q124 12 120 40 Q118 72 132 82 Q151 92 170 82 Q184 72 182 40 Q178 12 151 12 Z" fill="#f4f1e6"/>
+    <path d="M131 20 Q140 15 147 17" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <path d="M128 44 Q137 38 145 45 Q137 52 128 44 Z" fill="#120c20" stroke-width="2"/>
+    <path d="M157 45 Q165 38 174 44 Q165 52 157 45 Z" fill="#120c20" stroke-width="2"/>
+    <circle cx="137" cy="45" r="1.6" fill="#ffe14a" stroke="none"/><circle cx="165" cy="45" r="1.6" fill="#ffe14a" stroke="none"/>
+    <g fill="#120c20" stroke="none">
+      <circle cx="140" cy="27" r="1.8"/><circle cx="151" cy="24" r="1.8"/><circle cx="162" cy="27" r="1.8"/>
+      <circle cx="151" cy="34" r="1.8"/>
+      <circle cx="144" cy="60" r="1.8"/><circle cx="158" cy="60" r="1.8"/><circle cx="151" cy="64" r="1.8"/>
+      <circle cx="139" cy="70" r="1.8"/><circle cx="151" cy="73" r="1.8"/><circle cx="163" cy="70" r="1.8"/>
+      <circle cx="145" cy="79" r="1.8"/><circle cx="157" cy="79" r="1.8"/>
+    </g>
+    <path d="M149 50 L151 56 L153 50" fill="none" stroke-width="1.6"/>
+    <text x="196" y="40" font-family="'Dela Gothic One', sans-serif" font-size="12" fill="#e8262d" stroke="none" transform="rotate(10 196 40)">FRI.13</text>
+    <path d="M104 30 l3 -6 l3 6 l-6 -3 h7 Z" fill="#c9bde6" stroke="none"/>`],
 ];
-// ふつうの店員の人数（最後のレア店員は数えない）
-export const KEEPER_COUNT = KEEPERS.length - 1;
-export const RARE_KEEPER = KEEPERS.length - 1;
+// ふつうの店員は最初の5人。6人目（5番）がレア店員の赤ちゃん、7人目（6番）が13日の金曜日の店長
+export const KEEPER_COUNT = 5;
+export const RARE_KEEPER = 5;
+export const FRIDAY13_KEEPER = 6;
 function shopKeeper() {
   return `<svg class="hd-keeper" viewBox="0 0 250 120" role="img" aria-label="ネオン看板「VIDEO」の横で、カウンターの向こうで働く店員">
   <defs><filter id="kp-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -740,6 +786,7 @@ export function indexPage(movies, counts, trending = []) {
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </div>
 ${babyShelf(movies, counts)}
+${friday13Shelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
@@ -903,7 +950,8 @@ ${funFact(m)}
 ${chatBox(m)}
 <section class="related" aria-labelledby="feat-h"><p class="section-label" id="feat-h">この作品が載っている特集</p>${featureChips(featuresFor(m, movies))}</section>
 ${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}
-${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
+${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}
+${friday13Shelf(movies, {}, { limit: 4, exclude: m.slug })}`;
   return layout({
     title: `${m.title}（${m.year}）のレビュー・評価`, path: href(m), ogType: "video.movie",
     // 投稿作品（u＋数字）にはカード画像がないので、お店の看板を使う

@@ -906,6 +906,7 @@ figure.post-photo { margin: 0; }
 :root[data-kp="3"] .hd-keeper .kp-3, :root[data-kp="4"] .hd-keeper .kp-4 { display: inline; }
 :root[data-kp="5"] .hd-keeper .kp-5 { display: inline; }
 :root[data-kp="5"] .hd-keeper .kp-hand { display: none; }
+:root[data-kp="6"] .hd-keeper .kp-6 { display: inline; }
 
 /* レア店員（赤ちゃん）の日は、ポップが全部「サイコーバブ！」になる（その日のポップに意味はない） */
 :root[data-kp="5"] .pop-note .pop-ul, :root[data-kp="5"] .pop-body .pop-ul { display: none; }
@@ -918,6 +919,10 @@ figure.post-photo { margin: 0; }
 .baby-shelf { display: none; margin-bottom: 40px; }
 :root[data-kp="5"] .baby-shelf { display: block; }
 :root[data-kp="5"] .lottery, :root[data-kp="5"] .related { display: none; }
+/* 13日の金曜日は店長がホッケーマスク。おすすめはスプラッターとホラーだけになる */
+.f13-shelf { display: none; margin-bottom: 40px; }
+:root[data-kp="6"] .f13-shelf { display: block; }
+:root[data-kp="6"] .lottery, :root[data-kp="6"] .related { display: none; }
 
 /* 店内販売コーナー（PR） */
 .shop { background: var(--surface); border: 3px solid #111; border-radius: var(--radius); padding: 16px 18px; margin: 28px 0; box-shadow: 5px 5px 0 #6b2bd9; }
