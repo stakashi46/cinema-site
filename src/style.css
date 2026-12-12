@@ -1065,3 +1065,19 @@ a.chip:hover small { color: inherit; }
 .x-day summary b { margin-right: 8px; }
 .x-text { width: 100%; box-sizing: border-box; margin-top: 10px; font: inherit; font-size: 14px; line-height: 1.6; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
 .x-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+
+/* ---------- 上に戻るボタン（どのページでも右下に表示） ---------- */
+.to-top {
+  position: fixed; z-index: 50;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid var(--surface); background: var(--velvet); color: var(--velvet-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer;
+  transition: transform .15s ease;
+}
+.to-top:hover { transform: translateY(-2px); }
+.to-top:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media print { .to-top { display: none; } }
+/* ボタンがフッターのリンクに重ならないよう、下に余白をあける */
+.site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }

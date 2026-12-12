@@ -262,7 +262,15 @@ ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
   <span>© ${thisYear()} ${esc(config.siteName)}</span>
   <nav aria-label="フッター"><a href="/guidelines.html">投稿ガイドライン</a><a href="/about.html">運営者情報</a><a href="/about.html#ads">広告について</a><a href="/about.html#privacy">プライバシーポリシー</a></nav>
 </div></footer>
+<button type="button" class="to-top" data-to-top aria-label="ページのいちばん上に戻る" title="上に戻る"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg></button>
 <script>
+(function () {
+  var top = document.querySelector("[data-to-top]");
+  if (top) top.addEventListener("click", function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+})();
 (function () {
   var root = document.documentElement, dark = window.matchMedia("(prefers-color-scheme: dark)");
   var buttons = document.querySelectorAll("[data-theme-set]");
