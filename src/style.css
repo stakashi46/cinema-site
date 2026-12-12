@@ -11,6 +11,7 @@
   --chip: #e8eaf0;
   --poster-l: 34%;
   --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --radius: 10px;
 }
@@ -1081,3 +1082,8 @@ a.chip:hover small { color: inherit; }
 @media print { .to-top { display: none; } }
 /* ボタンがフッターのリンクに重ならないよう、下に余白をあける */
 .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* ---------- 作品カードの文字は明朝体 ---------- */
+.card-title, .card-people, .card-meta > span:first-child,
+.card .poster-title, .card .pkg-story, .card .pkg-staff { font-family: var(--font-mincho); }
+.card .poster-title { font-weight: 700; }
