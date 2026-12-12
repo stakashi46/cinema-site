@@ -147,6 +147,9 @@ main { padding-block: 32px 64px; }
   cursor: pointer; text-decoration: none;
 }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pager { align-items: center; }
+.pager .pager-cur { background: var(--ink); color: var(--paper); }
+.pager .pager-gap { color: var(--muted); padding: 0 2px; }
 .empty { color: var(--muted); padding: 32px 0; }
 
 /* ---------- カード ---------- */

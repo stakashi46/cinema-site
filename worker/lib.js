@@ -44,7 +44,16 @@ export function kanaRow(yomi) {
   for (const [row, chars] of KANA_ROWS) if (chars.includes(first)) return row;
   return OTHER_ROW;
 }
-export const byYomi = (a, b) => toHiragana(a.yomi).localeCompare(toHiragana(b.yomi), "ja") || a.year - b.year;
+// 並べ替えは件数が多いので、比較用の Collator を1つだけ作って使い回す
+export const jaCollator = new Intl.Collator("ja");
+const hiraCache = new Map();
+const hira = (s) => {
+  const k = String(s ?? "");
+  let v = hiraCache.get(k);
+  if (v === undefined) { v = toHiragana(k); hiraCache.set(k, v); }
+  return v;
+};
+export const byYomi = (a, b) => jaCollator.compare(hira(a.yomi), hira(b.yomi)) || a.year - b.year;
 export const decadeOf = (year) => Math.floor(Number(year) / 10) * 10;
 
 // 投稿で選べるジャンル

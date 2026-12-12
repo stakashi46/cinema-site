@@ -3,7 +3,9 @@
   const box = document.querySelector("[data-lottery]");
   if (!box) return;
   let all = [];
-  try { all = JSON.parse(box.querySelector("[data-lot-data]").textContent); } catch { return; }
+  // 棚の作品データは、はじめてくじを引くときに読み込む
+  let loading = null;
+  const loadAll = () => (loading ??= fetch("/lottery.json").then((r) => r.json()).then((d) => (all = Array.isArray(d) ? d : [])).catch((e) => { loading = null; throw e; }));
   const $ = (sel) => box.querySelector(sel);
   const drawBtn = $("[data-lot-draw]");
   const msg = $("[data-lot-msg]");
@@ -50,6 +52,8 @@
 
   drawBtn.addEventListener("click", async () => {
     msg.textContent = "";
+    try { await loadAll(); } catch { msg.textContent = "作品の棚を読み込めませんでした。時間をおいてお試しください。"; return; }
+    if (!all.length) return;
     let pool = all;
     if (from === "want") {
       try { pool = await loadWants(); } catch { msg.textContent = "マイ棚を読み込めませんでした。時間をおいてお試しください。"; return; }

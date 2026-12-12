@@ -52,6 +52,9 @@ export default {
         const r = await autoCredit({ kind: p.get("kind"), movie, source: (p.get("source") ?? "").slice(0, 300), name: (p.get("name") ?? "").slice(0, 30) }, ctx, env);
         return new Response(JSON.stringify(r), { headers: { "content-type": "application/json; charset=utf-8" } });
       }
+      if (path === "/lottery.json") {
+        return new Response(page.lotteryJson(await allMovies(env)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
+      }
       if (path.startsWith("/api/")) return await handleApi(request, env, url, ctx);
       if (request.method !== "GET" && request.method !== "HEAD") return fail(405, "この操作はできません。");
       if (PAGES[path]) return html(await PAGES[path](env, url));

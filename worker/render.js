@@ -2,7 +2,7 @@
 import config from "../config.json";
 import shopItems from "../data/shop.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
-import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES } from "./lib.js";
+import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES, jaCollator } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
@@ -92,7 +92,32 @@ function packageBack(m) {
 const grid = (movies, counts) => `<div class="grid">${movies.map((m) => card(m, counts)).join("")}</div>`;
 
 // 左袖：五十音・公開年・ジャンルで探す
+// 作品の一覧が同じあいだは、集計結果を使い回す（作品数が多く、毎回数えると重いため）
+const memoSig = (movies) => `${movies.length}:${movies[0]?.slug}:${movies[movies.length - 1]?.slug}`;
+const memo = new Map();
+function memoized(key, movies, make) {
+  const sig = `${key}|${memoSig(movies)}`;
+  if (!memo.has(sig)) {
+    for (const k of memo.keys()) if (k.startsWith(`${key}|`)) memo.delete(k);
+    memo.set(sig, make());
+  }
+  return memo.get(sig);
+}
+const DATALIST_MAX = 300;
+// 五十音順の順位（作品の slug → 何番目か）。並べ替えのたびに読みを比べ直さずに済むようにする
+const yomiRank = (movies) => memoized("yomi", movies, () => new Map([...movies].sort(byYomi).map((m, i) => [m.slug, i])));
+const yomiCmp = (movies) => { const r = yomiRank(movies); return (a, b) => (r.get(a.slug) ?? 1e9) - (r.get(b.slug) ?? 1e9) || byYomi(a, b); };
+// 検索用に、作品ごとのタイトル・監督・出演者などをまとめて正規化しておく
+const searchText = (movies) => memoized("search", movies, () => new Map(movies.map((m) =>
+  [m.slug, [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")])));
+
 function sidebar(movies, current = {}) {
+  const stats = () => memoized("side", movies, () => sideStats(movies));
+  if (!Object.values(current).some(Boolean)) return memoized("sidehtml", movies, () => sideHtml(movies, current, stats()));
+  return sideHtml(movies, current, stats());
+}
+
+function sideStats(movies) {
   const rowCount = {};
   const decadeCount = {};
   const genreCount = {};
@@ -105,20 +130,22 @@ function sidebar(movies, current = {}) {
   const tally = (pick) => {
     const c = new Map();
     for (const m of movies) for (const n of new Set(pick(m))) c.set(n, (c.get(n) ?? 0) + 1);
-    return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
+    return [...c.entries()].sort((a, b) => b[1] - a[1] || jaCollator.compare(a[0], b[0]));
   };
+  return { rowCount, decadeCount, genreCount, directors: tally(directorsOf), actors: tally(castOf) };
+}
+
+function sideHtml(movies, current, { rowCount, decadeCount, genreCount, directors, actors }) {
   const personBox = (key, label, list, example) => `
   <section class="side-box side-people">
     <h2>${label}で探す</h2>
     <form class="side-person" action="/list.html" method="get" role="search">
       <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="${label}名（例：${example}）" aria-label="${label}名で探す">${searchBtn}
-      <datalist id="dl-${key}">${list.map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
+      <datalist id="dl-${key}">${list.slice(0, DATALIST_MAX).map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
     </form>
     <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
       `<li><a href="${listHref({ [key]: n })}"${current[key] === n ? ' aria-current="page"' : ""}>${esc(n)}<span>${k}</span></a></li>`).join("")}</ul>
   </section>`;
-  const directors = tally(directorsOf);
-  const actors = tally(castOf);
   const kana = [...KANA_ROWS.map(([r]) => r), OTHER_ROW].map((r) => {
     const n = rowCount[r] ?? 0;
     const cur = current.kana === r ? ' aria-current="page"' : "";
@@ -492,8 +519,9 @@ function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
 
 // その日（"2026-12-08" の形）の1本。トップの「今日の1本」とXのおすすめ投稿で同じ作品になる
 function pickOfDay(movies, key) {
-  const sorted = [...movies].sort((a, b) => a.slug.localeCompare(b.slug));
-  return sorted[hashStr(`ssb:${key}`) % sorted.length];
+  const slugs = memoized("slugs", movies, () => movies.map((m) => m.slug).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
+  const slug = slugs[hashStr(`ssb:${key}`) % slugs.length];
+  return movies.find((m) => m.slug === slug);
 }
 
 // ---------- X（旧Twitter）の「今日の1本」投稿文 ----------
@@ -557,12 +585,15 @@ function xPostBox(movies) {
 </script>`;
 }
 
+// くじ引き用の作品データ（/lottery.json）。トップページに埋め込むと重いので、くじを引くときに読み込む
+export function lotteryJson(movies) {
+  return memoized("lot", movies, () => JSON.stringify(movies.map(lotItem)));
+}
 function lotterySection(movies) {
   if (!movies.length) return "";
   const today = jstToday();
   const m = pickOfDay(movies, today.key);
   const it = lotItem(m);
-  const data = JSON.stringify(movies.map(lotItem)).replace(/</g, "\\u003c");
   return `
 <section class="lottery" data-lottery aria-labelledby="lot-h">
   <div class="lot-poster" data-lot-poster>${poster(m)}</div>
@@ -581,7 +612,6 @@ function lotterySection(movies) {
     </div>
     <p class="hint lot-msg" data-lot-msg aria-live="polite"></p>
   </div>
-  <script type="application/json" data-lot-data>${data}</script>
 </section>`;
 }
 
@@ -819,7 +849,7 @@ function heroTagline(text) {
 }
 
 export function indexPage(movies, counts, trending = []) {
-  const newest = [...movies].sort((a, b) => String(b.added).localeCompare(String(a.added))).slice(0, 24);
+  const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, 24);
   const body = `
 <section class="hero">
   <div class="hero-text">
@@ -853,24 +883,46 @@ ${grid(newest, counts)}`;
     head: `\n<script src="/lottery.js" defer></script>` });
 }
 
+const LIST_PER = 120;
+const pageLink = (params, n) => {
+  const q = new URLSearchParams(params);
+  q.delete("page");
+  if (Math.floor(n) > 1) q.set("page", String(Math.floor(n)));
+  return `/list.html${q.toString() ? `?${q}` : ""}`;
+};
+// ページ送り（前へ・番号・次へ）。番号は前後2ページと最初・最後だけ出す
+function pagerHtml(params, cur, pages) {
+  if (pages <= 1) return "";
+  const nums = [...new Set([1, cur - 2, cur - 1, cur, cur + 1, cur + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  let prev = 0;
+  const items = nums.map((n) => {
+    const gap = n - prev > 1 ? `<span class="pager-gap">…</span>` : "";
+    prev = n;
+    return gap + (n === cur ? `<span class="chip pager-cur" aria-current="page">${n}</span>` : `<a class="chip" href="${esc(pageLink(params, n))}">${n}</a>`);
+  }).join("");
+  return `<nav class="chips pager" aria-label="ページ送り" style="margin:16px 0">${cur > 1 ? `<a class="chip" href="${esc(pageLink(params, cur - 1))}">‹ 前へ</a>` : ""}${items}${cur < pages ? `<a class="chip" href="${esc(pageLink(params, cur + 1))}">次へ ›</a>` : ""}</nav>`;
+}
+
 export function listPage(movies, counts, params) {
   const p = Object.fromEntries(["kana", "decade", "year", "genre", "director", "cast", "q", "ff"].map((k) => [k, params.get(k) ?? ""]));
+  const pageNo = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
+  const ycmp = yomiCmp(movies);
   let shown = [...movies];
   let heading = "すべての作品";
   let groups = null; // [[見出し, movies]]
   if (p.kana) {
-    shown = shown.filter((m) => kanaRow(m.yomi) === p.kana).sort(byYomi);
+    shown = shown.filter((m) => kanaRow(m.yomi) === p.kana).sort(ycmp);
     heading = p.kana === OTHER_ROW ? "英数字・その他で始まる作品" : `「${p.kana}」行の作品`;
   } else if (p.year) {
-    shown = shown.filter((m) => String(m.year) === p.year).sort(byYomi);
+    shown = shown.filter((m) => String(m.year) === p.year).sort(ycmp);
     heading = `${p.year}年公開の作品`;
   } else if (p.decade) {
-    shown = shown.filter((m) => String(decadeOf(m.year)) === p.decade).sort((a, b) => b.year - a.year || byYomi(a, b));
+    shown = shown.filter((m) => String(decadeOf(m.year)) === p.decade).sort((a, b) => b.year - a.year || ycmp(a, b));
     heading = `${p.decade}年代の作品`;
     const years = [...new Set(shown.map((m) => m.year))];
     groups = years.map((y) => [`${y}年`, shown.filter((m) => m.year === y), y]);
   } else if (p.genre) {
-    shown = shown.filter((m) => (m.genres ?? []).includes(p.genre)).sort(byYomi);
+    shown = shown.filter((m) => (m.genres ?? []).includes(p.genre)).sort(ycmp);
     heading = `ジャンル「${p.genre}」の作品`;
   } else if (p.director || p.cast) {
     const key = p.director ? "director" : "cast";
@@ -879,19 +931,27 @@ export function listPage(movies, counts, params) {
     // 名前が一致する作品。なければ名前の一部が合う作品
     let hit = shown.filter((m) => names(m).includes(want));
     if (!hit.length && want) hit = shown.filter((m) => names(m).some((n) => n.includes(want)));
-    shown = hit.sort((a, b) => b.year - a.year || byYomi(a, b));
+    shown = hit.sort((a, b) => b.year - a.year || ycmp(a, b));
     heading = `${key === "director" ? "監督" : "出演"}「${p[key]}」の作品`;
   } else if (p.q) {
     // 「・」や空白、全角・半角の違いを無視して比べる（ピンクフラミンゴ → ピンク・フラミンゴ）
     const t = normName(p.q);
-    shown = shown.filter((m) => [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].some((x) => normName(x).includes(t))).sort(byYomi);
+    const st = searchText(movies);
+    shown = shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t)).sort(ycmp);
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
-    shown = shown.filter((m) => counts[m.slug]?.trivia > 0).sort(byYomi);
+    shown = shown.filter((m) => counts[m.slug]?.trivia > 0).sort(ycmp);
     heading = "Fun fact がある作品";
   } else {
-    shown.sort(byYomi);
+    shown.sort(ycmp);
   }
+  // 作品が多いときは、LIST_PER 本ずつのページに分ける
+  const total = shown.length;
+  const pages = Math.max(1, Math.ceil(total / LIST_PER));
+  const cur = Math.min(pageNo, pages);
+  const all = shown;
+  shown = shown.slice((cur - 1) * LIST_PER, cur * LIST_PER);
+  if (groups) groups = groups.map(([label, list, id]) => [label, list.filter((m) => shown.includes(m)), id]).filter(([, list]) => list.length);
   if (!groups && (p.kana || !Object.values(p).some(Boolean) || p.genre || p.q || p.ff)) {
     // 五十音の見出しでまとめる
     const map = new Map();
@@ -904,8 +964,9 @@ export function listPage(movies, counts, params) {
   }
   groups ??= [[heading, shown]];
   const yearLinks = p.decade
-    ? `<div class="chips" style="margin-bottom:24px">${Array.from({ length: 10 }, (_, i) => Number(p.decade) + i).filter((y) => movies.some((m) => m.year === y))
-      .map((y) => `<a class="chip" href="#y${y}">${y}年</a>`).join("")}</div>` : "";
+    ? `<div class="chips" style="margin-bottom:24px">${Array.from({ length: 10 }, (_, i) => Number(p.decade) + i).filter((y) => all.some((m) => m.year === y))
+      .map((y) => `<a class="chip" href="${shown.some((m) => m.year === y) ? "" : pageLink(params, all.findIndex((m) => m.year === y) / LIST_PER + 1)}#y${y}">${y}年</a>`).join("")}</div>` : "";
+  const pager = pagerHtml(params, cur, pages);
   const content = shown.length
     ? groups.map(([label, list, id]) => `
 <section class="group">
@@ -915,9 +976,12 @@ export function listPage(movies, counts, params) {
     : `<p class="empty">該当する作品はまだありません。<a href="/submit.html">作品を投稿</a>してみませんか？</p>`;
   const body = `
 <p class="section-label">作品をさがす</p>
-<h1 class="page-title">${esc(heading)}<span class="count-badge">${shown.length}本</span></h1>
+<h1 class="page-title">${esc(heading)}<span class="count-badge">${total}本</span></h1>
+${pages > 1 ? `<p class="hint">${(cur - 1) * LIST_PER + 1}〜${(cur - 1) * LIST_PER + shown.length}本目を表示しています（全${pages}ページ）</p>` : ""}
 ${yearLinks}
-${content}`;
+${pager}
+${content}
+${pager}`;
   return layout({ title: heading, current: "/list.html", path: `/list.html${params.toString() ? `?${params}` : ""}`,
     description: `${heading}の一覧。${config.siteName}`, body, side: sidebar(movies, p) });
 }
@@ -1120,7 +1184,7 @@ const COPYRIGHT_NOTICE = `
   </div>`;
 
 export function cardPhotoPage(movies) {
-  const options = [...movies].sort(byYomi).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）${m.photo ? "・写真あり" : ""}</option>`).join("");
+  const options = [...movies].sort(yomiCmp(movies)).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）${m.photo ? "・写真あり" : ""}</option>`).join("");
   const body = `
 <div class="form-page">
 <p class="section-label">カード写真</p>
@@ -1197,7 +1261,7 @@ export function cardPhotoPage(movies) {
 }
 
 export function postPage(movies) {
-  const options = [...movies].sort(byYomi).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）</option>`).join("");
+  const options = [...movies].sort(yomiCmp(movies)).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）</option>`).join("");
   const body = `
 <div class="form-page">
 <p class="section-label">投稿する</p>
@@ -1637,6 +1701,9 @@ const hasGenre = (m, g) => (m.genres ?? []).includes(g);
 
 // 作品データから、作れる特集の一覧を数える
 function featureIndex(movies) {
+  return memoized("feat", movies, () => makeFeatureIndex(movies));
+}
+function makeFeatureIndex(movies) {
   const genres = new Map(), decades = new Map(), combos = new Map(), dirs = new Map();
   for (const m of movies) {
     const d = decadeOf(m.year);
@@ -1658,7 +1725,7 @@ function featureIndex(movies) {
     decades: [...decades].sort((a, b) => b[0] - a[0]).map(([d, n]) => ({ d, n })),
     combos: [...combos].filter(([, n]) => n >= COMBO_MIN).map(([k, n]) => { const [g, d] = k.split("|"); return { g, d: Number(d), n }; })
       .sort((a, b) => b.d - a.d || b.n - a.n),
-    directors: [...dirs.values()].filter((e) => e.n >= DIRECTOR_MIN).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "ja")),
+    directors: [...dirs.values()].filter((e) => e.n >= DIRECTOR_MIN).sort((a, b) => b.n - a.n || jaCollator.compare(a.name, b.name)),
   };
 }
 
@@ -1690,7 +1757,8 @@ const topOf = (list) => {
   return [...c].sort((a, b) => b[1] - a[1])[0];
 };
 
-function featureBody({ label, kind, list, counts, crumbs, related, intro }) {
+const FEATURE_MAX = 120;
+function featureBody({ label, kind, list, counts, crumbs, related, intro, moreHref = "" }) {
   const best = list[0];
   const years = list.map((m) => m.year);
   const hasScore = (m) => m.score !== null && m.score !== undefined && m.score !== "";
@@ -1717,8 +1785,9 @@ function featureBody({ label, kind, list, counts, crumbs, related, intro }) {
   </ol>
 </section>
 <section class="group">
-  <h2 class="group-title">点数の高い順に${list.length}本<span>${list.length}本</span></h2>
-  <ol class="grid rank-grid">${list.map((m, i) => `<li>${card(m, counts, i + 1)}</li>`).join("")}</ol>
+  <h2 class="group-title">点数の高い順に${Math.min(list.length, FEATURE_MAX)}本<span>${list.length}本</span></h2>
+  <ol class="grid rank-grid">${list.slice(0, FEATURE_MAX).map((m, i) => `<li>${card(m, counts, i + 1)}</li>`).join("")}</ol>
+  ${list.length > FEATURE_MAX && moreHref ? `<p class="hint" style="margin-top:16px"><a href="${esc(moreHref)}">残りの${list.length - FEATURE_MAX}本も見る（一覧ページへ） ›</a></p>` : ""}
 </section>
 ${related.length ? `<section class="group"><h2 class="group-title">ほかの特集</h2>${featureChips(related)}</section>` : ""}
 <p class="hint" style="margin-top:24px"><a href="/features.html">特集の一覧へ ›</a></p>`;
@@ -1747,7 +1816,7 @@ export function genreFeaturePage(slug, decade, movies, counts) {
       ...idx.combos.filter((c) => c.d === d && c.g !== g).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
       [genreHref(g), `${genreNoun(g)}（全年代）`], [decadeHref(d), `${d}年代の映画（全ジャンル）`],
     ];
-    const body = featureBody({ label, kind: "combo", list, counts, related,
+    const body = featureBody({ label, kind: "combo", list, counts, related, moreHref: listHref({ genre: g }),
       crumbs: `<a href="${genreHref(g)}">${esc(genreNoun(g))}</a> ／ ${d}年代`,
       intro: `${d}年代（${d}〜${d + 9}年）に公開された${genreNoun(g)}${list.length}本を、点数の高い順に紹介します。` });
     return featureLayout({ label, path: genreHref(g, d), body, movies, list,
@@ -1760,7 +1829,7 @@ export function genreFeaturePage(slug, decade, movies, counts) {
     ...idx.combos.filter((c) => c.g === g).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
     ...idx.genres.filter((x) => x.g !== g).map((x) => [genreHref(x.g), genreNoun(x.g), x.n]),
   ];
-  const body = featureBody({ label, kind: "genre", list, counts, related, crumbs: esc(genreNoun(g)),
+  const body = featureBody({ label, kind: "genre", list, counts, related, moreHref: listHref({ genre: g }), crumbs: esc(genreNoun(g)),
     intro: `${config.siteName}に並んでいる${genreNoun(g)}${list.length}本を、点数の高い順に紹介します。` });
   return featureLayout({ label, path: genreHref(g), body, movies, list,
     description: `${genreNoun(g)}のおすすめ名作${list.length}本を点数順に紹介。1位は『${list[0].title}』。年代別の特集もあります。` });
@@ -1776,7 +1845,7 @@ export function decadeFeaturePage(decade, movies, counts) {
     ...idx.combos.filter((c) => c.d === d).map((c) => [genreHref(c.g, c.d), `${c.d}年代の${genreNoun(c.g)}`, c.n]),
     ...idx.decades.filter((x) => x.d !== d).map((x) => [decadeHref(x.d), `${x.d}年代の映画`, x.n]),
   ];
-  const body = featureBody({ label, kind: "decade", list, counts, related, crumbs: `${d}年代`,
+  const body = featureBody({ label, kind: "decade", list, counts, related, moreHref: listHref({ decade: d }), crumbs: `${d}年代`,
     intro: `${d}年代（${d}〜${d + 9}年）に公開された映画${list.length}本を、点数の高い順に紹介します。` });
   return featureLayout({ label, path: decadeHref(d), body, movies, list,
     description: `${d}年代の映画のおすすめ名作${list.length}本を点数順に紹介。1位は『${list[0].title}』。ジャンル別の特集もあります。` });
