@@ -177241,5 +177241,628 @@
     "writer": "",
     "cinematographer": "",
     "music": ""
+  },
+  {
+    "slug": "the-whispering-of-the-gods",
+    "title": "ゲルマニウムの夜",
+    "yomi": "げるまにうむのよる",
+    "original": "",
+    "year": 2005,
+    "director": "大森立嗣",
+    "cast": [
+      "新井浩文",
+      "大森南朋"
+    ],
+    "runtime": 107,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 288,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "人を殺して故郷の修道院に戻ってきた青年・朧。彼はそこで農場の仕事をしながら、修道女や少年たちを相手に、神への冒涜を繰り返していく。花村萬月の芥川賞受賞作を大森立嗣監督が映画化。\n暴力的な描写があります。\n性的な描写があります。"
+  },
+  {
+    "slug": "loves-whirlpool",
+    "title": "愛の渦",
+    "yomi": "あいのうず",
+    "original": "",
+    "year": 2014,
+    "director": "三浦大輔",
+    "cast": [
+      "池松壮亮",
+      "新井浩文",
+      "三津谷葉子"
+    ],
+    "runtime": 123,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 218,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "六本木のマンションの一室で開かれる、見知らぬ男女による秘密のパーティー。ニート、フリーター、OL、女子大生など、さまざまな立場の男女が集まり、一夜を過ごす。むき出しになっていく人間の本音を描く。三浦大輔監督作。\n性的な描写があります。"
+  },
+  {
+    "slug": "hells-garden",
+    "title": "地獄の花園",
+    "yomi": "じごくのはなぞの",
+    "original": "",
+    "year": 2021,
+    "director": "関和亮",
+    "cast": [
+      "永野芽郁",
+      "広瀬アリス",
+      "菜々緒"
+    ],
+    "runtime": 102,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "アクション"
+    ],
+    "score": null,
+    "hue": 156,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "普通のOL・直子が働く会社では、OLたちが派閥に分かれ、拳で覇権を争っていた。ある日、ヤンキーの中途社員・蘭が入社してきたことで、社内の勢力図は大きく揺らぎ始める。バカリズム脚本の異色のコメディ。\n暴力的な描写があります。",
+    "writer": "バカリズム"
+  },
+  {
+    "slug": "muromachi-burai",
+    "title": "室町無頼",
+    "yomi": "むろまちぶらい",
+    "original": "",
+    "year": 2025,
+    "director": "入江悠",
+    "cast": [
+      "大泉洋",
+      "長尾謙杜",
+      "松本若菜"
+    ],
+    "runtime": 135,
+    "country": "日本",
+    "genres": [
+      "時代劇",
+      "アクション"
+    ],
+    "score": null,
+    "hue": 213,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1461年、室町時代の京。飢饉と疫病で多くの民が命を落とす中、幕府は何の手も打たなかった。剣の腕を持つ浪人・蓮田兵衛は、虐げられた民のため、密かに一揆を企てる。垣根涼介の小説を入江悠監督が映画化。\n暴力的な描写があります。",
+    "writer": "入江悠"
+  },
+  {
+    "slug": "katamoi-sekai",
+    "title": "片思い世界",
+    "yomi": "かたおもいせかい",
+    "original": "",
+    "year": 2025,
+    "director": "土井裕泰",
+    "cast": [
+      "広瀬すず",
+      "杉咲花",
+      "清原果耶"
+    ],
+    "runtime": 126,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 20,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "東京の古い一軒家で、仲良く暮らす3人の女性、美咲、優花、さくら。仕事や学校に通い、何気ない日常を楽しむ彼女たちだったが、3人には誰にも言えない秘密があった。坂元裕二脚本、土井裕泰監督作。",
+    "writer": "坂元裕二"
+  },
+  {
+    "slug": "dontenseikatsu",
+    "title": "どんてん生活",
+    "yomi": "どんてんせいかつ",
+    "original": "",
+    "year": 2001,
+    "director": "山下敦弘",
+    "cast": [
+      "宇田鉄平",
+      "山本浩司"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 235,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アパートで一人暮らしをしながら、パチンコ屋に入り浸る無職の男・坪井。ある日、彼はパチンコ屋で知り合った青年・ヨシトと親しくなり、裏ビデオのダビングの仕事を一緒に始める。だらだらとした日々の中に、可笑しさと哀しさがにじむ。山下敦弘監督のデビュー作。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "vibrator-2003",
+    "title": "ヴァイブレータ",
+    "yomi": "ゔぁいぶれーた",
+    "original": "",
+    "year": 2003,
+    "director": "廣木隆一",
+    "cast": [
+      "寺島しのぶ",
+      "大森南朋",
+      "田口トモロヲ"
+    ],
+    "runtime": 95,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 125,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "頭の中で響く声に悩まされ、アルコールに頼る31歳のフリーライター・玲。深夜のコンビニで出会った長距離トラックの運転手・岡部に惹かれた彼女は、そのまま彼のトラックに乗り込み、旅に出る。赤坂真理の小説を廣木隆一監督が映画化。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "strawberry-shortcakes",
+    "title": "ストロベリーショートケイクス",
+    "yomi": "すとろべりーしょーとけいくす",
+    "original": "",
+    "year": 2006,
+    "director": "矢崎仁司",
+    "cast": [
+      "池脇千鶴",
+      "中越典子",
+      "中村優子"
+    ],
+    "runtime": 127,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 165,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "恋を待ち望むフリーターの里子、デリヘル嬢として働く秋代、イラストレーターの塔子、そして恋人との結婚を望むOLのちひろ。東京で暮らす4人の女性たちの孤独と希望を描く。魚喃キリコの漫画を矢崎仁司監督が映画化。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kyo-no-kira-kun",
+    "title": "きょうのキラ君",
+    "yomi": "きょうのきらくん",
+    "original": "",
+    "year": 2017,
+    "director": "川村泰祐",
+    "cast": [
+      "中川大志",
+      "飯豊まりえ",
+      "葉山奨之"
+    ],
+    "runtime": 116,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "青春"
+    ],
+    "score": null,
+    "hue": 124,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "人と関わるのが苦手で、クラスでも浮いた存在の女子高生ニノ。ある日、彼女は、学校一のモテ男・キラ君の秘密を知ってしまう。それは、キラ君の命があと1年しかないということだった。ニノは、キラ君の残りの日々を明るくしようと決意する。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "relife-2017",
+    "title": "ReLIFE リライフ",
+    "yomi": "りらいふ",
+    "original": "",
+    "year": 2017,
+    "director": "古澤健",
+    "cast": [
+      "中川大志",
+      "平祐奈",
+      "高杉真宙"
+    ],
+    "runtime": 120,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "青春",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 234,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "会社を辞めて就職もままならない27歳の海崎新太は、ある日、謎の研究所の職員から、1年間高校生として生活する社会復帰プログラム「リライフ」に参加しないかと誘われる。薬で見た目だけ17歳に戻った海崎は、再び高校生活を送ることになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "laughing-under-the-clouds-2018",
+    "title": "曇天に笑う",
+    "yomi": "どんてんにわらう",
+    "original": "",
+    "year": 2018,
+    "director": "本広克行",
+    "cast": [
+      "福士蒼汰",
+      "中山優馬",
+      "古川雄輝"
+    ],
+    "runtime": 94,
+    "country": "日本",
+    "genres": [
+      "アクション",
+      "ファンタジー",
+      "時代劇"
+    ],
+    "score": null,
+    "hue": 239,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "明治時代初期の滋賀・大津。300年に一度、曇り空が続くと蘇るという大蛇を封印する宿命を背負った曇神社の三兄弟。長男の天火は、大蛇の復活を阻止するため、明治政府の特殊部隊や忍者集団との戦いに挑む。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "yutori-desu-ga-nani-ka-international",
+    "title": "ゆとりですがなにか インターナショナル",
+    "yomi": "ゆとりですがなにか いんたーなしょなる",
+    "original": "",
+    "year": 2023,
+    "director": "水田伸生",
+    "cast": [
+      "岡田将生",
+      "松坂桃李",
+      "柳楽優弥"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 102,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "「ゆとり世代」と呼ばれた坂間、山路、まりぶの3人も、30代半ばとなった。坂間の家業の酒造会社は経営危機に陥り、山路は教師として悩み、まりぶは相変わらず。そんな中、彼らの前に、さらに新しい世代が現れる。人気ドラマの劇場版。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "onihei-hankacho-kettou",
+    "title": "鬼平犯科帳 血闘",
+    "yomi": "おにへいはんかちょう けっとう",
+    "original": "",
+    "year": 2024,
+    "director": "山下智彦",
+    "cast": [
+      "松本幸四郎",
+      "市川染五郎",
+      "仲間由紀恵"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "時代劇",
+      "犯罪",
+      "アクション"
+    ],
+    "score": null,
+    "hue": 323,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "江戸の町で、盗賊を取り締まる火付盗賊改方の長官・長谷川平蔵、通称「鬼平」。ある日、密偵のおまさが、盗賊一味に捕らえられてしまう。平蔵は、おまさを救い出すため、盗賊たちとの決戦に挑む。池波正太郎の小説の映画化。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kuchinai-sakura",
+    "title": "朽ちないサクラ",
+    "yomi": "くちないさくら",
+    "original": "",
+    "year": 2024,
+    "director": "原廣利",
+    "cast": [
+      "杉咲花",
+      "萩原利久",
+      "豊原功補"
+    ],
+    "runtime": 119,
+    "country": "日本",
+    "genres": [
+      "ミステリー",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 64,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "愛知県警の広報職員・森口泉は、ストーカー被害の届けを警察が受理しなかったことで起きた殺人事件について、新聞にスクープされてしまう。情報を漏らしたのが親友の新聞記者ではないかと疑った泉は、やがてその親友の死に直面する。柚月裕子の小説の映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kokuhaku-confession-2024",
+    "title": "告白 コンフェッション",
+    "yomi": "こくはく こんふぇっしょん",
+    "original": "",
+    "year": 2024,
+    "director": "山下敦弘",
+    "cast": [
+      "生田斗真",
+      "ヤン・イクチュン",
+      "奈緒"
+    ],
+    "runtime": 74,
+    "country": "日本",
+    "genres": [
+      "サスペンス",
+      "ホラー"
+    ],
+    "score": null,
+    "hue": 290,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大学山岳部の仲間だった浅井とジヨン。雪山で遭難し、死を覚悟したジヨンは、浅井にある殺人の告白をする。ところが二人は奇跡的に助かり、山小屋に避難する。告白を聞いてしまった浅井とジヨンの、緊迫した一夜が始まる。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "baban-baban-ban-vampire",
+    "title": "ババンババンバンバンパイア",
+    "yomi": "ばばんばばんばんばんぱいあ",
+    "original": "",
+    "year": 2025,
+    "director": "浜崎慎治",
+    "cast": [
+      "吉沢亮",
+      "板垣李光人",
+      "原菜乃華"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "ファンタジー",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 334,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "銭湯で働く美青年・森蘭丸の正体は、450年生きているバンパイア。彼は、銭湯の息子で15歳の李仁が18歳になった時、その「童貞の血」を飲むことを楽しみにしていた。ところが李仁が恋をしてしまい、蘭丸は恋の邪魔をしようと奮闘する。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "mieruko-chan-2025",
+    "title": "見える子ちゃん",
+    "yomi": "みえるこちゃん",
+    "original": "",
+    "year": 2025,
+    "director": "中村義洋",
+    "cast": [
+      "原菜乃華",
+      "久間田琳加"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "ホラー",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 167,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "女子高生の四谷みこは、ある日突然、普通の人には見えない恐ろしい霊が見えるようになってしまう。みこは、霊に気づかないふりを続けることで、なんとかやり過ごそうとする。泉朝樹の漫画の実写映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "strawberry-moon-2025",
+    "title": "ストロベリームーン 余命半年の恋",
+    "yomi": "すとろべりーむーん よめいはんとしのこい",
+    "original": "",
+    "year": 2025,
+    "director": "酒井麻衣",
+    "cast": [
+      "當真あみ",
+      "齋藤潤",
+      "杉野遥亮"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "青春"
+    ],
+    "score": null,
+    "hue": 295,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "幼い頃から病気がちで、家の中で過ごしてきた少女・桜井萌。余命半年と宣告された彼女は、高校に入学し、初めての恋をすることを決める。好きになった同級生の日向に、萌はまっすぐに思いを伝える。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "not-me-that-went-viral",
+    "title": "俺ではない炎上",
+    "yomi": "おれではないえんじょう",
+    "original": "",
+    "year": 2025,
+    "director": "山田篤宏",
+    "cast": [
+      "阿部寛",
+      "芦田愛菜",
+      "藤原大祐"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 140,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大手ハウスメーカーの営業部長・山縣泰介は、ある日突然、SNSで女子大生殺害の犯人として名指しされ、ネット上で炎上してしまう。身に覚えのない罪を着せられた泰介は、逃亡しながら真犯人を探す。浅倉秋成の小説の映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kinki-chiho-2025",
+    "title": "近畿地方のある場所について",
+    "yomi": "きんきちほうのあるばしょについて",
+    "original": "",
+    "year": 2025,
+    "director": "白石晃士",
+    "cast": [
+      "菅野美穂",
+      "赤楚衛二"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "ホラー",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 202,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "オカルト雑誌の編集者が、特集記事の準備中に失踪した。同僚の小沢は、ライターの瀬野とともに、残された過去の記事や資料を調べ始める。やがて二人は、近畿地方のある場所に、いくつもの怪異がつながっていることに気づく。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "rewrite-2025",
+    "title": "リライト",
+    "yomi": "りらいと",
+    "original": "",
+    "year": 2025,
+    "director": "松居大悟",
+    "cast": [
+      "池田エライザ",
+      "阿達慶",
+      "橋本愛"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "SF",
+      "青春",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 218,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "高校3年生の夏、美雪のクラスに、未来から来たという転校生の保彦がやって来る。美雪は保彦と恋に落ちるが、彼は未来へと帰っていった。10年後、小説家となった美雪は、同窓会で、ある違和感に気づく。法条遥の小説の映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kakukaku-shikajika-2025",
+    "title": "かくかくしかじか",
+    "yomi": "かくかくしかじか",
+    "original": "",
+    "year": 2025,
+    "director": "関和亮",
+    "cast": [
+      "永野芽郁",
+      "大泉洋",
+      "見上愛"
+    ],
+    "runtime": null,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 28,
+    "added": "2026-12-10",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "宮崎の高校に通う明子は、漫画家になる夢を持ちながら、自分には絵の才能があると信じていた。美大受験のため、絵画教室に通い始めた明子は、竹刀を持った厳しい先生・日高と出会う。東村アキコの自伝的漫画の映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
