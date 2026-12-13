@@ -14,6 +14,8 @@ import { handleLookup, autoCredit } from "./lookup.js";
 const PAGES = {
   "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
+  "/mock/spine.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "spine"),
+  "/mock/icons.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "icons"),
   "/list.html": async (env, url) => page.listPage(await allMovies(env), await countsByMovie(env), url.searchParams),
   "/warehouse.html": async (env) => page.warehousePage(await allMovies(env)),
   "/ranking.html": async (env) => page.rankingPage(await allMovies(env), await countsByMovie(env)),

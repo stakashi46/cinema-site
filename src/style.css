@@ -1127,3 +1127,53 @@ a.chip:hover small { color: inherit; }
 /* 作品ページ：コモンズの写真のクレジット */
 .photo-credit { margin: -6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
 .photo-credit a { color: inherit; }
+
+/* ---------- トップの仮画面 ---------- */
+.mock-bar { background: #fff6c2; color: #3a2e00; border: 2px dashed #d4a800; border-radius: 10px; padding: 10px 14px; margin: 0 0 20px; font-size: 13px; line-height: 1.6; }
+.mock-bar nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mock-bar a { font-weight: 700; color: inherit; border: 1px solid #d4a800; border-radius: 999px; padding: 3px 12px; text-decoration: none; background: #fff; }
+.mock-bar a[aria-current] { background: #3a2e00; color: #fff6c2; }
+
+/* 案1：レンタルビデオ店の棚に並ぶ背表紙 */
+.spine-shelf {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 18px 3px;
+  padding: 10px 8px 0; border-radius: 6px;
+  background: repeating-linear-gradient(to bottom, transparent 0 198px, #6b4a2b 198px 210px, transparent 210px 216px), #1b1410;
+}
+.spine {
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative; height: 198px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px 6px;
+  background: linear-gradient(90deg, hsl(var(--h) 45% 22%), hsl(var(--h) 55% 34%) 45%, hsl(var(--h) 45% 20%));
+  color: #fff; border-radius: 2px 2px 0 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 2px 0 rgb(0 0 0 / .4);
+  transition: transform .15s ease;
+}
+.spine:hover, .spine:focus-visible { transform: translateY(-6px); }
+.spine:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.spine-label { font-size: 8px; font-weight: 700; letter-spacing: .05em; color: var(--gold); background: rgb(0 0 0 / .35); border-radius: 2px; padding: 1px 3px; }
+.spine-title { flex: 1; min-height: 0; overflow: hidden; writing-mode: vertical-rl; font-family: var(--font-mincho); font-weight: 700; font-size: 14px; line-height: 1.1; letter-spacing: .04em; }
+.spine-year { font-family: var(--font-display); font-size: 10px; opacity: .85; }
+
+/* 案2：小さなポスターのアイコン */
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.icon-item { all: unset; cursor: pointer; display: block; border-radius: 4px; transition: transform .15s ease; }
+.icon-item:hover, .icon-item:focus-visible { transform: translateY(-3px); }
+.icon-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.poster-mini { border-radius: 4px; }
+.poster-mini .poster-title { font-family: var(--font-mincho); font-weight: 700; font-size: 11px; line-height: 1.15; letter-spacing: 0; }
+.poster-mini .poster-year { font-size: 22cqi; }
+.poster-mini .poster-credit { display: none; }
+
+/* 押したときに開く小窓 */
+.peek { width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+.peek::backdrop { background: rgb(0 0 0 / .55); }
+.peek-body { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+.peek-poster .poster-title { font-size: 14px; }
+.peek-title { margin: 0; font-family: var(--font-mincho); font-weight: 700; font-size: 19px; line-height: 1.35; }
+.peek-meta { margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+.peek-people { margin: 0; display: grid; gap: 2px; font-size: 13px; }
+.peek-people div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 4px; }
+.peek-people dt { color: var(--muted); }
+.peek-people dd { margin: 0; font-weight: 700; }
+.peek-syn { margin: 14px 0; font-size: 14px; line-height: 1.75; }
+.peek-actions { display: flex; gap: 8px; }
+.peek-actions .btn { flex: 1; text-align: center; }

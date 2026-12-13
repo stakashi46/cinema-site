@@ -868,9 +868,48 @@ function heroTagline(text) {
     <p class="hero-main">${chars}</p>`;
 }
 
-export function indexPage(movies, counts, trending = []) {
-  const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, 24);
-  const body = `
+// ---------- トップの仮画面（案1：背表紙の棚／案2：小さなアイコン）。押すと作品の情報が開く ----------
+const MOCK_COUNT = 60;
+function peekData(list) {
+  const d = Object.fromEntries(list.map((m) => {
+    const syn = String(m.synopsis || "").split("\n")[0];
+    return [m.slug, { t: m.title, y: m.year, c: m.country || "", r: m.runtime || "", d: m.director || "", a: (m.cast ?? []).slice(0, 2).join("、"),
+      g: (m.genres ?? []).join("・"), s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, p: m.photo || "", h: Number(m.hue) || 0, u: href(m) }];
+  }));
+  return `<script type="application/json" id="peek-data">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`;
+}
+function compactShelf(list, mode) {
+  const items = list.map((m) => mode === "spine"
+    ? `<button type="button" class="spine" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}"><span class="spine-label">S.S.B</span><span class="spine-title">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span></button>`
+    : `<button type="button" class="icon-item" data-peek="${esc(m.slug)}" aria-label="${esc(m.title)}（${esc(m.year)}）">${poster(m, "poster-mini")}</button>`).join("");
+  return `<div class="${mode === "spine" ? "spine-shelf" : "icon-grid"}">${items}</div>
+${peekData(list)}
+<dialog class="peek" id="peek" aria-labelledby="peek-t">
+  <div class="peek-body">
+    <div class="peek-poster" id="peek-poster"></div>
+    <div class="peek-info">
+      <p class="peek-title" id="peek-t"></p>
+      <p class="peek-meta" id="peek-meta"></p>
+      <dl class="peek-people" id="peek-people"></dl>
+    </div>
+  </div>
+  <p class="peek-syn" id="peek-syn"></p>
+  <div class="peek-actions"><a class="btn" id="peek-go" href="#">作品ページを見る</a><button type="button" class="btn btn-ghost" data-peek-close>閉じる</button></div>
+</dialog>
+<script>(()=>{const D=JSON.parse(document.getElementById("peek-data").textContent),dl=document.getElementById("peek"),$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-peek]");if(b){const m=D[b.dataset.peek];if(!m)return;
+$("peek-poster").innerHTML='<div class="poster'+(m.p?' has-photo':'')+'" style="--h:'+m.h+'">'+(m.p?'<img class="poster-img" src="'+e(m.p)+'" alt="">':'')+'<span class="poster-title">'+e(m.t)+'</span><span class="poster-year">'+m.y+'</span></div>';
+$("peek-t").textContent=m.t;$("peek-meta").textContent=[m.y+"年",m.c,m.r?m.r+"分":"",m.g].filter(Boolean).join("／");
+$("peek-people").innerHTML=(m.d?'<div><dt>監督</dt><dd>'+e(m.d)+'</dd></div>':'')+(m.a?'<div><dt>主演</dt><dd>'+e(m.a)+'</dd></div>':'');
+$("peek-syn").textContent=m.s;$("peek-go").href=m.u;dl.showModal();return}
+if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</script>`;
+}
+
+export function indexPage(movies, counts, trending = [], mode = "") {
+  const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, mode ? MOCK_COUNT : 24);
+  const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
+  <nav><a href="/mock/spine.html"${mode === "spine" ? ' aria-current="page"' : ""}>案1 背表紙</a><a href="/mock/icons.html"${mode === "icons" ? ' aria-current="page"' : ""}>案2 アイコン</a><a href="/">今のトップ</a></nav></div>` : "";
+  const body = `${mockBar}
 <section class="hero">
   <div class="hero-text">
     ${heroTagline(config.tagline)}
@@ -897,9 +936,9 @@ ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフ�
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-${grid(newest, counts)}`;
-  return layout({ current: "/index.html", path: "/", description: config.intro, body, side: sidebar(movies),
-    head: `\n<script src="/lottery.js" defer></script>` });
+${mode ? `<p class="hint">${mode === "spine" ? "背表紙" : "アイコン"}を押すと、写真・監督・あらすじが出ます。</p>${compactShelf(newest, mode)}` : grid(newest, counts)}`;
+  return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
+    head: `\n<script src="/lottery.js" defer></script>${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
 }
 
 const LIST_PER = 120;
