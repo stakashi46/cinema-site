@@ -880,7 +880,7 @@ function peekData(list) {
 }
 function compactShelf(list, mode) {
   const items = list.map((m) => mode === "spine"
-    ? `<button type="button" class="spine" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}"><span class="spine-label">S.S.B</span><span class="spine-title">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span></button>`
+    ? `<button type="button" class="spine${m.photo ? " has-photo" : ""}" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}">${m.photo ? `<span class="spine-photo"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...m.title].length > (m.photo ? 6 : 10) ? " is-long" : ""}">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span><span class="spine-label">S.S.B</span></button>`
     : `<button type="button" class="icon-item" data-peek="${esc(m.slug)}" aria-label="${esc(m.title)}（${esc(m.year)}）">${poster(m, "poster-mini")}</button>`).join("");
   return `<div class="${mode === "spine" ? "spine-shelf" : "icon-grid"}">${items}</div>
 ${peekData(list)}
@@ -936,7 +936,7 @@ ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフ�
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-${mode ? `<p class="hint">${mode === "spine" ? "背表紙" : "アイコン"}を押すと、写真・監督・あらすじが出ます。</p>${compactShelf(newest, mode)}` : grid(newest, counts)}`;
+${mode ? `<p class="hint">${mode === "spine" ? "背表紙を押すと、写真・監督・あらすじが出ます。最初の2段は、写真がある作品の見本です。" : "アイコンを押すと、写真・監督・あらすじが出ます。"}</p>${compactShelf(mode === "spine" ? [...movies.filter((m) => m.photo).slice(0, 16), ...newest] : newest, mode)}` : grid(newest, counts)}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
 }
