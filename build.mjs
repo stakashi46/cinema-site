@@ -20,7 +20,6 @@ for (const m of movies) {
 if (new Set(movies.map((m) => m.slug)).size !== movies.length) problems.push("slug が重複しています");
 if (!movies.some((m) => m.slug === config.featured)) warnings.push(`config.json の featured「${config.featured}」が作品にありません`);
 if (!config.affiliate.amazonTag) warnings.push("config.json の amazonTag が未設定です（Amazonリンクに報酬が付きません）");
-for (const s of config.affiliate.services) if (!s.url) warnings.push(`config.json の ${s.name} の url が未設定です（公式サイトに直接リンクします）`);
 
 if (problems.length) {
   for (const p of problems) console.error(`✘ ${p}`);

@@ -198,7 +198,7 @@ main { padding-block: 32px 64px; }
 .crumbs a { color: var(--muted); }
 .movie { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 40px; align-items: start; }
 .movie-side { display: grid; gap: 16px; position: sticky; top: 16px; }
-.movie h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.movie-head h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
 .original { color: var(--muted); margin: 4px 0 0; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 20px 0; font-size: 14px; }
 .facts dt { color: var(--muted); }
@@ -940,7 +940,7 @@ figure.post-photo { margin: 0; }
 .shop .pr { display: inline-block; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; border: 1px solid var(--muted); color: var(--muted); border-radius: 4px; padding: 0 6px; margin-right: 8px; vertical-align: 3px; }
 .shop-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
 .shop-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.shop-item { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.shop-item { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .shop-img img { display: block; width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 4px; }
 .shop-body { min-width: 0; }
 .shop-pop { display: inline-block; margin: 0 0 6px; padding: 2px 8px; background: #fff21a; color: #111; border: 2px solid #111; font-family: "Yusei Magic", sans-serif; font-size: 13px; transform: rotate(-1.5deg); }
@@ -1087,3 +1087,31 @@ a.chip:hover small { color: inherit; }
 .card-title, .card-people, .card-meta > span:first-child,
 .card .poster-title, .card .pkg-story, .card .pkg-staff { font-family: var(--font-mincho); }
 .card .poster-title { font-weight: 700; }
+
+/* ---------- 作品ページ：題名・ひとこと情報・ページ内移動 ---------- */
+.movie-head { margin: 0 0 24px; }
+.movie-summary { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.movie-summary span + span::before { content: "／"; margin: 0 6px; color: var(--line); }
+.movie-jump { display: flex; gap: 8px; margin: 16px 0 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.movie-jump::-webkit-scrollbar { display: none; }
+.movie-jump a { flex: none; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; }
+.movie-jump a:hover { border-color: var(--velvet); color: var(--velvet); }
+#story, #watch, #pops, #funfact, #chat, #related { scroll-margin-top: 16px; }
+.more-link { margin: 16px 0 0; font-size: 14px; font-weight: 700; }
+.more-link a { color: var(--velvet); }
+
+/* ---------- 作品ページ：この作品を観るには ---------- */
+.watch .movie-sub { margin-top: 0; }
+.watch-main { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 4px; width: 100%; margin: 12px 0 6px; }
+.watch-main small { font-weight: 400; opacity: .85; }
+.watch-note { text-align: center; }
+.watch-h3 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); }
+.watch-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.watch-grid a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--paper); }
+.watch-grid a:hover { border-color: var(--velvet); }
+.watch-grid b { font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.watch-grid b::after { content: "›"; margin-left: auto; color: var(--muted); font-weight: 400; }
+.watch-grid small { font-size: 12px; color: var(--muted); }
+.watch-grid .pr { margin: 0; }
+.watch-foot { font-size: 12px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
+@media (max-width: 480px) { .watch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

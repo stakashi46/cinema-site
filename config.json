@@ -11,21 +11,72 @@
   "googleSiteVerification": "fPxx_qRNLm0d4e27J8fA4NgeNfcKyc0WcP4C6RORb-s",
   "featured": "parasite",
   "affiliate": {
-    "amazonTag": "",
+    "amazonTag": ""
+  },
+  "watch": {
+    "_help": "作品ページ「この作品を観るには」に並ぶサービス。{q} に作品名が入ります。affiliate にアフィリエイトのURLを入れると、そのリンクに置きかわり「PR」が付きます。",
     "services": [
       {
         "name": "U-NEXT",
-        "label": "U-NEXTで探す",
-        "url": "",
-        "fallbackUrl": "https://video.unext.jp/",
-        "note": "見放題作品が多く、31日間の無料トライアルあり（条件は公式サイトで確認）"
+        "search": "https://video.unext.jp/freeword?query={q}",
+        "note": "見放題・レンタル",
+        "affiliate": ""
+      },
+      {
+        "name": "Prime Video",
+        "search": "https://www.amazon.co.jp/s?k={q}&i=instant-video",
+        "note": "見放題・レンタル",
+        "affiliate": ""
+      },
+      {
+        "name": "Netflix",
+        "search": "https://www.netflix.com/search?q={q}",
+        "note": "見放題（要ログイン）",
+        "affiliate": ""
+      },
+      {
+        "name": "Hulu",
+        "search": "https://www.hulu.jp/search?q={q}",
+        "note": "見放題",
+        "affiliate": ""
       },
       {
         "name": "DMM TV",
-        "label": "DMM TVで探す",
-        "url": "",
-        "fallbackUrl": "https://tv.dmm.com/vod/",
-        "note": "アニメに強い。月額が安め"
+        "search": "https://tv.dmm.com/vod/search/?keyword={q}",
+        "note": "見放題・レンタル",
+        "affiliate": ""
+      },
+      {
+        "name": "ABEMA",
+        "search": "https://abema.tv/search?q={q}",
+        "note": "見放題・無料作品あり",
+        "affiliate": ""
+      },
+      {
+        "name": "Apple TV",
+        "search": "https://tv.apple.com/jp/search?term={q}",
+        "note": "レンタル・購入",
+        "affiliate": ""
+      },
+      {
+        "name": "Disney+",
+        "search": "https://www.disneyplus.com/ja-jp",
+        "note": "ディズニー・マーベルなど",
+        "affiliate": ""
+      }
+    ],
+    "discs": [
+      {
+        "name": "Amazon",
+        "search": "https://www.amazon.co.jp/s?k={q}&i=dvd",
+        "note": "DVD・ブルーレイ",
+        "affiliate": ""
+      },
+      {
+        "name": "楽天市場",
+        "search": "https://search.rakuten.co.jp/search/mall/{q}+DVD/",
+        "note": "DVD・ブルーレイ",
+        "affiliate": ""
       }
     ]
   }

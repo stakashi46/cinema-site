@@ -103,6 +103,12 @@ function memoized(key, movies, make) {
   }
   return memo.get(sig);
 }
+// 監督名（表記ゆれを無視）→ その監督の作品
+const directorIndex = (movies) => memoized("dir", movies, () => {
+  const idx = new Map();
+  for (const x of movies) for (const d of directorsOf(x)) { const k = normName(d); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(x); }
+  return idx;
+});
 const DATALIST_MAX = 300;
 // 五十音順の順位（作品の slug → 何番目か）。並べ替えのたびに読みを比べ直さずに済むようにする
 const yomiRank = (movies) => memoized("yomi", movies, () => new Map([...movies].sort(byYomi).map((m, i) => [m.slug, i])));
@@ -293,30 +299,36 @@ ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
 }
 
 // ---------- アフィリエイト ----------
-function amazonUrl(m) {
-  if (m.links?.amazon) return m.links.amazon;
-  const u = new URL("https://www.amazon.co.jp/s");
-  u.searchParams.set("k", m.title);
-  if (config.affiliate.amazonTag) u.searchParams.set("tag", config.affiliate.amazonTag);
-  return u.toString();
+// 作品名を入れた検索ページのURL。affiliate があればそちらを使う（その場合は PR）
+function watchLink(s, m) {
+  if (s.affiliate) return { url: s.affiliate, pr: true };
+  const url = String(s.search).replace("{q}", encodeURIComponent(m.title));
+  const amazon = config.affiliate.amazonTag && url.startsWith("https://www.amazon.co.jp/");
+  return { url: amazon ? `${url}&tag=${encodeURIComponent(config.affiliate.amazonTag)}` : url, pr: Boolean(amazon) };
+}
+function watchGrid(list, m) {
+  return `<ul class="watch-grid">${list.map((s) => {
+    const l = watchLink(s, m);
+    return `<li><a href="${esc(l.url)}" target="_blank" rel="${l.pr ? "sponsored " : ""}noopener nofollow"><b>${esc(s.name)}${l.pr ? `<span class="pr">PR</span>` : ""}</b><small>${esc(s.note)}</small></a></li>`;
+  }).join("")}</ul>`;
 }
 function watchBox(m) {
-  const rows = config.affiliate.services.map((s) => `
-      <div class="watch-row">
-        <div><strong>${esc(s.name)}</strong><span>${esc(s.note)}</span></div>
-        <a class="btn" href="${esc(s.url || s.fallbackUrl)}" target="_blank" rel="sponsored noopener">${esc(s.label)}</a>
-      </div>`).join("");
+  const w = config.watch ?? {};
+  const q = encodeURIComponent(m.title);
+  const recent = Number(m.year) >= new Date().getFullYear() - 1;
   return `
-    <aside class="watch" aria-labelledby="watch-h">
-      <h2 id="watch-h"><span class="pr">PR</span>『${esc(m.title)}』を観る</h2>
-      <p class="watch-note">配信状況は日々変わります。最新の配信状況は各サービスでご確認ください。</p>
-      <div class="watch-list">${rows}
-        <div class="watch-row">
-          <div><strong>Amazon</strong><span>DVD・ブルーレイ、Prime Videoのレンタル</span></div>
-          <a class="btn btn-ghost" href="${esc(amazonUrl(m))}" target="_blank" rel="sponsored noopener">Amazonで探す</a>
-        </div>
-      </div>
-    </aside>`;
+    <section class="watch" id="watch" aria-labelledby="watch-h">
+      <h2 id="watch-h" class="movie-sub">この作品を観るには</h2>
+      <a class="btn watch-main" href="https://www.justwatch.com/jp/%E6%A4%9C%E7%B4%A2?q=${q}" target="_blank" rel="noopener nofollow">配信中のサービスをまとめて調べる <small>（JustWatch）</small></a>
+      <p class="watch-note">どのサービスで観られるかを一覧で調べられます。</p>
+      ${recent ? `<h3 class="watch-h3">映画館で観る</h3>
+      <ul class="watch-grid"><li><a href="https://eiga.com/search/${q}/" target="_blank" rel="noopener nofollow"><b>映画.com</b><small>上映中の映画館をさがす</small></a></li></ul>` : ""}
+      <h3 class="watch-h3">配信サービスで探す</h3>
+      ${watchGrid(w.services ?? [], m)}
+      <h3 class="watch-h3">DVD・ブルーレイで観る</h3>
+      ${watchGrid(w.discs ?? [], m)}
+      <p class="watch-foot">各サービスで『${esc(m.title)}』を検索したページが開きます。配信していない場合や、見放題ではなくレンタルの場合もあります。料金と最新の配信状況は、各サービスでご確認ください。</p>
+    </section>`;
 }
 
 // ---------- 販売コーナー（アフィリエイト・PR） ----------
@@ -367,7 +379,7 @@ function funFact(m) {
     </div>` : "";
   const q = (kind) => `/post.html?movie=${encodeURIComponent(m.slug)}&amp;kind=${kind}`;
   return `
-<section class="funfact" aria-labelledby="ff-h">
+<section class="funfact" id="funfact" aria-labelledby="ff-h">
   <span id="ff-trivia" class="anchor"></span><span id="ff-location" class="anchor"></span><span id="ff-link" class="anchor"></span>
   <p class="section-label">Fun fact</p>
   <h2 id="ff-h" class="page-title">Fun fact ＜雑学＞</h2>
@@ -1009,8 +1021,19 @@ export function rankingPage(movies, counts) {
 }
 
 export function moviePage(m, movies) {
-  const related = movies.filter((x) => x.slug !== m.slug && (x.genres ?? []).some((g) => (m.genres ?? []).includes(g)))
-    .sort((a, b) => b.score - a.score).slice(0, 4);
+  const dirs = directorsOf(m);
+  const byDir = directorIndex(movies);
+  const sameDir = [...new Map(dirs.flatMap((d) => byDir.get(normName(d)) ?? []).map((x) => [x.slug, x])).values()]
+    .filter((x) => x.slug !== m.slug).sort((a, b) => a.year - b.year).slice(0, 8);
+  const shown = new Set(sameDir.map((x) => x.slug));
+  const decade = Math.floor(m.year / 10);
+  const g0 = new Set(m.genres ?? []);
+  const related = movies.filter((x) => x.slug !== m.slug && !shown.has(x.slug) && (x.genres ?? []).some((g) => g0.has(g)))
+    .map((x) => [x, (x.genres ?? []).filter((g) => g0.has(g)).length * 2 + (Math.floor(x.year / 10) === decade ? 2 : 0) + (x.country && x.country === m.country ? 1 : 0) + (Number(x.score) || 0) / 10])
+    .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([x]) => x);
+  const summary = [`${m.year}年`, m.country, m.runtime ? `${m.runtime}分` : "", (m.genres ?? []).join("・")].filter(Boolean);
+  const jumps = [m.synopsis && ["#story", "あらすじ"], ["#watch", "観る方法"], ["#pops", "推しポップ"], ["#funfact", "Fun fact"], ["#chat", "語り場"],
+    (sameDir.length || related.length) && ["#related", "関連作品"]].filter(Boolean);
   const jsonLd = `
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Movie", name: m.title, dateCreated: String(m.year),
@@ -1027,6 +1050,12 @@ export function moviePage(m, movies) {
   const row = kanaRow(m.yomi);
   const body = `
 <nav class="crumbs" aria-label="パンくず"><a href="/list.html">作品をさがす</a> ／ <a href="${listHref({ kana: row })}">${row === OTHER_ROW ? "英数" : `${row}行`}</a> ／ ${esc(m.title)}</nav>
+<header class="movie-head">
+  <h1>${esc(m.title)}</h1>
+  ${m.original ? `<p class="original">${esc(m.original)}</p>` : ""}
+  <p class="movie-summary">${summary.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+  <nav class="movie-jump" aria-label="このページの中を移動">${jumps.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</nav>
+</header>
 <article class="movie">
   <div class="movie-side">
     ${poster(m, "poster-lg")}
@@ -1044,8 +1073,6 @@ export function moviePage(m, movies) {
     <a class="btn btn-ghost btn-small rate-link" href="#chat">語り場で点数をつける</a>
   </div>
   <div style="min-width:0">
-    <h1>${esc(m.title)}</h1>
-    ${m.original ? `<p class="original">${esc(m.original)}</p>` : ""}
     <dl class="facts">
       <dt>公開</dt><dd><a href="${listHref({ year: m.year })}">${esc(m.year)}年</a></dd>
       ${m.director ? `<dt>監督</dt><dd>${personLinks(directorsOf(m), "director")}</dd>` : ""}
@@ -1059,23 +1086,24 @@ export function moviePage(m, movies) {
       ${honorsFor(movies, m.slug).length ? `<dt>映画賞の記録</dt><dd class="wh-honors">${honorsFor(movies, m.slug).map((h) => `<a href="/warehouse/${h.award}.html#${h.anchor}">${esc(h.label)}（${esc(h.yearLabel)}）</a>`).join("<br>")}<br><small><a href="/warehouse.html">Document Warehouse で見る ›</a></small></dd>` : ""}
       ${m.awards ? `<dt>受賞歴</dt><dd>${lines(m.awards).map(esc).join("<br>")}</dd>` : ""}
     </dl>
-    ${m.synopsis ? `<h2 class="movie-sub">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    ${m.synopsis ? `<h2 class="movie-sub" id="story">あらすじ</h2><div class="synopsis">${paras(m.synopsis).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
     ${m.synopsisBy === "ai" ? `<p class="hint ai-note">このあらすじは、公開されている情報をもとにAIが作成しました。間違いに気づいたら、語り場で教えてください。</p>` : ""}` : ""}
+    ${watchBox(m)}
     ${m.source === "user" ? `<p class="reviewer">この作品は <b>${esc(m.author)}</b> さんが投稿しました</p>` : ""}
     ${m.catch || m.review.length ? `<h2 class="movie-sub">${m.source === "user" ? `${esc(m.author)} さんのレビュー` : "管理人のレビュー"}</h2>` : ""}
     ${m.catch ? `<p class="catch">${esc(m.catch)}</p>` : ""}
     ${m.review.length ? `<div class="review">${m.review.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
-    ${watchBox(m)}
     ${shopShelf(shopFor(m), { heading: "店内販売コーナー" })}
     ${(m.recommend ?? []).length ? `<h2 style="font-size:17px;margin:0">こんな人におすすめ</h2>
     <ul class="recommend">${m.recommend.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
   </div>
 </article>
+${sameDir.length ? `<section class="related" id="related" aria-labelledby="dir-h"><p class="section-label" id="dir-h">同じ監督の作品（${dirs.map(esc).join("、")}）</p>${grid(sameDir.slice(0, 4))}${sameDir.length > 4 ? `<p class="more-link"><a href="${listHref({ director: dirs[0] })}">${esc(dirs[0])}監督の作品をすべて見る ›</a></p>` : ""}</section>` : ""}
 ${popBox(m)}
 ${funFact(m)}
 ${chatBox(m)}
 <section class="related" aria-labelledby="feat-h"><p class="section-label" id="feat-h">この作品が載っている特集</p>${featureChips(featuresFor(m, movies))}</section>
-${related.length ? `<section class="related" aria-labelledby="rel-h"><p class="section-label" id="rel-h">同じジャンルの作品</p>${grid(related)}</section>` : ""}
+${related.length ? `<section class="related"${sameDir.length ? "" : ` id="related"`} aria-labelledby="rel-h"><p class="section-label" id="rel-h">似ている作品</p>${grid(related)}</section>` : ""}
 ${babyShelf(movies, {}, { limit: 4, exclude: m.slug })}
 ${friday13Shelf(movies, {}, { limit: 4, exclude: m.slug })}
 ${halloweenShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
