@@ -1,6 +1,7 @@
 // データベース（Cloudflare D1）と作品データの読み込み
 import staticMovies from "../data/movies.json";
 import seedPops from "../data/pops.json";
+import commonsPhotos from "../data/photos.json";
 
 export const STAFF_NAME = "S.S.B店員";
 
@@ -160,7 +161,12 @@ export function rowToMovie(r) {
   };
 }
 
-const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, source: "admin" }));
+// ウィキメディア・コモンズの自由に使える写真（data/photos.json）。投稿で登録したカード写真があれば、そちらが優先される
+const commonsOf = (slug) => {
+  const p = commonsPhotos[slug];
+  return p ? { photo: p.photo, photoCredit: p.credit, photoPage: p.page, photoLicense: p.license, photoArtist: p.artist } : {};
+};
+const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, ...commonsOf(m.slug), source: "admin" }));
 
 // ---------- 点数の集計 ----------
 // 語り場で付けられた点数を、作品ごとに集計する。ひとり（同じ投稿者ID）につき最新の1つだけを数え、
@@ -192,6 +198,7 @@ async function cardPhotos(env, slug) {
   return Object.fromEntries(results.map((r) => [r.movie, {
     photo: `/api/card-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.updated_at)}`,
     photoCredit: r.credit,
+    photoPage: null, photoLicense: null, photoArtist: null,
     shareImage: r.share_v ? `/api/share-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.share_v)}` : null,
   }]));
 }

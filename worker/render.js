@@ -1058,6 +1058,7 @@ export function moviePage(m, movies) {
 <article class="movie">
   <div class="movie-side">
     ${poster(m, "poster-lg")}
+    ${m.photoPage ? `<p class="photo-credit">写真：${m.photoArtist ? `${esc(m.photoArtist)}／` : ""}${esc(m.photoLicense)}<br><a href="${esc(m.photoPage)}" target="_blank" rel="noopener">ウィキメディア・コモンズで見る</a></p>` : ""}
     <a class="card-photo-link" href="/card-photo.html?movie=${encodeURIComponent(m.slug)}">${m.photo ? "カード写真の差し替えを申請" : "この作品のカード写真を投稿"}</a>
     <div class="score-box"><span class="score">${score(m.score)}</span><span>/ 10点<br>${scoreNote(m)}</span></div>
     <div class="mark-box" data-marks data-movie="${esc(m.slug)}">
