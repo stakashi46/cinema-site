@@ -313,6 +313,7 @@ async function admin(env, request, url, parts) {
   if (type === "cards") return adminCards(env, request, idStr ? decodeURIComponent(idStr) : "");
   if (type === "card-requests") return adminCardRequests(env, request, idStr ? id : 0);
   if (type === "share-images") return adminShareImages(env, request, idStr ? decodeURIComponent(idStr) : "");
+  if (type === "stats") return adminStats(env);
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
   const action = body.action ?? null;
@@ -432,6 +433,24 @@ async function createCardRequest(env, request, ctx) {
   await env.DB.prepare("INSERT INTO card_requests (movie, image, image_type, source_kind, credit, source, name, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(movie, image, type, kind, credit, source, name, ip).run();
   return json({ ok: true });
+}
+
+// 管理画面の数字（作品数・投稿数など）。公開ページには出さない
+async function adminStats(env) {
+  const one = (sql) => env.DB.prepare(sql).first().then((r) => Number(r?.n ?? 0)).catch(() => 0);
+  const [all, mApproved, mPending, pApproved, pPending, chat, pops, cardReq, seen, want] = await Promise.all([
+    allMovies(env).then((m) => m.length),
+    one("SELECT COUNT(*) AS n FROM movies WHERE status = 'approved'"),
+    one("SELECT COUNT(*) AS n FROM movies WHERE status = 'pending'"),
+    one("SELECT COUNT(*) AS n FROM posts WHERE status = 'approved'"),
+    one("SELECT COUNT(*) AS n FROM posts WHERE status = 'pending'"),
+    one("SELECT COUNT(*) AS n FROM chat WHERE hidden = 0"),
+    one("SELECT COUNT(*) AS n FROM pops WHERE hidden = 0"),
+    one("SELECT COUNT(*) AS n FROM card_requests"),
+    one("SELECT COUNT(*) AS n FROM marks WHERE kind = 'seen'"),
+    one("SELECT COUNT(*) AS n FROM marks WHERE kind = 'want'"),
+  ]);
+  return json({ all, staff: all - mApproved, mApproved, mPending, pApproved, pPending, chat, pops, cardReq, seen, want });
 }
 
 async function adminCardRequests(env, request, id) {

@@ -875,7 +875,6 @@ export function indexPage(movies, counts, trending = []) {
   <div class="hero-text">
     ${heroTagline(config.tagline)}
     <p class="sub-tagline">${esc(config.subTagline)}</p>
-    <p class="site-stat">現在の投稿作品数 <b>${movies.length.toLocaleString("ja-JP")}</b> 本</p>
   </div>
 </section>
 <div class="house-rules">
@@ -1669,6 +1668,10 @@ export function adminPage(movies = []) {
   <button class="btn" type="submit">ログイン</button>
 </form>
 <div id="admin-main" hidden>
+  <section class="admin-stats" aria-labelledby="stats-h">
+    <h2 id="stats-h" class="movie-sub">サイトの数字</h2>
+    <div class="admin-stat-grid" id="admin-stats"><p class="hint">読み込んでいます…</p></div>
+  </section>
   <div class="chips admin-tabs" role="group" aria-label="管理する内容">
     <button type="button" class="chip" data-type-tab="movies" aria-pressed="true">作品の投稿</button>
     <button type="button" class="chip" data-type-tab="posts" aria-pressed="false">Fun fact・ロケ地・リンク</button>

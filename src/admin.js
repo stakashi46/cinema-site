@@ -193,6 +193,7 @@
       if (!res.ok) throw new Error(data.error || "読み込めませんでした。");
       $("login").hidden = true;
       $("admin-main").hidden = false;
+      loadStats();
       items.clear();
       data.items.forEach((it) => items.set(String(it.id), it));
       list.innerHTML = data.items.map(requests ? cardRequest : RENDER[type]).join("");
@@ -214,6 +215,30 @@
       msg.textContent = e.message;
       msg.hidden = false;
     }
+  }
+
+  // サイトの数字（ログインしたときに1回読む）
+  let statsLoaded = false;
+  async function loadStats() {
+    if (statsLoaded) return;
+    try {
+      const res = await api("/api/admin/stats");
+      const d = await res.json();
+      if (!res.ok) return;
+      statsLoaded = true;
+      const n = (v) => Number(v || 0).toLocaleString("ja-JP");
+      const box = (label, v, sub = "") => `<div class="admin-stat"><span>${label}</span><b>${n(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+      $("admin-stats").innerHTML = [
+        box("公開中の作品", d.all, `管理人 ${n(d.staff)}・投稿 ${n(d.mApproved)}`),
+        box("作品の投稿（確認待ち）", d.mPending),
+        box("Fun fact・ロケ地・リンク", d.pApproved, `確認待ち ${n(d.pPending)}`),
+        box("語り場の書き込み", d.chat),
+        box("推しポップ", d.pops),
+        box("カード写真の申請", d.cardReq),
+        box("「観た！」", d.seen),
+        box("「観たい！」", d.want),
+      ].join("");
+    } catch {}
   }
 
   $("login").addEventListener("submit", (ev) => {
