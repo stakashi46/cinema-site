@@ -878,13 +878,7 @@ function peekData(list) {
   }));
   return `<script type="application/json" id="peek-data">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`;
 }
-function compactShelf(list, mode) {
-  const items = list.map((m) => mode === "spine"
-    ? `<button type="button" class="spine${m.photo ? " has-photo" : ""}" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}">${m.photo ? `<span class="spine-photo"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...m.title].length > (m.photo ? 6 : 10) ? " is-long" : ""}">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span><span class="spine-label">S.S.B</span></button>`
-    : `<button type="button" class="icon-item" data-peek="${esc(m.slug)}" aria-label="${esc(m.title)}（${esc(m.year)}）">${poster(m, "poster-mini")}</button>`).join("");
-  return `<div class="${mode === "spine" ? "spine-shelf" : "icon-grid"}">${items}</div>
-${peekData(list)}
-<dialog class="peek" id="peek" aria-labelledby="peek-t">
+const PEEK_DIALOG = `<dialog class="peek" id="peek" aria-labelledby="peek-t">
   <div class="peek-body">
     <div class="peek-poster" id="peek-poster"></div>
     <div class="peek-info">
@@ -895,7 +889,14 @@ ${peekData(list)}
   </div>
   <p class="peek-syn" id="peek-syn"></p>
   <div class="peek-actions"><a class="btn" id="peek-go" href="#">作品ページを見る</a><button type="button" class="btn btn-ghost" data-peek-close>閉じる</button></div>
-</dialog>
+</dialog>`;
+function compactShelf(list, mode) {
+  const items = list.map((m) => mode === "spine"
+    ? `<button type="button" class="spine${m.photo ? " has-photo" : ""}" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}">${m.photo ? `<span class="spine-photo"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...m.title].length > (m.photo ? 6 : 10) ? " is-long" : ""}">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span><span class="spine-label">S.S.B</span></button>`
+    : `<button type="button" class="icon-item" data-peek="${esc(m.slug)}" aria-label="${esc(m.title)}（${esc(m.year)}）">${poster(m, "poster-mini")}</button>`).join("");
+  return `<div class="${mode === "spine" ? "spine-shelf" : "icon-grid"}">${items}</div>
+${peekData(list)}
+${PEEK_DIALOG}
 <script>(()=>{const D=JSON.parse(document.getElementById("peek-data").textContent),dl=document.getElementById("peek"),$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-peek]");if(b){const m=D[b.dataset.peek];if(!m)return;
 $("peek-poster").innerHTML='<div class="poster'+(m.p?' has-photo':'')+'" style="--h:'+m.h+'">'+(m.p?'<img class="poster-img" src="'+e(m.p)+'" alt="">':'')+'<span class="poster-title">'+e(m.t)+'</span><span class="poster-year">'+m.y+'</span></div>';
@@ -908,7 +909,7 @@ if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</scr
 export function indexPage(movies, counts, trending = [], mode = "") {
   const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, mode ? MOCK_COUNT : 24);
   const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
-  <nav><a href="/mock/spine.html"${mode === "spine" ? ' aria-current="page"' : ""}>案1 背表紙</a><a href="/mock/icons.html"${mode === "icons" ? ' aria-current="page"' : ""}>案2 アイコン</a><a href="/">今のトップ</a></nav></div>` : "";
+  <nav><a href="/mock/spine.html"${mode === "spine" ? ' aria-current="page"' : ""}>案1 背表紙</a><a href="/mock/icons.html"${mode === "icons" ? ' aria-current="page"' : ""}>案2 アイコン</a><a href="/mock/shelf.html">案3 店内の棚</a><a href="/">今のトップ</a></nav></div>` : "";
   const body = `${mockBar}
 <section class="hero">
   <div class="hero-text">
@@ -1978,4 +1979,87 @@ export function sitemap(movies) {
 ${urls.map((u) => `  <url><loc>${esc(config.siteUrl + u)}</loc></url>`).join("\n")}
 </urlset>
 `;
+}
+
+// ---------- 仮画面：店内を歩いて回る棚（ジャンル別・監督別）。/mock/shelf.html ----------
+const SHELF_CHUNK = 48; // 1回に並べる本数（続きは「続きを見る」で足す）
+const SHELF_DIR_MIN = 10; // 監督の棚を作る最低本数
+function shelfIndex(movies) {
+  const g = {};
+  for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
+  const dirs = new Map();
+  for (const m of movies) for (const d of new Set(directorsOf(m))) dirs.set(d, (dirs.get(d) ?? 0) + 1);
+  return [
+    { id: "new", name: "新作コーナー", kind: "new", n: Math.min(movies.length, 240) },
+    ...GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, kind: "genre", n: g[x] })),
+    ...[...dirs].filter(([, n]) => n >= SHELF_DIR_MIN).sort((a, b) => b[1] - a[1] || jaCollator.compare(a[0], b[0]))
+      .map(([d, n]) => ({ id: `d:${d}`, name: d, kind: "director", n })),
+  ];
+}
+function shelfList(id, movies) {
+  if (id.startsWith("g:")) { const g = id.slice(2); return movies.filter((m) => (m.genres ?? []).includes(g)).sort(byYomi); }
+  if (id.startsWith("d:")) { const d = id.slice(2); return movies.filter((m) => directorsOf(m).includes(d)).sort((a, b) => a.year - b.year || byYomi(a, b)); }
+  return [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, 240);
+}
+// 棚の中身（JSON）。表を向けて置く作品（face）は、推しポップがある作品と、写真がある作品から選ぶ
+export function shelfJson(movies, id, offset = 0) {
+  const idx = shelfIndex(movies);
+  const pos = Math.max(0, idx.findIndex((s) => s.id === id));
+  const shelf = idx[pos];
+  const all = shelfList(shelf.id, movies);
+  const o = Math.max(0, Math.min(Number(offset) || 0, all.length));
+  const chunk = all.slice(o, o + SHELF_CHUNK);
+  let lastFace = -99;
+  const items = chunk.map((m, i) => {
+    const syn = String(m.synopsis || "").split("\n")[0];
+    const face = (m.pop || m.photo) && i - lastFace >= 10 ? (lastFace = i, true) : false;
+    return { k: m.slug, t: m.title, y: m.year, h: Number(m.hue) || 0, p: m.photo || "", c: m.country || "", r: m.runtime || "",
+      d: m.director || "", a: (m.cast ?? []).slice(0, 2).join("、"), g: (m.genres ?? []).join("・"),
+      s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, u: href(m), f: face,
+      pop: m.pop ? { b: m.pop.body, n: m.pop.name } : null };
+  });
+  return { id: shelf.id, name: shelf.name, kind: shelf.kind, total: all.length, offset: o, next: o + chunk.length < all.length ? o + chunk.length : null,
+    prevShelf: idx[(pos - 1 + idx.length) % idx.length], nextShelf: idx[(pos + 1) % idx.length], items };
+}
+export function shelfPage(movies, id = "new") {
+  const idx = shelfIndex(movies);
+  const first = shelfJson(movies, id || "new", 0);
+  const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
+  const body = `<div class="mock-bar"><b>仮画面：案3　店内を歩く棚</b>（本番のトップページはまだ変わっていません）
+  <nav><a href="/mock/shelf.html" aria-current="page">案3 店内の棚</a><a href="/mock/spine.html">案1 背表紙</a><a href="/">今のトップ</a></nav></div>
+<section class="store" id="store" aria-label="店内の棚">
+  <div class="store-bar">
+    <button type="button" class="btn btn-small" data-store-map>店内マップ</button>
+    <label class="store-fx"><input type="checkbox" id="store-fx" checked> 移動の演出</label>
+  </div>
+  <div class="shelf-head">
+    <button type="button" class="shelf-nav" data-store-side="prev" aria-label="前の棚へ"><span aria-hidden="true">‹</span><small id="shelf-prev"></small></button>
+    <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h1 id="shelf-name"></h1><span class="shelf-count" id="shelf-count"></span></div>
+    <button type="button" class="shelf-nav" data-store-side="next" aria-label="次の棚へ"><small id="shelf-next"></small><span aria-hidden="true">›</span></button>
+  </div>
+  <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。「店内マップ」から、ほかの棚へ歩いて移動できます。</p>
+  <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
+  <button type="button" class="btn btn-ghost store-more" id="store-more" hidden></button>
+</section>
+<dialog class="store-map" id="store-map" aria-labelledby="store-map-t">
+  <p class="store-map-title" id="store-map-t">店内マップ</p>
+  <p class="store-map-h">入口</p>
+  <div class="store-chips" data-kind="new"></div>
+  <p class="store-map-h">ジャンルの通路</p>
+  <div class="store-chips" data-kind="genre"></div>
+  <p class="store-map-h">監督の通路（${SHELF_DIR_MIN}本以上）</p>
+  <input type="search" class="store-filter" id="store-filter" placeholder="監督の名前でしぼりこみ" aria-label="監督の名前でしぼりこみ">
+  <div class="store-chips store-chips-dir" data-kind="director"></div>
+  <div class="peek-actions"><button type="button" class="btn btn-ghost" data-map-close>閉じる</button></div>
+</dialog>
+<div class="walk" id="walk" hidden>
+  <div class="walk-scene" aria-hidden="true"><div class="walk-wall walk-l"></div><div class="walk-wall walk-r"></div><div class="walk-floor"></div></div>
+  <p class="walk-sign"><small>この先</small><span id="walk-to"></span><small>の棚</small></p>
+  <button type="button" class="walk-skip" data-walk-skip>スキップ（Enter）</button>
+</div>
+${PEEK_DIALOG}
+<script type="application/json" id="shelf-index">${j(idx)}</script>
+<script type="application/json" id="shelf-first">${j(first)}</script>`;
+  return layout({ path: "/mock/shelf.html", description: config.intro, body, title: "店内の棚（仮画面）",
+    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/shelf.js" defer></script>` });
 }

@@ -15,6 +15,7 @@ const PAGES = {
   "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
   "/mock/spine.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "spine"),
+  "/mock/shelf.html": async (env, url) => page.shelfPage(await allMovies(env), url.searchParams.get("s") ?? "new"),
   "/mock/icons.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "icons"),
   "/list.html": async (env, url) => page.listPage(await allMovies(env), await countsByMovie(env), url.searchParams),
   "/warehouse.html": async (env) => page.warehousePage(await allMovies(env)),
@@ -53,6 +54,10 @@ export default {
         const movie = await findMovie(env, p.get("movie") ?? "");
         const r = await autoCredit({ kind: p.get("kind"), movie, source: (p.get("source") ?? "").slice(0, 300), name: (p.get("name") ?? "").slice(0, 30) }, ctx, env);
         return new Response(JSON.stringify(r), { headers: { "content-type": "application/json; charset=utf-8" } });
+      }
+      if (path === "/mock/shelf.json") {
+        const p = url.searchParams;
+        return new Response(JSON.stringify(page.shelfJson(await allMovies(env), p.get("s") ?? "new", p.get("o"))), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
       }
       if (path === "/lottery.json") {
         return new Response(page.lotteryJson(await allMovies(env)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
