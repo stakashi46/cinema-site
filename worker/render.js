@@ -928,7 +928,7 @@ if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</scr
 }
 
 export function indexPage(movies, counts, trending = [], mode = "", shelfId = "") {
-  const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, mode ? MOCK_COUNT : 24);
+  const newest = mode ? [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, MOCK_COUNT) : [];
   const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
   <nav><a href="/mock/spine.html"${mode === "spine" ? ' aria-current="page"' : ""}>案1 背表紙</a><a href="/mock/icons.html"${mode === "icons" ? ' aria-current="page"' : ""}>案2 アイコン</a><a href="/mock/shelf.html">案3 店内の棚</a><a href="/">今のトップ</a></nav></div>` : "";
   const body = `${mockBar}
@@ -954,13 +954,16 @@ ${halloweenShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
-<div class="community-head index-head">
+${mode ? `<div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-${mode ? `<p class="hint">${mode === "spine" ? "背表紙を押すと、写真・監督・あらすじが出ます。最初の2段は、写真がある作品の見本です。" : "アイコンを押すと、写真・監督・あらすじが出ます。"}</p>${compactShelf(mode === "spine" ? [...movies.filter((m) => m.photo).slice(0, 16), ...newest] : newest, mode)}` : grid(newest, counts)}
-${mode ? "" : `<div class="community-head index-head store-head"><h2 class="index-title">店内の棚</h2></div>
-<p class="hint">ジャンルのボタンを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">${mode === "spine" ? "背表紙を押すと、写真・監督・あらすじが出ます。最初の2段は、写真がある作品の見本です。" : "アイコンを押すと、写真・監督・あらすじが出ます。"}</p>${compactShelf(mode === "spine" ? [...movies.filter((m) => m.photo).slice(0, 16), ...newest] : newest, mode)}`
+  : `<div class="community-head index-head store-head">
+  <h1 class="index-title">店内の棚</h1>
+  <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
+</div>
+<p class="hint">ジャンルや年代のボタンを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -2013,6 +2016,12 @@ function shelfGenres(movies) {
   for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
   return GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, n: g[x] }));
 }
+// 年代の棚（1920年代…）。作品がある年代だけ
+function shelfDecades(movies) {
+  const c = {};
+  for (const m of movies) { const d = decadeOf(m.year); if (d) c[d] = (c[d] ?? 0) + 1; }
+  return Object.keys(c).map(Number).sort((a, b) => a - b).map((d) => ({ id: `y:${d}`, name: `${d}年代`, n: c[d] }));
+}
 // 検索の候補：入力した文字を含む作品と監督
 export function shelfSearch(movies, q) {
   const want = normName(q);
@@ -2035,23 +2044,32 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     all = movies.filter((m) => directorsOf(m).some((d) => normName(d) === want));
     const name = all.length ? directorsOf(all[0]).find((d) => normName(d) === want) : id.slice(2);
     shelf = { id: `d:${name}`, name, kind: "director" };
+  } else if (/^y:\d{4}$/.test(String(id))) {
+    const d = Number(id.slice(2));
+    all = movies.filter((m) => decadeOf(m.year) === d);
+    shelf = { id: `y:${d}`, name: `${d}年代`, kind: "decade" };
   } else {
     const g = genres.find((x) => x.id === id) ?? genres[0];
     all = movies.filter((m) => (m.genres ?? []).includes(g.name));
     shelf = { id: g.id, name: g.name, kind: "genre" };
   }
   // あいうえお順（英数字で始まる作品は棚の最後）。軽い並べ替えの目印を使う
-  all = all.map((m) => [yomiKey(m.yomi).key, m]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
+  // 年代の棚は、公開年の古い順。同じ年の中はあいうえお順。仕切り板は年ごと
+  const byYear = shelf.kind === "decade";
+  all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
+    ? (a, b) => a[1].year - b[1].year || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
+    : (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
+  const rowOf = (m) => (byYear ? `${m.year}年` : yomiKey(m.yomi).row);
   // at（作品の slug）があれば、その作品が入っている段から並べる
   const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
   const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
   const chunk = all.slice(o, o + SHELF_CHUNK);
   let lastFace = -99;
-  let prevRow = o > 0 ? yomiKey(all[o - 1].yomi).row : "";
+  let prevRow = o > 0 ? rowOf(all[o - 1]) : "";
   const items = chunk.map((m, i) => {
     const syn = String(m.synopsis || "").split("\n")[0];
     const face = (m.pop || m.photo) && i - lastFace >= 10 ? (lastFace = i, true) : false;
-    const row = yomiKey(m.yomi).row;
+    const row = rowOf(m);
     const divider = row !== prevRow ? row : "";
     prevRow = row;
     return { k: m.slug, t: m.title, y: m.year, h: Number(m.hue) || 0, p: m.photo || "", c: m.country || "", r: m.runtime || "",
@@ -2078,6 +2096,8 @@ export function storeSection(movies, id = "") {
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
   <div class="store-chips store-genres">${genres.map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
+  <p class="store-map-h">年代の棚（古い年から順に、同じ年はあいうえお順）</p>
+  <div class="store-chips store-genres">${shelfDecades(movies).map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" data-name="${esc(g.name)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>

@@ -24,11 +24,13 @@
     <span class="poster${m.p ? " has-photo" : ""}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.t)}</span><span class="poster-year">${m.y}</span></span>
     <span class="pop-tag"><b>${m.pop ? "推しポップ" : "ピックアップ"}</b><span class="pop-text">${esc(m.pop ? m.pop.b : m.s)}</span>${m.pop ? `<small>— ${esc(m.pop.n)}</small>` : ""}</span></button>`;
   // 行（あ行・か行…）の仕切り板
-  const divider = (row) => `<span class="shelf-divider" aria-label="${esc(row)}">${esc(row.replace(/行$/, ""))}</span>`;
+  const divider = (row) => /^\d{4}年$/.test(row)
+    ? `<span class="shelf-divider is-year" aria-label="${esc(row)}">${esc(row.replace(/年$/, ""))}</span>`
+    : `<span class="shelf-divider" aria-label="${esc(row)}">${esc(row.replace(/行$/, ""))}</span>`;
   const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
-    $("shelf-kind").textContent = cur.kind === "director" ? "監督の棚" : "ジャンルの棚";
+    $("shelf-kind").textContent = { director: "監督の棚", decade: "年代の棚" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
     $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この監督の作品は、まだありません";
     for (const b of store.querySelectorAll(".store-genres [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
@@ -85,6 +87,7 @@
   const LINES = {
     genre: [["えーと、{n}の棚は…", "あった！"], ["今日は{n}の気分！", "このへんかな"], ["{n}、{n}…", "見つけた！"]],
     director: [["{n}監督の作品は…", "ここだ！"], ["{n}監督、まとめて観たいな", "あった！"]],
+    decade: [["{n}の映画が観たいな", "このへんだ！"], ["{n}の棚は…", "あった！"], ["今日は{n}の気分！", "見つけた！"]],
     movie: [["『{t}』はどこかな…", "あった！"], ["『{t}』は{n}の棚かな？", "見つけた！"], ["今夜は『{t}』！", "ここだ！"]],
   };
   async function walk(shelf) {
@@ -130,7 +133,7 @@
     const data = load(id, 0, at);
     try {
       if (fx && fxBox.checked) {
-        const kind = at ? "movie" : id.startsWith("d:") ? "director" : "genre";
+        const kind = at ? "movie" : id.startsWith("d:") ? "director" : id.startsWith("y:") ? "decade" : "genre";
         await walk({ kind: kind === "movie" ? "genre" : kind, name: label ?? id.slice(2), title, lines: kind });
       }
       cur = await data;

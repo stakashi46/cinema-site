@@ -1222,6 +1222,9 @@ a.chip:hover small { color: inherit; }
   font-family: var(--font-display); font-size: 18px; box-shadow: 0 2px 0 rgb(0 0 0 / .4);
 }
 
+/* 年代の棚の仕切り板：年を縦に */
+.shelf-divider.is-year { writing-mode: vertical-rl; text-orientation: upright; font-size: 13px; letter-spacing: -.05em; padding-top: 8px; align-items: center; }
+
 /* 表を向けて置いた作品（おすすめ）。背表紙4本分の幅 */
 .faceout {
   all: unset; box-sizing: border-box; cursor: pointer; position: relative; grid-column: span 4; height: 198px;

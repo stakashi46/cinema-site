@@ -62,12 +62,17 @@ export const byYomi = (a, b) => jaCollator.compare(hira(a.yomi), hira(b.yomi)) |
 // 件数がとても多い棚用の、軽い並べ替えの目印（ひらがなの文字コード順。Collator より何十倍も速い）
 // 英数字で始まる作品は最後にまとめる。結果は読みがなごとに覚えておく
 const yomiKeyCache = new Map();
+// 「ー」は文字コードでは最後に来てしまうので、前の文字の母音に置きかえる（おーる → おおる）
+const VOWEL_OF = {};
+for (const [v, chars] of [["あ", "あかさたなはまやらわがざだばぱぁゃゎ"], ["い", "いきしちにひみりぎじぢびぴぃ"], ["う", "うくすつぬふむゆるぐずづぶぷぅゅっゔ"], ["え", "えけせてねへめれげぜでべぺぇ"], ["お", "おこそとのほもよろをごぞどぼぽぉょ"]])
+  for (const c of chars) VOWEL_OF[c] = v;
+const longVowel = (s) => s.replace(/ー/g, (_, i) => VOWEL_OF[s[i - 1]] ?? "う");
 export const yomiKey = (yomi) => {
   const k = String(yomi ?? "");
   let v = yomiKeyCache.get(k);
   if (v === undefined) {
     const row = kanaRow(k);
-    v = { key: (row === OTHER_ROW ? "\uffff" : "") + hira(k), row };
+    v = { key: (row === OTHER_ROW ? "\uffff" : "") + longVowel(hira(k)), row };
     yomiKeyCache.set(k, v);
   }
   return v;
