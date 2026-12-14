@@ -1206,6 +1206,7 @@ a.chip:hover small { color: inherit; }
 .store-shelf { min-height: 216px; grid-auto-flow: row dense; }
 .store-shelf.in-walk { animation: shelf-in-walk .45s ease-out; }
 @keyframes shelf-in-walk { from { transform: scale(.94); opacity: 0; } }
+.store-notice { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff1f0; color: #8a1c1c; border: 1px solid #f0b4b0; font-size: 14px; font-weight: 700; }
 .store-more { display: block; width: 100%; margin-top: 14px; }
 /* 行の仕切り板（あ・か・さ…） */
 .shelf-divider {

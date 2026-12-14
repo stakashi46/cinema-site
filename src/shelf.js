@@ -45,11 +45,26 @@
     drawMore();
   }
 
-  const getJson = async (q) => {
-    const r = await fetch(`/mock/shelf.json?${q}`);
-    if (!r.ok) throw new Error("load");
-    return r.json();
+  // 通信が一瞬切れても読み込めるよう、失敗したら少し待って2回までやり直す
+  const getJson = async (q, tries = 3) => {
+    for (let i = 1; ; i++) {
+      try {
+        const r = await fetch(`/mock/shelf.json?${q}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return await r.json();
+      } catch (e) {
+        if (i >= tries) throw e;
+        await new Promise((res) => setTimeout(res, 600 * i));
+      }
+    }
   };
+  // 読み込めなかったときは、ポップアップではなく棚の上にお知らせを出す
+  function notice(msg) {
+    let n = $("store-notice");
+    if (!n) { n = document.createElement("p"); n.id = "store-notice"; n.className = "store-notice"; n.setAttribute("role", "alert"); $("shelf-name").closest(".shelf-sign").before(n); }
+    n.textContent = msg;
+    n.hidden = !msg;
+  }
   const load = (id, offset = 0) => getJson(`s=${encodeURIComponent(id)}&o=${offset}`);
 
   // ---------- 歩くマンガ（skip() で今すぐ終わらせられる） ----------
@@ -103,14 +118,16 @@
         await walk({ kind, name: label ?? id.slice(2) });
       }
       cur = await data;
+      notice("");
       draw();
       if (fx) arrive();
       if (push) history.pushState({ s: cur.id }, "", `?s=${encodeURIComponent(cur.id)}`);
       const top = $("shelf-name").getBoundingClientRect().top + scrollY - 90;
       if (fx || scrollY > top) scrollTo({ top, behavior: "instant" });
     } catch {
+      skip?.();
       $("walk").hidden = true;
-      alert("棚を読み込めませんでした。通信の状態を確かめて、もう一度お試しください。");
+      notice("棚を読み込めませんでした。電波のよい場所で、もう一度ボタンを押してください。");
     }
     busy = false;
   }
@@ -174,7 +191,7 @@
       $("store-shelf").insertAdjacentHTML("beforeend", html(more.items));
       cur = { ...cur, next: more.next };
       drawMore();
-    } catch { alert("続きを読み込めませんでした。もう一度お試しください。"); }
+    } catch { notice("続きを読み込めませんでした。もう一度「続きを見る」を押してください。"); }
     b.disabled = false;
   });
   addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
