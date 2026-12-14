@@ -2,6 +2,7 @@
 import staticMovies from "../data/movies.json";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
+import { cleanTitle, normTitle } from "./lib.js";
 
 export const STAFF_NAME = "S.S.B店員";
 
@@ -131,7 +132,7 @@ export function rowToMovie(r) {
     slug: `u${r.id}`,
     id: r.id,
     source: "user",
-    title: r.title,
+    title: cleanTitle(r.title),
     yomi: r.yomi,
     original: r.original,
     year: r.year,
@@ -224,7 +225,7 @@ export async function allMovies(env) {
   const [ratings, photos, pops] = await Promise.all([chatRatings(env), cardPhotos(env), topPops(env)]);
   const users = results.map(rowToMovie);
   // 投稿者がすでに載せている作品と同じものは、管理人側のカードを出さない（投稿者の作品を優先）
-  const norm = (s) => String(s ?? "").replace(/[\s・　]/g, "").toLowerCase();
+  const norm = normTitle;
   const taken = users.map((m) => [norm(m.title), Number(m.year)]);
   const admins = ADMIN_MOVIES.filter((a) => !taken.some(([t, y]) => t === norm(a.title) && Math.abs(y - a.year) <= 1));
   const list = [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug], pop: pops[m.slug] ?? null }));

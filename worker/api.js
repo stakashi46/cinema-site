@@ -1,5 +1,5 @@
 // /api/ で始まるURLの処理（投稿・チャット・作品の投稿・管理）
-import { json, fail, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, GENRES, toHiragana } from "./lib.js";
+import { json, fail, normTitle, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, GENRES, toHiragana } from "./lib.js";
 
 // よみがなの自動判断：作品名の頭の記号（『「 など）を除き、カタカナをひらがなにする。
 // 漢字で始まる作品名だけは読み方が分からないので、入力してもらう。
@@ -206,7 +206,7 @@ async function createMovie(env, request) {
   const { title, year } = v;
 
   // すでにある作品かどうか（管理人の作品・公開中・確認待ちの投稿）
-  const norm = (s) => String(s).replace(/[\s・　]/g, "").toLowerCase();
+  const norm = normTitle;
   const dup = (await allMovies(env)).find((m) => norm(m.title) === norm(title) && Math.abs(m.year - year) <= 1);
   if (dup) return json({ error: "この作品はすでにサイトにあります。", existing: `/movies/${dup.slug}.html` }, 409);
   const pending = await env.DB.prepare("SELECT id FROM movies WHERE status = 'pending' AND REPLACE(REPLACE(LOWER(title), ' ', ''), '・', '') = ? AND ABS(year - ?) <= 1").bind(norm(title), year).first();

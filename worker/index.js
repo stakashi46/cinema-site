@@ -5,7 +5,7 @@
 // 必要な設定（Cloudflare の管理画面）
 //   - D1 データベース : wrangler.jsonc の d1_databases（binding 名は DB）
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
-import { html, fail } from "./lib.js";
+import { html, fail, normTitle } from "./lib.js";
 import { allMovies, countsByMovie, findMovie, trendingMovies } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
@@ -40,7 +40,7 @@ export default {
         if (!res.ok || url.searchParams.get("id")) return res;
         // すでにサイトにある作品には印を付ける
         const data = await res.json();
-        const norm = (s) => String(s).replace(/[\s・　]/g, "").toLowerCase();
+        const norm = normTitle;
         const movies = await allMovies(env);
         for (const r of data.results) {
           const hit = movies.find((m) => norm(m.title) === norm(r.title) && (!r.year || Math.abs(m.year - r.year) <= 1));

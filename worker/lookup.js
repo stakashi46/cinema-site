@@ -1,7 +1,7 @@
 // 作品情報の自動入力（Wikidata から取得）
 // Wikidata のデータは CC0（自由に使える）なので、そのまま入力の候補にできます。
 // あらすじは文章の著作権があるため取得せず、投稿者に自分の言葉で書いてもらいます。
-import { json, fail, toHiragana, GENRES, ipHash } from "./lib.js";
+import { json, fail, cleanTitle, toHiragana, GENRES, ipHash } from "./lib.js";
 import { ensureSchema } from "./data.js";
 
 let API = "https://www.wikidata.org/w/api.php"; // 試験のときだけ env.WIKIDATA_API で差し替え
@@ -39,7 +39,7 @@ async function getJson(base, params, ctx) {
   return JSON.parse(text);
 }
 
-const label = (e) => e?.labels?.ja?.value ?? e?.labels?.en?.value ?? "";
+const label = (e) => cleanTitle(e?.labels?.ja?.value ?? e?.labels?.en?.value ?? "");
 const ids = (e, p) => (e.claims?.[p] ?? []).filter((c) => c.rank !== "deprecated").map((c) => c.mainsnak?.datavalue?.value?.id).filter(Boolean);
 const firstYear = (e) => {
   const years = (e.claims?.P577 ?? []).map((c) => Number(/^[+-]?(\d{4})/.exec(c.mainsnak?.datavalue?.value?.time ?? "")?.[1])).filter(Boolean);

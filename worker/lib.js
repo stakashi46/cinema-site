@@ -7,6 +7,11 @@ export const json = (data, status = 200, cache = "no-store") =>
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache },
   });
+// 「ねらわれた学園 (1981年の映画)」のような、Wikipedia式の見分け用のかっこを取る
+export const cleanTitle = (s) => String(s ?? "").replace(/\s*[（(][^（）()]*(?:映画|film)[^（）()]*[)）]\s*$/i, "").trim();
+// 同じ作品かどうかを比べるための形（空白・中黒・見分け用のかっこを無視）
+export const normTitle = (s) => cleanTitle(s).replace(/[\s・　]/g, "").toLowerCase();
+
 export const fail = (status, message, extra = {}) => json({ ...extra, error: message }, status);
 
 export const html = (body, status = 200) =>
