@@ -223711,5 +223711,4096 @@
     "writer": "",
     "cinematographer": "",
     "music": ""
+  },
+  {
+    "slug": "ossessione",
+    "title": "郵便配達は二度ベルを鳴らす",
+    "yomi": "ゆうびんはいたつはにどべるをならす",
+    "original": "Ossessione",
+    "year": 1943,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "マッシモ・ジロッティ",
+      "クララ・カラマイ",
+      "ジュアン・デ・ランダ"
+    ],
+    "runtime": 140,
+    "country": "イタリア",
+    "genres": [
+      "犯罪",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 259,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イタリアのポー川流域を放浪する青年ジーノは、道ばたの食堂に立ち寄り、年の離れた主人の若い妻ジョヴァンナと出会う。ひかれ合った二人は、やがて危険な計画を思いつく。ジェームズ・M・ケインの小説をもとにした、ヴィスコンティの監督デビュー作。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-terra-trema",
+    "title": "揺れる大地",
+    "yomi": "ゆれるだいち",
+    "original": "La terra trema",
+    "year": 1948,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "アントニオ・アルチディアコノ",
+      "ジュゼッペ・アルチディアコノ"
+    ],
+    "runtime": 160,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 302,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "シチリアの小さな漁村アーチ・トレッツァ。漁師の青年ントーニは、仲買人たちに安く魚を買いたたかれる暮らしに疑問を持ち、家族とともに自分たちで商売を始めようとする。村の人々が自ら演じた、ネオレアリズモの代表作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "bellissima",
+    "title": "ベリッシマ",
+    "yomi": "べりっしま",
+    "original": "Bellissima",
+    "year": 1951,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "アンナ・マニャーニ",
+      "ワルテル・キアーリ",
+      "ティーナ・アピチェッラ"
+    ],
+    "runtime": 115,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 167,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマの撮影所で、子役のオーディションが開かれる。下町で暮らすマッダレーナは、幼い娘マリアを映画スターにしようと必死になり、お金も時間も注ぎ込んでいく。映画の世界の夢と現実を、母親の目から描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "senso",
+    "title": "夏の嵐",
+    "yomi": "なつのあらし",
+    "original": "Senso",
+    "year": 1954,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "アリダ・ヴァリ",
+      "ファーリー・グレンジャー"
+    ],
+    "runtime": 117,
+    "country": "イタリア",
+    "genres": [
+      "恋愛",
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 192,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1866年、オーストリアの支配下にあるヴェネツィア。イタリアの独立運動を支援する伯爵夫人リヴィアは、オーストリア軍の若い将校フランツと出会い、激しい恋に落ちる。恋のために、彼女は大切なものを危険にさらしていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-stranger-1967",
+    "title": "異邦人",
+    "yomi": "いほうじん",
+    "original": "Lo straniero",
+    "year": 1967,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "マルチェロ・マストロヤンニ",
+      "アンナ・カリーナ",
+      "ベルナール・ブリエ"
+    ],
+    "runtime": 104,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 252,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1930年代、フランス領アルジェリアのアルジェ。会社員ムルソーは、母親の葬儀でも涙を見せず、翌日には恋人と海で泳ぐ。ある夏の日、浜辺で起きた出来事をきっかけに、彼は裁判にかけられる。アルベール・カミュの小説をもとにした作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-damned-1969",
+    "title": "地獄に堕ちた勇者ども",
+    "yomi": "じごくにおちたゆうしゃども",
+    "original": "La caduta degli dei",
+    "year": 1969,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "ダーク・ボガード",
+      "イングリッド・チューリン",
+      "ヘルムート・バーガー"
+    ],
+    "runtime": 156,
+    "country": "イタリア・西ドイツ",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 287,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1933年、ナチスが権力を握りつつあるドイツ。製鉄業で富を築いたエッセンベック家では、当主の誕生日の夜をきっかけに、一族の権力争いが始まる。ナチスとの結びつきの中で、一族は少しずつ崩れていく。\n暴力的な描写があります。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "ludwig",
+    "title": "ルートヴィヒ",
+    "yomi": "るーとゔぃひ",
+    "original": "Ludwig",
+    "year": 1972,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "ヘルムート・バーガー",
+      "ロミー・シュナイダー",
+      "トレヴァー・ハワード"
+    ],
+    "runtime": 237,
+    "country": "イタリア・フランス・西ドイツ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 322,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1864年、18歳でバイエルン国王となったルートヴィヒ2世。芸術を愛する若い王は、作曲家ワーグナーを支援し、美しい城を次々と建てていく。しかし、現実の政治から目をそらす王は、しだいに孤立していく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "conversation-piece",
+    "title": "家族の肖像",
+    "yomi": "かぞくのしょうぞう",
+    "original": "Gruppo di famiglia in un interno",
+    "year": 1974,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "バート・ランカスター",
+      "ヘルムート・バーガー",
+      "シルヴァーナ・マンガーノ"
+    ],
+    "runtime": 121,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 172,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマの豪華なアパートで、絵画に囲まれて静かに暮らす老教授。ある日、伯爵夫人ビアンカとその娘たちが現れ、強引に上の階を借りてしまう。若い愛人コンラッドを含む騒がしい一家との関わりが、教授の孤独な日々を変えていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-innocent-1976",
+    "title": "イノセント",
+    "yomi": "いのせんと",
+    "original": "L'innocente",
+    "year": 1976,
+    "director": "ルキノ・ヴィスコンティ",
+    "cast": [
+      "ジャンカルロ・ジャンニーニ",
+      "ラウラ・アントネッリ",
+      "ジェニファー・オニール"
+    ],
+    "runtime": 129,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 290,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "19世紀末のローマ。貴族のトゥリオは、美しい妻ジュリアナがいながら、愛人との関係を続けている。ところが、妻が別の男性にひかれていると知ったとき、トゥリオの心に激しい嫉妬が生まれる。ヴィスコンティの遺作。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "story-of-a-love-affair",
+    "title": "愛と殺意",
+    "yomi": "あいとさつい",
+    "original": "Cronaca di un amore",
+    "year": 1950,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "ルチア・ボゼー",
+      "マッシモ・ジロッティ"
+    ],
+    "runtime": 98,
+    "country": "イタリア",
+    "genres": [
+      "サスペンス",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 242,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ミラノの実業家が、若い妻パオラの過去を探偵に調べさせる。その調査をきっかけに、パオラは、かつての恋人グイドと再会する。二人の間には、何年も前のある出来事が、重い影を落としていた。アントニオーニの長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-lady-without-camelias",
+    "title": "椿なきシニョーラ",
+    "yomi": "つばきなきしにょーら",
+    "original": "La signora senza camelie",
+    "year": 1953,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "ルチア・ボゼー",
+      "アンドレア・チェッキ",
+      "ジーノ・チェルヴィ"
+    ],
+    "runtime": 105,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 129,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ミラノの洋品店で働いていたクララは、映画のプロデューサーに見いだされ、新人女優として注目を集める。プロデューサーと結婚した彼女は、本格的な女優になりたいと願うが、映画界の現実は厳しかった。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "il-grido",
+    "title": "さすらい",
+    "yomi": "さすらい",
+    "original": "Il grido",
+    "year": 1957,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "スティーヴ・コクラン",
+      "アリダ・ヴァリ",
+      "ベッツィ・ブレア"
+    ],
+    "runtime": 116,
+    "country": "イタリア・アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 231,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ポー川流域の町で暮らす工場労働者アルドは、長年一緒に暮らしてきたイルマから、別れを告げられる。幼い娘を連れて家を出たアルドは、冬の川沿いの町から町へと、あてもなくさまよい続ける。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "zabriskie-point",
+    "title": "砂丘",
+    "yomi": "さきゅう",
+    "original": "Zabriskie Point",
+    "year": 1970,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "マーク・フレチェット",
+      "ダリア・ハルプリン",
+      "ロッド・テイラー"
+    ],
+    "runtime": 113,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 185,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1960年代末のロサンゼルス。学生運動の騒ぎの中で、ある事件に巻き込まれた大学生マークは、小型飛行機を奪って砂漠へ飛び立つ。一方、車で砂漠を走っていた若い女性ダリアは、空から現れたマークと出会う。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-passenger-1975",
+    "title": "さすらいの二人",
+    "yomi": "さすらいのふたり",
+    "original": "Professione: reporter",
+    "year": 1975,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "ジャック・ニコルソン",
+      "マリア・シュナイダー"
+    ],
+    "runtime": 126,
+    "country": "イタリア・フランス・スペイン",
+    "genres": [
+      "サスペンス",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 341,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アフリカの砂漠で取材をしていたテレビ・リポーターのロック。ホテルで、隣の部屋の男が急に亡くなっているのを見つけた彼は、自分とその男の身分を入れ替えてしまう。別人としての旅の途中で、ロックは一人の若い女性と出会う。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "identification-of-a-woman",
+    "title": "ある女の存在証明",
+    "yomi": "あるおんなのそんざいしょうめい",
+    "original": "Identificazione di una donna",
+    "year": 1982,
+    "director": "ミケランジェロ・アントニオーニ",
+    "cast": [
+      "トーマス・ミリアン",
+      "ダニエラ・シルヴェリオ",
+      "クリスティーヌ・ボワッソン"
+    ],
+    "runtime": 130,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 279,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマで暮らす映画監督ニッコロは、次の作品の主人公となる女性像を探している。妻と別れた彼は、貴族の娘マーヴィとの恋に夢中になるが、彼女は突然姿を消してしまう。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-colossus-of-rhodes",
+    "title": "ロード島の要塞",
+    "yomi": "ろーどとうのようさい",
+    "original": "Il colosso di Rodi",
+    "year": 1961,
+    "director": "セルジオ・レオーネ",
+    "cast": [
+      "ロリー・カルホーン",
+      "レア・マッサリ",
+      "ジョルジュ・マルシャル"
+    ],
+    "runtime": 128,
+    "country": "イタリア・スペイン・フランス",
+    "genres": [
+      "アクション",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 155,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "紀元前3世紀、エーゲ海のロードス島。巨大な青銅の像が港を見下ろしている。島を訪れたアテネの英雄ダリオスは、王に対する反乱の計画と、島を狙う外国勢力の陰謀に巻き込まれていく。セルジオ・レオーネの初の単独監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "duck-you-sucker",
+    "title": "夕陽のギャングたち",
+    "yomi": "ゆうひのぎゃんぐたち",
+    "original": "Giù la testa",
+    "year": 1971,
+    "director": "セルジオ・レオーネ",
+    "cast": [
+      "ロッド・スタイガー",
+      "ジェームズ・コバーン",
+      "ロモロ・ヴァリ"
+    ],
+    "runtime": 157,
+    "country": "イタリア",
+    "genres": [
+      "西部劇",
+      "アクション"
+    ],
+    "score": null,
+    "hue": 1,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1913年、革命の嵐が吹き荒れるメキシコ。家族で山賊をしているフアンは、爆薬の専門家であるアイルランド人のジョンと出会い、銀行を襲う計画を持ちかける。だが、二人はいつの間にか、革命の戦いの中心に巻き込まれていく。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-commare-secca",
+    "title": "殺し",
+    "yomi": "ころし",
+    "original": "La commare secca",
+    "year": 1962,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "フランチェスコ・ルイウ",
+      "ジャンカルロ・デ・ローザ"
+    ],
+    "runtime": 88,
+    "country": "イタリア",
+    "genres": [
+      "犯罪",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 50,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマのテヴェレ川のほとりで、一人の女性が亡くなっているのが見つかる。警察は、その夜、公園の近くにいた若者や兵士たちを、次々と取り調べていく。彼らの話から、事件の夜が少しずつ浮かび上がる。21歳のベルトルッチの監督デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "before-the-revolution",
+    "title": "革命前夜",
+    "yomi": "かくめいぜんや",
+    "original": "Prima della rivoluzione",
+    "year": 1964,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "アドリアーナ・アスティ",
+      "フランチェスコ・バリッリ"
+    ],
+    "runtime": 112,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 315,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "北イタリアのパルマ。裕福な家に生まれた青年ファブリツィオは、共産主義に傾倒し、自分の階級に反発している。親友の死をきっかけに、彼は若い叔母ジーナと親しくなっていくが、理想と現実のあいだで心は揺れ動く。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "partner-1968",
+    "title": "ベルトルッチの分身",
+    "yomi": "べるとるっちのぶんしん",
+    "original": "Partner",
+    "year": 1968,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "ピエール・クレマンティ",
+      "ステファニア・サンドレッリ",
+      "ティナ・オーモン"
+    ],
+    "runtime": 105,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 103,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマで演劇を教える内気な青年ジャコブの前に、ある日、自分とそっくりな男が現れる。大胆で行動的なもう一人のジャコブは、演劇による革命を起こそうとする。1968年の空気の中で作られた、実験的な作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-spider-s-stratagem",
+    "title": "暗殺のオペラ",
+    "yomi": "あんさつのおぺら",
+    "original": "Strategia del ragno",
+    "year": 1970,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "ジュリオ・ブロージ",
+      "アリダ・ヴァリ"
+    ],
+    "runtime": 100,
+    "country": "イタリア",
+    "genres": [
+      "ミステリー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 84,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "青年アトスは、父親の愛人だった女性に招かれ、北イタリアの小さな町を訪れる。父親は、ファシズムと戦った英雄として町で尊敬されていたが、30年前に何者かに命を奪われていた。アトスは、父の死の真相を探り始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-luna-1979",
+    "title": "ルナ",
+    "yomi": "るな",
+    "original": "La luna",
+    "year": 1979,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "ジル・クレイバーグ",
+      "マシュー・バリー"
+    ],
+    "runtime": 142,
+    "country": "イタリア・アメリカ",
+    "genres": [
+      "ドラマ",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 339,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アメリカのオペラ歌手カテリーナは、夫を亡くした後、10代の息子ジョーを連れてローマへ移り住む。歌手としての仕事に追われる母と、新しい環境で孤独を深めていく息子。二人の関係は、危うい方向へ揺れ動いていく。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-sheltering-sky",
+    "title": "シェルタリング・スカイ",
+    "yomi": "しぇるたりんぐすかい",
+    "original": "The Sheltering Sky",
+    "year": 1990,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "デブラ・ウィンガー",
+      "ジョン・マルコヴィッチ",
+      "キャンベル・スコット"
+    ],
+    "runtime": 138,
+    "country": "イギリス・イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 133,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1947年、アメリカ人の夫婦ポートとキットは、友人タナーとともに北アフリカへやって来る。冷めかけた夫婦の関係を取り戻そうと、二人はサハラ砂漠の奥へ奥へと旅を続ける。ポール・ボウルズの小説をもとにした作品。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "little-buddha",
+    "title": "リトル・ブッダ",
+    "yomi": "りとるぶっだ",
+    "original": "Little Buddha",
+    "year": 1993,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "キアヌ・リーブス",
+      "アレックス・ウィーゼンダンガー",
+      "ブリジット・フォンダ",
+      "クリス・アイザック"
+    ],
+    "runtime": 140,
+    "country": "イギリス・フランス",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 155,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "チベット仏教の僧ノルブは、亡くなった高僧の生まれ変わりを探して、アメリカのシアトルにやって来る。候補として選ばれたのは、アメリカ人の少年ジェシーだった。ジェシーの物語と並行して、ブッダとなる前のシッダールタ王子の物語が語られる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "stealing-beauty",
+    "title": "魅せられて",
+    "yomi": "みせられて",
+    "original": "Stealing Beauty",
+    "year": 1996,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "リヴ・タイラー",
+      "ジェレミー・アイアンズ",
+      "シニード・キューザック"
+    ],
+    "runtime": 118,
+    "country": "イタリア・フランス・イギリス",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 6,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アメリカの19歳の少女ルーシーは、亡くなった母の友人たちが暮らすイタリア・トスカーナの屋敷で、夏を過ごすことになる。彼女には、母が残した詩の秘密と、4年前に出会った少年への思いがあった。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "besieged",
+    "title": "シャンドライの恋",
+    "yomi": "しゃんどらいのこい",
+    "original": "L'assedio",
+    "year": 1998,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "サンディ・ニュートン",
+      "デヴィッド・シューリス"
+    ],
+    "runtime": 93,
+    "country": "イタリア",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 250,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アフリカの国から逃れ、ローマで医学を学ぶシャンドライは、イギリス人の音楽家キンスキーの屋敷で、住み込みの家政婦として働いている。ある日、キンスキーは彼女に思いを打ち明けるが、シャンドライの夫は、故郷で政治犯として捕らえられていた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-dreamers",
+    "title": "ドリーマーズ",
+    "yomi": "どりーまーず",
+    "original": "The Dreamers",
+    "year": 2003,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "マイケル・ピット",
+      "エヴァ・グリーン",
+      "ルイ・ガレル"
+    ],
+    "runtime": 115,
+    "country": "イギリス・フランス・イタリア",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 343,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1968年春のパリ。映画が大好きなアメリカ人留学生マシューは、シネマテークで、フランス人の双子の姉弟イザベルとテオと出会う。両親が旅行中の二人のアパートで、三人は映画の話をしながら、外の世界から離れた日々を過ごす。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "me-and-you-2012",
+    "title": "孤独な天使たち",
+    "yomi": "こどくなてんしたち",
+    "original": "Io e te",
+    "year": 2012,
+    "director": "ベルナルド・ベルトルッチ",
+    "cast": [
+      "ヤコポ・オルモ・アンティノーリ",
+      "テア・ファルコ"
+    ],
+    "runtime": 97,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 40,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "人付き合いが苦手な14歳の少年ロレンツォは、学校のスキー旅行に行くふりをして、自宅アパートの地下室に1週間こもることにする。ところが、そこへ異母姉のオリヴィアがやって来て、二人きりの奇妙な共同生活が始まる。ベルトルッチの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "fahrenheit-451-1966",
+    "title": "華氏451",
+    "yomi": "かし451",
+    "original": "Fahrenheit 451",
+    "year": 1966,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "オスカー・ウェルナー",
+      "ジュリー・クリスティ",
+      "シリル・キューザック"
+    ],
+    "runtime": 112,
+    "country": "イギリス",
+    "genres": [
+      "SF",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 204,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "本を読むことが禁止された未来の社会。消防士モンターグの仕事は、火事を消すことではなく、隠された本を見つけて燃やすことだった。ある日、彼は、本に興味を持つ若い女性クラリスと出会い、初めて本を開いてしまう。レイ・ブラッドベリの小説をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-bride-wore-black",
+    "title": "黒衣の花嫁",
+    "yomi": "こくいのはなよめ",
+    "original": "La mariée était en noir",
+    "year": 1968,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジャンヌ・モロー",
+      "ジャン＝クロード・ブリアリ",
+      "ミシェル・ブーケ"
+    ],
+    "runtime": 107,
+    "country": "フランス・イタリア",
+    "genres": [
+      "サスペンス",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 12,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "結婚式の日、教会の前で夫を失ったジュリー。数年後、彼女は名前を変え、5人の男たちの前に一人ずつ現れる。彼女の静かな計画は、何を目的としているのか。コーネル・ウールリッチの小説をもとにした、ヒッチコックへの思いが込められたサスペンス。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "mississippi-mermaid",
+    "title": "暗くなるまでこの恋を",
+    "yomi": "くらくなるまでこのこいを",
+    "original": "La sirène du Mississipi",
+    "year": 1969,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジャン＝ポール・ベルモンド",
+      "カトリーヌ・ドヌーヴ"
+    ],
+    "runtime": 123,
+    "country": "フランス・イタリア",
+    "genres": [
+      "サスペンス",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 353,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "インド洋のレユニオン島でたばこ工場を経営するルイは、文通で知り合った女性を花嫁として迎える。ところが、船から降りてきたのは、写真とは違う美しい女性マリオンだった。ルイは彼女に夢中になるが、やがてマリオンは姿を消してしまう。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "bed-and-board",
+    "title": "家庭",
+    "yomi": "かてい",
+    "original": "Domicile conjugal",
+    "year": 1970,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジャン＝ピエール・レオ",
+      "クロード・ジャド",
+      "松本弘子"
+    ],
+    "runtime": 100,
+    "country": "フランス・イタリア",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 180,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アントワーヌ・ドワネルは、バイオリン教師のクリスティーヌと結婚し、パリのアパートで新しい生活を始める。花の色を染める仕事など、変わった職を転々とする彼は、子どもが生まれた後、日本人女性キョウコにひかれていく。「アントワーヌ・ドワネル」シリーズの一作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "two-english-girls",
+    "title": "恋のエチュード",
+    "yomi": "こいのえちゅーど",
+    "original": "Les Deux Anglaises et le Continent",
+    "year": 1971,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジャン＝ピエール・レオ",
+      "キカ・マーカム",
+      "ステイシー・テンデター"
+    ],
+    "runtime": 130,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 105,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "20世紀初め、フランスの青年クロードは、イギリス人の姉妹アンとミュリエルと出会う。クロードはミュリエルにひかれるが、二人の結婚は、家族に反対される。長い年月をかけて、三人の関係は複雑に変わっていく。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "such-a-gorgeous-kid-like-me",
+    "title": "私のように美しい娘",
+    "yomi": "わたしのようにうつくしいむすめ",
+    "original": "Une belle fille comme moi",
+    "year": 1972,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ベルナデット・ラフォン",
+      "アンドレ・デュソリエ",
+      "クロード・ブラッスール"
+    ],
+    "runtime": 98,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 113,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "犯罪を犯した女性の研究をしている社会学者スタニスラスは、刑務所でカミーユという若い女性にインタビューをする。カミーユは、これまでに出会った男たちとの奔放な人生を、楽しそうに語り始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "small-change",
+    "title": "トリュフォーの思春期",
+    "yomi": "とりゅふぉーのししゅんき",
+    "original": "L'Argent de poche",
+    "year": 1976,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジョリー・デムソー",
+      "フィリップ・ゴールドマン",
+      "ジャン＝フランソワ・ステヴナン"
+    ],
+    "runtime": 104,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "家族",
+      "青春"
+    ],
+    "score": null,
+    "hue": 278,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランスの小さな町ティエール。小学校に通う子どもたちの日常を、いくつものエピソードで描く。初めての恋、いたずら、先生との関わり、そして、家庭で問題を抱える少年ジュリアン。子どもたちの世界を、温かい目で見つめた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-man-who-loved-women-1977",
+    "title": "恋愛日記",
+    "yomi": "れんあいにっき",
+    "original": "L'Homme qui aimait les femmes",
+    "year": 1977,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "シャルル・デネル",
+      "ブリジット・フォッセー",
+      "ナタリー・バイ"
+    ],
+    "runtime": 120,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 232,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南フランスのモンペリエ。研究所で働くベルトランは、女性の脚に強い魅力を感じ、出会った女性たちを次々と追いかける生活を送っていた。やがて彼は、これまでの女性たちとの思い出を、本に書き始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-green-room",
+    "title": "緑色の部屋",
+    "yomi": "みどりいろのへや",
+    "original": "La Chambre verte",
+    "year": 1978,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "フランソワ・トリュフォー",
+      "ナタリー・バイ"
+    ],
+    "runtime": 94,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 17,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "第一次世界大戦から10年後のフランス。新聞記者のジュリアンは、亡くなった妻の思い出を大切にし、亡くなった人々を忘れないことに人生を捧げている。ある日、彼は、自分と同じように亡き人を思い続ける女性セシリアと出会う。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "love-on-the-run",
+    "title": "逃げ去る恋",
+    "yomi": "にげさるこい",
+    "original": "L'Amour en fuite",
+    "year": 1979,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ジャン＝ピエール・レオ",
+      "マリー＝フランス・ピジェ",
+      "クロード・ジャド"
+    ],
+    "runtime": 94,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 180,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アントワーヌ・ドワネルは30代になり、妻クリスティーヌとの離婚が決まった。新しい恋人サビーヌとの関係も、どこかぎこちない。駅で、かつての恋人コレットと偶然再会したアントワーヌは、自分の恋の歴史をふり返る。「アントワーヌ・ドワネル」シリーズの最終作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "confidentially-yours",
+    "title": "日曜日が待ち遠しい！",
+    "yomi": "にちようびがまちどおしい",
+    "original": "Vivement dimanche!",
+    "year": 1983,
+    "director": "フランソワ・トリュフォー",
+    "cast": [
+      "ファニー・アルダン",
+      "ジャン＝ルイ・トランティニャン"
+    ],
+    "runtime": 111,
+    "country": "フランス",
+    "genres": [
+      "ミステリー",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 160,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南フランスの町で不動産会社を営むジュリアンは、ある事件の疑いをかけられてしまう。身動きの取れないジュリアンに代わり、彼の秘書バルバラが、真相を探るために動き出す。モノクロで撮られた、トリュフォーの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "le-petit-soldat",
+    "title": "小さな兵隊",
+    "yomi": "ちいさなへいたい",
+    "original": "Le Petit Soldat",
+    "year": 1963,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ミシェル・シュボール",
+      "アンナ・カリーナ"
+    ],
+    "runtime": 88,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 222,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アルジェリア戦争のころのスイス、ジュネーヴ。兵役を逃れてきたフランス人の青年ブリュノは、ある秘密組織の工作員として、危険な任務を命じられる。ためらう彼は、街で出会った若い女性ヴェロニカに心ひかれていく。アンナ・カリーナの映画デビュー作。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "les-carabiniers",
+    "title": "カラビニエ",
+    "yomi": "からびにえ",
+    "original": "Les Carabiniers",
+    "year": 1963,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "マリノ・マッセ",
+      "アルベール・ジュロス",
+      "ジュヌヴィエーヴ・ガレア"
+    ],
+    "runtime": 80,
+    "country": "フランス・イタリア",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 276,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "どこかの国の田舎に暮らす貧しい兄弟ミケランジェロとユリシーズのもとに、王の使いの兵士がやって来る。「戦争に行けば、世界中の宝物が手に入る」と誘われた二人は、意気揚々と出征する。戦争の愚かさを、皮肉たっぷりに描いた作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-married-woman",
+    "title": "恋人のいる時間",
+    "yomi": "こいびとのいるじかん",
+    "original": "Une femme mariée",
+    "year": 1964,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "マーシャ・メリル",
+      "ベルナール・ノエル",
+      "フィリップ・ルロワ"
+    ],
+    "runtime": 95,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 189,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリで暮らす若い人妻シャルロット。パイロットの夫と息子との生活を送りながら、彼女は俳優の恋人とひそかに会っている。ある日、彼女は自分の体の変化に気づく。広告や雑誌があふれる時代の女性を、ゴダールが断片的に描いた作品。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "made-in-u-s-a",
+    "title": "メイド・イン・USA",
+    "yomi": "めいどいんゆーえすえー",
+    "original": "Made in U.S.A.",
+    "year": 1966,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "アンナ・カリーナ",
+      "ジャン＝ピエール・レオ",
+      "ラズロ・サボ"
+    ],
+    "runtime": 85,
+    "country": "フランス",
+    "genres": [
+      "犯罪",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 159,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランスの地方都市アトランティック・シティ。記者のポーラは、かつての恋人リシャールの死の真相を探るため、この街にやって来る。ハードボイルド小説のような謎めいた事件を、鮮やかな色彩で描いた作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "two-or-three-things-i-know-about-her",
+    "title": "彼女について私が知っている二、三の事柄",
+    "yomi": "かのじょについてわたしがしっているにさんのことがら",
+    "original": "2 ou 3 choses que je sais d'elle",
+    "year": 1967,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "マリナ・ヴラディ",
+      "アニー・デュプレー",
+      "ロジェ・モンソレ"
+    ],
+    "runtime": 87,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 151,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリ郊外の新しい団地で、夫と二人の子どもと暮らす主婦ジュリエット。生活費のため、彼女は昼間、誰にも知られずにパリの街で別の顔を見せている。高度成長期のパリの姿を、ささやきのような語りとともに描く。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-chinoise",
+    "title": "中国女",
+    "yomi": "ちゅうごくおんな",
+    "original": "La Chinoise",
+    "year": 1967,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "アンヌ・ヴィアゼムスキー",
+      "ジャン＝ピエール・レオ",
+      "ジュリエット・ベルト"
+    ],
+    "runtime": 96,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 246,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1967年夏、パリのアパートに集まった5人の若者たち。哲学を学ぶ学生ヴェロニクを中心に、彼らは毛沢東の思想を学ぶ勉強会を開き、議論を重ねていく。やがて、彼らの議論は、行動へと変わっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "one-plus-one",
+    "title": "ワン・プラス・ワン",
+    "yomi": "わんぷらすわん",
+    "original": "One Plus One",
+    "year": 1968,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ザ・ローリング・ストーンズ",
+      "アンヌ・ヴィアゼムスキー"
+    ],
+    "runtime": 100,
+    "country": "イギリス",
+    "genres": [
+      "音楽",
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 34,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1968年、ロンドンのスタジオ。ローリング・ストーンズが、新しい曲「悪魔を憐れむ歌」を作り上げていく。そのレコーディングの様子と、政治的なメッセージを含んだ寸劇が、交互に映し出される実験的な作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "tout-va-bien",
+    "title": "万事快調",
+    "yomi": "ばんじかいちょう",
+    "original": "Tout va bien",
+    "year": 1972,
+    "director": "ジャン＝リュック・ゴダール、ジャン＝ピエール・ゴラン",
+    "cast": [
+      "イヴ・モンタン",
+      "ジェーン・フォンダ"
+    ],
+    "runtime": 95,
+    "country": "フランス・イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 335,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリ郊外のソーセージ工場でストライキが起き、取材に来ていたアメリカ人記者スーザンと、映画監督の夫ジャックは、社長と一緒に工場に閉じ込められてしまう。この出来事をきっかけに、二人は自分たちの仕事と関係を見つめ直す。ゴダールとジャン＝ピエール・ゴランの共同監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "every-man-for-himself",
+    "title": "勝手に逃げろ/人生",
+    "yomi": "かってににげろじんせい",
+    "original": "Sauve qui peut (la vie)",
+    "year": 1980,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "イザベル・ユペール",
+      "ジャック・デュトロン",
+      "ナタリー・バイ"
+    ],
+    "runtime": 87,
+    "country": "スイス・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 167,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスの町で暮らすテレビ・ディレクターのポールは、恋人ドゥニーズと別れようとしている。ドゥニーズは、都会を離れて田舎で暮らそうとしている。一方、都会で働く若い女性イザベルは、ポールの前に現れる。3人の人生が交差する、ゴダールの商業映画への復帰作。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "passion-1982",
+    "title": "パッション",
+    "yomi": "ぱっしょん",
+    "original": "Passion",
+    "year": 1982,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "イザベル・ユペール",
+      "ハンナ・シグラ",
+      "ミシェル・ピコリ",
+      "イエジー・ラジヴィウォヴィチ"
+    ],
+    "runtime": 88,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 248,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスの撮影所で、ポーランドから来た映画監督ジェルジーが、有名な絵画を生きた人間で再現する映画を撮っている。しかし、撮影はなかなか進まない。近くの工場で働く女性イザベルや、ホテルの女主人ハンナとの関わりの中で、彼は「物語」を探し続ける。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "hail-mary",
+    "title": "ゴダールのマリア",
+    "yomi": "ごだーるのまりあ",
+    "original": "Je vous salue, Marie",
+    "year": 1985,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ミリエム・ルーセル",
+      "ティエリー・ロード"
+    ],
+    "runtime": 72,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 4,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスの町で、ガソリンスタンドを手伝いながらバスケットボールをしている少女マリー。恋人のタクシー運転手ジョゼフとは、まだ深い関係ではない。ところが、ある日マリーは、天使から不思議な知らせを受ける。聖書の物語を現代に置き換えた作品。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "detective-1985",
+    "title": "ゴダールの探偵",
+    "yomi": "ごだーるのたんてい",
+    "original": "Détective",
+    "year": 1985,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ナタリー・バイ",
+      "クロード・ブラッスール",
+      "ジョニー・アリディ",
+      "ジャン＝ピエール・レオ"
+    ],
+    "runtime": 95,
+    "country": "フランス",
+    "genres": [
+      "犯罪",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 133,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの高級ホテルで、2年前に起きた事件の謎を探る探偵たち。同じホテルには、借金に苦しむ飛行機会社の夫婦と、ボクシングの興行主が泊まっていた。お金をめぐって、それぞれの思惑が交錯する。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "king-lear-1987",
+    "title": "ゴダールのリア王",
+    "yomi": "ごだーるのりあおう",
+    "original": "King Lear",
+    "year": 1987,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "バージェス・メレディス",
+      "モリー・リングウォルド",
+      "ピーター・セラーズ",
+      "ジャン＝リュック・ゴダール"
+    ],
+    "runtime": 90,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 228,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "チェルノブイリ原発事故の後、すべての芸術が失われてしまった世界。シェイクスピアの子孫ウィリアム・シェイクスピア五世は、失われた戯曲を取り戻そうと、スイスの湖畔を訪れる。そこで彼は、娘と暮らす老人に出会う。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "keep-your-right-up",
+    "title": "右側に気をつけろ",
+    "yomi": "みぎがわにきをつけろ",
+    "original": "Soigne ta droite",
+    "year": 1987,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ジャン＝リュック・ゴダール",
+      "ジャック・ヴィルレ",
+      "ジェーン・バーキン"
+    ],
+    "runtime": 82,
+    "country": "フランス・スイス",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 134,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ある男が、一本の映画を一日で完成させ、その夜のうちに映画館に届けるよう依頼される。彼は飛行機に乗り込むが、機内には奇妙な乗客たちがいた。ゴダール自身が「白痴」と呼ばれる男を演じる、詩的でユーモラスな作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "nouvelle-vague-1990",
+    "title": "ヌーヴェルヴァーグ",
+    "yomi": "ぬーゔぇるゔぁーぐ",
+    "original": "Nouvelle Vague",
+    "year": 1990,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "アラン・ドロン",
+      "ドミツィアーナ・ジョルダーノ"
+    ],
+    "runtime": 89,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 235,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスの湖のほとりに屋敷を持つ裕福な女性実業家エレナは、道で倒れていた男性を助け、屋敷に住まわせる。やがて、二人は恋に落ちる。ところが、ある出来事の後、男とよく似た別の人物がエレナの前に現れる。アラン・ドロン主演。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "germany-year-90-nine-zero",
+    "title": "新ドイツ零年",
+    "yomi": "しんどいつれいねん",
+    "original": "Allemagne 90 neuf zéro",
+    "year": 1991,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "エディ・コンスタンティーヌ",
+      "ハンス・ツィシュラー"
+    ],
+    "runtime": 62,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 67,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ベルリンの壁が崩れた後のドイツ。東ドイツで、長く忘れられていたスパイ、レミー・コーションは、西へ向かって旅を始める。統一へ向かうドイツの風景の中で、歴史と孤独について考える作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "oh-woe-is-me",
+    "title": "ゴダールの決別",
+    "yomi": "ごだーるのけつべつ",
+    "original": "Hélas pour moi",
+    "year": 1993,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ジェラール・ドパルデュー",
+      "ローランス・マスリア"
+    ],
+    "runtime": 84,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 79,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスのレマン湖のほとりの村。出版社の男が、ある夏の出来事を調べるためにやって来る。その出来事とは、村の夫婦の夫に、神が乗り移ったという不思議な話だった。ジェラール・ドパルデュー主演。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "forever-mozart",
+    "title": "フォーエヴァー・モーツァルト",
+    "yomi": "ふぉーえゔぁーもーつぁると",
+    "original": "For Ever Mozart",
+    "year": 1996,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "マドレーヌ・アサス",
+      "フレデリック・ピエロ"
+    ],
+    "runtime": 84,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 257,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "哲学を学ぶ若い女性カミーユは、戦争の続くサラエボで演劇を上演するため、仲間とともに旅立つ。一方、年老いた映画監督は、新しい映画の撮影に苦労している。戦争と芸術について考えた作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "in-praise-of-love",
+    "title": "愛の世紀",
+    "yomi": "あいのせいき",
+    "original": "Éloge de l'amour",
+    "year": 2001,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ブリュノ・ピュジュリュ",
+      "セシル・カンプ"
+    ],
+    "runtime": 98,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 71,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリで、若い男エドガーは、「愛」について考える作品を作ろうとしている。彼は、出会いや別れ、仕事、老いを通して愛を描こうとし、かつて出会った女性を探す。白黒とカラーの2部で構成された作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "notre-musique",
+    "title": "アワーミュージック",
+    "yomi": "あわーみゅーじっく",
+    "original": "Notre musique",
+    "year": 2004,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "サラ・アドラー",
+      "ナード・デューウ",
+      "ジャン＝リュック・ゴダール"
+    ],
+    "runtime": 80,
+    "country": "フランス・スイス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 148,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "「地獄」「煉獄」「天国」の3つの章で構成された作品。中心となる「煉獄」では、戦争の傷跡が残るサラエボで開かれた文学の会議に、ゴダール自身や、若いジャーナリストのオルガが参加する。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "film-socialisme",
+    "title": "ゴダール・ソシアリスム",
+    "yomi": "ごだーるそしありすむ",
+    "original": "Film socialisme",
+    "year": 2010,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "パティ・スミス",
+      "アラン・バディウ"
+    ],
+    "runtime": 101,
+    "country": "スイス・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 184,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "地中海をめぐる豪華客船。乗客たちは、それぞれの言語で会話を交わしている。一方、フランスの田舎のガソリンスタンドでは、ある一家の子どもたちが両親に問いかける。ヨーロッパの歴史と現在を、映像と言葉で見つめた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "goodbye-to-language",
+    "title": "さらば、愛の言葉よ",
+    "yomi": "さらばあいのことばよ",
+    "original": "Adieu au langage",
+    "year": 2014,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "エロイーズ・ゴデ",
+      "カメル・アブデリ",
+      "ロクシー"
+    ],
+    "runtime": 70,
+    "country": "スイス・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 222,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "人妻と独身の男が出会い、恋をし、別れる。やがて、また別の男女が同じように出会う。そして、一匹の犬が、町と自然の間をさまよう。ゴダールが3Dで撮影した、映像の実験に満ちた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-image-book",
+    "title": "イメージの本",
+    "yomi": "いめーじのほん",
+    "original": "Le Livre d'image",
+    "year": 2018,
+    "director": "ジャン＝リュック・ゴダール",
+    "cast": [
+      "ジャン＝リュック・ゴダール"
+    ],
+    "runtime": 84,
+    "country": "スイス・フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 271,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "映画、絵画、ニュース映像。さまざまな映像の断片が、ゴダール自身の語りとともに組み合わされていく。5つの章を通じて、映像と言葉、戦争と歴史、そしてアラブ世界について考える、ゴダール最後の長編作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-pointe-courte",
+    "title": "ラ・ポワント・クールト",
+    "yomi": "らぽわんとくーると",
+    "original": "La Pointe Courte",
+    "year": 1955,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "シルヴィア・モンフォール",
+      "フィリップ・ノワレ"
+    ],
+    "runtime": 80,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 18,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南フランスの小さな漁村ラ・ポワント・クールト。生まれ故郷に戻ってきた青年のもとに、パリから妻がやって来る。二人は、別れるかどうかを考えながら、村を歩きまわる。村人たちの暮らしと、夫婦の会話を交互に描く、ヴァルダの長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "daguerreotypes",
+    "title": "ダゲール街の人々",
+    "yomi": "だげーるがいのひとびと",
+    "original": "Daguerréotypes",
+    "year": 1975,
+    "director": "アニエス・ヴァルダ",
+    "cast": [],
+    "runtime": 79,
+    "country": "フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 189,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリ14区のダゲール通り。ヴァルダが自宅のある通りの商店主たちにカメラを向ける。香水店の老夫婦、パン屋、肉屋、仕立て屋。毎日同じように続いていく、街の人々のささやかな暮らしを記録した作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "one-sings-the-other-doesn-t",
+    "title": "歌う女・歌わない女",
+    "yomi": "うたうおんなうたわないおんな",
+    "original": "L'une chante, l'autre pas",
+    "year": 1977,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "テレーズ・リオタール",
+      "ヴァレリー・メレス"
+    ],
+    "runtime": 120,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 179,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1962年のパリ。歌手を目指す17歳のポリーヌと、二人の子どもを育てる22歳のシュザンヌ。ある出来事をきっかけに知り合った二人は、10年以上にわたって手紙を交わし、それぞれの道を歩んでいく。女性たちの友情と生き方を描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "jane-b-par-agnes-v",
+    "title": "アニエス・vによるジェーン・b",
+    "yomi": "あにえすゔいによるじぇーんびー",
+    "original": "Jane B. par Agnès V.",
+    "year": 1988,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "ジェーン・バーキン"
+    ],
+    "runtime": 97,
+    "country": "フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 321,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "40歳を迎えた歌手で俳優のジェーン・バーキン。ヴァルダは、彼女にさまざまな役を演じてもらいながら、インタビューを重ねていく。名画の中の人物、西部劇のヒロイン。ジェーン・バーキンという一人の女性の肖像を、自由な形で描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kung-fu-master",
+    "title": "カンフー・マスター！",
+    "yomi": "かんふーますたー",
+    "original": "Kung-fu master!",
+    "year": 1988,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "ジェーン・バーキン",
+      "マチュー・ドゥミ",
+      "シャルロット・ゲンズブール"
+    ],
+    "runtime": 80,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 158,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "40歳の女性マリー＝ジャンヌは、娘の同級生で、カンフーのテレビ・ゲームに夢中な少年ジュリアンに、心をひかれてしまう。自分の気持ちに戸惑いながら過ごす彼女の姿を描く。ジェーン・バーキンと、彼女の家族やヴァルダの息子が出演している。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "jacquot-de-nantes",
+    "title": "ジャック・ドゥミの少年期",
+    "yomi": "じゃっくどぅみのしょうねんき",
+    "original": "Jacquot de Nantes",
+    "year": 1991,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "フィリップ・マロン",
+      "エドゥアール・ジョボー",
+      "ローラン・モニエ"
+    ],
+    "runtime": 118,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 67,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1940年代のフランス、ナント。修理工場を営む両親のもとで育つ少年ジャコは、人形劇や映画に夢中になり、映画監督になることを夢見る。『シェルブールの雨傘』の監督ジャック・ドゥミの少年時代を、妻のヴァルダが描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "one-hundred-and-one-nights",
+    "title": "百一夜",
+    "yomi": "ひゃくいちや",
+    "original": "Les Cent et Une Nuits de Simon Cinéma",
+    "year": 1995,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "ミシェル・ピコリ",
+      "ジュリー・ガイエ",
+      "マルチェロ・マストロヤンニ"
+    ],
+    "runtime": 101,
+    "country": "フランス・イギリス",
+    "genres": [
+      "コメディ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 38,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "映画の誕生から100年。映画そのものを体現する老人シモン・シネマは、パリ郊外の屋敷で、記憶が少しずつ薄れていく日々を送っている。彼は、若い映画学生カミーユを雇い、毎日、映画の思い出を語ってもらう。たくさんのスターが顔を見せる作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-beaches-of-agnes",
+    "title": "アニエスの浜辺",
+    "yomi": "あにえすのはまべ",
+    "original": "Les Plages d'Agnès",
+    "year": 2008,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "アニエス・ヴァルダ"
+    ],
+    "runtime": 110,
+    "country": "フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 96,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "80歳を迎えたアニエス・ヴァルダが、自らの人生を振り返る。ベルギーで過ごした少女時代、写真家としての出発、夫ジャック・ドゥミとの日々。各地の浜辺に鏡を並べたり、パリの通りに砂を敷いたりしながら、彼女の思い出が描かれる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "varda-by-agnes",
+    "title": "アニエスによるヴァルダ",
+    "yomi": "あにえすによるゔぁるだ",
+    "original": "Varda par Agnès",
+    "year": 2019,
+    "director": "アニエス・ヴァルダ",
+    "cast": [
+      "アニエス・ヴァルダ"
+    ],
+    "runtime": 115,
+    "country": "フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 97,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アニエス・ヴァルダが、観客を前に、自身の60年以上にわたる創作の歩みを語る。映画、写真、美術作品。それぞれの作品がどのように生まれたのかを、映像とともに紹介していく。ヴァルダの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-sign-of-leo",
+    "title": "獅子座",
+    "yomi": "ししざ",
+    "original": "Le Signe du Lion",
+    "year": 1962,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ジェス・ハーン",
+      "ミシェル・ジラルドン"
+    ],
+    "runtime": 103,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 140,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリで暮らす音楽家ピエールのもとに、おばの莫大な遺産が入るという知らせが届く。友人たちを招いて騒ぐピエールだったが、実は遺産はいとこのものになると分かる。お金を失った彼は、夏のパリで、しだいに居場所をなくしていく。ロメールの長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "love-in-the-afternoon-1972",
+    "title": "愛の昼下がり",
+    "yomi": "あいのひるさがり",
+    "original": "L'Amour l'après-midi",
+    "year": 1972,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ベルナール・ヴェルレー",
+      "ズーズー",
+      "フランソワーズ・ヴェルレー"
+    ],
+    "runtime": 97,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 293,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの会社を経営するフレデリックは、妻と幼い子どもと幸せに暮らしている。ある日、昔の知り合いの女性クロエが、突然彼のオフィスを訪ねてくる。午後のひとときを彼女と過ごすうちに、彼の心は揺れ動いていく。「六つの教訓話」の最終作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "perceval-le-gallois",
+    "title": "聖杯伝説",
+    "yomi": "せいはいでんせつ",
+    "original": "Perceval le Gallois",
+    "year": 1978,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ファブリス・ルキーニ",
+      "アンドレ・デュソリエ",
+      "アリエル・ドンバール"
+    ],
+    "runtime": 140,
+    "country": "フランス",
+    "genres": [
+      "ファンタジー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 86,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ウェールズの森で母と暮らしていた若者ペルスヴァルは、騎士たちと出会い、自分も騎士になろうとアーサー王の宮廷を目指す。何も知らない純朴な彼は、旅の中で、さまざまな冒険と出会いを重ねていく。中世の物語を、舞台のような美術と歌で描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-aviator-s-wife",
+    "title": "飛行士の妻",
+    "yomi": "ひこうしのつま",
+    "original": "La Femme de l'aviateur",
+    "year": 1981,
+    "director": "エリック・ロメール",
+    "cast": [
+      "フィリップ・マルロー",
+      "マリー・リヴィエール",
+      "アンヌ＝ロール・ムーリー"
+    ],
+    "runtime": 104,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 306,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "郵便局で夜勤をしている青年フランソワは、恋人のアンヌの部屋から、パイロットの男が出てくるのを見かけてしまう。気になったフランソワは、その男のあとをつけ始める。途中で出会った少女リュシーも加わり、奇妙な追跡が始まる。「喜劇と格言劇」シリーズの第1作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-good-marriage",
+    "title": "美しき結婚",
+    "yomi": "うつくしきけっこん",
+    "original": "Le Beau Mariage",
+    "year": 1982,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ベアトリス・ロマン",
+      "アンドレ・デュソリエ",
+      "アリエル・ドンバール"
+    ],
+    "runtime": 97,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 318,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "美術史を学ぶサビーヌは、恋人との関係を終わらせ、結婚することを決意する。まだ相手は決まっていないが、友人の紹介で出会った弁護士のエドモンに狙いを定め、彼と結婚すると思い込んでしまう。「喜劇と格言劇」シリーズの一作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "boyfriends-and-girlfriends",
+    "title": "友だちの恋人",
+    "yomi": "ともだちのこいびと",
+    "original": "L'Ami de mon amie",
+    "year": 1987,
+    "director": "エリック・ロメール",
+    "cast": [
+      "エマニュエル・ショーレ",
+      "ソフィー・ルノワール",
+      "エリック・ヴィラール"
+    ],
+    "runtime": 103,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 135,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリ郊外の新しい街セルジー＝ポントワーズ。市役所で働く内気なブランシュは、明るい学生レアと友だちになる。レアには恋人がいるが、ブランシュはその恋人の友人に心ひかれる。夏の日々の中で、4人の関係が入れ替わっていく。「喜劇と格言劇」シリーズの最終作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "4-adventures-of-reinette-and-mirabelle",
+    "title": "レネットとミラベル/四つの冒険",
+    "yomi": "れねっとみらべるよっつのぼうけん",
+    "original": "4 aventures de Reinette et Mirabelle",
+    "year": 1987,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ジョエル・ミケル",
+      "ジェシカ・フォルド"
+    ],
+    "runtime": 99,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 161,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "田舎で暮らす絵描きのレネットと、パリの学生ミラベル。偶然出会った二人の若い女性は、友だちになり、パリで一緒に暮らし始める。性格の違う二人の、ちょっとした冒険を4つのエピソードで描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-tale-of-springtime",
+    "title": "春のソナタ",
+    "yomi": "はるのそなた",
+    "original": "Conte de printemps",
+    "year": 1990,
+    "director": "エリック・ロメール",
+    "cast": [
+      "アンヌ・テセードル",
+      "フロランス・ダレル",
+      "ユーグ・ケステル"
+    ],
+    "runtime": 107,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 293,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "高校で哲学を教えるジャンヌは、パーティーで、ピアノを学ぶ少女ナターシャと知り合う。ナターシャに誘われて彼女の家に泊まることになったジャンヌは、彼女の父親とその若い恋人との、複雑な関係に巻き込まれる。「四季の物語」シリーズの第1作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-tale-of-winter",
+    "title": "冬物語",
+    "yomi": "ふゆものがたり",
+    "original": "Conte d'hiver",
+    "year": 1992,
+    "director": "エリック・ロメール",
+    "cast": [
+      "シャルロット・ヴェリ",
+      "フレデリック・ヴァン・デン・ドリエッシュ",
+      "ミシェル・ヴォレッティ"
+    ],
+    "runtime": 114,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 0,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夏のバカンスで、フェリシーはシャルルという青年と恋に落ちる。しかし、別れ際にフェリシーが住所を書き間違えたため、二人は連絡が取れなくなってしまう。5年後、娘を育てるフェリシーは、二人の男性の間で揺れながらも、シャルルを忘れられずにいた。「四季の物語」シリーズの一作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-tree-the-mayor-and-the-mediatheque",
+    "title": "木と市長と文化会館",
+    "yomi": "きとしちょうとぶんかかいかん",
+    "original": "L'Arbre, le Maire et la Médiathèque",
+    "year": 1993,
+    "director": "エリック・ロメール",
+    "cast": [
+      "パスカル・グレゴリー",
+      "アリエル・ドンバール",
+      "ファブリス・ルキーニ"
+    ],
+    "runtime": 105,
+    "country": "フランス",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 166,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランスの小さな村。社会党の村長ジュリアンは、村に大きな文化会館を建てる計画を進めている。ところが、建設予定地は、村の人々が大切にしてきた美しい野原で、計画に反対する小学校の先生が現れる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "rendezvous-in-paris",
+    "title": "パリのランデブー",
+    "yomi": "ぱりのらんでぶー",
+    "original": "Les Rendez-vous de Paris",
+    "year": 1995,
+    "director": "エリック・ロメール",
+    "cast": [
+      "クララ・ベラール",
+      "アントワーヌ・バズレール",
+      "オーロール・ローシェール"
+    ],
+    "runtime": 100,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 355,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリを舞台に、若い男女の出会いとすれ違いを描く3つの物語。恋人の浮気を疑う女子学生、公園で会う約束を重ねる二人、美術館で出会った女性を追いかける画家。パリの街を歩くことの楽しさに満ちたオムニバス作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-summer-s-tale",
+    "title": "夏物語",
+    "yomi": "なつものがたり",
+    "original": "Conte d'été",
+    "year": 1996,
+    "director": "エリック・ロメール",
+    "cast": [
+      "メルヴィル・プポー",
+      "アマンダ・ラングレ",
+      "グウェナエル・シモン",
+      "オーレリア・ノラン"
+    ],
+    "runtime": 113,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "青春"
+    ],
+    "score": null,
+    "hue": 2,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大学を卒業したばかりの青年ガスパールは、恋人のレナを待ちながら、ブルターニュの海辺の町で夏休みを過ごしている。そこで彼は、明るいウェイトレスのマルゴや、魅力的な女性ソレーヌと知り合い、3人の女性の間で迷い始める。「四季の物語」シリーズの一作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "autumn-tale",
+    "title": "恋の秋",
+    "yomi": "こいのあき",
+    "original": "Conte d'automne",
+    "year": 1998,
+    "director": "エリック・ロメール",
+    "cast": [
+      "マリー・リヴィエール",
+      "ベアトリス・ロマン",
+      "アラン・リボル"
+    ],
+    "runtime": 112,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 245,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南フランスでぶどう園を営む未亡人マガリ。仕事に打ち込む彼女のために、親友のイザベルは、こっそり新聞の恋人募集広告を出し、自分がマガリになりすまして男性と会う。一方、息子の恋人も、マガリに別の男性を紹介しようとする。「四季の物語」シリーズの最終作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-lady-and-the-duke",
+    "title": "グレースと公爵",
+    "yomi": "ぐれーすとこうしゃく",
+    "original": "L'Anglaise et le Duc",
+    "year": 2001,
+    "director": "エリック・ロメール",
+    "cast": [
+      "ルーシー・ラッセル",
+      "ジャン＝クロード・ドレフュス"
+    ],
+    "runtime": 129,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 284,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランス革命の時代のパリ。スコットランド出身の貴婦人グレースは、かつての恋人で、王のいとこであるオルレアン公と、今でも友情で結ばれていた。革命が激しさを増す中、王党派のグレースは、危険を冒して人々を助けようとする。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "triple-agent-2004",
+    "title": "三重スパイ",
+    "yomi": "さんじゅうすぱい",
+    "original": "Triple agent",
+    "year": 2004,
+    "director": "エリック・ロメール",
+    "cast": [
+      "セルジュ・レンコ",
+      "カテリーナ・ディダスカル"
+    ],
+    "runtime": 115,
+    "country": "フランス・イタリア・スペイン・ギリシャ・ロシア",
+    "genres": [
+      "サスペンス",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 297,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1936年のパリ。ロシアから亡命してきた元軍人フョードルは、亡命ロシア人たちの組織で働いている。ギリシャ出身の画家である妻アルシノエは、夫が本当は何をしているのか分からず、不安を募らせていく。実際の出来事をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-romance-of-astrea-and-celadon",
+    "title": "我が至上の愛 〜アストレとセラドン〜",
+    "yomi": "わがしじょうのあいあすとれとせらどん",
+    "original": "Les Amours d'Astrée et de Céladon",
+    "year": 2007,
+    "director": "エリック・ロメール",
+    "cast": [
+      "アンディ・ジレ",
+      "ステファニー・クレイヤンクール"
+    ],
+    "runtime": 109,
+    "country": "フランス・イタリア・スペイン",
+    "genres": [
+      "恋愛",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 113,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "5世紀のガリア。羊飼いの娘アストレと、青年セラドンは深く愛し合っていた。ところが、誤解からアストレに「二度と私の前に現れないで」と言われたセラドンは、川に身を投げてしまう。17世紀の長編小説をもとにした、ロメールの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-lovers-1958",
+    "title": "恋人たち",
+    "yomi": "こいびとたち",
+    "original": "Les Amants",
+    "year": 1958,
+    "director": "ルイ・マル",
+    "cast": [
+      "ジャンヌ・モロー",
+      "アラン・キュニー",
+      "ジャン＝マルク・ボリー"
+    ],
+    "runtime": 90,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 177,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランスの地方都市ディジョン。新聞社の社長の妻ジャンヌは、退屈な毎日から逃れるように、パリの友人のもとへ通っている。ある夜、車が故障したジャンヌは、通りがかった青年ベルナールに家まで送ってもらう。その夜、彼女の人生は大きく変わる。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-very-private-affair",
+    "title": "私生活",
+    "yomi": "しせいかつ",
+    "original": "Vie privée",
+    "year": 1962,
+    "director": "ルイ・マル",
+    "cast": [
+      "ブリジット・バルドー",
+      "マルチェロ・マストロヤンニ"
+    ],
+    "runtime": 95,
+    "country": "フランス・イタリア",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 14,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スイスで育ったジルは、パリに出てモデルとなり、やがて映画スターになる。しかし、有名になるにつれ、彼女の私生活は世間の好奇の目にさらされていく。ブリジット・バルドーが、自身とも重なる人気女優の孤独を演じた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "viva-maria",
+    "title": "ビバ！マリア",
+    "yomi": "びばまりあ",
+    "original": "Viva Maria!",
+    "year": 1965,
+    "director": "ルイ・マル",
+    "cast": [
+      "ブリジット・バルドー",
+      "ジャンヌ・モロー",
+      "ジョージ・ハミルトン"
+    ],
+    "runtime": 120,
+    "country": "フランス・イタリア",
+    "genres": [
+      "コメディ",
+      "アクション",
+      "西部劇"
+    ],
+    "score": null,
+    "hue": 351,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "20世紀初め、中央アメリカの架空の国。父を亡くしたアイルランド系の娘マリアは、旅回りの一座に加わり、看板歌手のマリアと二人で舞台に立つ。やがて二人のマリアは、独裁者に立ち向かう革命に巻き込まれていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-thief-of-paris",
+    "title": "パリの大泥棒",
+    "yomi": "ぱりのおおどろぼう",
+    "original": "Le Voleur",
+    "year": 1967,
+    "director": "ルイ・マル",
+    "cast": [
+      "ジャン＝ポール・ベルモンド",
+      "ジュヌヴィエーヴ・ビジョルド",
+      "マリー・デュボワ"
+    ],
+    "runtime": 120,
+    "country": "フランス・イタリア",
+    "genres": [
+      "犯罪",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 344,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "19世紀末のパリ。裕福な家に生まれた青年ジョルジュは、財産を使い込んだうえ、愛する女性との結婚まで邪魔したおじに仕返しをするため、泥棒になる。上流社会の屋敷に忍び込む彼は、やがて泥棒の世界で生きていくことになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "black-moon",
+    "title": "ブラック・ムーン",
+    "yomi": "ぶらっくむーん",
+    "original": "Black Moon",
+    "year": 1975,
+    "director": "ルイ・マル",
+    "cast": [
+      "キャスリン・ハリソン",
+      "テレーズ・ギーゼ",
+      "ジョー・ダレッサンドロ"
+    ],
+    "runtime": 100,
+    "country": "フランス・西ドイツ",
+    "genres": [
+      "ファンタジー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 343,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "男女が争う謎の戦争から逃れた少女リリーは、田舎の古い屋敷にたどり着く。そこには、ベッドに寝たきりの老女と、不思議な姉弟、そして話をする一角獣がいた。夢のような世界を描いた、ルイ・マルの異色作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "pretty-baby",
+    "title": "プリティ・ベビー",
+    "yomi": "ぷりてぃべびー",
+    "original": "Pretty Baby",
+    "year": 1978,
+    "director": "ルイ・マル",
+    "cast": [
+      "ブルック・シールズ",
+      "キース・キャラダイン",
+      "スーザン・サランドン"
+    ],
+    "runtime": 110,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 213,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1917年、アメリカのニューオーリンズ。12歳の少女ヴァイオレットは、母とともに、歓楽街の館で暮らしている。そこにやって来た写真家のベロックは、館の女性たちを撮影するうちに、ヴァイオレットと親しくなっていく。ルイ・マルのアメリカでの第1作。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "my-dinner-with-andre",
+    "title": "アンドレとの夕食",
+    "yomi": "あんどれとのゆうしょく",
+    "original": "My Dinner with Andre",
+    "year": 1981,
+    "director": "ルイ・マル",
+    "cast": [
+      "ウォーレス・ショーン",
+      "アンドレ・グレゴリー"
+    ],
+    "runtime": 110,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 277,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ニューヨークの劇作家ウォーリーは、気が進まないまま、長年会っていなかった演出家のアンドレとレストランで夕食をとることになる。演劇をやめて世界を旅してきたアンドレの不思議な体験談をきっかけに、二人の会話は人生の意味へと広がっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "alamo-bay",
+    "title": "アラモ・ベイ",
+    "yomi": "あらもべい",
+    "original": "Alamo Bay",
+    "year": 1985,
+    "director": "ルイ・マル",
+    "cast": [
+      "エド・ハリス",
+      "エイミー・マディガン",
+      "ホー・グエン"
+    ],
+    "runtime": 98,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 349,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1979年、テキサスの海辺の町。ベトナムから来た難民たちが、エビ漁を始める。景気が悪く、仕事を奪われると感じた地元の漁師たちは、彼らに反発し始める。地元の女性グローリーは、ベトナム人の青年ディンを雇うが、町の対立は深まっていく。実際の出来事をもとにした作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "may-fools",
+    "title": "五月のミル",
+    "yomi": "ごがつのみる",
+    "original": "Milou en mai",
+    "year": 1990,
+    "director": "ルイ・マル",
+    "cast": [
+      "ミシェル・ピコリ",
+      "ミウ＝ミウ",
+      "ミシェル・デュショーソワ"
+    ],
+    "runtime": 107,
+    "country": "フランス・イタリア",
+    "genres": [
+      "コメディ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 333,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1968年5月、パリで学生や労働者の運動が盛り上がるころ。南フランスの田舎の屋敷で暮らす老母が亡くなり、ミルをはじめとする一家が葬儀のために集まる。遺産の分け方を話し合ううちに、パリの騒ぎが田舎にまで伝わってくる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "damage-1992",
+    "title": "ダメージ",
+    "yomi": "だめーじ",
+    "original": "Damage",
+    "year": 1992,
+    "director": "ルイ・マル",
+    "cast": [
+      "ジェレミー・アイアンズ",
+      "ジュリエット・ビノシュ",
+      "ミランダ・リチャードソン"
+    ],
+    "runtime": 111,
+    "country": "イギリス・フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 71,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イギリスの政治家スティーヴンは、成功した人生を送り、家族にも恵まれていた。ある日、パーティーで息子の恋人アンナと出会った彼は、抑えきれない思いにとらわれ、危うい関係に足を踏み入れてしまう。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "vanya-on-42nd-street",
+    "title": "42丁目のワーニャ",
+    "yomi": "よんじゅうにちょうめのわーにゃ",
+    "original": "Vanya on 42nd Street",
+    "year": 1994,
+    "director": "ルイ・マル",
+    "cast": [
+      "ウォーレス・ショーン",
+      "ジュリアン・ムーア",
+      "ブルック・スミス"
+    ],
+    "runtime": 119,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 104,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ニューヨーク42丁目の、古く壊れかけた劇場。俳優たちが集まり、チェーホフの戯曲『ワーニャ伯父さん』のリハーサルを始める。普段着のままの俳優たちの稽古は、いつの間にか本物の舞台のように引き込まれていく。ルイ・マルの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "angels-of-sin",
+    "title": "罪の天使たち",
+    "yomi": "つみのてんしたち",
+    "original": "Les Anges du péché",
+    "year": 1943,
+    "director": "ロベール・ブレッソン",
+    "cast": [
+      "ルネ・フォール",
+      "ジャニー・オルト",
+      "シルヴィ"
+    ],
+    "runtime": 96,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 53,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "裕福な家庭に育った若い女性アンヌ＝マリーは、罪を犯した女性たちを助ける修道会に入る。彼女は、刑務所で出会ったテレーズという女性を救おうと心に決めるが、テレーズはかたくなに心を閉ざしていた。ブレッソンの長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "les-dames-du-bois-de-boulogne",
+    "title": "ブローニュの森の貴婦人たち",
+    "yomi": "ぶろーにゅのもりのきふじんたち",
+    "original": "Les Dames du Bois de Boulogne",
+    "year": 1945,
+    "director": "ロベール・ブレッソン",
+    "cast": [
+      "マリア・カザレス",
+      "エリナ・ラブルデット",
+      "ポール・ベルナール"
+    ],
+    "runtime": 86,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 347,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの上流社会。エレーヌは、恋人ジャンの心が離れていくのを感じ、自分から別れを告げる。しかし、プライドを傷つけられた彼女は、ひそかに仕返しを計画する。彼女は、ある母娘を使って、ジャンに近づけていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-trial-of-joan-of-arc",
+    "title": "ジャンヌ・ダルク裁判",
+    "yomi": "じゃんぬだるくさいばん",
+    "original": "Procès de Jeanne d'Arc",
+    "year": 1962,
+    "director": "ロベール・ブレッソン",
+    "cast": [
+      "フロランス・ドゥレ"
+    ],
+    "runtime": 65,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 236,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1431年、イギリス軍に捕らえられたジャンヌ・ダルクは、ルーアンで、異端の疑いをかけられ、裁判にかけられる。厳しい尋問に、19歳のジャンヌは静かに、まっすぐに答えていく。実際の裁判記録をもとに、無駄のない演出で描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-gentle-woman",
+    "title": "やさしい女",
+    "yomi": "やさしいおんな",
+    "original": "Une femme douce",
+    "year": 1969,
+    "director": "ロベール・ブレッソン",
+    "cast": [
+      "ドミニク・サンダ",
+      "ギイ・フランジャン"
+    ],
+    "runtime": 88,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 70,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリのアパートで、質屋の主人の若い妻が亡くなる。夫は、横たわる妻のそばで、二人の出会いから結婚生活までを思い返していく。なぜ彼女は心を閉ざしてしまったのか。ドストエフスキーの短編をもとにした、ブレッソン初のカラー作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "four-nights-of-a-dreamer",
+    "title": "白夜",
+    "yomi": "はくや",
+    "original": "Quatre nuits d'un rêveur",
+    "year": 1971,
+    "director": "ロベール・ブレッソン",
+    "cast": [
+      "イザベル・ヴェンガルテン",
+      "ギヨーム・デ・フォレ"
+    ],
+    "runtime": 83,
+    "country": "フランス・イタリア",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 305,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリのポン・ヌフ橋。孤独な画家の青年ジャックは、夜の橋の上で、川に身を投げようとしていた女性マルトを助ける。彼女は、1年前に別れた恋人を待っていた。4つの夜を通じて、二人の心は少しずつ近づいていく。ドストエフスキーの小説をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "trafic-1971",
+    "title": "トラフィック",
+    "yomi": "とらふぃっく",
+    "original": "Trafic",
+    "year": 1971,
+    "director": "ジャック・タチ",
+    "cast": [
+      "ジャック・タチ",
+      "マリア・キンバリー"
+    ],
+    "runtime": 96,
+    "country": "フランス・イタリア",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 50,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "自動車メーカーで働くユロ氏は、新しく作ったキャンピングカーを、アムステルダムの自動車ショーに運ぶことになる。ところが、道中では、パンク、ガス欠、交通事故と、次々とトラブルが起き、ショーの開幕に間に合わなくなりそうになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "parade-1974",
+    "title": "パラード",
+    "yomi": "ぱらーど",
+    "original": "Parade",
+    "year": 1974,
+    "director": "ジャック・タチ",
+    "cast": [
+      "ジャック・タチ"
+    ],
+    "runtime": 89,
+    "country": "フランス・スウェーデン",
+    "genres": [
+      "コメディ",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 313,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スウェーデンのサーカス小屋。ジャック・タチが司会を務め、曲芸師やパントマイム、ミュージシャンたちが次々に登場する。客席の観客たちもいつの間にか舞台の一部になっていく。テレビのために作られた、タチの最後の作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "port-of-call-1948",
+    "title": "港の女",
+    "yomi": "みなとのおんな",
+    "original": "Hamnstad",
+    "year": 1948,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "ニーネ＝クリスティーネ・ヨンソン",
+      "ベンクト・エクルンド"
+    ],
+    "runtime": 100,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 233,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スウェーデンの港町。荒れた家庭で育ったベリットは、自暴自棄になって海に身を投げようとするが、助けられる。その後、船乗りのイェスタと出会った彼女は、彼にひかれていくが、自分の過去を打ち明けられずにいた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "prison-1949",
+    "title": "牢獄",
+    "yomi": "ろうごく",
+    "original": "Fängelse",
+    "year": 1949,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "ドリス・スヴェドルンド",
+      "ビルイェル・マルムステーン",
+      "エヴァ・ヘニング"
+    ],
+    "runtime": 79,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 39,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "映画監督のもとに、かつての数学の先生が訪ねてきて、「この世は悪魔が支配する地獄だ」という映画を作ろうと持ちかける。その話をきっかけに、作家のトーマスと、若い女性ビルギッタの悲しい物語が語られていく。ベルイマン自身が初めてオリジナル脚本を書いた監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "thirst-1949",
+    "title": "渇望",
+    "yomi": "かつぼう",
+    "original": "Törst",
+    "year": 1949,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "エヴァ・ヘニング",
+      "ビルイェル・マルムステーン",
+      "ビルギット・テングロート"
+    ],
+    "runtime": 88,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 284,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "第二次世界大戦後、夫婦のルットとベルティルは、列車でイタリアからスウェーデンへ帰る旅をしている。狭い客室の中で、二人の過去の傷と、すれ違う思いが少しずつ明らかになっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "to-joy",
+    "title": "歓喜に向って",
+    "yomi": "かんきにむかって",
+    "original": "Till glädje",
+    "year": 1950,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "スティーグ・オーリン",
+      "マイ＝ブリット・ニルソン",
+      "ヴィクトール・シェストレム"
+    ],
+    "runtime": 98,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 250,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "オーケストラのバイオリニスト、スティーグは、ある知らせを受け、妻マルタとの日々を思い返す。同じ楽団で出会い、結婚した二人。しかし、ソリストとして成功したいと願うスティーグの焦りが、夫婦の関係を揺さぶっていた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "summer-interlude",
+    "title": "夏の遊び",
+    "yomi": "なつのあそび",
+    "original": "Sommarlek",
+    "year": 1951,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "マイ＝ブリット・ニルソン",
+      "ビルイェル・マルムステーン"
+    ],
+    "runtime": 96,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 240,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ストックホルムの劇場で踊るバレリーナのマリー。ある日、彼女のもとに、昔の日記が届く。それは、13年前の夏、島で出会った青年ヘンリックとの恋を記したものだった。マリーは、あの夏の日々を思い出していく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "summer-with-monika",
+    "title": "不良少女モニカ",
+    "yomi": "ふりょうしょうじょもにか",
+    "original": "Sommaren med Monika",
+    "year": 1953,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "ハリエット・アンデション",
+      "ラーシュ・エクボリ"
+    ],
+    "runtime": 96,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 324,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ストックホルムの下町。家にも職場にもなじめない17歳のモニカは、青年ハリーと出会う。二人は家を飛び出し、小さなボートで群島へ向かい、自由な夏を過ごす。しかし、夏の終わりとともに、厳しい現実が待っていた。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "sawdust-and-tinsel",
+    "title": "道化師の夜",
+    "yomi": "どうけしのよる",
+    "original": "Gycklarnas afton",
+    "year": 1953,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "オーケ・グレンベリ",
+      "ハリエット・アンデション"
+    ],
+    "runtime": 93,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 273,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "20世紀初めのスウェーデン。貧しい旅回りのサーカス団が、ある町にやって来る。団長のアルベルトは、長く別れていた妻子に会いに行き、若い恋人のアンネは、劇団の俳優に近づいていく。一夜のうちに、誇りを傷つけられる人々を描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-lesson-in-love",
+    "title": "愛のレッスン",
+    "yomi": "あいのれっすん",
+    "original": "En lektion i kärlek",
+    "year": 1954,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "エヴァ・ダールベック",
+      "グンナール・ビョルンストランド"
+    ],
+    "runtime": 96,
+    "country": "スウェーデン",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 193,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "婦人科医のダーヴィッドは、妻マリアンヌとの結婚生活がうまくいかず、ほかの女性と関係を持っていた。そんなある日、マリアンヌが昔の恋人と結婚すると知り、ダーヴィッドは同じ列車に乗り込む。夫婦の過去が、少しずつ振り返られていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "dreams-1955",
+    "title": "女たちの夢",
+    "yomi": "おんなたちのゆめ",
+    "original": "Kvinnodröm",
+    "year": 1955,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "エヴァ・ダールベック",
+      "ハリエット・アンデション",
+      "グンナール・ビョルンストランド"
+    ],
+    "runtime": 87,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 85,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ストックホルムの写真事務所を経営するスサンヌと、若いモデルのドリス。撮影のため一緒にヨーテボリへやって来た二人は、それぞれ別の男性と会うことになる。二人の女性の一日を通して、愛と夢と現実を描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-magician-1958",
+    "title": "魔術師",
+    "yomi": "まじゅつし",
+    "original": "Ansiktet",
+    "year": 1958,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "マックス・フォン・シドー",
+      "イングリッド・チューリン",
+      "グンナール・ビョルンストランド"
+    ],
+    "runtime": 101,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 283,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "19世紀のスウェーデン。不思議な力を持つと評判の魔術師ヴォーグレルの一座が、ある町に到着する。町の役人や医師たちは、一座の魔術がまやかしだと証明しようと、屋敷で彼らに演技をさせる。真実と見せかけが入り混じる、ベルイマンの作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-devil-s-eye",
+    "title": "悪魔の眼",
+    "yomi": "あくまのめ",
+    "original": "Djävulens öga",
+    "year": 1960,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "ヤール・キューレ",
+      "ビビ・アンデション",
+      "スティーグ・ヤレル"
+    ],
+    "runtime": 87,
+    "country": "スウェーデン",
+    "genres": [
+      "コメディ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 142,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "「乙女の純潔は、悪魔の目のものもらい」。地獄で目を痛めた悪魔は、その原因が、地上のある牧師の娘の純潔にあると考える。悪魔は、伝説の恋の達人ドン・ファンを地上に送り込み、娘を誘惑させようとする。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "hour-of-the-wolf",
+    "title": "狼の時刻",
+    "yomi": "おおかみのじこく",
+    "original": "Vargtimmen",
+    "year": 1968,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "マックス・フォン・シドー",
+      "リヴ・ウルマン",
+      "イングリッド・チューリン"
+    ],
+    "runtime": 90,
+    "country": "スウェーデン",
+    "genres": [
+      "ホラー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 339,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "画家のヨハンと妻アルマは、北欧の孤島で静かに暮らしている。ところが、ヨハンは不眠に悩まされ、奇妙な人々の幻を見るようになる。島の城に住む貴族たちに招かれた夫婦は、しだいに不安な世界へと引き込まれていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "shame-1968",
+    "title": "恥",
+    "yomi": "はじ",
+    "original": "Skammen",
+    "year": 1968,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "リヴ・ウルマン",
+      "マックス・フォン・シドー",
+      "グンナール・ビョルンストランド"
+    ],
+    "runtime": 103,
+    "country": "スウェーデン",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 331,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "元バイオリニストの夫婦ヤンとエヴァは、戦争を避けて、島で静かに暮らしている。しかし、ある日、戦火が島にも押し寄せる。兵士たちや役人に振り回される中で、二人の関係は変わっていく。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-passion-of-anna",
+    "title": "情熱",
+    "yomi": "じょうねつ",
+    "original": "En passion",
+    "year": 1969,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "リヴ・ウルマン",
+      "マックス・フォン・シドー",
+      "ビビ・アンデション",
+      "エルランド・ヨセフソン"
+    ],
+    "runtime": 101,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 60,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "妻と別れ、島でひとり暮らすアンドレアス。彼は、夫と子どもを亡くしたアンナと出会い、一緒に暮らし始める。しかし、島では、動物が傷つけられる奇妙な事件が続き、二人の関係にも暗い影が差していく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-touch-1971",
+    "title": "愛のさすらい",
+    "yomi": "あいのさすらい",
+    "original": "Beröringen",
+    "year": 1971,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "エリオット・グールド",
+      "ビビ・アンデション",
+      "マックス・フォン・シドー"
+    ],
+    "runtime": 115,
+    "country": "スウェーデン・アメリカ",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 36,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "スウェーデンの地方都市で、医師の夫と二人の子どもと暮らす主婦カリン。ある日、彼女は、アメリカ人の考古学者デヴィッドと出会い、ひかれていく。穏やかな生活の中で始まった恋は、カリンの心を大きく揺さぶる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-magic-flute-1975",
+    "title": "魔笛",
+    "yomi": "まてき",
+    "original": "Trollflöjten",
+    "year": 1975,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "ヨーゼフ・ケストリンガー",
+      "イルマ・ウリラ",
+      "ホーカン・ハーゲゴード"
+    ],
+    "runtime": 135,
+    "country": "スウェーデン",
+    "genres": [
+      "ミュージカル",
+      "音楽",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 39,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "劇場で、モーツァルトのオペラ『魔笛』の幕が上がる。夜の女王に頼まれた王子タミーノは、鳥刺しのパパゲーノとともに、女王の娘パミーナを救う旅に出る。客席の観客の表情や舞台裏の様子も描きながら、オペラを映画にした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "face-to-face-1976",
+    "title": "鏡の中の女",
+    "yomi": "かがみのなかのおんな",
+    "original": "Ansikte mot ansikte",
+    "year": 1976,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "リヴ・ウルマン",
+      "エルランド・ヨセフソン"
+    ],
+    "runtime": 114,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 133,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "精神科医のイェニーは、夏のあいだ、祖父母の家で過ごすことになる。仕事に打ち込み、落ち着いた日々を送っていたはずの彼女は、ある夜をきっかけに、子どものころの記憶に苦しめられるようになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-serpent-s-egg",
+    "title": "蛇の卵",
+    "yomi": "へびのたまご",
+    "original": "Das Schlangenei",
+    "year": 1977,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "デヴィッド・キャラダイン",
+      "リヴ・ウルマン"
+    ],
+    "runtime": 119,
+    "country": "西ドイツ・アメリカ",
+    "genres": [
+      "ドラマ",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 253,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1923年、ひどいインフレに苦しむドイツのベルリン。アメリカ人の元サーカス芸人アベルは、兄弟の死をきっかけに、兄の元妻マヌエラと暮らし始める。街では奇妙な出来事が続き、二人は、ある恐ろしい計画に近づいていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "saraband",
+    "title": "サラバンド",
+    "yomi": "さらばんど",
+    "original": "Saraband",
+    "year": 2003,
+    "director": "イングマール・ベルイマン",
+    "cast": [
+      "リヴ・ウルマン",
+      "エルランド・ヨセフソン",
+      "ボリエ・アールステッド"
+    ],
+    "runtime": 107,
+    "country": "スウェーデン",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 266,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "『ある結婚の風景』から約30年後。弁護士のマリアンは、かつての夫ユーハンを訪ねて、彼の住む森の家へやって来る。近くでは、ユーハンの息子ヘンリックと孫娘カーリンが暮らしていて、親子3代の複雑な関係が明らかになっていく。ベルイマンの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-fearless-vampire-killers",
+    "title": "吸血鬼",
+    "yomi": "きゅうけつき",
+    "original": "The Fearless Vampire Killers",
+    "year": 1967,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ジャック・マッゴーラン",
+      "ロマン・ポランスキー",
+      "シャロン・テート"
+    ],
+    "runtime": 108,
+    "country": "イギリス・アメリカ",
+    "genres": [
+      "コメディ",
+      "ホラー"
+    ],
+    "score": null,
+    "hue": 313,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "吸血鬼の研究をしているアブロンシウス教授と助手のアルフレッドは、雪深いトランシルヴァニアの村にやって来る。宿屋の娘サラにひかれたアルフレッドだったが、ある夜、サラが何者かにさらわれてしまう。二人は、山の上の城へ向かう。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "macbeth-1971",
+    "title": "マクベス",
+    "yomi": "まくべす",
+    "original": "Macbeth",
+    "year": 1971,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ジョン・フィンチ",
+      "フランチェスカ・アニス"
+    ],
+    "runtime": 140,
+    "country": "イギリス・アメリカ",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 137,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "中世のスコットランド。戦いで手柄を立てた将軍マクベスは、荒野で3人の魔女から、「いずれ王になる」と予言される。野心に燃える妻にあおられたマクベスは、恐ろしい行動に踏み出していく。シェイクスピアの悲劇の映画化。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "what-1972",
+    "title": "ポランスキーの欲望の館",
+    "yomi": "ぽらんすきーのよくぼうのやかた",
+    "original": "Che?",
+    "year": 1972,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "シドニー・ローム",
+      "マルチェロ・マストロヤンニ",
+      "ヒュー・グリフィス"
+    ],
+    "runtime": 114,
+    "country": "イタリア・フランス・西ドイツ",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 180,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ヨーロッパを旅するアメリカ人の女性ナンシーは、イタリアの海辺にある大きな屋敷に迷い込む。そこには、変わった住人たちが暮らしていて、ナンシーは次々と奇妙な出来事に巻き込まれていく。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-tenant",
+    "title": "テナント/恐怖を借りた男",
+    "yomi": "てなんときょうふをかりたおとこ",
+    "original": "Le Locataire",
+    "year": 1976,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ロマン・ポランスキー",
+      "イザベル・アジャーニ",
+      "シェリー・ウィンタース"
+    ],
+    "runtime": 126,
+    "country": "フランス",
+    "genres": [
+      "ホラー",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 286,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリで暮らす内気な会社員トレルコフスキーは、古いアパートの一室を借りる。前の住人の女性は、窓から身を投げていた。隣人たちに監視されているように感じた彼は、だんだんと前の住人と自分の区別がつかなくなっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "pirates-1986",
+    "title": "パイレーツ",
+    "yomi": "ぱいれーつ",
+    "original": "Pirates",
+    "year": 1986,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ウォルター・マッソー",
+      "クリス・カンピオン",
+      "シャルロット・ルイス"
+    ],
+    "runtime": 124,
+    "country": "フランス・チュニジア",
+    "genres": [
+      "アクション",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 137,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "17世紀、カリブ海。いかだで漂流していた海賊のレッド船長と、相棒の若者カエルは、スペインの大きなガレオン船に助けられる。船には、黄金の王座が積まれていた。二人は、この宝を奪おうと企てる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "bitter-moon",
+    "title": "赤い航路",
+    "yomi": "あかいこうろ",
+    "original": "Bitter Moon",
+    "year": 1992,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ピーター・コヨーテ",
+      "エマニュエル・セニエ",
+      "ヒュー・グラント",
+      "クリスティン・スコット・トーマス"
+    ],
+    "runtime": 139,
+    "country": "フランス・イギリス",
+    "genres": [
+      "ドラマ",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 82,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イスタンブールへ向かう豪華客船。倦怠期を迎えたイギリス人の夫婦ナイジェルとフィオナは、車椅子のアメリカ人作家オスカーと、その妻ミミに出会う。オスカーは、ナイジェルに、自分とミミの出会いからの物語を語り始める。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "death-and-the-maiden",
+    "title": "死と処女",
+    "yomi": "しとおとめ",
+    "original": "Death and the Maiden",
+    "year": 1994,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "シガニー・ウィーバー",
+      "ベン・キングズレー",
+      "スチュアート・ウィルソン"
+    ],
+    "runtime": 103,
+    "country": "イギリス・アメリカ・フランス",
+    "genres": [
+      "サスペンス",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 267,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "独裁政権が終わったばかりの南米のある国。海辺の家で暮らすポーリナは、夫が夜中に連れてきた医師の声を聞いて、凍りつく。その声は、かつて彼女が捕らえられていたとき、ひどい目に遭わせた男のものだった。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "oliver-twist-2005",
+    "title": "オリバー・ツイスト",
+    "yomi": "おりばーついすと",
+    "original": "Oliver Twist",
+    "year": 2005,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "バーニー・クラーク",
+      "ベン・キングズレー"
+    ],
+    "runtime": 130,
+    "country": "イギリス・チェコ・フランス・イタリア",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 199,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "19世紀のイギリス。救貧院で育った孤児オリバーは、ひとりロンドンへ向かう。そこで出会ったのは、子どもたちにスリをさせて暮らす老人フェイギンだった。チャールズ・ディケンズの小説をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "carnage-2011",
+    "title": "おとなのけんか",
+    "yomi": "おとなのけんか",
+    "original": "Carnage",
+    "year": 2011,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "ジョディ・フォスター",
+      "ケイト・ウィンスレット",
+      "クリストフ・ヴァルツ",
+      "ジョン・C・ライリー"
+    ],
+    "runtime": 80,
+    "country": "フランス・ドイツ・ポーランド・スペイン",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 86,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ニューヨーク・ブルックリン。公園で、11歳の少年同士のけんかが起き、一人がけがをする。双方の両親が集まり、穏やかに話し合いで解決しようとするが、話し合いは少しずつおかしな方向へ進んでいく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "venus-in-fur",
+    "title": "毛皮のヴィーナス",
+    "yomi": "けがわのゔぃーなす",
+    "original": "La Vénus à la fourrure",
+    "year": 2013,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "エマニュエル・セニエ",
+      "マチュー・アマルリック"
+    ],
+    "runtime": 96,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 187,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの劇場で、演出家のトマは、新しい舞台『毛皮のヴィーナス』の主演女優のオーディションをしていた。遅れてやって来た無名の女優ワンダは、なぜか役にぴったりで、二人だけのオーディションは、いつの間にか力関係が入れ替わっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "based-on-a-true-story-2017",
+    "title": "告白小説、その結末",
+    "yomi": "こくはくしょうせつそのけつまつ",
+    "original": "D'après une histoire vraie",
+    "year": 2017,
+    "director": "ロマン・ポランスキー",
+    "cast": [
+      "エマニュエル・セニエ",
+      "エヴァ・グリーン"
+    ],
+    "runtime": 100,
+    "country": "フランス・ベルギー・ポーランド",
+    "genres": [
+      "サスペンス",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 291,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "自身の母を描いた小説がベストセラーとなった作家デルフィーヌ。次の作品が書けずに悩む彼女の前に、熱心なファンだという女性エルが現れる。デルフィーヌの生活に深く入り込んでくるエルとは、一体何者なのか。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-scar-1976",
+    "title": "傷跡",
+    "yomi": "きずあと",
+    "original": "Blizna",
+    "year": 1976,
+    "director": "クシシュトフ・キェシロフスキ",
+    "cast": [
+      "フランチシェク・ピェチュカ"
+    ],
+    "runtime": 104,
+    "country": "ポーランド",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 63,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1970年代のポーランド。ある地方の町に、大きな化学工場が建てられることになり、技師のベドナシュが責任者として送り込まれる。彼は、町の人々のための工場を作ろうと努力するが、住民たちの反対と、上からの圧力の間で板挟みになっていく。キェシロフスキの長編劇映画デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "camera-buff",
+    "title": "アマチュア",
+    "yomi": "あまちゅあ",
+    "original": "Amator",
+    "year": 1979,
+    "director": "クシシュトフ・キェシロフスキ",
+    "cast": [
+      "イェジー・シュトゥル",
+      "マウゴジャタ・ザブコフスカ"
+    ],
+    "runtime": 112,
+    "country": "ポーランド",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 219,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "娘が生まれたことをきっかけに、8ミリカメラを買った工場勤めの男フィリップ。娘の成長を撮るつもりが、会社の記念行事の撮影を頼まれたことから、映画作りにのめりこんでいく。しかし、カメラを通して見えてくる現実が、彼の生活を変えていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "blind-chance",
+    "title": "偶然",
+    "yomi": "ぐうぜん",
+    "original": "Przypadek",
+    "year": 1987,
+    "director": "クシシュトフ・キェシロフスキ",
+    "cast": [
+      "ボグスワフ・リンダ"
+    ],
+    "runtime": 122,
+    "country": "ポーランド",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 348,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "医学生のヴィテクは、父の死をきっかけに、ワルシャワ行きの列車に飛び乗ろうと駅のホームを走る。もし列車に間に合ったら、間に合わなかったら。ほんの一瞬の違いで分かれていく、3つの人生を描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "no-end-1985",
+    "title": "終わりなし",
+    "yomi": "おわりなし",
+    "original": "Bez końca",
+    "year": 1985,
+    "director": "クシシュトフ・キェシロフスキ",
+    "cast": [
+      "グラジナ・シャポウォフスカ",
+      "イェジー・ラジヴィウォヴィチ"
+    ],
+    "runtime": 107,
+    "country": "ポーランド",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 251,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1982年、戒厳令下のポーランド。弁護士アンテクが突然亡くなる。残された妻ウルシュラは、夫の死を受け入れられずに苦しむ。一方、アンテクが弁護を引き受けていた、ストライキに参加した労働者の裁判は、別の弁護士に引き継がれる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-short-film-about-love",
+    "title": "愛に関する短いフィルム",
+    "yomi": "あいにかんするみじかいふぃるむ",
+    "original": "Krótki film o miłości",
+    "year": 1988,
+    "director": "クシシュトフ・キェシロフスキ",
+    "cast": [
+      "グラジナ・シャポウォフスカ",
+      "オルギェルト・ウカシェヴィチ"
+    ],
+    "runtime": 86,
+    "country": "ポーランド",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 246,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ワルシャワの郵便局で働く19歳の青年トメクは、向かいのアパートに住む年上の女性マグダを、毎晩望遠鏡でのぞいていた。マグダへの思いを募らせたトメクは、ある日、彼女に自分の気持ちを打ち明ける。連作『デカローグ』の一話を長編にした作品。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-seventh-continent",
+    "title": "セブンス・コンチネント",
+    "yomi": "せぶんすこんちねんと",
+    "original": "Der siebente Kontinent",
+    "year": 1989,
+    "director": "ミヒャエル・ハネケ",
+    "cast": [
+      "ビルギット・ドル",
+      "ディーター・ベルナー"
+    ],
+    "runtime": 104,
+    "country": "オーストリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 140,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "オーストリアの地方都市で暮らす、ごく普通の中流家庭。夫のゲオルクと妻のアンナ、娘のエヴァは、毎日同じように朝を迎え、仕事や学校に出かける。そんな一家が、ある決断に向かっていく3年間を、淡々と描いた作品。ハネケの劇場映画デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "benny-s-video",
+    "title": "ベニーズ・ビデオ",
+    "yomi": "べにーずびでお",
+    "original": "Benny's Video",
+    "year": 1992,
+    "director": "ミヒャエル・ハネケ",
+    "cast": [
+      "アルノ・フリッシュ",
+      "アンゲラ・ヴィンクラー",
+      "ウルリッヒ・ミューエ"
+    ],
+    "runtime": 105,
+    "country": "オーストリア・スイス",
+    "genres": [
+      "ドラマ",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 274,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "裕福な家庭で育った14歳の少年ベニーは、自分の部屋をビデオ機材で埋め尽くし、映像の世界に夢中になっている。ある日、レンタルビデオ店で出会った少女を家に招いたことから、取り返しのつかない出来事が起きてしまう。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "71-fragments-of-a-chronology-of-chance",
+    "title": "71フラグメンツ",
+    "yomi": "ななじゅういちふらぐめんつ",
+    "original": "71 Fragmente einer Chronologie des Zufalls",
+    "year": 1994,
+    "director": "ミヒャエル・ハネケ",
+    "cast": [
+      "ガブリエル・コスミン・ウルデス",
+      "ルーカス・ミコ"
+    ],
+    "runtime": 95,
+    "country": "オーストリア・ドイツ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 58,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1993年のクリスマス前のウィーン。ルーマニアから密入国した少年、子どもを養子に迎えようとする夫婦、孤独な老人、銀行で働く人々。ある銀行での事件の日に向けて、互いに関係のない人々の日常が、71の断片で描かれていく。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "time-of-the-wolf",
+    "title": "タイム・オブ・ザ・ウルフ",
+    "yomi": "たいむおぶざうるふ",
+    "original": "Le Temps du loup",
+    "year": 2003,
+    "director": "ミヒャエル・ハネケ",
+    "cast": [
+      "イザベル・ユペール",
+      "ベアトリス・ダル",
+      "パトリス・シェロー"
+    ],
+    "runtime": 114,
+    "country": "フランス・オーストリア・ドイツ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 244,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "何らかの大災害が起きた後のヨーロッパ。アンヌと家族は、都会から田舎の別荘へ逃れてくるが、そこにはすでに見知らぬ一家が住みついていた。行き場を失ったアンヌと子どもたちは、救いを求めて、荒れ果てた土地をさまよう。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "funny-games-2007",
+    "title": "ファニーゲーム U.S.A.",
+    "yomi": "ふぁにーげーむゆーえすえー",
+    "original": "Funny Games",
+    "year": 2007,
+    "director": "ミヒャエル・ハネケ",
+    "cast": [
+      "ナオミ・ワッツ",
+      "ティム・ロス",
+      "マイケル・ピット"
+    ],
+    "runtime": 111,
+    "country": "アメリカ・イギリス・フランス・オーストリア・ドイツ・イタリア",
+    "genres": [
+      "サスペンス",
+      "ホラー"
+    ],
+    "score": null,
+    "hue": 196,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夏の休暇を過ごすため、湖のほとりの別荘にやって来た一家。そこに、礼儀正しい二人の若者が「卵を分けてほしい」と訪ねてくる。何気ない頼みごとは、やがて一家を追い詰める悪夢へと変わっていく。ハネケが自身の作品をアメリカで作り直したもの。\n暴力的な描写があります。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
