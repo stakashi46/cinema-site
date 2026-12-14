@@ -187093,5 +187093,1008 @@
     "writer": "",
     "cinematographer": "",
     "music": ""
+  },
+  {
+    "slug": "the-blossoming-port",
+    "title": "花咲く港",
+    "yomi": "はなさくみなと",
+    "original": "",
+    "year": 1943,
+    "director": "木下惠介",
+    "cast": [
+      "小沢栄太郎",
+      "上原謙",
+      "水戸光子",
+      "東野英治郎"
+    ],
+    "runtime": 83,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 259,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "九州の南の島にある小さな港町に、二人のペテン師がやってくる。かつて町に造船所を建てると約束して亡くなった男の息子になりすまし、町の人々からお金を集めようとたくらむのだ。ところが、素朴で人のいい島の人々と接するうちに、二人の心にも変化が生まれていく。木下惠介の監督デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-living-magoroku",
+    "title": "生きてゐる孫六",
+    "yomi": "いきているまごろく",
+    "original": "",
+    "year": 1943,
+    "director": "木下惠介",
+    "cast": [
+      "上原謙",
+      "細川俊夫",
+      "原保美"
+    ],
+    "runtime": 89,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 195,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "かつて三方ヶ原の合戦が行われた土地に住む旧家。そこには名刀「孫六」にまつわる言い伝えが残されていた。土地の開墾をめぐる人々の思惑や、若者たちの恋が絡み合う中で、名刀が思わぬ騒動を引き起こす。木下惠介監督による風刺劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "army-1944",
+    "title": "陸軍",
+    "yomi": "りくぐん",
+    "original": "",
+    "year": 1944,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "笠智衆",
+      "上原謙",
+      "東野英治郎"
+    ],
+    "runtime": 87,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 256,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "幕末から昭和にかけて、九州・小倉で代々続く一家の三代にわたる物語。体の弱い息子を立派な軍人に育てようとする母・わかは、息子の成長を見守りながら、母としての深い愛情を胸に秘めていく。戦時中に作られながら、母の心情を細やかに描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "jubilation-street",
+    "title": "歓呼の町",
+    "yomi": "かんこのまち",
+    "original": "",
+    "year": 1944,
+    "director": "木下惠介",
+    "cast": [
+      "上原謙",
+      "東野英治郎",
+      "信千代"
+    ],
+    "runtime": 73,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 77,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦時下の東京の下町。空襲に備えた建物の取り壊しのため、町の家々は立ち退きを迫られていた。さまざまな事情で東京を離れられずにいる四つの家族が過ごす、三日間の出来事を淡々と描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "morning-for-the-osone-family",
+    "title": "大曾根家の朝",
+    "yomi": "おおそねけのあさ",
+    "original": "",
+    "year": 1946,
+    "director": "木下惠介",
+    "cast": [
+      "杉村春子",
+      "三浦光子",
+      "大坂志郎",
+      "小沢栄太郎"
+    ],
+    "runtime": 81,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 312,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦時中の東京。自由な考えを持つ大曾根家は、軍人である叔父の一誠から厳しい目を向けられる。長男は思想犯として逮捕され、次男や三男も戦地へ向かう中、母の房子は家族を守ろうと耐え続ける。終戦直後に作られた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-girl-i-loved",
+    "title": "わが恋せし乙女",
+    "yomi": "わがこいせしおとめ",
+    "original": "",
+    "year": 1946,
+    "director": "木下惠介",
+    "cast": [
+      "原保美",
+      "井川邦子",
+      "東山千栄子"
+    ],
+    "runtime": 75,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 9,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "信州の高原の牧場で、赤ん坊のころに拾われた娘・美子は、牧場主の息子・甚吾と兄妹のように育てられた。戦争から帰ってきた甚吾は、美しく成長した美子への思いを抑えられなくなるが……。高原の牧場を舞台にした、木下惠介監督の青春映画。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "marriage-1947",
+    "title": "結婚",
+    "yomi": "けっこん",
+    "original": "",
+    "year": 1947,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "上原謙",
+      "東野英治郎"
+    ],
+    "runtime": 86,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 62,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦後の東京。愛し合う若い二人は結婚を望んでいるが、どちらの家族も貧しく、病気の家族を抱えた暮らしの中で、なかなか一歩を踏み出せない。それでも二人は、互いを思いながら希望を探していく。田中絹代、上原謙共演の木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "phoenix-1947",
+    "title": "不死鳥",
+    "yomi": "ふしちょう",
+    "original": "",
+    "year": 1947,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "佐田啓二"
+    ],
+    "runtime": 82,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 33,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夫を戦争で亡くした小夜子は、夫の家族とともに暮らしている。義父母や義理の弟と過ごす日々の中で、彼女は夫と出会い、結婚に至るまでの日々を思い出していく。田中絹代と佐田啓二が共演した木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "apostasy-1948",
+    "title": "破戒",
+    "yomi": "はかい",
+    "original": "",
+    "year": 1948,
+    "director": "木下惠介",
+    "cast": [
+      "池部良",
+      "桂木洋子",
+      "宇野重吉"
+    ],
+    "runtime": 99,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 107,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "信州の小学校で教師をしている瀬川丑松は、亡き父の「出自を決して明かすな」という戒めを守って生きてきた。しかし、差別と闘う思想家・猪子蓮太郎との出会いや、周囲の偏見に触れる中で、丑松の心は大きく揺れ動く。島崎藤村の小説をもとにした木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "woman-1948",
+    "title": "女",
+    "yomi": "おんな",
+    "original": "",
+    "year": 1948,
+    "director": "木下惠介",
+    "cast": [
+      "水戸光子",
+      "小沢栄太郎"
+    ],
+    "runtime": 67,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 271,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "東京で踊り子をしているとし子は、悪い仲間とつるむ恋人の男から、一緒に故郷へ帰ってやり直そうと誘われる。すでに男に見切りをつけていたとし子だったが、二人は東海道を旅することになる。真鶴や熱海を舞台に、ほとんど二人だけの登場人物で描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "portrait-1948",
+    "title": "肖像",
+    "yomi": "しょうぞう",
+    "original": "",
+    "year": 1948,
+    "director": "木下惠介",
+    "cast": [
+      "井川邦子",
+      "小沢栄太郎",
+      "東山千栄子"
+    ],
+    "runtime": 73,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 286,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ある一家が暮らす家に、老画家が下宿することになる。画家は家の主人の愛人である若い女性を、清らかなお嬢さんだと思い込み、肖像画を描き始める。絵を描かれるうちに、女性と家族の心に変化が生まれていく。黒澤明の脚本による木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-yotsuya-ghost-story-new-version",
+    "title": "新釈四谷怪談",
+    "yomi": "しんしゃくよつやかいだん",
+    "original": "",
+    "year": 1949,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "上原謙",
+      "佐田啓二",
+      "滝沢修"
+    ],
+    "runtime": 159,
+    "country": "日本",
+    "genres": [
+      "ホラー",
+      "時代劇"
+    ],
+    "score": null,
+    "hue": 52,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "貧しい浪人の民谷伊右衛門は、妻のお岩とともに苦しい暮らしを送っていた。そこへ、裕福な商家の娘お梅が伊右衛門に思いを寄せ、悪だくみをする男・直助がその間を取り持とうと近づいてくる。おなじみの怪談を、人間の心理に焦点を当てて描き直した木下惠介監督作品。前篇・後篇の二部作。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "engagement-ring-1950",
+    "title": "婚約指環",
+    "yomi": "こんやくゆびわ",
+    "original": "",
+    "year": 1950,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "三船敏郎",
+      "宇野重吉"
+    ],
+    "runtime": 96,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 306,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "病気で療養している夫を、献身的に支えている典子。夫のもとに往診に来る若い医師・江間と接するうちに、典子は彼にひかれていく。夫への思いと、新しく芽生えた感情の間で揺れる女性を描いた、田中絹代主演の木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-fireworks-over-the-sea",
+    "title": "海の花火",
+    "yomi": "うみのはなび",
+    "original": "",
+    "year": 1951,
+    "director": "木下惠介",
+    "cast": [
+      "笠智衆",
+      "木暮実千代",
+      "山田五十鈴",
+      "津島恵子"
+    ],
+    "runtime": 122,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 15,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "九州の港町で、捕鯨や海運業を営んできた名家・神波家。時代の流れの中で、家業は少しずつ傾き始め、家族や町の人々の思惑が入り乱れていく。海に生きる人々の誇りと没落を描いた、木下惠介監督の大作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "boyhood-1951",
+    "title": "少年期",
+    "yomi": "しょうねんき",
+    "original": "",
+    "year": 1951,
+    "director": "木下惠介",
+    "cast": [
+      "田村秋子",
+      "笠智衆",
+      "石濱朗"
+    ],
+    "runtime": 110,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 25,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦時中、東京から信州へ疎開した一家。中学生の一郎は、厳格な父や、愛情深い母との関係に悩みながら、戦争の時代を生きていく。心理学者・波多野勤子と息子が交わした往復書簡をもとにした木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "good-fairy",
+    "title": "善魔",
+    "yomi": "ぜんま",
+    "original": "",
+    "year": 1951,
+    "director": "木下惠介",
+    "cast": [
+      "森雅之",
+      "三國連太郎",
+      "桂木洋子",
+      "淡島千景"
+    ],
+    "runtime": 108,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 77,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "新聞記者の鳥羽は、ある政治家の妻が家を出たという事件を若い記者の三國に調べさせる。取材を進めるうちに、正義感の強い三國は、事件の背後にある人々の思惑と、自分自身の心の問題に向き合うことになる。この作品でデビューした三國連太郎の役名が、そのまま芸名になった。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "carmen-falls-in-love",
+    "title": "カルメン純情す",
+    "yomi": "かるめんじゅんじょうす",
+    "original": "",
+    "year": 1952,
+    "director": "木下惠介",
+    "cast": [
+      "高峰秀子",
+      "若原雅夫",
+      "淡島千景"
+    ],
+    "runtime": 103,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 34,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "『カルメン故郷に帰る』の続編。東京で踊り子として暮らすリリィ・カルメンは、若い芸術家の青年に恋をしてしまう。ところが青年には、政治家の娘という婚約者がいた。カメラを斜めに傾けた独特の映像で描かれる、高峰秀子主演の木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "distant-clouds",
+    "title": "遠い雲",
+    "yomi": "とおいくも",
+    "original": "",
+    "year": 1955,
+    "director": "木下惠介",
+    "cast": [
+      "高峰秀子",
+      "田村高廣",
+      "佐田啓二"
+    ],
+    "runtime": 99,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 74,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "飛騨高山の旧家に嫁ぎ、夫を亡くして未亡人となった冬子。ある日、かつての恋人・圭三が、東京から故郷に帰ってくる。旧家のしきたりや家族の目に縛られながら、冬子の心は大きく揺れ動いていく。高峰秀子主演の木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "farewell-to-dream",
+    "title": "夕やけ雲",
+    "yomi": "ゆうやけぐも",
+    "original": "",
+    "year": 1956,
+    "director": "木下惠介",
+    "cast": [
+      "田中晋二",
+      "東野英治郎",
+      "望月優子",
+      "久我美子"
+    ],
+    "runtime": 78,
+    "country": "日本",
+    "genres": [
+      "家族",
+      "青春"
+    ],
+    "score": null,
+    "hue": 218,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "船乗りになることを夢見る少年・洋一は、小さな魚屋を営む家の長男。ところが父が病に倒れ、洋一は夢をあきらめて店を継ぐことになる。家族のため、懸命に働く少年の姿を描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-rose-on-his-arm",
+    "title": "太陽とバラ",
+    "yomi": "たいようとばら",
+    "original": "",
+    "year": 1956,
+    "director": "木下惠介",
+    "cast": [
+      "石浜朗",
+      "中村賀津雄",
+      "沢村貞子"
+    ],
+    "runtime": 82,
+    "country": "日本",
+    "genres": [
+      "青春",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 37,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "貧しい家の青年・正比呂は、裕福な家の不良息子・小坂と知り合い、彼の仲間として遊び歩くようになる。家族を思いながらも、正比呂は少しずつ道を踏み外していく。戦後の若者たちの姿を描いた木下惠介監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "danger-stalks-near",
+    "title": "風前の灯",
+    "yomi": "ふうぜんのともしび",
+    "original": "",
+    "year": 1957,
+    "director": "木下惠介",
+    "cast": [
+      "高峰秀子",
+      "佐田啓二",
+      "田村秋子",
+      "南原伸二"
+    ],
+    "runtime": 82,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 327,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "東京・練馬の一軒家に住む、けちなおばあさん。その貯金を狙って、不良グループが強盗に入ろうとたくらむ。ところが家には、同じく遺産を狙う息子夫婦や、さまざまな人々が出入りして、計画はなかなか進まない。高峰秀子、佐田啓二共演の木下惠介監督の喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-ballad-of-narayama-1958",
+    "title": "楢山節考",
+    "yomi": "ならやまぶしこう",
+    "original": "",
+    "year": 1958,
+    "director": "木下惠介",
+    "cast": [
+      "田中絹代",
+      "高橋貞二",
+      "望月優子",
+      "市川團子"
+    ],
+    "runtime": 98,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 107,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "貧しい山あいの村では、70歳になった老人は「楢山まいり」に出る習わしがあった。年老いたおりんは、その日を静かに受け入れ、家族のために準備を進めていく。息子の辰平は、母を思う気持ちに苦しむ。深沢七郎の小説を、歌舞伎の様式を取り入れたセットで描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-eternal-rainbow",
+    "title": "この天の虹",
+    "yomi": "このてんのにじ",
+    "original": "",
+    "year": 1958,
+    "director": "木下惠介",
+    "cast": [
+      "笠智衆",
+      "田中絹代",
+      "高橋貞二",
+      "久我美子"
+    ],
+    "runtime": 106,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 178,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "北九州の八幡製鉄所。巨大な工場で働く人々と、その家族たちが暮らす社宅の町。若い社員たちの恋や、ベテラン工員の家族の悩みを通して、高度成長期の働く人々の姿を描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-bird-of-springs-past",
+    "title": "惜春鳥",
+    "yomi": "せきしゅんちょう",
+    "original": "",
+    "year": 1959,
+    "director": "木下惠介",
+    "cast": [
+      "津川雅彦",
+      "小坂一也",
+      "石濱朗",
+      "有馬稲子"
+    ],
+    "runtime": 102,
+    "country": "日本",
+    "genres": [
+      "青春",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 79,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "福島の会津若松。東京の大学に進んだ岩垣が帰郷し、旅館の跡取りや工場勤めなど、それぞれ違う道を歩んでいる幼なじみたちと久しぶりに再会する。変わらない友情を確かめ合う若者たちだったが、やがて仲間の一人のある事情が明らかになる。木下惠介監督の青春映画。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "snow-flurry",
+    "title": "風花",
+    "yomi": "かざはな",
+    "original": "",
+    "year": 1959,
+    "director": "木下惠介",
+    "cast": [
+      "岸惠子",
+      "久我美子",
+      "有馬稲子",
+      "川津祐介"
+    ],
+    "runtime": 79,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 340,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "信州の旧家・名主家で暮らす未亡人の春子と、その息子・捨雄。春子は、家の当主の息子と恋に落ちた過去から、家族の中で肩身の狭い思いをしてきた。成長した捨雄は、家の娘・さくらに思いを寄せる。岸惠子、久我美子、有馬稲子が共演した木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "spring-dreams-1960",
+    "title": "春の夢",
+    "yomi": "はるのゆめ",
+    "original": "",
+    "year": 1960,
+    "director": "木下惠介",
+    "cast": [
+      "岡田茉莉子",
+      "小沢栄太郎",
+      "笠智衆"
+    ],
+    "runtime": 101,
+    "country": "日本",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 223,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大会社の社長の豪邸に、焼き芋を届けに来た老人が倒れてしまう。医者の指示で、老人はそのまま一週間、屋敷に寝泊まりすることになる。ストライキの対応に追われる社長、反発する秘書、にぎやかな家族たち。屋敷の中で次々に騒動が起きる、木下惠介監督の喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-seasons-we-walked-together",
+    "title": "二人で歩いた幾春秋",
+    "yomi": "ふたりであるいたいくしゅんじゅう",
+    "original": "",
+    "year": 1962,
+    "director": "木下惠介",
+    "cast": [
+      "佐田啓二",
+      "高峰秀子",
+      "山本豊三",
+      "倍賞千恵子"
+    ],
+    "runtime": 102,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 289,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "山梨の山あいで、道路工夫として働く義男と妻の とら江。貧しい暮らしの中でも、二人はひとり息子の利幸を大学に行かせようと、懸命に働き続ける。戦後の長い年月を、夫婦が支え合って生きる姿を描いた木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "new-years-love",
+    "title": "今年の恋",
+    "yomi": "ことしのこい",
+    "original": "",
+    "year": 1962,
+    "director": "木下惠介",
+    "cast": [
+      "岡田茉莉子",
+      "吉田輝雄",
+      "田村正和",
+      "三上真一郎"
+    ],
+    "runtime": 80,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 278,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "料亭の女将の娘・美加子と、医者の家の長男・正。それぞれの弟同士が高校の同級生で、二人は弟たちの騒動をきっかけに顔を合わせるようになる。けんかばかりの二人だったが、いつしか互いが気になり始める。岡田茉莉子主演の木下惠介監督の恋愛喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "legend-of-a-duel-to-the-death",
+    "title": "死闘の伝説",
+    "yomi": "しとうのでんせつ",
+    "original": "",
+    "year": 1963,
+    "director": "木下惠介",
+    "cast": [
+      "岩下志麻",
+      "加藤剛",
+      "菅原文太",
+      "田中絹代"
+    ],
+    "runtime": 83,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "サスペンス",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 177,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "太平洋戦争の終わりごろ、北海道の山村に疎開している園部家。村の有力者の息子から縁談を持ちかけられた娘の黄枝子が、それを断ったことから、一家は村人たちから敵意を向けられていく。やがて対立は、取り返しのつかない争いへと発展する。木下惠介監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "sing-young-people",
+    "title": "歌え若人達",
+    "yomi": "うたえわこうどたち",
+    "original": "",
+    "year": 1963,
+    "director": "木下惠介",
+    "cast": [
+      "松川勉",
+      "川津祐介",
+      "三上真一郎",
+      "倍賞千恵子"
+    ],
+    "runtime": 88,
+    "country": "日本",
+    "genres": [
+      "青春",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 66,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "同じ大学に通う、個性的な四人の学生たち。テレビ局のアルバイトをしたり、恋をしたり、将来に悩んだりしながら、彼らはにぎやかな学生生活を送っていく。山田太一が脚本を手がけた木下惠介監督の青春映画。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "eyes-the-sea-and-a-ball",
+    "title": "なつかしき笛や太鼓",
+    "yomi": "なつかしきふえやたいこ",
+    "original": "",
+    "year": 1967,
+    "director": "木下惠介",
+    "cast": [
+      "夏木陽介",
+      "大空真弓"
+    ],
+    "runtime": 114,
+    "country": "日本",
+    "genres": [
+      "青春",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 62,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "昭和29年、瀬戸内海の小さな島の中学校に、一人の教師が赴任してくる。彼は生徒たちにバレーボールを教えようとするが、生徒にもその親たちにも最初はなかなか受け入れられない。それでも練習を続けるうちに、島の子どもたちは少しずつ変わっていく。木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "father-and-mother",
+    "title": "父よ母よ!",
+    "yomi": "ちちよははよ",
+    "original": "",
+    "year": 1980,
+    "director": "木下惠介",
+    "cast": [
+      "三原順子",
+      "加藤剛",
+      "吉行和子",
+      "田村高廣"
+    ],
+    "runtime": 132,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 2,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "非行に走ってしまった少年少女たちと、その親たちの姿を描いた作品。実際の事例をもとに、家庭や社会の中で居場所を失った子どもたちと、彼らを見守る大人たちの思いを、ドラマとドキュメンタリーを交えて描く。木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "children-of-nagasaki",
+    "title": "この子を残して",
+    "yomi": "このこをのこして",
+    "original": "",
+    "year": 1983,
+    "director": "木下惠介",
+    "cast": [
+      "加藤剛",
+      "十朱幸代",
+      "大竹しのぶ",
+      "淡島千景"
+    ],
+    "runtime": 128,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 185,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "長崎の医師・永井隆は、原爆で妻を亡くし、自らも重い病を抱えながら、幼い二人の子どもとともに暮らしている。残された時間の中で、彼は子どもたちへの思いを書きつづっていく。永井隆の随筆をもとにした木下惠介監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "big-joys-small-sorrows",
+    "title": "新・喜びも悲しみも幾歳月",
+    "yomi": "しんよろこびもかなしみもいくとしつき",
+    "original": "",
+    "year": 1986,
+    "director": "木下惠介",
+    "cast": [
+      "加藤剛",
+      "大原麗子",
+      "植木等"
+    ],
+    "runtime": 130,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 280,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "灯台守として働く藤田と妻の典子。転勤のたびに、京都、青森、八丈島など、日本各地の灯台を家族で移り住んでいく。厳しい仕事と家族の暮らしを、13年にわたって描いた作品。1957年の『喜びも悲しみも幾歳月』を、木下惠介自身が新たに描き直した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
