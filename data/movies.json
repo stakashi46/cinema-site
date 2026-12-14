@@ -190051,5 +190051,759 @@
     "writer": "",
     "cinematographer": "",
     "music": ""
+  },
+  {
+    "slug": "life-somersault",
+    "title": "人生とんぼ返り",
+    "yomi": "じんせいとんぼがえり",
+    "original": "",
+    "year": 1946,
+    "director": "今井正",
+    "cast": [
+      "榎本健一",
+      "入江たか子",
+      "河野糸子"
+    ],
+    "runtime": 80,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 226,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "やくざの子分の卯之吉は、親分の命令で、ある行商人を襲おうとして、もみ合いの末に崖から落ち、片腕を失ってしまう。行商人の家を訪ねた卯之吉は、残された家族の苦しい暮らしを目の当たりにし、心を入れ替えようとする。榎本健一主演の今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "an-enemy-of-the-people-1946",
+    "title": "民衆の敵",
+    "yomi": "みんしゅうのてき",
+    "original": "",
+    "year": 1946,
+    "director": "今井正",
+    "cast": [
+      "藤田進",
+      "花柳小菊",
+      "志村喬"
+    ],
+    "runtime": 83,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 35,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦時中の1944年。大きな財閥が、利益のために民間の肥料工場を軍需工場へと変えようとする。工場で働く人々は、経営者たちの身勝手なやり方に立ち向かおうと声を上げる。戦後すぐに作られた、今井正監督の社会派ドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "until-we-meet-again-1950",
+    "title": "また逢う日まで",
+    "yomi": "またあうひまで",
+    "original": "",
+    "year": 1950,
+    "director": "今井正",
+    "cast": [
+      "岡田英次",
+      "久我美子",
+      "滝沢修"
+    ],
+    "runtime": 111,
+    "country": "日本",
+    "genres": [
+      "恋愛",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 278,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦時中の東京。空襲警報の鳴る地下鉄の駅で、大学生の三郎と、絵を学ぶ娘・螢子は出会う。軍国主義の家族に囲まれて息苦しさを感じていた三郎は、螢子との時間に心の安らぎを見いだしていく。しかし、三郎にも召集の時が迫っていた。ロマン・ロランの小説をもとにした今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "and-yet-we-live",
+    "title": "どっこい生きてる",
+    "yomi": "どっこいいきてる",
+    "original": "",
+    "year": 1951,
+    "director": "今井正",
+    "cast": [
+      "河原崎長十郎",
+      "中村翫右衛門",
+      "木村功",
+      "飯田蝶子"
+    ],
+    "runtime": 102,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 128,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦後の東京。日雇い労働者の毛利は、住んでいた家を追い出され、家族とばらばらに暮らすことになる。仕事を求めて職業安定所に並ぶ毎日の中、毛利は生きる希望を失いかけるが……。前進座の俳優たちが出演し、独立プロで作られた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "echo-school",
+    "title": "山びこ学校",
+    "yomi": "やまびこがっこう",
+    "original": "",
+    "year": 1952,
+    "director": "今井正",
+    "cast": [
+      "木村功",
+      "滝沢修",
+      "杉葉子",
+      "岡田英次"
+    ],
+    "runtime": 101,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 148,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "山形県の貧しい山村の中学校に、若い教師の無着成恭が赴任してくる。彼は生徒たちに、自分たちの暮らしをありのままに綴る作文を書かせ、それを通して、生きることや社会について一緒に考えていく。実在の教師と生徒たちの文集をもとにした今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-tower-of-lilies-1953",
+    "title": "ひめゆりの塔",
+    "yomi": "ひめゆりのとう",
+    "original": "",
+    "year": 1953,
+    "director": "今井正",
+    "cast": [
+      "津島恵子",
+      "香川京子",
+      "岡田英次"
+    ],
+    "runtime": 130,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 173,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "太平洋戦争末期の沖縄。看護要員として動員された女学生たちと教師は、激しい戦闘が続く中、陸軍病院で負傷兵の看護にあたる。やがて戦況は悪化し、彼女たちも戦火の中を逃げ惑うことになる。沖縄戦で犠牲となった女学生たちを描いた今井正監督作品。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "here-is-a-spring",
+    "title": "ここに泉あり",
+    "yomi": "ここにいずみあり",
+    "original": "",
+    "year": 1955,
+    "director": "今井正",
+    "cast": [
+      "岸惠子",
+      "岡田英次",
+      "小林桂樹",
+      "加東大介"
+    ],
+    "runtime": 150,
+    "country": "日本",
+    "genres": [
+      "音楽",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 183,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "終戦後の群馬県高崎。働く人々や子どもたちに音楽を届けようと結成された市民オーケストラ。メンバーたちは貧しさに耐えながら、山奥の村や学校をめぐって演奏を続けていく。群馬交響楽団の草創期の実話をもとにした今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "darkness-at-noon-1956",
+    "title": "真昼の暗黒",
+    "yomi": "まひるのあんこく",
+    "original": "",
+    "year": 1956,
+    "director": "今井正",
+    "cast": [
+      "草薙幸二郎",
+      "左幸子",
+      "松山照夫",
+      "飯田蝶子"
+    ],
+    "runtime": 125,
+    "country": "日本",
+    "genres": [
+      "犯罪",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 212,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "山あいの村で老夫婦が殺される事件が起き、若者たちが犯人として逮捕される。取り調べでの自白をもとに裁判が進むが、彼らの家族や弁護士は無実を信じて闘い続ける。実際に起きた八海事件をもとに、冤罪の問題を描いた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-rice-people",
+    "title": "米",
+    "yomi": "こめ",
+    "original": "",
+    "year": 1957,
+    "director": "今井正",
+    "cast": [
+      "江原真二郎",
+      "中村雅子",
+      "望月優子",
+      "木村功"
+    ],
+    "runtime": 118,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 135,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "茨城県の霞ヶ浦のほとり。農家の次男坊・次男は、継ぐ土地もなく、漁師として働きながら暮らしている。貧しい農家の娘・千代との恋、そして厳しい暮らしの中で生きる人々の姿を、湖の四季とともに描いた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "night-drum",
+    "title": "夜の鼓",
+    "yomi": "よるのつづみ",
+    "original": "",
+    "year": 1958,
+    "director": "今井正",
+    "cast": [
+      "三國連太郎",
+      "有馬稲子",
+      "森雅之"
+    ],
+    "runtime": 95,
+    "country": "日本",
+    "genres": [
+      "時代劇",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 331,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "江戸時代、参勤交代で一年以上も江戸に詰めていた鳥取藩士の彦九郎。ようやく国に帰ってきた彼は、留守中に妻のお種が京から来た鼓の師匠と不義をはたらいたという噂を耳にする。近松門左衛門の浄瑠璃をもとにした今井正監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kiku-and-isamu",
+    "title": "キクとイサム",
+    "yomi": "きくといさむ",
+    "original": "",
+    "year": 1959,
+    "director": "今井正",
+    "cast": [
+      "高橋恵美子",
+      "奥の山ジョージ",
+      "北林谷栄"
+    ],
+    "runtime": 117,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 180,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "福島の山村で、祖母に育てられている姉弟、キクとイサム。二人は、日本人の母と、アフリカ系アメリカ人の父の間に生まれた子どもだった。周囲から好奇の目を向けられながらも、たくましく生きる姉弟の姿を描いた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-old-women-of-japan",
+    "title": "喜劇 にっぽんのお婆あちゃん",
+    "yomi": "きげきにっぽんのおばあちゃん",
+    "original": "",
+    "year": 1962,
+    "director": "今井正",
+    "cast": [
+      "北林谷栄",
+      "ミヤコ蝶々",
+      "飯田蝶子",
+      "浦辺粂子"
+    ],
+    "runtime": 95,
+    "country": "日本",
+    "genres": [
+      "コメディ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 265,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "浅草の仲見世で出会った二人のお年寄り、くみとサト。お互い、孝行息子に恵まれた幸せな隠居暮らしを装っていたが、実は二人とも家族の中に居場所がなかった。ベテラン女優たちが勢ぞろいした、今井正監督の喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-story-of-echigo",
+    "title": "越後つついし親不知",
+    "yomi": "えちごつついしおやしらず",
+    "original": "",
+    "year": 1964,
+    "director": "今井正",
+    "cast": [
+      "三國連太郎",
+      "佐久間良子",
+      "小沢昭一"
+    ],
+    "runtime": 112,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 265,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "新潟の山村。出稼ぎに出た夫の帰りを待つ若妻のおしんは、夫の仲間の男から乱暴を受けてしまう。誰にも言えずに苦しむおしんの身に、やがて取り返しのつかない出来事が起こる。水上勉の小説をもとにした今井正監督作品。\n暴力的な描写があります。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "revenge-1964",
+    "title": "仇討",
+    "yomi": "あだうち",
+    "original": "",
+    "year": 1964,
+    "director": "今井正",
+    "cast": [
+      "中村錦之助",
+      "田村高廣",
+      "丹波哲郎"
+    ],
+    "runtime": 103,
+    "country": "日本",
+    "genres": [
+      "時代劇",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 81,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ある藩の若侍・江崎新八は、ささいなことから上役と争いになり、果たし合いの末に相手を斬ってしまう。藩は事を収めるため、相手方の家に「仇討ち」を許し、新八は見世物のような決闘の場に引き出されることになる。武士社会の理不尽さを描いた、中村錦之助主演の今井正監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "when-the-cookie-crumbles",
+    "title": "砂糖菓子が壊れるとき",
+    "yomi": "さとうがしがこわれるとき",
+    "original": "",
+    "year": 1967,
+    "director": "今井正",
+    "cast": [
+      "若尾文子",
+      "津川雅彦",
+      "田村高廣"
+    ],
+    "runtime": 102,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 201,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "貧しい家庭に育ち、ヌードモデルから映画女優になった京子。人気スターとなった彼女は、何度も恋をし、結婚を繰り返しながら、本当の愛を探し求めていく。曽野綾子の小説をもとに、若尾文子主演で描いた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "time-of-distrust",
+    "title": "不信のとき",
+    "yomi": "ふしんのとき",
+    "original": "",
+    "year": 1968,
+    "director": "今井正",
+    "cast": [
+      "田宮二郎",
+      "若尾文子",
+      "岡田茉莉子",
+      "加賀まりこ"
+    ],
+    "runtime": 115,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 168,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "広告会社に勤める浅井は、妻の道子に隠れて、バーで知り合った若い女性と関係を持つ。やがて女性が妊娠したことから、浅井の生活は大きく揺らぎ始める。妻と愛人、それぞれの女性の思いが交差する、有吉佐和子の小説をもとにした今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-river-without-a-bridge-part-1",
+    "title": "橋のない川 第一部",
+    "yomi": "はしのないかわだいいちぶ",
+    "original": "",
+    "year": 1969,
+    "director": "今井正",
+    "cast": [
+      "長山藍子",
+      "北林谷栄"
+    ],
+    "runtime": 128,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 53,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "明治の終わりの奈良。被差別部落に生まれた少年・誠太郎と孝二は、祖母と母に育てられながら、学校や村で理不尽な差別を受ける。それでも兄弟は、互いに支え合いながら成長していく。住井すゑの小説をもとにした今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-river-without-a-bridge-part-2",
+    "title": "橋のない川 第二部",
+    "yomi": "はしのないかわだいにぶ",
+    "original": "",
+    "year": 1970,
+    "director": "今井正",
+    "cast": [
+      "長山藍子",
+      "北林谷栄"
+    ],
+    "runtime": 143,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 54,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "成長した孝二は、変わることのない差別の中で、自分たちの生き方について考えるようになる。やがて大正時代、差別の撤廃を目指す水平社の運動が始まり、孝二と村の人々もその流れの中に身を置いていく。住井すゑの小説をもとにした今井正監督作品の第二部。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-woman-called-en",
+    "title": "婉という女",
+    "yomi": "えんというおんな",
+    "original": "",
+    "year": 1971,
+    "director": "今井正",
+    "cast": [
+      "岩下志麻",
+      "河原崎長一郎",
+      "中村賀津雄"
+    ],
+    "runtime": 112,
+    "country": "日本",
+    "genres": [
+      "時代劇",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 234,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "江戸時代の土佐藩。政争に敗れた家老・野中兼山の子どもたちは、幼いころから四十年もの間、屋敷に幽閉されて暮らしてきた。ようやく自由の身となった娘の婉は、外の世界で、自分の生き方を見つめ直していく。大原富枝の小説をもとに、岩下志麻主演で描いた今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "ah-my-voiceless-friends",
+    "title": "あゝ声なき友",
+    "yomi": "ああこえなきとも",
+    "original": "",
+    "year": 1972,
+    "director": "今井正",
+    "cast": [
+      "渥美清",
+      "倍賞千恵子",
+      "市原悦子"
+    ],
+    "runtime": 127,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 56,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "終戦後、病気で入院していたために、部隊でただひとり生き残った西山。家族を原爆で失い、身寄りもない彼は、戦友たちから託された遺書を家族のもとへ届けるため、日本各地を訪ね歩く旅に出る。渥美清主演の今井正監督作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "special-boy-soldiers-of-the-navy",
+    "title": "海軍特別年少兵",
+    "yomi": "かいぐんとくべつねんしょうへい",
+    "original": "",
+    "year": 1972,
+    "director": "今井正",
+    "cast": [
+      "地井武男",
+      "小林桂樹",
+      "佐々木勝彦"
+    ],
+    "runtime": 127,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 321,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "太平洋戦争中、14歳の少年たちが海軍特別年少兵として入隊してくる。家族への仕送りや、それぞれの事情を抱えた少年たちは、厳しい訓練に耐えながら、やがて硫黄島の戦場へと送られていく。今井正監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kobayashi-takiji",
+    "title": "小林多喜二",
+    "yomi": "こばやしたきじ",
+    "original": "",
+    "year": 1974,
+    "director": "今井正",
+    "cast": [
+      "山本圭",
+      "中野良子"
+    ],
+    "runtime": 108,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 342,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "北海道・小樽の銀行に勤めながら、小説を書き続けた青年・小林多喜二。貧しい人々への共感から、彼は『蟹工船』などの作品を通じて社会の矛盾を描いていく。恋人タキとの関係や、作家として生きた短い生涯を描いた今井正監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "older-brother-younger-sister-1976",
+    "title": "あにいもうと",
+    "yomi": "あにいもうと",
+    "original": "",
+    "year": 1976,
+    "director": "今井正",
+    "cast": [
+      "秋吉久美子",
+      "草刈正雄",
+      "大滝秀治"
+    ],
+    "runtime": 91,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 202,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "多摩川のほとりで暮らす一家。東京で奉公していた娘のもんが、身ごもって実家に帰ってくる。荒っぽい兄の伊之は、妹の身に起きたことを許せず、激しくぶつかり合う。室生犀星の小説をもとに、秋吉久美子主演で描いた今井正監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "yoba",
+    "title": "妖婆",
+    "yomi": "ようば",
+    "original": "",
+    "year": 1976,
+    "director": "今井正",
+    "cast": [
+      "京マチ子",
+      "稲野和子",
+      "三國連太郎"
+    ],
+    "runtime": 97,
+    "country": "日本",
+    "genres": [
+      "ホラー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 37,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大正時代の東京。古い屋敷に、ある老婆が住み着いている。その屋敷に関わる人々の周りで、次々と奇妙な出来事が起き始める。芥川龍之介の小説をもとに、京マチ子主演で描いた今井正監督の怪奇映画。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-tower-of-lilies-1982",
+    "title": "ひめゆりの塔",
+    "yomi": "ひめゆりのとう",
+    "original": "",
+    "year": 1982,
+    "director": "今井正",
+    "cast": [
+      "栗原小巻",
+      "古手川祐子"
+    ],
+    "runtime": 123,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 265,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "太平洋戦争末期の沖縄。看護要員として動員された女学生たちは、陸軍病院で負傷兵の看護にあたるが、やがて米軍の激しい攻撃の中を逃げ惑うことになる。1953年に自ら監督した作品を、今井正がカラーで作り直した。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "war-and-youth",
+    "title": "戦争と青春",
+    "yomi": "せんそうとせいしゅん",
+    "original": "",
+    "year": 1991,
+    "director": "今井正",
+    "cast": [
+      "工藤夕貴",
+      "井川比佐志",
+      "奈良岡朋子"
+    ],
+    "runtime": 112,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 328,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "東京の下町に住む女子高生のゆかりは、学校の宿題で、親の戦争体験を聞くことになる。しかし父の口は重い。やがてゆかりは、伯母が東京大空襲で経験した出来事と、家族が抱えてきた思いを知っていく。工藤夕貴が二役を演じた今井正監督の遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
