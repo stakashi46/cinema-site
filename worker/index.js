@@ -58,7 +58,7 @@ export default {
       if (path === "/mock/shelf.json") {
         const p = url.searchParams;
         const movies = await allMovies(env);
-        const out = p.has("q") ? { directors: page.shelfDirectors(movies, p.get("q").slice(0, 40)) } : page.shelfJson(movies, p.get("s") ?? "", p.get("o"));
+        const out = p.has("q") ? page.shelfSearch(movies, p.get("q").slice(0, 40)) : page.shelfJson(movies, p.get("s") ?? "", p.get("o"), p.get("at") ?? "");
         return new Response(JSON.stringify(out), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
       }
       if (path === "/lottery.json") {

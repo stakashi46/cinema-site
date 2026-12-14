@@ -1190,7 +1190,7 @@ a.chip:hover small { color: inherit; }
 .store-chips .chip small { color: var(--muted); font-size: 10px; }
 .store-chips .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .store-chips .chip[aria-pressed="true"] small { color: inherit; opacity: .7; }
-.store-dir { margin: 4px 0 18px; }
+.store-dir { margin: 0 0 14px; }
 .store-dir-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .store-filter { flex: 1; min-width: 0; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 16px; }
 .store-dir .hint { margin: 0; }
@@ -1208,6 +1208,13 @@ a.chip:hover small { color: inherit; }
 @keyframes shelf-in-walk { from { transform: scale(.94); opacity: 0; } }
 .store-notice { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff1f0; color: #8a1c1c; border: 1px solid #f0b4b0; font-size: 14px; font-weight: 700; }
 .store-more { display: block; width: 100%; margin-top: 14px; }
+#store-prev { margin: 0 0 14px; }
+.store-hit-h { margin: 6px 0 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+/* 探した作品：金色に光って少し飛び出す */
+.is-found { animation: found-glow 1.4s ease-in-out 3; z-index: 3; }
+@keyframes found-glow { 0%, 100% { transform: translateY(-10px); box-shadow: 0 0 0 3px #ffd84d, 0 0 22px 6px rgb(255 216 77 / .8); } 50% { transform: translateY(-14px); box-shadow: 0 0 0 3px #fff, 0 0 30px 10px rgb(255 216 77 / .95); } }
+.faceout.is-found { box-shadow: none; }
+.faceout.is-found .poster { box-shadow: 0 0 0 3px #ffd84d, 0 0 26px 8px rgb(255 216 77 / .9); }
 /* 行の仕切り板（あ・か・さ…） */
 .shelf-divider {
   height: 198px; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px; box-sizing: border-box;

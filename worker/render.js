@@ -1989,16 +1989,21 @@ function shelfGenres(movies) {
   for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
   return GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, n: g[x] }));
 }
-// 監督名の候補（入力した文字を含む監督。作品の多い順）
-export function shelfDirectors(movies, q) {
+// 検索の候補：入力した文字を含む作品と監督
+export function shelfSearch(movies, q) {
   const want = normName(q);
-  if (!want) return [];
+  if (!want) return { movies: [], directors: [] };
   const c = new Map();
   for (const m of movies) for (const d of new Set(directorsOf(m))) if (normName(d).includes(want)) c.set(d, (c.get(d) ?? 0) + 1);
-  return [...c].sort((a, b) => (normName(b[0]) === want) - (normName(a[0]) === want) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
-    .slice(0, 20).map(([name, n]) => ({ id: `d:${name}`, name, n }));
+  const directors = [...c].sort((a, b) => (normName(b[0]) === want) - (normName(a[0]) === want) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
+    .slice(0, 12).map(([name, n]) => ({ id: `d:${name}`, name, n, exact: normName(name) === want }));
+  const rank = (m) => { const t = normName(m.title); return t === want ? 0 : t.startsWith(want) ? 1 : t.includes(want) ? 2 : 3; };
+  const hit = movies.filter((m) => [m.title, m.yomi, m.original].some((x) => x && normName(x).includes(want)) && (m.genres ?? []).length);
+  const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || byYomi(a[1], b[1])).slice(0, 12)
+    .map(([r, m]) => ({ k: m.slug, t: m.title, y: m.year, g: m.genres[0], exact: r === 0 }));
+  return { movies: found, directors };
 }
-export function shelfJson(movies, id = "", offset = 0) {
+export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);
   let shelf, all;
   if (String(id).startsWith("d:")) {
@@ -2013,7 +2018,9 @@ export function shelfJson(movies, id = "", offset = 0) {
   }
   // 英数字で始まる作品は、あいうえおの後ろ（棚の最後）に置く
   all.sort((a, b) => (kanaRow(a.yomi) === OTHER_ROW) - (kanaRow(b.yomi) === OTHER_ROW) || byYomi(a, b));
-  const o = Math.max(0, Math.min(Number(offset) || 0, all.length));
+  // at（作品の slug）があれば、その作品が入っている段から並べる
+  const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
+  const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
   const chunk = all.slice(o, o + SHELF_CHUNK);
   let lastFace = -99;
   let prevRow = o > 0 ? kanaRow(all[o - 1].yomi) : "";
@@ -2028,7 +2035,7 @@ export function shelfJson(movies, id = "", offset = 0) {
       s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, u: href(m), f: face, row: divider,
       pop: m.pop ? { b: m.pop.body, n: m.pop.name } : null };
   });
-  return { ...shelf, total: all.length, offset: o, next: o + chunk.length < all.length ? o + chunk.length : null, items };
+  return { ...shelf, total: all.length, offset: o, prev: o > 0 ? Math.max(0, o - SHELF_CHUNK) : null, next: o + chunk.length < all.length ? o + chunk.length : null, items };
 }
 export function shelfPage(movies, id = "") {
   const genres = shelfGenres(movies);
@@ -2037,18 +2044,19 @@ export function shelfPage(movies, id = "") {
   const body = `<div class="mock-bar"><b>仮画面：案3　店内を歩く棚</b>（本番のトップページはまだ変わっていません）
   <nav><a href="/mock/shelf.html" aria-current="page">案3 店内の棚</a><a href="/mock/spine.html">案1 背表紙</a><a href="/">今のトップ</a></nav></div>
 <section class="store" id="store" aria-label="店内の棚">
+  <form class="store-dir" id="store-dir" autocomplete="off" role="search">
+    <label class="store-map-h" for="store-dir-q">作品名・監督名で探す</label>
+    <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
+    <div id="store-dir-hits"></div>
+  </form>
   <div class="store-bar">
     <p class="store-map-h">ジャンルの棚</p>
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
   <div class="store-chips store-genres">${genres.map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
-  <form class="store-dir" id="store-dir" autocomplete="off">
-    <label class="store-map-h" for="store-dir-q">監督の棚（名前を入れると棚が出ます）</label>
-    <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：黒澤明、スピルバーグ" enterkeyhint="go"><button type="submit" class="btn btn-small">棚へ</button></div>
-    <div class="store-chips" id="store-dir-hits"></div>
-  </form>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h1 id="shelf-name"></h1><span class="shelf-count" id="shelf-count"></span></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
+  <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
   <button type="button" class="btn btn-ghost store-more" id="store-more" hidden></button>
 </section>

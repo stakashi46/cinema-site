@@ -38,6 +38,9 @@
     const b = $("store-more");
     b.hidden = cur.next == null;
     if (cur.next != null) b.textContent = `この棚の続きを見る（あと${cur.total - cur.next}本）`;
+    const p = $("store-prev");
+    p.hidden = cur.prev == null;
+    if (cur.prev != null) p.textContent = `この棚の前のほうを見る（前に${cur.offset}本）`;
   }
   function draw() {
     drawHead();
@@ -65,7 +68,7 @@
     n.textContent = msg;
     n.hidden = !msg;
   }
-  const load = (id, offset = 0) => getJson(`s=${encodeURIComponent(id)}&o=${offset}`);
+  const load = (id, offset = 0, at = "") => getJson(`s=${encodeURIComponent(id)}&o=${offset}${at ? `&at=${encodeURIComponent(at)}` : ""}`);
 
   // ---------- 歩くマンガ（skip() で今すぐ終わらせられる） ----------
   let skip = null;
@@ -82,14 +85,16 @@
   const LINES = {
     genre: [["えーと、{n}の棚は…", "あった！"], ["今日は{n}の気分！", "このへんかな"], ["{n}、{n}…", "見つけた！"]],
     director: [["{n}監督の作品は…", "ここだ！"], ["{n}監督、まとめて観たいな", "あった！"]],
+    movie: [["『{t}』はどこかな…", "あった！"], ["『{t}』は{n}の棚かな？", "見つけた！"], ["今夜は『{t}』！", "ここだ！"]],
   };
   async function walk(shelf) {
     const w = $("walk");
     const name = shelf.kind === "director" ? `${shelf.name}監督` : shelf.name;
     $("walk-to").textContent = name;
-    const [l1, l2] = pick(LINES[shelf.kind] ?? LINES.genre);
-    $("walk-say1").textContent = l1.replaceAll("{n}", shelf.name);
-    $("walk-say2").textContent = l2.replaceAll("{n}", shelf.name);
+    const [l1, l2] = pick(LINES[shelf.lines ?? shelf.kind] ?? LINES.genre);
+    const fill = (x) => x.replaceAll("{n}", shelf.name).replaceAll("{t}", shelf.title ?? "");
+    $("walk-say1").textContent = fill(l1);
+    $("walk-say2").textContent = fill(l2);
     $("walk-hair").setAttribute("d", pick(HAIRS));
     $("walk-body").style.fill = pick(BODIES);
     w.hidden = false;
@@ -108,14 +113,25 @@
     s.classList.add("in-walk");
   }
 
-  async function go(id, { push = true, fx = true, label = null } = {}) {
+  // 探した作品の背表紙を光らせて、画面の真ん中に出す
+  function spotlight(slug) {
+    const el = [...$("store-shelf").querySelectorAll("[data-peek]")].find((x) => x.dataset.peek === slug);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.classList.remove("is-found");
+    void el.offsetWidth;
+    el.classList.add("is-found");
+    setTimeout(() => el.classList.remove("is-found"), 4200);
+  }
+
+  async function go(id, { push = true, fx = true, label = null, at = "", title = "" } = {}) {
     if (busy) return;
     busy = true;
-    const data = load(id);
+    const data = load(id, 0, at);
     try {
       if (fx && fxBox.checked) {
-        const kind = id.startsWith("d:") ? "director" : "genre";
-        await walk({ kind, name: label ?? id.slice(2) });
+        const kind = at ? "movie" : id.startsWith("d:") ? "director" : "genre";
+        await walk({ kind: kind === "movie" ? "genre" : kind, name: label ?? id.slice(2), title, lines: kind });
       }
       cur = await data;
       notice("");
@@ -123,7 +139,8 @@
       if (fx) arrive();
       if (push) history.pushState({ s: cur.id }, "", `?s=${encodeURIComponent(cur.id)}`);
       const top = $("shelf-name").getBoundingClientRect().top + scrollY - 90;
-      if (fx || scrollY > top) scrollTo({ top, behavior: "instant" });
+      if (at) spotlight(at);
+      else if (fx || scrollY > top) scrollTo({ top, behavior: "instant" });
     } catch {
       skip?.();
       $("walk").hidden = true;
@@ -132,28 +149,38 @@
     busy = false;
   }
 
-  // ---------- 監督名の入力 ----------
+  // ---------- 作品名・監督名で探す ----------
   const form = $("store-dir"), q = $("store-dir-q"), hits = $("store-dir-hits");
-  let hitList = [], timer = 0, seq = 0;
+  let found = { movies: [], directors: [] }, timer = 0, seq = 0;
   async function suggest() {
     const v = q.value.trim();
     const my = ++seq;
-    if (!v) { hitList = []; hits.innerHTML = ""; return; }
+    if (!v) { found = { movies: [], directors: [] }; hits.innerHTML = ""; return; }
     try {
       const r = await getJson(`q=${encodeURIComponent(v)}`);
       if (my !== seq) return;
-      hitList = r.directors;
-      hits.innerHTML = hitList.length
-        ? hitList.map((d) => `<button type="button" class="chip" data-go="${esc(d.id)}" data-name="${esc(d.name)}">${esc(d.name)} <small>${d.n}</small></button>`).join("")
-        : `<p class="hint">「${esc(v)}」という監督の作品は、まだありません。</p>`;
+      found = r;
+      const mv = r.movies.map((m) => `<button type="button" class="chip" data-find="${esc(m.k)}" data-genre="${esc(m.g)}" data-title="${esc(m.t)}">${esc(m.t)} <small>${m.y}</small></button>`).join("");
+      const dr = r.directors.map((d) => `<button type="button" class="chip" data-go="${esc(d.id)}" data-name="${esc(d.name)}">${esc(d.name)}監督 <small>${d.n}本</small></button>`).join("");
+      hits.innerHTML = (mv ? `<p class="store-hit-h">作品</p><div class="store-chips">${mv}</div>` : "")
+        + (dr ? `<p class="store-hit-h">監督</p><div class="store-chips">${dr}</div>` : "")
+        || `<p class="hint">「${esc(v)}」に当てはまる作品・監督は、まだありません。</p>`;
     } catch {}
   }
+  const findMovie = (m) => { q.blur(); go(`g:${m.g}`, { label: m.g, at: m.k, title: m.t }); };
+  const findDirector = (d) => { q.blur(); go(d.id, { label: d.name }); };
   q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(suggest, 200); });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearTimeout(timer);
     await suggest();
-    if (hitList[0]) { q.blur(); go(hitList[0].id, { label: hitList[0].name }); }
+    // 名前がぴったり合う監督 → ぴったり合う作品 → 作品の候補の先頭 → 監督の候補の先頭
+    const { movies, directors } = found;
+    const d = directors.find((x) => x.exact), m = movies.find((x) => x.exact);
+    if (d) findDirector(d);
+    else if (m) findMovie(m);
+    else if (movies[0]) findMovie(movies[0]);
+    else if (directors[0]) findDirector(directors[0]);
   });
 
   // ---------- 小窓（作品の情報） ----------
@@ -175,6 +202,8 @@
     const pk = t.closest("[data-peek]");
     if (pk && items[pk.dataset.peek]) { openPeek(items[pk.dataset.peek]); return; }
     if (t.closest("[data-peek-close]") || t === peek) { peek.close(); return; }
+    const f = t.closest("[data-find]");
+    if (f) { findMovie({ k: f.dataset.find, g: f.dataset.genre, t: f.dataset.title }); return; }
     const g = t.closest("[data-go]");
     if (g && g.dataset.go !== cur.id) go(g.dataset.go, { label: g.dataset.name ?? null });
   });
@@ -192,6 +221,21 @@
       cur = { ...cur, next: more.next };
       drawMore();
     } catch { notice("続きを読み込めませんでした。もう一度「続きを見る」を押してください。"); }
+    b.disabled = false;
+  });
+  $("store-prev").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    if (cur.prev == null || b.disabled) return;
+    b.disabled = true;
+    try {
+      const shelf = $("store-shelf");
+      const before = shelf.getBoundingClientRect().bottom;
+      const more = await load(cur.id, cur.prev);
+      shelf.insertAdjacentHTML("afterbegin", html(more.items));
+      scrollBy(0, shelf.getBoundingClientRect().bottom - before); // 見ていた場所がずれないように
+      cur = { ...cur, offset: more.offset, prev: more.prev };
+      drawMore();
+    } catch { notice("前のほうを読み込めませんでした。もう一度押してください。"); }
     b.disabled = false;
   });
   addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
