@@ -1,17 +1,16 @@
 // 仮画面：店内を歩いて回る棚（/mock/shelf.html）
-// 棚の中身は /mock/shelf.json から少しずつ読み込む。移動の演出は Enter・タップ・スキップボタンで飛ばせる
+// ジャンルのボタン・監督名の入力で棚を切り替える。切り替えるたびに、お客さんが歩くマンガのコマが入る
+// マンガは Enter・タップ・スキップボタンで飛ばせる
 (() => {
   const $ = (id) => document.getElementById(id);
   const store = $("store");
   if (!store) return;
-  const INDEX = JSON.parse($("shelf-index").textContent);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const KIND = { new: "入口", genre: "ジャンルの棚", director: "監督の棚" };
   const items = {}; // slug → 作品の情報（小窓用）
   let cur = JSON.parse($("shelf-first").textContent);
   let busy = false;
 
-  // 演出のオン・オフ（「視差効果を減らす」がオンなら最初からオフ）
+  // マンガのオン・オフ（「視差効果を減らす」がオンなら最初からオフ）
   const fxBox = $("store-fx");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let saved = null;
@@ -24,14 +23,15 @@
   const face = (m) => `<button type="button" class="faceout" data-peek="${esc(m.k)}" style="--h:${m.h}" aria-label="${esc(m.t)}（${m.y}）">
     <span class="poster${m.p ? " has-photo" : ""}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.t)}</span><span class="poster-year">${m.y}</span></span>
     <span class="pop-tag"><b>${m.pop ? "推しポップ" : "ピックアップ"}</b><span class="pop-text">${esc(m.pop ? m.pop.b : m.s)}</span>${m.pop ? `<small>— ${esc(m.pop.n)}</small>` : ""}</span></button>`;
-  const html = (list) => list.map((m) => { items[m.k] = m; return m.f ? face(m) : spine(m); }).join("");
+  // 行（あ行・か行…）の仕切り板
+  const divider = (row) => `<span class="shelf-divider" aria-label="${esc(row)}">${esc(row.replace(/行$/, ""))}</span>`;
+  const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
-    $("shelf-kind").textContent = KIND[cur.kind] ?? "";
+    $("shelf-kind").textContent = cur.kind === "director" ? "監督の棚" : "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
-    $("shelf-count").textContent = `${cur.total}本`;
-    $("shelf-prev").textContent = cur.prevShelf.name;
-    $("shelf-next").textContent = cur.nextShelf.name;
+    $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この監督の作品は、まだありません";
+    for (const b of store.querySelectorAll(".store-genres [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
     document.title = document.title.replace(/^[^｜]*/, `${cur.name}の棚（仮画面）`);
   }
   function drawMore() {
@@ -45,74 +45,98 @@
     drawMore();
   }
 
-  async function load(id, offset = 0) {
-    const r = await fetch(`/mock/shelf.json?s=${encodeURIComponent(id)}&o=${offset}`);
+  const getJson = async (q) => {
+    const r = await fetch(`/mock/shelf.json?${q}`);
     if (!r.ok) throw new Error("load");
     return r.json();
-  }
+  };
+  const load = (id, offset = 0) => getJson(`s=${encodeURIComponent(id)}&o=${offset}`);
 
-  // ---------- 演出（どれも skip() で今すぐ終わらせられる） ----------
+  // ---------- 歩くマンガ（skip() で今すぐ終わらせられる） ----------
   let skip = null;
   const wait = (ms) => new Promise((res) => { const t = setTimeout(done, ms); function done() { clearTimeout(t); skip = null; res(); } skip = done; });
-
-  async function walk(name) {
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  // お客さんの見た目（髪型と服の色）を毎回少し変える
+  const HAIRS = [
+    "M25 24 Q26 8 42 9 Q56 10 56 24 Q50 16 40 17 Q30 17 25 24 Z",
+    "M24 30 Q22 8 42 8 Q60 9 57 30 Q55 18 46 16 Q34 22 24 30 Z",
+    "M26 22 Q30 6 44 9 Q58 12 55 22 L58 16 L52 14 L54 8 L46 11 L44 4 L38 10 L32 5 L32 12 Z",
+    "M23 40 Q20 10 42 8 Q62 10 58 40 Q57 22 50 18 Q38 22 30 18 Q24 24 23 40 Z",
+  ];
+  const BODIES = ["#111", "#fff", "url(#tone)"];
+  const LINES = {
+    genre: [["えーと、{n}の棚は…", "あった！"], ["今日は{n}の気分！", "このへんかな"], ["{n}、{n}…", "見つけた！"]],
+    director: [["{n}監督の作品は…", "ここだ！"], ["{n}監督、まとめて観たいな", "あった！"]],
+  };
+  async function walk(shelf) {
     const w = $("walk");
+    const name = shelf.kind === "director" ? `${shelf.name}監督` : shelf.name;
     $("walk-to").textContent = name;
+    const [l1, l2] = pick(LINES[shelf.kind] ?? LINES.genre);
+    $("walk-say1").textContent = l1.replaceAll("{n}", shelf.name);
+    $("walk-say2").textContent = l2.replaceAll("{n}", shelf.name);
+    $("walk-hair").setAttribute("d", pick(HAIRS));
+    $("walk-body").style.fill = pick(BODIES);
     w.hidden = false;
     w.classList.remove("go");
     void w.offsetWidth; // アニメーションを最初から
     w.classList.add("go");
-    await wait(1900);
+    await wait(2300);
     w.hidden = true;
     w.classList.remove("go");
   }
-  async function slideOut(dir) {
+  function arrive() {
     const s = $("store-shelf");
-    s.classList.remove("in-prev", "in-next");
-    s.classList.add(dir === "next" ? "out-next" : "out-prev");
-    await wait(320);
-  }
-  function slideIn(dir) {
-    const s = $("store-shelf");
-    s.classList.remove("out-prev", "out-next");
     if (!fxBox.checked) return;
-    s.classList.add(dir === "next" ? "in-next" : dir === "prev" ? "in-prev" : "in-walk");
-    setTimeout(() => s.classList.remove("in-next", "in-prev", "in-walk"), 450);
+    s.classList.remove("in-walk");
+    void s.offsetWidth;
+    s.classList.add("in-walk");
   }
 
-  // how: "walk"（マップから歩いて行く）・"next"/"prev"（隣の棚へ）・"none"（演出なし）
-  async function go(id, how, push = true) {
+  async function go(id, { push = true, fx = true, label = null } = {}) {
     if (busy) return;
     busy = true;
-    const fx = fxBox.checked && how !== "none";
-    const target = INDEX.find((s) => s.id === id);
     const data = load(id);
     try {
-      if (fx && how === "walk") await walk(target ? (target.kind === "director" ? `${target.name}監督` : target.name) : "");
-      else if (fx) await slideOut(how);
+      if (fx && fxBox.checked) {
+        const kind = id.startsWith("d:") ? "director" : "genre";
+        await walk({ kind, name: label ?? id.slice(2) });
+      }
       cur = await data;
       draw();
-      slideIn(fx ? how : "");
-      if (push) history.pushState({ s: id }, "", `?s=${encodeURIComponent(id)}`);
-      const top = store.getBoundingClientRect().top + scrollY - 8;
-      if (scrollY > top) scrollTo({ top, behavior: "instant" });
+      if (fx) arrive();
+      if (push) history.pushState({ s: cur.id }, "", `?s=${encodeURIComponent(cur.id)}`);
+      const top = $("shelf-name").getBoundingClientRect().top + scrollY - 90;
+      if (fx || scrollY > top) scrollTo({ top, behavior: "instant" });
     } catch {
       $("walk").hidden = true;
-      $("store-shelf").classList.remove("out-prev", "out-next");
       alert("棚を読み込めませんでした。通信の状態を確かめて、もう一度お試しください。");
     }
     busy = false;
   }
 
-  // ---------- 店内マップ ----------
-  const map = $("store-map");
-  for (const box of map.querySelectorAll(".store-chips")) {
-    box.innerHTML = INDEX.filter((s) => s.kind === box.dataset.kind)
-      .map((s) => `<button type="button" class="chip" data-go="${esc(s.id)}" data-name="${esc(s.name)}">${esc(s.name)} <small>${s.n}</small></button>`).join("");
+  // ---------- 監督名の入力 ----------
+  const form = $("store-dir"), q = $("store-dir-q"), hits = $("store-dir-hits");
+  let hitList = [], timer = 0, seq = 0;
+  async function suggest() {
+    const v = q.value.trim();
+    const my = ++seq;
+    if (!v) { hitList = []; hits.innerHTML = ""; return; }
+    try {
+      const r = await getJson(`q=${encodeURIComponent(v)}`);
+      if (my !== seq) return;
+      hitList = r.directors;
+      hits.innerHTML = hitList.length
+        ? hitList.map((d) => `<button type="button" class="chip" data-go="${esc(d.id)}" data-name="${esc(d.name)}">${esc(d.name)} <small>${d.n}</small></button>`).join("")
+        : `<p class="hint">「${esc(v)}」という監督の作品は、まだありません。</p>`;
+    } catch {}
   }
-  $("store-filter").addEventListener("input", (e) => {
-    const q = e.target.value.replace(/[\s・]/g, "");
-    for (const b of map.querySelectorAll(".store-chips-dir .chip")) b.hidden = q && !b.dataset.name.replace(/[\s・]/g, "").includes(q);
+  q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(suggest, 200); });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearTimeout(timer);
+    await suggest();
+    if (hitList[0]) { q.blur(); go(hitList[0].id, { label: hitList[0].name }); }
   });
 
   // ---------- 小窓（作品の情報） ----------
@@ -130,18 +154,14 @@
   // ---------- 操作 ----------
   document.addEventListener("click", (e) => {
     const t = e.target;
-    if (t.closest("[data-walk-skip]") || t.closest("#walk")) { skip?.(); return; }
+    if (t.closest("#walk")) { skip?.(); return; }
     const pk = t.closest("[data-peek]");
     if (pk && items[pk.dataset.peek]) { openPeek(items[pk.dataset.peek]); return; }
     if (t.closest("[data-peek-close]") || t === peek) { peek.close(); return; }
-    if (t.closest("[data-store-map]")) { map.showModal(); return; }
-    if (t.closest("[data-map-close]") || t === map) { map.close(); return; }
     const g = t.closest("[data-go]");
-    if (g) { map.close(); if (g.dataset.go !== cur.id) go(g.dataset.go, "walk"); return; }
-    const side = t.closest("[data-store-side]");
-    if (side) { const dir = side.dataset.storeSide; go((dir === "next" ? cur.nextShelf : cur.prevShelf).id, dir); return; }
+    if (g && g.dataset.go !== cur.id) go(g.dataset.go, { label: g.dataset.name ?? null });
   });
-  // Enter（または Esc・スペース）で演出を飛ばす
+  // Enter（または Esc・スペース）でマンガを飛ばす
   document.addEventListener("keydown", (e) => {
     if (skip && (e.key === "Enter" || e.key === "Escape" || e.key === " ")) { e.preventDefault(); skip(); }
   });
@@ -157,7 +177,7 @@
     } catch { alert("続きを読み込めませんでした。もう一度お試しください。"); }
     b.disabled = false;
   });
-  addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "new", "none", false));
+  addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
   history.replaceState({ s: cur.id }, "", location.href);
 
   draw();
