@@ -7,7 +7,7 @@
   if (!store) return;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const items = {}; // slug → 作品の情報（小窓用）
-  let cur = JSON.parse($("shelf-first").textContent);
+  let cur = JSON.parse($("shelf-first").textContent); // { id } だけ。中身はあとで読み込む
   let busy = false;
 
   // マンガのオン・オフ（「視差効果を減らす」がオンなら最初からオフ）
@@ -239,7 +239,12 @@
     b.disabled = false;
   });
   addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
-  history.replaceState({ s: cur.id }, "", location.href);
-
-  draw();
+  // 最初の棚を読み込む（ページはすでに表示されている）
+  (async () => {
+    try {
+      cur = await load(cur.id);
+      draw();
+    } catch { notice("棚を読み込めませんでした。ページを読み込み直してください。"); }
+    history.replaceState({ s: cur.id }, "", location.href);
+  })();
 })();

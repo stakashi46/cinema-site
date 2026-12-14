@@ -2,19 +2,40 @@
 import config from "../config.json";
 import shopItems from "../data/shop.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
-import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, decadeOf, GENRES, jaCollator } from "./lib.js";
+import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
 const listHref = (params) => `/list.html?${new URLSearchParams(params)}`;
 // 監督・出演者の名前を1人ずつに分ける（「・」は名前の中にも使うので区切りにしない）
 // 「庵野秀明（総監督）・樋口真嗣」のように、役割のカッコの後ろの「・」は区切りとみなし、カッコは外す
-const peopleOf = (s) => String(s ?? "").split(/[、,，\/／]|\s+and\s+|(?<=[）)])\s*・/)
-  .map((x) => x.replace(/[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
+// 同じ文字列を何度も分けないよう、結果を覚えておく
+const peopleCache = new Map();
+const peopleOf = (s) => {
+  const k = String(s ?? "");
+  let v = peopleCache.get(k);
+  if (v === undefined) {
+    v = k.split(/[、,，\/／]|\s+and\s+|(?<=[）)])\s*・/).map((x) => x.replace(/[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
+    if (peopleCache.size > 60000) peopleCache.clear();
+    peopleCache.set(k, v);
+  }
+  return v;
+};
 const directorsOf = (m) => peopleOf(m.director);
 const castOf = (m) => (m.cast ?? []).flatMap(peopleOf);
 // 検索用に、空白や「・」「=」の違いを無視して比べる
-const normName = (s) => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[\s・･·=.,、。:;!?'"’“”「」『』()\[\]〜~\-‐–—]/g, "");
+// 同じ文字を何度も変換しないよう、結果を覚えておく（作品数×リクエスト数で重くなるため）
+const normNameCache = new Map();
+const normName = (s) => {
+  const k = String(s ?? "");
+  let v = normNameCache.get(k);
+  if (v === undefined) {
+    v = k.normalize("NFKC").toLowerCase().replace(/[\s・･·=.,、。:;!?'"’“”「」『』()\[\]〜~\-‐–—]/g, "");
+    if (normNameCache.size > 60000) normNameCache.clear();
+    normNameCache.set(k, v);
+  }
+  return v;
+};
 // 検索窓の右端に付ける「虫メガネ」の検索ボタン
 const searchBtn = `<button class="search-btn" type="submit" aria-label="検索する"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
 const personLinks = (names, key) => names.map((n) => `<a href="${listHref({ [key]: n })}">${esc(n)}</a>`).join("、");
@@ -2002,7 +2023,7 @@ export function shelfSearch(movies, q) {
     .slice(0, 12).map(([name, n]) => ({ id: `d:${name}`, name, n, exact: normName(name) === want }));
   const rank = (m) => { const t = normName(m.title); return t === want ? 0 : t.startsWith(want) ? 1 : t.includes(want) ? 2 : 3; };
   const hit = movies.filter((m) => [m.title, m.yomi, m.original].some((x) => x && normName(x).includes(want)) && (m.genres ?? []).length);
-  const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || byYomi(a[1], b[1])).slice(0, 12)
+  const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || (yomiKey(a[1].yomi).key < yomiKey(b[1].yomi).key ? -1 : 1)).slice(0, 12)
     .map(([r, m]) => ({ k: m.slug, t: m.title, y: m.year, g: m.genres[0], exact: r === 0 }));
   return { movies: found, directors };
 }
@@ -2019,18 +2040,18 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     all = movies.filter((m) => (m.genres ?? []).includes(g.name));
     shelf = { id: g.id, name: g.name, kind: "genre" };
   }
-  // 英数字で始まる作品は、あいうえおの後ろ（棚の最後）に置く
-  all.sort((a, b) => (kanaRow(a.yomi) === OTHER_ROW) - (kanaRow(b.yomi) === OTHER_ROW) || byYomi(a, b));
+  // あいうえお順（英数字で始まる作品は棚の最後）。軽い並べ替えの目印を使う
+  all = all.map((m) => [yomiKey(m.yomi).key, m]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
   // at（作品の slug）があれば、その作品が入っている段から並べる
   const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
   const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
   const chunk = all.slice(o, o + SHELF_CHUNK);
   let lastFace = -99;
-  let prevRow = o > 0 ? kanaRow(all[o - 1].yomi) : "";
+  let prevRow = o > 0 ? yomiKey(all[o - 1].yomi).row : "";
   const items = chunk.map((m, i) => {
     const syn = String(m.synopsis || "").split("\n")[0];
     const face = (m.pop || m.photo) && i - lastFace >= 10 ? (lastFace = i, true) : false;
-    const row = kanaRow(m.yomi);
+    const row = yomiKey(m.yomi).row;
     const divider = row !== prevRow ? row : "";
     prevRow = row;
     return { k: m.slug, t: m.title, y: m.year, h: Number(m.hue) || 0, p: m.photo || "", c: m.country || "", r: m.runtime || "",
@@ -2043,7 +2064,8 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
 // 店内の棚（トップページと仮画面の両方で使う）。id は最初に出す棚
 export function storeSection(movies, id = "") {
   const genres = shelfGenres(movies);
-  const first = shelfJson(movies, id, 0);
+  // 棚の中身はページが表示されたあとに読み込む（ページを作る時間を短くするため）
+  const first = { id: id || shelfGenres(movies)[0]?.id || "" };
   const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
   return `<section class="store" id="store" aria-label="店内の棚">
   <form class="store-dir" id="store-dir" autocomplete="off" role="search">

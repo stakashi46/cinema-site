@@ -59,6 +59,19 @@ const hira = (s) => {
   return v;
 };
 export const byYomi = (a, b) => jaCollator.compare(hira(a.yomi), hira(b.yomi)) || a.year - b.year;
+// 件数がとても多い棚用の、軽い並べ替えの目印（ひらがなの文字コード順。Collator より何十倍も速い）
+// 英数字で始まる作品は最後にまとめる。結果は読みがなごとに覚えておく
+const yomiKeyCache = new Map();
+export const yomiKey = (yomi) => {
+  const k = String(yomi ?? "");
+  let v = yomiKeyCache.get(k);
+  if (v === undefined) {
+    const row = kanaRow(k);
+    v = { key: (row === OTHER_ROW ? "\uffff" : "") + hira(k), row };
+    yomiKeyCache.set(k, v);
+  }
+  return v;
+};
 export const decadeOf = (year) => Math.floor(Number(year) / 10) * 10;
 
 // 投稿で選べるジャンル
