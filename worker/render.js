@@ -906,7 +906,7 @@ $("peek-syn").textContent=m.s;$("peek-go").href=m.u;dl.showModal();return}
 if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</script>`;
 }
 
-export function indexPage(movies, counts, trending = [], mode = "") {
+export function indexPage(movies, counts, trending = [], mode = "", shelfId = "") {
   const newest = [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, mode ? MOCK_COUNT : 24);
   const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
   <nav><a href="/mock/spine.html"${mode === "spine" ? ' aria-current="page"' : ""}>案1 背表紙</a><a href="/mock/icons.html"${mode === "icons" ? ' aria-current="page"' : ""}>案2 アイコン</a><a href="/mock/shelf.html">案3 店内の棚</a><a href="/">今のトップ</a></nav></div>` : "";
@@ -937,9 +937,12 @@ ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフ�
   <h1 class="index-title">新しく追加された作品</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-${mode ? `<p class="hint">${mode === "spine" ? "背表紙を押すと、写真・監督・あらすじが出ます。最初の2段は、写真がある作品の見本です。" : "アイコンを押すと、写真・監督・あらすじが出ます。"}</p>${compactShelf(mode === "spine" ? [...movies.filter((m) => m.photo).slice(0, 16), ...newest] : newest, mode)}` : grid(newest, counts)}`;
+${mode ? `<p class="hint">${mode === "spine" ? "背表紙を押すと、写真・監督・あらすじが出ます。最初の2段は、写真がある作品の見本です。" : "アイコンを押すと、写真・監督・あらすじが出ます。"}</p>${compactShelf(mode === "spine" ? [...movies.filter((m) => m.photo).slice(0, 16), ...newest] : newest, mode)}` : grid(newest, counts)}
+${mode ? "" : `<div class="community-head index-head store-head"><h2 class="index-title">店内の棚</h2></div>
+<p class="hint">ジャンルのボタンを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
-    head: `\n<script src="/lottery.js" defer></script>${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
+    head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
 }
 
 const LIST_PER = 120;
@@ -2037,13 +2040,12 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
   });
   return { ...shelf, total: all.length, offset: o, prev: o > 0 ? Math.max(0, o - SHELF_CHUNK) : null, next: o + chunk.length < all.length ? o + chunk.length : null, items };
 }
-export function shelfPage(movies, id = "") {
+// 店内の棚（トップページと仮画面の両方で使う）。id は最初に出す棚
+export function storeSection(movies, id = "") {
   const genres = shelfGenres(movies);
   const first = shelfJson(movies, id, 0);
   const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
-  const body = `<div class="mock-bar"><b>仮画面：案3　店内を歩く棚</b>（本番のトップページはまだ変わっていません）
-  <nav><a href="/mock/shelf.html" aria-current="page">案3 店内の棚</a><a href="/mock/spine.html">案1 背表紙</a><a href="/">今のトップ</a></nav></div>
-<section class="store" id="store" aria-label="店内の棚">
+  return `<section class="store" id="store" aria-label="店内の棚">
   <form class="store-dir" id="store-dir" autocomplete="off" role="search">
     <label class="store-map-h" for="store-dir-q">作品名・監督名で探す</label>
     <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
@@ -2054,7 +2056,7 @@ export function shelfPage(movies, id = "") {
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
   <div class="store-chips store-genres">${genres.map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
-  <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h1 id="shelf-name"></h1><span class="shelf-count" id="shelf-count"></span></div>
+  <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
@@ -2087,6 +2089,11 @@ export function shelfPage(movies, id = "") {
 </div>
 ${PEEK_DIALOG}
 <script type="application/json" id="shelf-first">${j(first)}</script>`;
+}
+export function shelfPage(movies, id = "") {
+  const body = `<div class="mock-bar"><b>仮画面：案3　店内を歩く棚</b>（トップページにも入っています）
+  <nav><a href="/mock/shelf.html" aria-current="page">案3 店内の棚</a><a href="/mock/spine.html">案1 背表紙</a><a href="/">今のトップ</a></nav></div>
+${storeSection(movies, id)}`;
   return layout({ path: "/mock/shelf.html", description: config.intro, body, title: "店内の棚（仮画面）",
     head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/shelf.js" defer></script>` });
 }

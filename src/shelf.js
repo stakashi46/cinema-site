@@ -1,4 +1,4 @@
-// 仮画面：店内を歩いて回る棚（/mock/shelf.html）
+// 店内を歩いて回る棚（トップページと /mock/shelf.html）
 // ジャンルのボタン・監督名の入力で棚を切り替える。切り替えるたびに、お客さんが歩くマンガのコマが入る
 // マンガは Enter・タップ・スキップボタンで飛ばせる
 (() => {
@@ -52,7 +52,7 @@
   const getJson = async (q, tries = 3) => {
     for (let i = 1; ; i++) {
       try {
-        const r = await fetch(`/mock/shelf.json?${q}`, { cache: "no-store" });
+        const r = await fetch(`/shelf.json?${q}`, { cache: "no-store" });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return await r.json();
       } catch (e) {

@@ -1200,7 +1200,7 @@ a.chip:hover small { color: inherit; }
 }
 .shelf-sign::before, .shelf-sign::after { content: ""; position: absolute; top: -10px; width: 2px; height: 10px; background: #6b4a2b; }
 .shelf-sign::before { left: 24%; } .shelf-sign::after { right: 24%; }
-.shelf-sign h1 { margin: 2px 0; font-family: var(--font-display); font-size: clamp(20px, 6vw, 30px); line-height: 1.2; letter-spacing: .04em; overflow-wrap: anywhere; }
+.shelf-sign h1, .shelf-sign h2 { margin: 2px 0; font-family: var(--font-display); font-size: clamp(20px, 6vw, 30px); line-height: 1.2; letter-spacing: .04em; overflow-wrap: anywhere; }
 .shelf-kind, .shelf-count { display: block; font-size: 11px; color: #d8aa4c; letter-spacing: .1em; }
 .store-shelf-wrap { overflow: hidden; border-radius: 6px; }
 .store-shelf { min-height: 216px; grid-auto-flow: row dense; }

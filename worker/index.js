@@ -12,8 +12,8 @@ import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
 
 const PAGES = {
-  "/": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
-  "/index.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env)),
+  "/": async (env, url) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "", url.searchParams.get("s") ?? ""),
+  "/index.html": async (env, url) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "", url.searchParams.get("s") ?? ""),
   "/mock/spine.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "spine"),
   "/mock/shelf.html": async (env, url) => page.shelfPage(await allMovies(env), url.searchParams.get("s") ?? ""),
   "/mock/icons.html": async (env) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "icons"),
@@ -55,7 +55,7 @@ export default {
         const r = await autoCredit({ kind: p.get("kind"), movie, source: (p.get("source") ?? "").slice(0, 300), name: (p.get("name") ?? "").slice(0, 30) }, ctx, env);
         return new Response(JSON.stringify(r), { headers: { "content-type": "application/json; charset=utf-8" } });
       }
-      if (path === "/mock/shelf.json") {
+      if (path === "/shelf.json" || path === "/mock/shelf.json") {
         const p = url.searchParams;
         const movies = await allMovies(env);
         const out = p.has("q") ? page.shelfSearch(movies, p.get("q").slice(0, 40)) : page.shelfJson(movies, p.get("s") ?? "", p.get("o"), p.get("at") ?? "");
