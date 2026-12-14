@@ -222577,5 +222577,1139 @@
     "writer": "",
     "cinematographer": "",
     "music": ""
+  },
+  {
+    "slug": "nana-1926",
+    "title": "女優ナナ",
+    "yomi": "じょゆうなな",
+    "original": "Nana",
+    "year": 1926,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "カトリーヌ・ヘスリング",
+      "ヴェルナー・クラウス",
+      "ジャン・アンジェロ"
+    ],
+    "runtime": 150,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 51,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "19世紀後半のパリ。舞台に立つ若い女優ナナは、才能よりも魅力で男たちを引きつけていく。貴族や富豪たちは彼女に夢中になり、次々と財産を失っていく。エミール・ゾラの小説をもとにした、ジャン・ルノワールのサイレント映画。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-chienne",
+    "title": "牝犬",
+    "yomi": "めすいぬ",
+    "original": "La Chienne",
+    "year": 1931,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ミシェル・シモン",
+      "ジャニー・マレーズ",
+      "ジョルジュ・フラマン"
+    ],
+    "runtime": 95,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 116,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの洋品店で会計係として働く気の弱いルグランは、趣味で絵を描くのが唯一の楽しみ。ある夜、彼は恋人に殴られていた若い女性リュリュを助け、彼女に夢中になる。だが、リュリュとその恋人は、ルグランを利用しようとしていた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "madame-bovary-1933",
+    "title": "ボヴァリー夫人",
+    "yomi": "ぼゔぁりーふじん",
+    "original": "Madame Bovary",
+    "year": 1933,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ヴァランティーヌ・テシエ",
+      "ピエール・ルノワール",
+      "マックス・ディアリー"
+    ],
+    "runtime": 102,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 338,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フランスの田舎町。医師シャルルと結婚したエマは、退屈な結婚生活に満たされず、本で読んだような情熱的な恋に憧れる。やがて彼女は、恋と浪費を重ねていく。ギュスターヴ・フローベールの小説をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "les-bas-fonds",
+    "title": "どん底",
+    "yomi": "どんぞこ",
+    "original": "Les Bas-fonds",
+    "year": 1936,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ジャン・ギャバン",
+      "ルイ・ジューヴェ",
+      "ジュニー・アストール"
+    ],
+    "runtime": 95,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 80,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリ郊外の安宿に暮らす人々。泥棒のペペルは、宿の主人の妹ナターシャを愛している。ある日、ペペルは、賭けで財産を失った男爵と出会い、身分の違う二人の間に奇妙な友情が生まれる。ゴーリキーの戯曲をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "la-marseillaise",
+    "title": "ラ・マルセイエーズ",
+    "yomi": "らまるせいえーず",
+    "original": "La Marseillaise",
+    "year": 1938,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ピエール・ルノワール",
+      "リーズ・ドラマール",
+      "アンドレクス"
+    ],
+    "runtime": 135,
+    "country": "フランス",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 179,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1789年、フランス革命が始まる。南フランスのマルセイユで結成された義勇兵たちは、革命の歌「ラ・マルセイエーズ」を歌いながら、パリを目指して行進する。王や貴族だけでなく、名もない市民の目から革命を描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-southerner",
+    "title": "南部の人",
+    "yomi": "なんぶのひと",
+    "original": "The Southerner",
+    "year": 1945,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ザカリー・スコット",
+      "ベティ・フィールド",
+      "ビューラ・ボンディ"
+    ],
+    "runtime": 92,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 85,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アメリカ南部、テキサス。綿花畑で雇われて働いてきたサムは、自分の農場を持つことを決意し、妻と子どもたち、祖母を連れて、荒れた土地での暮らしを始める。厳しい自然や病気、隣人との争いに、一家は立ち向かう。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-diary-of-a-chambermaid-1946",
+    "title": "小間使の日記",
+    "yomi": "こづかいのにっき",
+    "original": "The Diary of a Chambermaid",
+    "year": 1946,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ポーレット・ゴダード",
+      "バージェス・メレディス",
+      "ハード・ハットフィールド"
+    ],
+    "runtime": 86,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 118,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリからやって来た小間使いのセレスティーヌは、田舎の屋敷で働き始める。お金持ちと結婚することを夢見る彼女は、屋敷の主人一家や、隣の家の風変わりな大尉、無口な召使いジョゼフの間で、したたかに立ち回る。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-woman-on-the-beach",
+    "title": "浜辺の女",
+    "yomi": "はまべのおんな",
+    "original": "The Woman on the Beach",
+    "year": 1947,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ジョーン・ベネット",
+      "ロバート・ライアン",
+      "チャールズ・ビックフォード"
+    ],
+    "runtime": 71,
+    "country": "アメリカ",
+    "genres": [
+      "サスペンス",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 336,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦争で心に傷を負った沿岸警備隊の士官スコットは、浜辺で、目の見えない元画家トッドの妻ペギーと出会う。ペギーにひかれたスコットは、トッドが本当は目が見えているのではないかと疑い始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-river-1951",
+    "title": "河",
+    "yomi": "かわ",
+    "original": "The River",
+    "year": 1951,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "パトリシア・ウォルターズ",
+      "エイドリアン・コリ",
+      "トーマス・E・ブリーン"
+    ],
+    "runtime": 99,
+    "country": "フランス・インド・アメリカ",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 201,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "インドのベンガル地方、ガンジス川のほとりで暮らすイギリス人一家の娘ハリエット。戦争で足を失ったアメリカ人の青年が近所にやって来て、ハリエットと友人たちは、彼に淡い恋心を抱く。ジャン・ルノワールの初のカラー作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "elena-and-her-men",
+    "title": "恋多き女",
+    "yomi": "こいおおきおんな",
+    "original": "Elena et les Hommes",
+    "year": 1956,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "イングリッド・バーグマン",
+      "ジャン・マレー",
+      "メル・ファーラー"
+    ],
+    "runtime": 98,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 164,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "20世紀初めのパリ。ポーランドの貴族の未亡人エレナは、気に入った男性に幸運をもたらす不思議な魅力を持っていた。人気の将軍ロランと出会った彼女は、政治の陰謀にも巻き込まれていく。イングリッド・バーグマン主演。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-testament-of-doctor-cordelier",
+    "title": "コルドリエ博士の遺言",
+    "yomi": "こるどりえはかせのゆいごん",
+    "original": "Le Testament du docteur Cordelier",
+    "year": 1959,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ジャン＝ルイ・バロー",
+      "テディ・ビリス"
+    ],
+    "runtime": 95,
+    "country": "フランス",
+    "genres": [
+      "ホラー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 253,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "パリの高名な精神科医コルドリエ博士は、ある日、友人の弁護士に奇妙な遺言を託す。全財産を、オパールという見知らぬ男に残すというのだ。そのころ、パリの街では、オパールと名乗る乱暴な男が騒ぎを起こしていた。スティーヴンソンの『ジキル博士とハイド氏』をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "picnic-on-the-grass",
+    "title": "草の上の昼食",
+    "yomi": "くさのうえのちゅうしょく",
+    "original": "Le Déjeuner sur l'herbe",
+    "year": 1959,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ポール・ムーリッス",
+      "カトリーヌ・ルーヴェル"
+    ],
+    "runtime": 92,
+    "country": "フランス",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 299,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "科学で人間を管理しようとする生物学者アレクシ教授。ヨーロッパの大統領を目指す彼は、人工授精を推し進め、自分の結婚まで計画的に決めていた。ところが、南フランスの田舎でのピクニックで、牧神の笛が鳴り、教授は村の娘ネネットと恋に落ちる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-elusive-corporal",
+    "title": "捕えられた伍長",
+    "yomi": "とらえられたごちょう",
+    "original": "Le Caporal épinglé",
+    "year": 1962,
+    "director": "ジャン・ルノワール",
+    "cast": [
+      "ジャン＝ピエール・カッセル",
+      "クロード・ブラッスール",
+      "クロード・リッシュ"
+    ],
+    "runtime": 106,
+    "country": "フランス",
+    "genres": [
+      "戦争",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 166,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1940年、フランスが降伏し、伍長と仲間たちはドイツ軍の捕虜収容所に送られる。伍長は、どうしても自由になりたいと、何度も脱走を試みる。そのたびに失敗しながらも、彼はあきらめない。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "paisa",
+    "title": "戦火のかなた",
+    "yomi": "せんかのかなた",
+    "original": "Paisà",
+    "year": 1946,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "カーメラ・サツィオ",
+      "ドッツ・M・ジョンソン",
+      "マリア・ミキ"
+    ],
+    "runtime": 126,
+    "country": "イタリア",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 46,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1943年から44年、連合軍がシチリアに上陸し、イタリアを北へと進んでいく。シチリアの娘とアメリカ兵、ナポリの少年と黒人兵、ローマの娼婦、修道院を訪ねる従軍牧師、パルチザンの戦い。6つのエピソードで描く、戦争の時代のイタリア。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "germany-year-zero",
+    "title": "ドイツ零年",
+    "yomi": "どいつれいねん",
+    "original": "Germania anno zero",
+    "year": 1948,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "エドムント・メシュケ",
+      "エルンスト・ピットシャウ"
+    ],
+    "runtime": 78,
+    "country": "イタリア・西ドイツ",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 206,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "第二次世界大戦の直後、がれきの山となったベルリン。12歳の少年エドムントは、病気の父と、元兵士の兄、姉とともに、狭い部屋で暮らしている。家族を養うため、街で闇市の仕事を手伝うエドムントの心は、少しずつ追い詰められていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "stromboli",
+    "title": "ストロンボリ/神の土地",
+    "yomi": "すとろんぼりかみのとち",
+    "original": "Stromboli, terra di Dio",
+    "year": 1950,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "イングリッド・バーグマン",
+      "マリオ・ヴィターレ"
+    ],
+    "runtime": 107,
+    "country": "イタリア・アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 289,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "第二次世界大戦後、難民キャンプにいたリトアニア出身の女性カリンは、そこを出るため、イタリア人の元兵士と結婚する。夫の故郷ストロンボリ島は、火山がそびえる貧しい漁村だった。島の暮らしになじめないカリンの心は、孤独に沈んでいく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-flowers-of-st-francis",
+    "title": "神の道化師、フランチェスコ",
+    "yomi": "かみのどうけしふらんちぇすこ",
+    "original": "Francesco, giullare di Dio",
+    "year": 1950,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "ナザリオ・ジェラルディ",
+      "アルド・ファブリーツィ"
+    ],
+    "runtime": 85,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 77,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "13世紀のイタリア。聖フランチェスコと修道士たちは、貧しさの中で祈り、人々に神の教えを伝えていく。素朴で、ときにおかしみのある修道士たちのエピソードを、短い物語の連なりで描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "journey-to-italy",
+    "title": "イタリア旅行",
+    "yomi": "いたりありょこう",
+    "original": "Viaggio in Italia",
+    "year": 1954,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "イングリッド・バーグマン",
+      "ジョージ・サンダース"
+    ],
+    "runtime": 85,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 102,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イギリス人の夫婦アレックスとキャサリンは、遺産となった屋敷を売るため、イタリアのナポリにやって来る。久しぶりに二人きりで過ごすうちに、互いへの不満がふくらんでいく。ポンペイの遺跡や美術館をめぐるキャサリンの心にも、変化が起きる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-taking-of-power-by-louis-xiv",
+    "title": "ルイ14世の権力奪取",
+    "yomi": "るいじゅうよんせいのけんりょくだっしゅ",
+    "original": "La Prise de pouvoir par Louis XIV",
+    "year": 1966,
+    "director": "ロベルト・ロッセリーニ",
+    "cast": [
+      "ジャン＝マリー・パトー",
+      "レイモン・ジュールダン"
+    ],
+    "runtime": 100,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 111,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1661年、宰相マザランが亡くなり、22歳のルイ14世は、自ら国を治めることを決意する。財務長官フーケをはじめとする有力な貴族たちを抑えるため、若い王は、宮廷の儀式や衣装、豪華な食事を巧みに使っていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-children-are-watching-us",
+    "title": "子供たちは見ている",
+    "yomi": "こどもたちはみている",
+    "original": "I bambini ci guardano",
+    "year": 1944,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "ルチアーノ・デ・アンブロシス",
+      "エミリオ・チゴーリ",
+      "イザ・ポーラ"
+    ],
+    "runtime": 85,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 53,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマで暮らす少年プリコは、母が別の男性と出て行ってしまったことで、心に深い傷を負う。母は戻ってくるが、家族の関係はぎくしゃくしたまま。大人たちの身勝手な行動を、子どもの目から見つめた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "shoeshine",
+    "title": "靴みがき",
+    "yomi": "くつみがき",
+    "original": "Sciuscià",
+    "year": 1946,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "リナルド・スモルドーニ",
+      "フランコ・インテルレンギ"
+    ],
+    "runtime": 93,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 0,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "第二次世界大戦後のローマ。靴みがきをして暮らす少年パスクアーレとジュゼッペは、馬を買うためにお金を貯めていた。ところが、ある事件に巻き込まれ、二人は少年院に送られてしまう。過酷な環境の中で、固い友情が揺らいでいく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "terminal-station",
+    "title": "終着駅",
+    "yomi": "しゅうちゃくえき",
+    "original": "Stazione Termini",
+    "year": 1953,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "ジェニファー・ジョーンズ",
+      "モンゴメリー・クリフト"
+    ],
+    "runtime": 89,
+    "country": "イタリア・アメリカ",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 75,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマを訪れていたアメリカ人の主婦メアリーは、イタリア人の青年ジョヴァンニと恋に落ちる。夫と娘の待つアメリカへ帰ることを決めた彼女は、ローマの中央駅「テルミニ」へ向かう。そこへジョヴァンニが追いかけてくる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-gold-of-naples",
+    "title": "ナポリの黄金",
+    "yomi": "なぽりのおうごん",
+    "original": "L'oro di Napoli",
+    "year": 1954,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "ソフィア・ローレン",
+      "シルヴァーナ・マンガーノ",
+      "トト",
+      "ヴィットリオ・デ・シーカ"
+    ],
+    "runtime": 107,
+    "country": "イタリア",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 154,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ナポリの街で暮らす人々を描いた6つの物語。指輪をなくしたピザ屋のおかみ、ギャンブル好きの伯爵、親分に頭が上がらない男、ある事情で結婚する娼婦。ナポリ出身のデ・シーカが、故郷の人々の喜びと悲しみを描くオムニバス作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-roof",
+    "title": "屋根",
+    "yomi": "やね",
+    "original": "Il tetto",
+    "year": 1956,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "ガブリエッラ・パッロッタ",
+      "ジョルジョ・リスティ"
+    ],
+    "runtime": 91,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 264,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦後のローマ。若い夫婦ナターレとルイーザは、狭い家に親戚と暮らしていて、二人だけの住まいがない。法律の抜け道を使い、一晩のうちに屋根までできた家なら取り壊されないと知った二人は、仲間とともに、夜明けまでに家を建てようとする。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "yesterday-today-and-tomorrow",
+    "title": "昨日・今日・明日",
+    "yomi": "きのうきょうあした",
+    "original": "Ieri, oggi, domani",
+    "year": 1963,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "ソフィア・ローレン",
+      "マルチェロ・マストロヤンニ"
+    ],
+    "runtime": 118,
+    "country": "イタリア・フランス",
+    "genres": [
+      "コメディ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 330,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ナポリ、ミラノ、ローマ。3つの街を舞台に、ソフィア・ローレンとマルチェロ・マストロヤンニが、それぞれ違う男女を演じる3話のオムニバス・コメディ。たくましく生きる女性たちと、彼女たちに振り回される男たちの姿を描く。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-place-for-lovers",
+    "title": "恋人たちの場所",
+    "yomi": "こいびとたちのばしょ",
+    "original": "Amanti",
+    "year": 1968,
+    "director": "ヴィットリオ・デ・シーカ",
+    "cast": [
+      "フェイ・ダナウェイ",
+      "マルチェロ・マストロヤンニ"
+    ],
+    "runtime": 90,
+    "country": "イタリア・フランス",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 345,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イタリアの冬のリゾート地で出会ったアメリカ人女性ジュリアと、イタリア人のエンジニア、ヴァレリオ。たちまち恋に落ちた二人は、限られた時間を惜しむように一緒に過ごす。だが、ジュリアにはある秘密があった。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "variety-lights",
+    "title": "寄席の脚光",
+    "yomi": "よせのきゃっこう",
+    "original": "Luci del varietà",
+    "year": 1950,
+    "director": "アルベルト・ラットゥアーダ、フェデリコ・フェリーニ",
+    "cast": [
+      "ペッピーノ・デ・フィリッポ",
+      "カルラ・デル・ポッジョ",
+      "ジュリエッタ・マシーナ"
+    ],
+    "runtime": 97,
+    "country": "イタリア",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 146,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イタリアの地方をまわる貧しい旅芸人の一座。座長のケッコは、舞台に立ちたいと一座に加わった若い娘リリアーナに夢中になる。やがて彼女は人気者になり、ケッコの思いとは別の道を進み始める。フェリーニとアルベルト・ラットゥアーダが共同で監督した作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-white-sheik",
+    "title": "白い酋長",
+    "yomi": "しろいしゅうちょう",
+    "original": "Lo sceicco bianco",
+    "year": 1952,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "アルベルト・ソルディ",
+      "ブルネッラ・ボーヴォ",
+      "レオポルド・トリエステ"
+    ],
+    "runtime": 86,
+    "country": "イタリア",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 122,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "新婚旅行でローマにやって来た夫婦ワンダとイヴァン。ワンダは、大好きな写真漫画のスター「白い酋長」に会いたい一心で、夫に内緒でホテルを抜け出してしまう。妻が消えて慌てるイヴァンと、夢の世界に飛び込んだワンダの一日。フェリーニの単独監督デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "il-bidone",
+    "title": "崖",
+    "yomi": "がけ",
+    "original": "Il bidone",
+    "year": 1955,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ブロデリック・クロフォード",
+      "リチャード・ベースハート",
+      "ジュリエッタ・マシーナ"
+    ],
+    "runtime": 104,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "犯罪"
+    ],
+    "score": null,
+    "hue": 211,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "中年の詐欺師アウグストは、仲間とともに、聖職者になりすまして貧しい農民からお金をだまし取っている。若い仲間のピカソには妻と娘がいて、いつか足を洗いたいと願っていた。やがて、アウグストも自分の生き方を見つめ直すことになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "juliet-of-the-spirits",
+    "title": "魂のジュリエッタ",
+    "yomi": "たましいのじゅりえった",
+    "original": "Giulietta degli spiriti",
+    "year": 1965,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ジュリエッタ・マシーナ",
+      "サンドラ・ミーロ",
+      "マリオ・ピズ"
+    ],
+    "runtime": 137,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 206,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "裕福な主婦ジュリエッタは、夫が浮気をしているのではないかと疑い始める。降霊会で聞いた不思議な声、隣に住む奔放な女性、子どものころの記憶。現実と幻想のあいだで、彼女は自分の生き方を探していく。フェリーニ初の長編カラー作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "fellini-satyricon",
+    "title": "サテリコン",
+    "yomi": "さてりこん",
+    "original": "Fellini - Satyricon",
+    "year": 1969,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "マーティン・ポッター",
+      "ハイラム・ケラー",
+      "マックス・ボーン"
+    ],
+    "runtime": 129,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 64,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "古代ローマ。若者エンコルピオとアシルトは、美少年ジトーネをめぐって争いながら、奇妙な旅を続ける。豪華な宴会、海賊船、迷宮。古代ローマの小説をもとに、フェリーニが想像力豊かに描いた不思議な世界。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-clowns",
+    "title": "フェリーニの道化師",
+    "yomi": "ふぇりーにのどうけし",
+    "original": "I clowns",
+    "year": 1970,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "フェデリコ・フェリーニ",
+      "アニタ・エクバーグ"
+    ],
+    "runtime": 92,
+    "country": "イタリア・フランス・西ドイツ",
+    "genres": [
+      "ドキュメンタリー",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 74,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "子どものころ、サーカスの道化師を見て、怖さと驚きを感じたフェリーニ。大人になった彼は、撮影チームとともに、ヨーロッパの伝説的な道化師たちのその後を訪ね歩く。ドキュメンタリーと再現劇を組み合わせた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "fellini-s-roma",
+    "title": "フェリーニのローマ",
+    "yomi": "ふぇりーにのろーま",
+    "original": "Roma",
+    "year": 1972,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ピーター・ゴンザレス",
+      "フィオナ・フローレンス"
+    ],
+    "runtime": 128,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 139,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1930年代、地方の町から憧れのローマにやって来た青年。下宿先の大家族、にぎやかな演芸場、戦争の影。そして1970年代、地下鉄工事の現場や渋滞の道路、聖職者のファッション・ショー。フェリーニが、ローマの過去と現在を自由に描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "fellini-s-casanova",
+    "title": "カサノバ",
+    "yomi": "かさのば",
+    "original": "Il Casanova di Federico Fellini",
+    "year": 1976,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ドナルド・サザーランド",
+      "ティナ・オーモン",
+      "シシリー・ブラウン"
+    ],
+    "runtime": 155,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 58,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "18世紀のヴェネツィア。恋の冒険で名を知られる男カサノバは、ヨーロッパ各地の宮廷を渡り歩き、数多くの女性と出会っていく。しかし、学者や文人として認められたいという彼の願いは、なかなかかなわない。フェリーニによる、華麗で不思議な伝記映画。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "orchestra-rehearsal",
+    "title": "オーケストラ・リハーサル",
+    "yomi": "おーけすとらりはーさる",
+    "original": "Prova d'orchestra",
+    "year": 1978,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "バルドゥイン・バース",
+      "クララ・コロシーモ"
+    ],
+    "runtime": 70,
+    "country": "イタリア・西ドイツ",
+    "genres": [
+      "コメディ",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 21,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "古い礼拝堂で、オーケストラのリハーサルが始まる。テレビの取材に答えながら、楽団員たちは、それぞれ自分の楽器への思いを語る。ところが、指揮者と楽団員たちの対立は、だんだんと激しい騒ぎになっていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "city-of-women",
+    "title": "女の都",
+    "yomi": "おんなのみやこ",
+    "original": "La città delle donne",
+    "year": 1980,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "マルチェロ・マストロヤンニ",
+      "アンナ・プルクナル",
+      "ベルナール・ブリエ"
+    ],
+    "runtime": 139,
+    "country": "イタリア・フランス",
+    "genres": [
+      "コメディ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 146,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "列車の中で見かけた女性を追いかけて森の中へ入っていった中年男性スナポラツ。彼がたどり着いたのは、女性たちだけが集まる不思議な大会の会場だった。マルチェロ・マストロヤンニが演じる男が、夢のような世界をさまよう。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "and-the-ship-sails-on",
+    "title": "そして船は行く",
+    "yomi": "そしてふねはゆく",
+    "original": "E la nave va",
+    "year": 1983,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "フレディ・ジョーンズ",
+      "バーバラ・ジェフォード",
+      "ヴィクター・ポレッティ"
+    ],
+    "runtime": 128,
+    "country": "イタリア・フランス",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 113,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1914年、亡くなった伝説的なオペラ歌手の遺灰を海にまくため、豪華客船が出港する。船には、歌手や指揮者、貴族たちが乗り込んでいた。ところが、航海の途中で、セルビアの難民たちを救助したことから、船の中の空気が変わり始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "ginger-and-fred",
+    "title": "ジンジャーとフレッド",
+    "yomi": "じんじゃーとふれっど",
+    "original": "Ginger e Fred",
+    "year": 1986,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ジュリエッタ・マシーナ",
+      "マルチェロ・マストロヤンニ"
+    ],
+    "runtime": 125,
+    "country": "イタリア・フランス・西ドイツ",
+    "genres": [
+      "コメディ",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 182,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "かつて、フレッド・アステアとジンジャー・ロジャースのまねをしたダンス・コンビとして人気だったアメリアとピッポ。30年ぶりにテレビのクリスマス特番に呼ばれた二人は、再会し、もう一度舞台で踊ることになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "intervista",
+    "title": "インテルビスタ",
+    "yomi": "いんてるびすた",
+    "original": "Intervista",
+    "year": 1987,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "フェデリコ・フェリーニ",
+      "マルチェロ・マストロヤンニ",
+      "アニタ・エクバーグ"
+    ],
+    "runtime": 105,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 169,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ローマの撮影所チネチッタで、日本のテレビ局がフェリーニに取材をしている。カメラの前で、フェリーニは若いころにこの撮影所を初めて訪れた日の思い出を語り、やがて、懐かしい俳優たちとの再会も果たす。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "the-voice-of-the-moon",
+    "title": "ボイス・オブ・ムーン",
+    "yomi": "ぼいすおぶむーん",
+    "original": "La voce della luna",
+    "year": 1990,
+    "director": "フェデリコ・フェリーニ",
+    "cast": [
+      "ロベルト・ベニーニ",
+      "パオロ・ヴィッラッジオ",
+      "ナディア・オッタヴィアーニ"
+    ],
+    "runtime": 120,
+    "country": "イタリア・フランス",
+    "genres": [
+      "コメディ",
+      "ファンタジー"
+    ],
+    "score": null,
+    "hue": 108,
+    "added": "2026-12-14",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "井戸の中から聞こえる声に耳をすませ、月に話しかける心優しい青年イーヴォ。彼は、イタリアの田舎町をさまよいながら、奇妙な人々と出会っていく。ロベルト・ベニーニ主演。フェリーニの遺作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
