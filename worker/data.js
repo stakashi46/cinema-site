@@ -3,6 +3,7 @@ import staticMovies from "../data/movies.json";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
 import { cleanTitle, normTitle } from "./lib.js";
+import { shortTitle, franchiseSet } from "./short.js";
 
 export const STAFF_NAME = "S.S.B店員";
 
@@ -223,8 +224,15 @@ async function topPops(env) {
 }
 
 // 公開中の全作品（管理人の作品＋承認済みの投稿作品）
+// シリーズ作品の判定は、作品の題名の一覧が同じあいだは使い回す
+let fKey = "", fSet = null;
+function franchiseKeys(list) {
+  const key = `${list.length}:${list[list.length - 1]?.slug ?? ""}`;
+  if (key !== fKey) { fSet = franchiseSet(list.map((m) => m.title)); fKey = key; }
+  return fSet;
+}
 export async function allMovies(env) {
-  if (!env.DB) return ADMIN_MOVIES.map((m) => withRatings(m));
+  if (!env.DB) { const l = ADMIN_MOVIES.map((m) => withRatings(m)); const f = franchiseKeys(l); for (const m of l) m.short = shortTitle(m.title, f); return l; }
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
   const [ratings, photos, pops] = await Promise.all([chatRatings(env), cardPhotos(env), topPops(env)]);
@@ -239,6 +247,9 @@ export async function allMovies(env) {
   const picks = new Set(list.filter((m) => m.pop).map((m) => m.slug)
     .sort((a, b) => dayHash(`${day}:${a}`) - dayHash(`${day}:${b}`)).slice(0, 3));
   for (const m of list) m.popToday = picks.has(m.slug);
+  // カードに出す短い題名（作品ページでは正式な題名のまま）
+  const franchise = franchiseKeys(list);
+  for (const m of list) m.short = shortTitle(m.title, franchise);
   return list;
 }
 

@@ -103,8 +103,8 @@
 
     const cardHtml = (m) => `
       <article class="card"><a class="card-link" href="/movies/${encodeURIComponent(m.slug)}.html">
-        <div class="poster${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>
-        <h3 class="card-title">${esc(m.title)}</h3>
+        <div class="poster${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.short || m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>
+        <h3 class="card-title">${esc(m.short || m.title)}</h3>
         <div class="card-meta"><span>${esc(m.director)}</span>${m.stars ? `<span class="my-card-stars">${"★".repeat(m.stars)}</span>` : ""}</div>
       </a></article>`;
 

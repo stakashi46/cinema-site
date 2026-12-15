@@ -19,9 +19,9 @@
   fxBox.addEventListener("change", () => { try { localStorage.setItem("ssb-store-fx", fxBox.checked ? "on" : "off"); } catch {} });
 
   // ---------- 棚を描く ----------
-  const spine = (m) => `<button type="button" class="spine${m.p ? " has-photo" : ""}" data-peek="${esc(m.k)}" style="--h:${m.h}">${m.p ? `<span class="spine-photo"><img src="${esc(m.p)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...m.t].length > (m.p ? 6 : 10) ? " is-long" : ""}">${esc(m.t)}</span><span class="spine-year">${m.y}</span><span class="spine-label">S.S.B</span></button>`;
+  const spine = (m) => `<button type="button" class="spine${m.p ? " has-photo" : ""}" data-peek="${esc(m.k)}" style="--h:${m.h}">${m.p ? `<span class="spine-photo"><img src="${esc(m.p)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...(m.st || m.t)].length > (m.p ? 6 : 10) ? " is-long" : ""}">${esc(m.st || m.t)}</span><span class="spine-year">${m.y}</span><span class="spine-label">S.S.B</span></button>`;
   const face = (m) => `<button type="button" class="faceout" data-peek="${esc(m.k)}" style="--h:${m.h}" aria-label="${esc(m.t)}（${m.y}）">
-    <span class="poster${m.p ? " has-photo" : ""}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.t)}</span><span class="poster-year">${m.y}</span></span>
+    <span class="poster${m.p ? " has-photo" : ""}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.st || m.t)}</span><span class="poster-year">${m.y}</span></span>
     <span class="pop-tag"><b>${m.pop ? "推しポップ" : "ピックアップ"}</b><span class="pop-text">${esc(m.pop ? m.pop.b : m.s)}</span>${m.pop ? `<small>— ${esc(m.pop.n)}</small>` : ""}</span></button>`;
   // 行（あ行・か行…）の仕切り板
   const divider = (row) => /^\d{4}年$/.test(row)
@@ -189,7 +189,7 @@
   // ---------- 小窓（作品の情報） ----------
   const peek = $("peek");
   function openPeek(m) {
-    $("peek-poster").innerHTML = `<div class="poster${m.p ? " has-photo" : ""}" style="--h:${m.h}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="">` : ""}<span class="poster-title">${esc(m.t)}</span><span class="poster-year">${m.y}</span></div>`;
+    $("peek-poster").innerHTML = `<div class="poster${m.p ? " has-photo" : ""}" style="--h:${m.h}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="">` : ""}<span class="poster-title">${esc(m.st || m.t)}</span><span class="poster-year">${m.y}</span></div>`;
     $("peek-t").textContent = m.t;
     $("peek-meta").textContent = [`${m.y}年`, m.c, m.r ? `${m.r}分` : "", m.g].filter(Boolean).join("／");
     $("peek-people").innerHTML = (m.d ? `<div><dt>監督</dt><dd>${esc(m.d)}</dd></div>` : "") + (m.a ? `<div><dt>主演</dt><dd>${esc(m.a)}</dd></div>` : "");

@@ -13,7 +13,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const url = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
   const posterHtml = (m) =>
-    `<div class="poster${m.photo ? " has-photo" : ""}" style="--h:${m.hue}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" decoding="async">` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
+    `<div class="poster${m.photo ? " has-photo" : ""}" style="--h:${m.hue}" aria-hidden="true">${m.photo ? `<img class="poster-img" src="${esc(m.photo)}" alt="" decoding="async">` : ""}<span class="poster-title">${esc(m.short || m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
 
   let from = "all";
   let wants = null; // マイ棚の「観たい」（読み込み後）

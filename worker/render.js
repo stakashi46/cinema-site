@@ -55,7 +55,9 @@ const thisYear = () => new Date().getFullYear();
 // ポスター：写真があれば背景に敷き、作品名と公開年は白抜きの文字で重ねる
 export const poster = (m, cls = "") =>
   `<div class="poster ${cls}${m.photo ? " has-photo" : ""}" style="--h:${Number(m.hue) || 0}" aria-hidden="true">${m.photo
-    ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">${m.photoCredit ? `<span class="poster-credit">${esc(m.photoCredit)}</span>` : ""}` : ""}<span class="poster-title">${esc(m.title)}</span><span class="poster-year">${esc(m.year)}</span></div>`;
+    ? `<img class="poster-img" src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">${m.photoCredit ? `<span class="poster-credit">${esc(m.photoCredit)}</span>` : ""}` : ""}<span class="poster-title">${esc(cls.includes("poster-lg") ? m.title : cardTitle(m))}</span><span class="poster-year">${esc(m.year)}</span></div>`;
+// カードでは短い題名（サブタイトル省略）。作品ページの大きいポスターと見出しは正式な題名
+const cardTitle = (m) => m.short || m.title;
 
 // 作品カードの下に出すボタン。投稿がある種類だけ表示し、押すと作品ページの該当する場所へ移動する
 function factBadges(m, c = {}) {
@@ -76,7 +78,7 @@ const card = (m, counts, rank) => `
           </div>
         </div>
         ${popNote(m)}
-        <h3 class="card-title">${esc(m.title)}</h3>
+        <h3 class="card-title"${cardTitle(m) !== m.title ? ` title="${esc(m.title)}"` : ""}>${esc(cardTitle(m))}</h3>
         <dl class="card-people">
           ${m.director ? `<div><dt>監督</dt><dd>${esc(m.director)}</dd></div>` : ""}
           ${(m.cast ?? []).length ? `<div><dt>主演</dt><dd>${m.cast.slice(0, 2).map(esc).join("、")}</dd></div>` : ""}
@@ -501,7 +503,7 @@ const shortText = (s, n) => {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 };
 const lotItem = (m) => ({
-  slug: m.slug, title: m.title, year: m.year, hue: Number(m.hue) || 0, photo: m.photo ?? null,
+  slug: m.slug, title: m.title, short: cardTitle(m), year: m.year, hue: Number(m.hue) || 0, photo: m.photo ?? null,
   director: directorsOf(m).join("、"), genres: (m.genres ?? []).slice(0, 3), story: shortText(m.synopsis || m.catch, 90),
 });
 // レア店員（赤ちゃん）の日だけ出す「赤ちゃん映画」の棚。ふだんはCSSで隠しておく
@@ -894,7 +896,7 @@ const MOCK_COUNT = 60;
 function peekData(list) {
   const d = Object.fromEntries(list.map((m) => {
     const syn = String(m.synopsis || "").split("\n")[0];
-    return [m.slug, { t: m.title, y: m.year, c: m.country || "", r: m.runtime || "", d: m.director || "", a: (m.cast ?? []).slice(0, 2).join("、"),
+    return [m.slug, { t: m.title, st: cardTitle(m), y: m.year, c: m.country || "", r: m.runtime || "", d: m.director || "", a: (m.cast ?? []).slice(0, 2).join("、"),
       g: (m.genres ?? []).join("・"), s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, p: m.photo || "", h: Number(m.hue) || 0, u: href(m) }];
   }));
   return `<script type="application/json" id="peek-data">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`;
@@ -913,14 +915,14 @@ const PEEK_DIALOG = `<dialog class="peek" id="peek" aria-labelledby="peek-t">
 </dialog>`;
 function compactShelf(list, mode) {
   const items = list.map((m) => mode === "spine"
-    ? `<button type="button" class="spine${m.photo ? " has-photo" : ""}" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}">${m.photo ? `<span class="spine-photo"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...m.title].length > (m.photo ? 6 : 10) ? " is-long" : ""}">${esc(m.title)}</span><span class="spine-year">${esc(m.year)}</span><span class="spine-label">S.S.B</span></button>`
+    ? `<button type="button" class="spine${m.photo ? " has-photo" : ""}" data-peek="${esc(m.slug)}" style="--h:${Number(m.hue) || 0}">${m.photo ? `<span class="spine-photo"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="spine-title${[...cardTitle(m)].length > (m.photo ? 6 : 10) ? " is-long" : ""}">${esc(cardTitle(m))}</span><span class="spine-year">${esc(m.year)}</span><span class="spine-label">S.S.B</span></button>`
     : `<button type="button" class="icon-item" data-peek="${esc(m.slug)}" aria-label="${esc(m.title)}（${esc(m.year)}）">${poster(m, "poster-mini")}</button>`).join("");
   return `<div class="${mode === "spine" ? "spine-shelf" : "icon-grid"}">${items}</div>
 ${peekData(list)}
 ${PEEK_DIALOG}
 <script>(()=>{const D=JSON.parse(document.getElementById("peek-data").textContent),dl=document.getElementById("peek"),$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-peek]");if(b){const m=D[b.dataset.peek];if(!m)return;
-$("peek-poster").innerHTML='<div class="poster'+(m.p?' has-photo':'')+'" style="--h:'+m.h+'">'+(m.p?'<img class="poster-img" src="'+e(m.p)+'" alt="">':'')+'<span class="poster-title">'+e(m.t)+'</span><span class="poster-year">'+m.y+'</span></div>';
+$("peek-poster").innerHTML='<div class="poster'+(m.p?' has-photo':'')+'" style="--h:'+m.h+'">'+(m.p?'<img class="poster-img" src="'+e(m.p)+'" alt="">':'')+'<span class="poster-title">'+e(m.st||m.t)+'</span><span class="poster-year">'+m.y+'</span></div>';
 $("peek-t").textContent=m.t;$("peek-meta").textContent=[m.y+"年",m.c,m.r?m.r+"分":"",m.g].filter(Boolean).join("／");
 $("peek-people").innerHTML=(m.d?'<div><dt>監督</dt><dd>'+e(m.d)+'</dd></div>':'')+(m.a?'<div><dt>主演</dt><dd>'+e(m.a)+'</dd></div>':'');
 $("peek-syn").textContent=m.s;$("peek-go").href=m.u;dl.showModal();return}
@@ -2072,7 +2074,7 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     const row = rowOf(m);
     const divider = row !== prevRow ? row : "";
     prevRow = row;
-    return { k: m.slug, t: m.title, y: m.year, h: Number(m.hue) || 0, p: m.photo || "", c: m.country || "", r: m.runtime || "",
+    return { k: m.slug, t: m.title, st: cardTitle(m), y: m.year, h: Number(m.hue) || 0, p: m.photo || "", c: m.country || "", r: m.runtime || "",
       d: m.director || "", a: (m.cast ?? []).slice(0, 2).join("、"), g: (m.genres ?? []).join("・"),
       s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, u: href(m), f: face, row: divider,
       pop: m.pop ? { b: m.pop.body, n: m.pop.name } : null };
