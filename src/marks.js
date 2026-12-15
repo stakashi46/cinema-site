@@ -113,13 +113,33 @@
       const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
       return isNaN(d) ? null : { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
     };
+    // 自分だけの感想・批評メモ（ほかの人には見えない）
+    const NOTE_MAX = 2000;
+    const noteHtml = (m) => `<div class="my-note" data-note-slug="${esc(m.slug)}">${m.note
+      ? `<p class="my-note-text">${esc(m.note)}</p><button type="button" class="note-btn" data-note-edit>感想を編集</button>`
+      : `<button type="button" class="note-btn" data-note-edit>＋ 感想・批評を書く</button>`}</div>`;
+    const noteForm = (m) => `<form class="my-note-form" data-note-form>
+      <label class="field"><span>感想・批評（自分だけに見えます）</span>
+      <textarea name="body" rows="5" maxlength="${NOTE_MAX}" placeholder="観て感じたこと、心に残った場面、ほかの作品との比べ方など、自由に書けます。">${esc(m.note || "")}</textarea></label>
+      <div class="my-note-actions"><button class="btn btn-small" type="submit">保存</button>
+      <button type="button" class="btn btn-ghost btn-small" data-note-cancel>やめる</button>
+      ${m.note ? `<button type="button" class="btn btn-ghost btn-small" data-note-delete>消す</button>` : ""}
+      <span class="hint" data-note-count></span></div>
+      <p class="hint" data-note-msg aria-live="polite"></p></form>`;
+    const findItem = (slug) => items.find((i) => i.slug === slug);
+    const saveNote = async (box, body) => {
+      const slug = box.dataset.noteSlug;
+      const data = await post("/api/marks/note", { code: myCode(false), movie: slug, body });
+      items.filter((i) => i.slug === slug).forEach((i) => { i.note = data.note; i.note_at = data.note_at; });
+      box.outerHTML = noteHtml(findItem(slug));
+    };
     const rowsHtml = (shown) => {
       let out = "", cur = "";
       for (const m of shown) {
         const t = jst(m.created_at);
         const key = t ? `${t.y}年${t.m}月` : "日付不明";
         if (key !== cur) { out += `${cur ? "</ol>" : ""}<h3 class="my-month">${key}</h3><ol class="my-rows">`; cur = key; }
-        out += `<li><span class="my-day">${t ? `${t.m}/${t.d}` : ""}</span><span><a href="/movies/${encodeURIComponent(m.slug)}.html">${esc(m.title)}</a><span class="my-sub">${esc(m.year)}年・${esc(m.director)}${m.genres?.length ? "・" + esc(m.genres.join("／")) : ""}</span>${m.kind === "seen" ? starsHtml(m.slug, m.stars || 0) : ""}</span></li>`;
+        out += `<li><span class="my-day">${t ? `${t.m}/${t.d}` : ""}</span><span><a href="/movies/${encodeURIComponent(m.slug)}.html">${esc(m.title)}</a><span class="my-sub">${esc(m.year)}年・${esc(m.director)}${m.genres?.length ? "・" + esc(m.genres.join("／")) : ""}</span>${m.kind === "seen" ? starsHtml(m.slug, m.stars || 0) : ""}${noteHtml(m)}</span></li>`;
       }
       return out + (cur ? "</ol>" : "");
     };
@@ -182,6 +202,24 @@
       if (v) { view = v.dataset.view; try { localStorage.setItem(VIEW_KEY, view); } catch { /* 保存できない環境 */ } render(); }
     });
     list.addEventListener("click", async (e) => {
+      const nb = e.target.closest("[data-note-edit],[data-note-cancel],[data-note-delete]");
+      if (nb) {
+        const box = nb.closest("[data-note-slug]");
+        const m = findItem(box.dataset.noteSlug);
+        if (nb.matches("[data-note-edit]")) {
+          box.innerHTML = noteForm(m);
+          const ta = box.querySelector("textarea");
+          const cnt = box.querySelector("[data-note-count]");
+          const upd = () => (cnt.textContent = `${ta.value.length} / ${NOTE_MAX}文字`);
+          ta.addEventListener("input", upd); upd();
+          ta.focus();
+        } else if (nb.matches("[data-note-cancel]")) {
+          box.outerHTML = noteHtml(m);
+        } else if (confirm("この作品の感想を消しますか？")) {
+          try { await saveNote(box, ""); } catch (err) { box.querySelector("[data-note-msg]").textContent = err.message; }
+        }
+        return;
+      }
       const b = e.target.closest("[data-star]");
       const group = b?.closest("[data-rate-slug]");
       if (!group || b.disabled) return;
@@ -196,6 +234,16 @@
         renderProfile();
       } catch (err) { status.hidden = false; status.textContent = err.message; }
       finally { group.querySelectorAll("[data-star]").forEach((x) => (x.disabled = false)); }
+    });
+    list.addEventListener("submit", async (e) => {
+      const f = e.target.closest("[data-note-form]");
+      if (!f) return;
+      e.preventDefault();
+      const box = f.closest("[data-note-slug]");
+      const btn = f.querySelector("[type=submit]");
+      btn.disabled = true;
+      try { await saveNote(box, f.body.value); }
+      catch (err) { f.querySelector("[data-note-msg]").textContent = err.message; btn.disabled = false; }
     });
     showBtn.addEventListener("click", () => { revealed = !revealed; showCode(); });
     copyBtn.addEventListener("click", async () => {

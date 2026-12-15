@@ -1301,3 +1301,11 @@ a.chip:hover small { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .walk.go .manga-guy, .walk.go .leg-f, .walk.go .leg-b, .walk.go .arm-f, .walk.go .arm-b, .walk.go .manga-lines { animation: none; }
 }
+
+/* マイ棚：自分だけの感想・批評メモ */
+.my-note { margin-top: 6px; }
+.note-btn { background: none; border: 0; padding: 6px 0; min-height: 36px; color: var(--velvet); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.my-note-text { margin: 4px 0 0; padding: 10px 12px; background: var(--chip); border-radius: 8px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.my-note-form { margin-top: 6px; }
+.my-note-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.6; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+.my-note-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }

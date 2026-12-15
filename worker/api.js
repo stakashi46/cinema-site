@@ -553,6 +553,7 @@ async function adminShareImages(env, request, slug) {
 // ---------- 「観た！」「観たい！」（ログインなし・引き継ぎコード） ----------
 // コードは訪問者のブラウザが作る16文字。サーバーにはハッシュだけを保存する。
 const MARK_KINDS = ["seen", "want"];
+const NOTE_MAX = 2000;
 const cleanCode = (c) => String(c ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const validCode = (c) => /^[A-HJ-NP-Z2-9]{16}$/.test(c);
 const ownerOf = async (code) => (await sha256(`mark:${code}`)).slice(0, 40);
@@ -612,6 +613,8 @@ async function handleMarks(env, request, url, sub) {
       const stmts = [env.DB.prepare("DELETE FROM marks WHERE owner = ? AND movie = ? AND kind = ?").bind(owner, movie, kind)];
       // 「観た」を外したら、その作品の★評価も消す
       if (kind === "seen") stmts.push(env.DB.prepare("DELETE FROM my_ratings WHERE owner = ? AND movie = ?").bind(owner, movie));
+      // 棚から完全に外れたら、その作品の感想メモも消す
+      stmts.push(env.DB.prepare("DELETE FROM my_notes WHERE owner = ? AND movie = ? AND NOT EXISTS (SELECT 1 FROM marks WHERE owner = ? AND movie = ?)").bind(owner, movie, owner, movie));
       await env.DB.batch(stmts);
     }
     return json({ ok: true, counts: await markCounts(env, movie), mine: await myState(env, owner, movie) });
@@ -640,18 +643,42 @@ async function handleMarks(env, request, url, sub) {
     }
     return json({ ok: true, counts: await markCounts(env, movie), mine: await myState(env, owner, movie) });
   }
+  // 自分だけの感想・批評メモ（空で消す）。棚に入っている作品だけに書ける。ほかの人には一切返さない
+  if (sub === "note" && request.method === "POST") {
+    const data = await request.json().catch(() => ({}));
+    const code = cleanCode(data.code);
+    const movie = String(data.movie ?? "");
+    const body = String(data.body ?? "").replace(/\r\n?/g, "\n").trim();
+    if (!validCode(code)) return fail(400, "コードが正しくありません。");
+    if (body.length > NOTE_MAX) return fail(400, `感想は${NOTE_MAX}文字までです。`);
+    const owner = await ownerOf(code);
+    if (!body) {
+      await env.DB.prepare("DELETE FROM my_notes WHERE owner = ? AND movie = ?").bind(owner, movie).run();
+      return json({ ok: true, note: "", note_at: null });
+    }
+    const on = await env.DB.prepare("SELECT 1 AS x FROM marks WHERE owner = ? AND movie = ? LIMIT 1").bind(owner, movie).first();
+    if (!on) return fail(400, "マイ棚に入っている作品にだけ感想を書けます。");
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM my_notes WHERE owner = ?").bind(owner).first();
+    const exists = await env.DB.prepare("SELECT 1 AS x FROM my_notes WHERE owner = ? AND movie = ?").bind(owner, movie).first();
+    if (!exists && r.n >= 5000) return fail(429, "感想メモの数が上限に達しました。");
+    const row = await env.DB.prepare(`INSERT INTO my_notes (owner, movie, body) VALUES (?, ?, ?)
+      ON CONFLICT (owner, movie) DO UPDATE SET body = excluded.body, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+      RETURNING updated_at`).bind(owner, movie, body).first();
+    return json({ ok: true, note: body, note_at: row?.updated_at ?? null });
+  }
   // 自分の棚（マイ棚）。コードはURLに載せないよう POST で受け取る
   if (sub === "mine" && request.method === "POST") {
     const data = await request.json().catch(() => ({}));
     const code = cleanCode(data.code);
     if (!validCode(code)) return fail(400, "引き継ぎコードが正しくありません。16文字の英数字を確かめてください。");
-    const { results } = await env.DB.prepare(`SELECT m.movie, m.kind, m.created_at, r.stars FROM marks m
+    const { results } = await env.DB.prepare(`SELECT m.movie, m.kind, m.created_at, r.stars, n.body AS note, n.updated_at AS note_at FROM marks m
       LEFT JOIN my_ratings r ON r.owner = m.owner AND r.movie = m.movie AND m.kind = 'seen'
+      LEFT JOIN my_notes n ON n.owner = m.owner AND n.movie = m.movie
       WHERE m.owner = ? ORDER BY m.created_at DESC`).bind(await ownerOf(code)).all();
     const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
     const items = results.filter((r) => movies[r.movie]).map((r) => {
       const m = movies[r.movie];
-      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "", runtime: Number(m.runtime) || 0, stars: r.stars || 0 };
+      return { kind: r.kind, created_at: r.created_at, slug: m.slug, title: m.title, year: m.year, hue: m.hue, photo: m.photo ?? null, genres: m.genres ?? [], director: m.director ?? "", runtime: Number(m.runtime) || 0, stars: r.stars || 0, note: r.note || "", note_at: r.note_at || null };
     });
     return json({ items });
   }
