@@ -1309,3 +1309,8 @@ a.chip:hover small { color: inherit; }
 .my-note-form { margin-top: 6px; }
 .my-note-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.6; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
 .my-note-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+
+/* 販売コーナー：確認日つきの価格 */
+.shop-price { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.shop-price b { font-size: 15px; color: var(--velvet); }
+.shop-price small { margin-left: 2px; font-size: 11px; }

@@ -9,7 +9,9 @@
   "movies": [
    "banshees-of-inisherin"
   ],
-  "pop": "親友に急に絶交される話。笑えるのに怖い。"
+  "pop": "親友に急に絶交される話。笑えるのに怖い。",
+  "price": 4851,
+  "price_at": "2026/12/7"
  },
  {
   "id": "suspense-collection-acc330",
@@ -23,7 +25,9 @@
    "サスペンス",
    "ミステリー"
   ],
-  "pop": "古いサスペンスを8枚まとめ買い。夜ふかし用に。"
+  "pop": "古いサスペンスを8枚まとめ買い。夜ふかし用に。",
+  "price": 2970,
+  "price_at": "2026/12/7"
  },
  {
   "id": "thunderbirds-choroq",
@@ -35,7 +39,9 @@
   "pop": "レジ横に置きたいメカたち。走らせたくなる。",
   "movies": [
    "thunderbirds-2004"
-  ]
+  ],
+  "price": 3820,
+  "price_at": "2026/12/7"
  },
  {
   "id": "ff-dom-roadrunner",
@@ -47,7 +53,9 @@
   "pop": "ファミリーの愛車、棚にも一台。",
   "movies": [
    "fast-and-furious"
-  ]
+  ],
+  "price": 14042,
+  "price_at": "2026/12/7"
  },
  {
   "id": "batmobile-1989",
@@ -59,7 +67,9 @@
   "movies": [
    "batman-1989"
   ],
-  "pop": "ティム・バートン版の黒いあいつ。飾るだけで夜になる。"
+  "pop": "ティム・バートン版の黒いあいつ。飾るだけで夜になる。",
+  "price": 34178,
+  "price_at": "2026/12/7"
  },
  {
   "id": "bttf2-timemachine-aoshima",
@@ -73,7 +83,9 @@
    "back-to-the-future-2",
    "back-to-the-future"
   ],
-  "pop": "空飛ぶデロリアン。組み立てたら机の上が未来になる。"
+  "pop": "空飛ぶデロリアン。組み立てたら机の上が未来になる。",
+  "price": 1321,
+  "price_at": "2026/12/7"
  },
  {
   "id": "kindai-eiga-kawai-naoko",
@@ -82,7 +94,9 @@
   "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00reb44.2bo11755.g00reb44.2bo12ad3%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frakutenkobo-ebooks%252Fa3f4132ddc103ad1825ec23d950ecb56%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Frakutenkobo-ebooks%252Fi%252F17978927%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/3570/2000007033570.jpg?_ex=128x128",
   "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-  "pop": "80年代の映画雑誌の特集号。あの頃の誌面を電子書籍で。"
+  "pop": "80年代の映画雑誌の特集号。あの頃の誌面を電子書籍で。",
+  "price": 1320,
+  "price_at": "2026/12/7"
  },
  {
   "id": "kindai-eiga-oba-kumiko",
@@ -91,7 +105,9 @@
   "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00reb44.2bo11755.g00reb44.2bo12ad3%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frakutenkobo-ebooks%252Fde0b4db3737f33dea198b33081dd8b13%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Frakutenkobo-ebooks%252Fi%252F18449741%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/2483/2000007612483.jpg?_ex=128x128",
   "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-  "pop": "昭和アイドルの特集号。当時の誌面をまるごと電子書籍で。"
+  "pop": "昭和アイドルの特集号。当時の誌面をまるごと電子書籍で。",
+  "price": 1320,
+  "price_at": "2026/12/7"
  },
  {
   "id": "yume-no-eiga-ryoko",
@@ -100,7 +116,9 @@
   "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q40t4.2bo11824.g00q40t4.2bo12b41%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Ftopculture%252Fbook_34079681%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Ftopculture%252Fi%252F10747158%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/topculture/cabinet/282/34079681.jpg?_ex=128x128",
   "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-  "pop": "映画の舞台へ、ページをめくって世界旅行。"
+  "pop": "映画の舞台へ、ページをめくって世界旅行。",
+  "price": 2035,
+  "price_at": "2026/12/7"
  },
  {
   "id": "howl-kabu-markl-hin-sankei",
@@ -113,7 +131,9 @@
   "movies": [
    "howls-moving-castle"
   ],
-  "pop": "紙で組み立てる、小さな動く城の名場面。棚の上に荒地の風を。"
+  "pop": "紙で組み立てる、小さな動く城の名場面。棚の上に荒地の風を。",
+  "price": 3500,
+  "price_at": "2026/12/7"
  },
  {
   "id": "studiosyuto-kinyo-roadshow",
@@ -122,7 +142,9 @@
   "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00q1a04.2bo11a76.g00q1a04.2bo122e9%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fmurauchi-dvd%252F4580620730649%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fmurauchi-dvd%252Fi%252F134478563%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/murauchi-dvd/cabinet/m2/01042/4580620730649.jpg?_ex=128x128",
   "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
-  "pop": "テレビの前で映画を待った、あの金曜の夜を思い出す一枚。"
+  "pop": "テレビの前で映画を待った、あの金曜の夜を思い出す一枚。",
+  "price": 2090,
+  "price_at": "2026/12/7"
  },
  {
   "id": "indiana-jones-great-circle-ps5",
@@ -135,7 +157,9 @@
    "raiders",
    "last-crusade"
   ],
-  "pop": "観るだけじゃ物足りない人へ。今度は自分の手で遺跡へ。"
+  "pop": "観るだけじゃ物足りない人へ。今度は自分の手で遺跡へ。",
+  "price": 7670,
+  "price_at": "2026/12/7"
  },
  {
   "id": "star-wars-galactic-racer-ps5",
@@ -151,7 +175,9 @@
    "force-awakens",
    "rogue-one"
   ],
-  "pop": "銀河を見上げるだけの夜は終わり。今度はハンドルを握る番。"
+  "pop": "銀河を見上げるだけの夜は終わり。今度はハンドルを握る番。",
+  "price": 6530,
+  "price_at": "2026/12/8"
  },
  {
   "id": "lotr-gollum-ps5",
@@ -166,7 +192,9 @@
    "lotr-two-towers",
    "lotr-return-king"
   ],
-  "pop": "中つ国を、いちばん日の当たらない道から歩いてみる。"
+  "pop": "中つ国を、いちばん日の当たらない道から歩いてみる。",
+  "price": 2249,
+  "price_at": "2026/12/8"
  },
  {
   "id": "marvels-wolverine-ps5",
@@ -180,7 +208,9 @@
    "deadpool-wolverine",
    "x-men-2000"
   ],
-  "pop": "スクリーンの外でも、あの爪は健在。大人向けの一本。"
+  "pop": "スクリーンの外でも、あの爪は健在。大人向けの一本。",
+  "price": 3600,
+  "price_at": "2026/12/8"
  },
  {
   "id": "inugami-family-tee",
@@ -194,6 +224,22 @@
    "inugami-family",
    "the-inugami-family-2006"
   ],
-  "pop": "市川崑×横溝正史の名作を、着て楽しむ。金田一ファンの一枚。"
+  "pop": "市川崑×横溝正史の名作を、着て楽しむ。金田一ファンの一枚。",
+  "price": 6000,
+  "price_at": "2026/12/16"
+ },
+ {
+  "id": "leon-tee",
+  "title": "レオン 映画Tシャツ（ホワイト・M/L/XL）",
+  "store": "楽天市場",
+  "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00tglu4.2bo11373.g00tglu4.2bo12c9e%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fone-sky%252Ftsr0444tsr0445tsr0443%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fone-sky%252Fi%252F10001151%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
+  "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/one-sky/cabinet/imgrc0131313191.jpg?_ex=128x128",
+  "pixel": "https://www14.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
+  "movies": [
+   "leon"
+  ],
+  "pop": "丸メガネとニット帽の、あのふたりを普段着に。",
+  "price": 2890,
+  "price_at": "2026/12/16"
  }
 ]

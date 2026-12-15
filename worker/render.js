@@ -364,6 +364,7 @@ function shopShelf(items, { heading = "店内販売コーナー", note = "" } = 
       <div class="shop-body">
         ${it.pop ? `<p class="shop-pop">${esc(it.pop)}</p>` : ""}
         <p class="shop-title"><a href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.title)}</a></p>
+        ${it.price ? `<p class="shop-price">価格 <b>${Number(it.price).toLocaleString("ja-JP")}円</b><small>（${esc(it.price_at)}時点）</small></p>` : ""}
         <p class="shop-meta">${it.maker ? `${esc(it.maker)}・` : ""}${esc(it.store)}</p>
         <a class="btn btn-small" href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.store)}で見る</a>
       </div>
@@ -372,7 +373,7 @@ function shopShelf(items, { heading = "店内販売コーナー", note = "" } = 
   return `
 <section class="shop" aria-labelledby="shop-h">
   <h2 class="shop-head" id="shop-h"><span class="pr">PR</span>${esc(heading)}</h2>
-  <p class="shop-note">${note ? `${esc(note)} ` : ""}価格・在庫はリンク先でご確認ください。</p>
+  <p class="shop-note">${note ? `${esc(note)} ` : ""}表示している価格は確認した日時点のものです。最新の価格・在庫はリンク先でご確認ください。</p>
   <ul class="shop-list">${cards}</ul>
 </section>`;
 }
