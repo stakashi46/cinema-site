@@ -2,7 +2,7 @@
 import config from "../config.json";
 import shopItems from "../data/shop.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
-import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
+import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
@@ -208,10 +208,10 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount, director
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
-  <section class="side-box">
-    <h2>五十音で探す</h2>
+  <details class="side-box side-fold"${current.kana ? " open" : ""}>
+    <summary><h2>五十音で探す</h2></summary>
     <div class="kana-grid">${kana}</div>
-  </section>
+  </details>
   <details class="side-box side-fold"${current.decade ? " open" : ""}>
     <summary><h2>公開年で探す</h2></summary>
     <ul class="side-list">${decades}</ul>
@@ -982,7 +982,7 @@ ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">店内の棚</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-<p class="hint">「公開年で探す」「ジャンルで探す」「監督で探す」を押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">「50音」「公開年」「ジャンル」「監督」で探すを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -2050,6 +2050,17 @@ function shelfGenresRaw(movies) {
   for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
   return GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, n: g[x] }));
 }
+// 50音の棚（あ行…わ行・英数字）
+const shelfKanaRows = [...KANA_ROWS.map(([r]) => r), OTHER_ROW];
+const firstChar = (m) => {
+  const c = toHiragana(String(m.yomi ?? "").trim()).charAt(0);
+  return yomiKey(m.yomi).row === OTHER_ROW ? (/[a-z]/i.test(c) ? c.toUpperCase() : "英数") : c;
+};
+const shelfKana = (movies) => memoized("shelfK", movies, () => {
+  const c = {};
+  for (const m of movies) { const r = yomiKey(m.yomi).row; c[r] = (c[r] ?? 0) + 1; }
+  return shelfKanaRows.map((r) => ({ id: `k:${r}`, name: r === OTHER_ROW ? "英数字" : `${r}行`, label: r === OTHER_ROW ? "英数" : r, n: c[r] ?? 0 }));
+});
 // 検索の候補：入力した文字を含む作品と監督
 export function shelfSearch(movies, q) {
   const want = normName(q);
@@ -2072,6 +2083,10 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     all = movies.filter((m) => directorsOf(m).some((d) => normName(d) === want));
     const name = all.length ? directorsOf(all[0]).find((d) => normName(d) === want) : id.slice(2);
     shelf = { id: `d:${name}`, name, kind: "director" };
+  } else if (String(id).startsWith("k:") && shelfKanaRows.includes(id.slice(2))) {
+    const r = id.slice(2);
+    all = movies.filter((m) => yomiKey(m.yomi).row === r);
+    shelf = { id, name: r === OTHER_ROW ? "英数字" : `${r}行`, kind: "kana" };
   } else if (/^y:\d{4}$/.test(String(id))) {
     const d = Number(id.slice(2));
     all = movies.filter((m) => decadeOf(m.year) === d);
@@ -2087,7 +2102,8 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
   all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
     ? (a, b) => a[1].year - b[1].year || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
     : (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
-  const rowOf = (m) => (byYear ? `${m.year}年` : yomiKey(m.yomi).row);
+  // 50音の棚は、最初の1文字ごとに仕切り板を立てる
+  const rowOf = (m) => (byYear ? `${m.year}年` : shelf.kind === "kana" ? firstChar(m) : yomiKey(m.yomi).row);
   // at（作品の slug）があれば、その作品が入っている段から並べる
   const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
   const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
@@ -2118,6 +2134,12 @@ export function storeSection(movies, id = "") {
     <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
     <div id="store-dir-hits"></div>
   </form>
+  <details class="store-kana">
+    <summary class="store-map-h">50音で探す</summary>
+    <div class="store-kana-grid">${shelfKana(movies).map((k) => k.n
+      ? `<button type="button" class="kana-link" data-go="${esc(k.id)}" data-name="${esc(k.name)}" title="${esc(k.name)}（${k.n}本）">${esc(k.label)}</button>`
+      : `<span class="kana-link is-empty">${esc(k.label)}</span>`).join("")}</div>
+  </details>
   <div class="store-bar">
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>

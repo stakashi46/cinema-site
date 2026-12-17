@@ -1330,3 +1330,15 @@ a.chip:hover small { color: inherit; }
 .side-fold[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 .side-fold[open] > summary { margin-bottom: 10px; }
 .side-fold > summary:hover h2 { color: var(--ink); }
+
+/* 店内の棚：50音で探す（たためる） */
+.store-kana { margin: 0 0 10px; }
+.store-kana > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.store-kana > summary::-webkit-details-marker { display: none; }
+.store-kana > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
+.store-kana[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.store-kana-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; max-width: 560px; }
+.store-kana-grid .kana-link { border: 0; cursor: pointer; padding: 0; font-family: var(--font-display); font-size: 17px; }
+.store-kana-grid .kana-link:last-child { grid-column: auto; aspect-ratio: 1; font-family: var(--font-body); font-weight: 700; font-size: 11px; white-space: nowrap; letter-spacing: -.05em; }
+@media (max-width: 600px) { .store-kana-grid { gap: 4px; } .store-kana-grid .kana-link { font-size: 14px; border-radius: 6px; } .store-kana-grid .kana-link:last-child { font-size: 9px; } }
+.store-kana-grid button.kana-link:hover, .store-kana-grid .kana-link[aria-pressed="true"] { background: var(--velvet); color: var(--velvet-ink); }

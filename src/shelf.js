@@ -30,10 +30,10 @@
   const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
-    $("shelf-kind").textContent = { director: "監督の棚", decade: "年代の棚" }[cur.kind] ?? "ジャンルの棚";
+    $("shelf-kind").textContent = { director: "監督の棚", decade: "年代の棚", kana: "50音の棚" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
     $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この監督の作品は、まだありません";
-    for (const b of store.querySelectorAll(".store-genres [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
+    for (const b of store.querySelectorAll(".store-kana-grid [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
     document.title = document.title.replace(/^[^｜]*/, `${cur.name}の棚（仮画面）`);
   }
   function drawMore() {
@@ -87,6 +87,7 @@
   const LINES = {
     genre: [["えーと、{n}の棚は…", "あった！"], ["今日は{n}の気分！", "このへんかな"], ["{n}、{n}…", "見つけた！"]],
     director: [["{n}監督の作品は…", "ここだ！"], ["{n}監督、まとめて観たいな", "あった！"]],
+    kana: [["{n}の棚は…", "あった！"], ["{n}から探そう", "このへんだ！"]],
     decade: [["{n}の映画が観たいな", "このへんだ！"], ["{n}の棚は…", "あった！"], ["今日は{n}の気分！", "見つけた！"]],
     movie: [["『{t}』はどこかな…", "あった！"], ["『{t}』は{n}の棚かな？", "見つけた！"], ["今夜は『{t}』！", "ここだ！"]],
   };
@@ -133,7 +134,7 @@
     const data = load(id, 0, at);
     try {
       if (fx && fxBox.checked) {
-        const kind = at ? "movie" : id.startsWith("d:") ? "director" : id.startsWith("y:") ? "decade" : "genre";
+        const kind = at ? "movie" : id.startsWith("d:") ? "director" : id.startsWith("y:") ? "decade" : id.startsWith("k:") ? "kana" : "genre";
         await walk({ kind: kind === "movie" ? "genre" : kind, name: label ?? id.slice(2), title, lines: kind });
       }
       cur = await data;
@@ -213,10 +214,10 @@
     const a = t.closest('.side a[href^="/list.html?"]');
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       const p = new URL(a.href).searchParams;
-      const id = p.has("genre") ? `g:${p.get("genre")}` : p.has("decade") ? `y:${p.get("decade")}` : p.has("director") ? `d:${p.get("director")}` : "";
+      const id = p.has("kana") ? `k:${p.get("kana")}` : p.has("genre") ? `g:${p.get("genre")}` : p.has("decade") ? `y:${p.get("decade")}` : p.has("director") ? `d:${p.get("director")}` : "";
       if ([...p.keys()].length === 1 && id) {
         e.preventDefault();
-        if (id !== cur.id) go(id, { label: id.startsWith("y:") ? `${id.slice(2)}年代` : null });
+        if (id !== cur.id) go(id, { label: id.startsWith("y:") ? `${id.slice(2)}年代` : id.startsWith("k:") ? (id === "k:英数" ? "英数字" : `${id.slice(2)}行`) : null });
         else $("store").scrollIntoView({ behavior: "instant" });
       }
     }
