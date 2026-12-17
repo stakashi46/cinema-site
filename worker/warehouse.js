@@ -20,7 +20,7 @@ const yearOk = (award, y, m) => FESTIVAL_IDS.has(award) ? m.year >= y - 2 && m.y
 // サイトの作品と人名の索引を作る（作品数が変わったときだけ作り直す）
 let cache = { key: "", value: null };
 export function warehouseIndex(movies) {
-  const key = `${movies.length}:${movies.map((m) => m.slug).join(",").length}`;
+  const key = `${movies.length}:${movies[0]?.slug}:${movies[movies.length - 1]?.slug}`;
   if (cache.key === key) return cache.value;
   const byTitle = new Map();
   const add = (k, m) => { if (!k) return; if (!byTitle.has(k)) byTitle.set(k, []); byTitle.get(k).push(m); };

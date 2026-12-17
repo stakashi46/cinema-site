@@ -135,6 +135,23 @@ const directorIndex = (movies) => memoized("dir", movies, () => {
 const DATALIST_MAX = 300;
 // 五十音順の順位（作品の slug → 何番目か）。並べ替えのたびに読みを比べ直さずに済むようにする
 const yomiRank = (movies) => memoized("yomi", movies, () => new Map([...movies].sort(byYomi).map((m, i) => [m.slug, i])));
+// slug の一覧に当たる作品を、その順番で取り出す（作品を1回なめるだけで済ませる）
+const pickSlugs = (movies, slugs) => {
+  const want = new Set(slugs), got = new Map();
+  for (const m of movies) if (want.has(m.slug)) got.set(m.slug, m);
+  return slugs.map((x) => got.get(x)).filter(Boolean);
+};
+// あいうえお順の並び（作品の番号の列）。並べ替えは起動後に1回だけ
+const yomiOrder = (movies) => memoized("yomiIdx", movies, () => movies.map((m, i) => i).sort((a, b) => byYomi(movies[a], movies[b])));
+const sortYomi = (movies, list) => {
+  // 作品の並びが同じあいだは、起動後に1回だけ並べた順番を使い回す（毎回 8000本以上を並べ替えないため）
+  const order = yomiOrder(movies);
+  const inOrder = order.map((i) => movies[i]);
+  if (list === movies) return inOrder;
+  const want = new Set(list);
+  const out = inOrder.filter((m) => want.has(m));
+  return out.length === list.length ? out : [...list].sort(byYomi);
+};
 const yomiCmp = (movies) => { const r = yomiRank(movies); return (a, b) => (r.get(a.slug) ?? 1e9) - (r.get(b.slug) ?? 1e9) || byYomi(a, b); };
 // 検索用に、作品ごとのタイトル・監督・出演者などをまとめて正規化しておく
 const searchText = (movies) => memoized("search", movies, () => new Map(movies.map((m) =>
@@ -511,7 +528,7 @@ const lotItem = (m) => ({
 const BABY_SLUGS = ["three-men-and-a-baby", "look-whos-talking", "boss-baby", "babys-day-out", "raising-arizona", "baby-boom",
   "tokyo-godfathers", "broker", "junior", "bringing-up-baby", "baby-driver", "monsters-inc"];
 function babyShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
-  let list = BABY_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  let list = pickSlugs(movies, BABY_SLUGS).filter((m) => m.slug !== exclude);
   if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
   if (!list.length) return "";
   return `
@@ -529,7 +546,7 @@ const FRIDAY13_SLUGS = ["friday-the-13th", "the-evil-dead", "evil-dead-ii", "bra
   "the-return-of-the-living-dead", "re-animator", "bad-taste", "zombi-2", "halloween-1978", "a-nightmare-on-elm-street", "the-thing",
   "dead-snow", "evil-dead-rise", "the-hills-have-eyes", "audition", "ichi-the-killer", "x", "the-cabin-in-the-woods", "scream", "saw"];
 function friday13Shelf(movies, counts, { limit = 0, exclude = "" } = {}) {
-  let list = FRIDAY13_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  let list = pickSlugs(movies, FRIDAY13_SLUGS).filter((m) => m.slug !== exclude);
   if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
   if (!list.length) return "";
   return `
@@ -548,7 +565,7 @@ const HALLOWEEN_SLUGS = ["night-of-the-living-dead", "dawn-of-the-dead", "zombi-
   "halloween-1978", "hocus-pocus", "nightmare-before-christmas", "corpse-bride", "paranorman", "coraline", "the-addams-family",
   "beetlejuice", "sleepy-hollow", "casper", "hotel-transylvania"];
 function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
-  let list = HALLOWEEN_SLUGS.map((s) => movies.find((m) => m.slug === s)).filter((m) => m && m.slug !== exclude);
+  let list = pickSlugs(movies, HALLOWEEN_SLUGS).filter((m) => m.slug !== exclude);
   if (limit) list = list.sort(() => Math.random() - .5).slice(0, limit);
   if (!list.length) return "";
   return `
@@ -660,7 +677,8 @@ function lotterySection(movies) {
 }
 
 function trendingSection(movies, counts, trending) {
-  const bySlug = Object.fromEntries(movies.map((m) => [m.slug, m]));
+  const want = new Set(trending.map((t) => t.slug));
+  const bySlug = Object.fromEntries(movies.filter((m) => want.has(m.slug)).map((m) => [m.slug, m]));
   const items = trending.filter((t) => bySlug[t.slug]).map((t) => {
     const m = bySlug[t.slug];
     const body = String(t.last?.body ?? "");
@@ -1000,10 +1018,10 @@ export function listPage(movies, counts, params) {
   let heading = "すべての作品";
   let groups = null; // [[見出し, movies]]
   if (p.kana) {
-    shown = shown.filter((m) => kanaRow(m.yomi) === p.kana).sort(ycmp);
+    shown = sortYomi(movies, shown.filter((m) => kanaRow(m.yomi) === p.kana));
     heading = p.kana === OTHER_ROW ? "英数字・その他で始まる作品" : `「${p.kana}」行の作品`;
   } else if (p.year) {
-    shown = shown.filter((m) => String(m.year) === p.year).sort(ycmp);
+    shown = sortYomi(movies, shown.filter((m) => String(m.year) === p.year));
     heading = `${p.year}年公開の作品`;
   } else if (p.decade) {
     shown = shown.filter((m) => String(decadeOf(m.year)) === p.decade).sort((a, b) => b.year - a.year || ycmp(a, b));
@@ -1011,7 +1029,7 @@ export function listPage(movies, counts, params) {
     const years = [...new Set(shown.map((m) => m.year))];
     groups = years.map((y) => [`${y}年`, shown.filter((m) => m.year === y), y]);
   } else if (p.genre) {
-    shown = shown.filter((m) => (m.genres ?? []).includes(p.genre)).sort(ycmp);
+    shown = sortYomi(movies, shown.filter((m) => (m.genres ?? []).includes(p.genre)));
     heading = `ジャンル「${p.genre}」の作品`;
   } else if (p.director || p.cast) {
     const key = p.director ? "director" : "cast";
@@ -1026,13 +1044,13 @@ export function listPage(movies, counts, params) {
     // 「・」や空白、全角・半角の違いを無視して比べる（ピンクフラミンゴ → ピンク・フラミンゴ）
     const t = normName(p.q);
     const st = searchText(movies);
-    shown = shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t)).sort(ycmp);
+    shown = sortYomi(movies, shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t)));
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
-    shown = shown.filter((m) => counts[m.slug]?.trivia > 0).sort(ycmp);
+    shown = sortYomi(movies, shown.filter((m) => counts[m.slug]?.trivia > 0));
     heading = "Fun fact がある作品";
   } else {
-    shown.sort(ycmp);
+    shown = sortYomi(movies, shown);
   }
   // 作品が多いときは、LIST_PER 本ずつのページに分ける
   const total = shown.length;
@@ -1097,9 +1115,23 @@ export function moviePage(m, movies) {
   const shown = new Set(sameDir.map((x) => x.slug));
   const decade = Math.floor(m.year / 10);
   const g0 = new Set(m.genres ?? []);
-  const related = movies.filter((x) => x.slug !== m.slug && !shown.has(x.slug) && (x.genres ?? []).some((g) => g0.has(g)))
-    .map((x) => [x, (x.genres ?? []).filter((g) => g0.has(g)).length * 2 + (Math.floor(x.year / 10) === decade ? 2 : 0) + (x.country && x.country === m.country ? 1 : 0) + (Number(x.score) || 0) / 10])
-    .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([x]) => x);
+  // 関連作品：ジャンルが重なる作品から点数の高い4本（全部を並べ替えず、上位4本だけを残す）
+  const top = [];
+  for (const x of movies) {
+    if (x.slug === m.slug || shown.has(x.slug)) continue;
+    const gs = x.genres ?? [];
+    let same = 0;
+    for (const g of gs) if (g0.has(g)) same++;
+    if (!same) continue;
+    const sc = same * 2 + (Math.floor(x.year / 10) === decade ? 2 : 0) + (x.country && x.country === m.country ? 1 : 0) + (Number(x.score) || 0) / 10;
+    if (top.length < 4 || sc > top[top.length - 1][1]) {
+      let k = top.length < 4 ? top.length : 3;
+      while (k > 0 && top[k - 1][1] < sc) { if (k < 4) top[k] = top[k - 1]; k--; }
+      top[k] = [x, sc];
+      if (top.length > 4) top.length = 4;
+    }
+  }
+  const related = top.map(([x]) => x);
   const summary = [`${m.year}年`, m.country, m.runtime ? `${m.runtime}分` : "", (m.genres ?? []).join("・")].filter(Boolean);
   const jumps = [m.synopsis && ["#story", "あらすじ"], ["#watch", "観る方法"], ["#pops", "推しポップ"], ["#funfact", "Fun fact"], ["#chat", "語り場"],
     (sameDir.length || related.length) && ["#related", "関連作品"]].filter(Boolean);
@@ -1290,7 +1322,7 @@ const COPYRIGHT_NOTICE = `
   </div>`;
 
 export function cardPhotoPage(movies) {
-  const options = [...movies].sort(yomiCmp(movies)).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）${m.photo ? "・写真あり" : ""}</option>`).join("");
+  const options = sortYomi(movies, movies).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）${m.photo ? "・写真あり" : ""}</option>`).join("");
   const body = `
 <div class="form-page">
 <p class="section-label">カード写真</p>
@@ -1367,7 +1399,7 @@ export function cardPhotoPage(movies) {
 }
 
 export function postPage(movies) {
-  const options = [...movies].sort(yomiCmp(movies)).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）</option>`).join("");
+  const options = sortYomi(movies, movies).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}（${esc(m.year)}）</option>`).join("");
   const body = `
 <div class="form-page">
 <p class="section-label">投稿する</p>
@@ -2014,13 +2046,15 @@ ${urls.map((u) => `  <url><loc>${esc(config.siteUrl + u)}</loc></url>`).join("\n
 // ---------- 仮画面：店内を歩いて回る棚（ジャンル別・監督別）。/mock/shelf.html ----------
 // どの棚も、あいうえお順。行（あ行・か行…）が変わるところに仕切り板を立てる
 const SHELF_CHUNK = 48; // 1回に並べる本数（続きは「続きを見る」で足す）
-function shelfGenres(movies) {
+const shelfGenres = (movies) => memoized("shelfG", movies, () => shelfGenresRaw(movies));
+function shelfGenresRaw(movies) {
   const g = {};
   for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
   return GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, n: g[x] }));
 }
 // 年代の棚（1920年代…）。作品がある年代だけ
-function shelfDecades(movies) {
+const shelfDecades = (movies) => memoized("shelfD", movies, () => shelfDecadesRaw(movies));
+function shelfDecadesRaw(movies) {
   const c = {};
   for (const m of movies) { const d = decadeOf(m.year); if (d) c[d] = (c[d] ?? 0) + 1; }
   return Object.keys(c).map(Number).sort((a, b) => a - b).map((d) => ({ id: `y:${d}`, name: `${d}年代`, n: c[d] }));

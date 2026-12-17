@@ -173,7 +173,9 @@ const commonsOf = (slug) => {
   const p = commonsPhotos[slug];
   return p ? { photo: p.photo, photoCredit: p.credit, photoPage: p.page, photoLicense: p.license, photoArtist: p.artist } : {};
 };
-const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, ...commonsOf(m.slug), source: "admin" }));
+// カードに出す短い題名は、起動時に1回だけ計算しておく（毎回の表示で計算すると、無料プランの計算時間を超えるため）
+const ADMIN_FRANCHISE = franchiseSet(staticMovies.map((m) => m.title));
+const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, ...commonsOf(m.slug), source: "admin", short: shortTitle(m.title, ADMIN_FRANCHISE) }));
 
 // ---------- 点数の集計 ----------
 // 語り場で付けられた点数を、作品ごとに集計する。ひとり（同じ投稿者ID）につき最新の1つだけを数え、
@@ -224,32 +226,30 @@ async function topPops(env) {
 }
 
 // 公開中の全作品（管理人の作品＋承認済みの投稿作品）
-// シリーズ作品の判定は、作品の題名の一覧が同じあいだは使い回す
-let fKey = "", fSet = null;
-function franchiseKeys(list) {
-  const key = `${list.length}:${list[list.length - 1]?.slug ?? ""}`;
-  if (key !== fKey) { fSet = franchiseSet(list.map((m) => m.title)); fKey = key; }
-  return fSet;
-}
+// 点数・写真・ポップのない作品は、起動時に作っておいた同じものを使い回す（毎回 8000本以上を作り直すと重いため）
+const ADMIN_BASE = ADMIN_MOVIES.map((m) => ({ ...withRatings(m), pop: null, popToday: false }));
+const ADMIN_NORM = ADMIN_MOVIES.map((m) => normTitle(m.title));
 export async function allMovies(env) {
-  if (!env.DB) { const l = ADMIN_MOVIES.map((m) => withRatings(m)); const f = franchiseKeys(l); for (const m of l) m.short = shortTitle(m.title, f); return l; }
+  if (!env.DB) return ADMIN_BASE.slice();
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare("SELECT * FROM movies WHERE status = 'approved' ORDER BY id").all();
   const [ratings, photos, pops] = await Promise.all([chatRatings(env), cardPhotos(env), topPops(env)]);
   const users = results.map(rowToMovie);
   // 投稿者がすでに載せている作品と同じものは、管理人側のカードを出さない（投稿者の作品を優先）
-  const norm = normTitle;
-  const taken = users.map((m) => [norm(m.title), Number(m.year)]);
-  const admins = ADMIN_MOVIES.filter((a) => !taken.some(([t, y]) => t === norm(a.title) && Math.abs(y - a.year) <= 1));
-  const list = [...admins, ...users].map((m) => ({ ...withRatings(m, ratings[m.slug]), ...photos[m.slug], pop: pops[m.slug] ?? null }));
+  const taken = users.map((m) => [normTitle(m.title), Number(m.year)]);
+  const list = [];
+  ADMIN_MOVIES.forEach((a, i) => {
+    if (taken.length && taken.some(([t, y]) => t === ADMIN_NORM[i] && Math.abs(y - a.year) <= 1)) return;
+    const r = ratings[a.slug], ph = photos[a.slug], po = pops[a.slug];
+    list.push(r || ph || po ? { ...withRatings(a, r), ...ph, pop: po ?? null, popToday: false } : ADMIN_BASE[i]);
+  });
+  for (const u of users) list.push({ ...withRatings(u, ratings[u.slug]), ...photos[u.slug], pop: pops[u.slug] ?? null, popToday: false, short: shortTitle(u.title, ADMIN_FRANCHISE) });
   // カードにポップを貼るのは、その日の厳選3作品だけ（日本時間の日付で決まる。同じ日はだれが見ても同じ）
+  // ポップのある作品は毎回新しく作ったものなので、ここで書き換えても使い回しの作品には影響しない
   const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-  const picks = new Set(list.filter((m) => m.pop).map((m) => m.slug)
-    .sort((a, b) => dayHash(`${day}:${a}`) - dayHash(`${day}:${b}`)).slice(0, 3));
-  for (const m of list) m.popToday = picks.has(m.slug);
-  // カードに出す短い題名（作品ページでは正式な題名のまま）
-  const franchise = franchiseKeys(list);
-  for (const m of list) m.short = shortTitle(m.title, franchise);
+  const withPop = list.filter((m) => m.pop);
+  const picks = new Set(withPop.map((m) => m.slug).sort((x, y) => dayHash(`${day}:${x}`) - dayHash(`${day}:${y}`)).slice(0, 3));
+  for (const m of withPop) m.popToday = picks.has(m.slug);
   return list;
 }
 
