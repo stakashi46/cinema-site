@@ -209,6 +209,17 @@
     if (f) { findMovie({ k: f.dataset.find, g: f.dataset.genre, t: f.dataset.title }); return; }
     const g = t.closest("[data-go]");
     if (g && g.dataset.go !== cur.id) go(g.dataset.go, { label: g.dataset.name ?? null });
+    // 左の「公開年・ジャンル・監督で探す」は、このページではその棚まで歩いて行く
+    const a = t.closest('.side a[href^="/list.html?"]');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      const p = new URL(a.href).searchParams;
+      const id = p.has("genre") ? `g:${p.get("genre")}` : p.has("decade") ? `y:${p.get("decade")}` : p.has("director") ? `d:${p.get("director")}` : "";
+      if ([...p.keys()].length === 1 && id) {
+        e.preventDefault();
+        if (id !== cur.id) go(id, { label: id.startsWith("y:") ? `${id.slice(2)}年代` : null });
+        else $("store").scrollIntoView({ behavior: "instant" });
+      }
+    }
   });
   // Enter（または Esc・スペース）でマンガを飛ばす
   document.addEventListener("keydown", (e) => {

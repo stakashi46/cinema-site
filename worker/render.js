@@ -182,11 +182,11 @@ function sideStats(movies) {
 
 function sideHtml(movies, current, { rowCount, decadeCount, genreCount, directors, actors }) {
   const personBox = (key, label, list) => `
-  <section class="side-box side-people side-people-${key}">
-    <h2>${label}で探す</h2>
+  <details class="side-box side-fold side-people side-people-${key}"${current[key] ? " open" : ""}>
+    <summary><h2>${label}で探す</h2></summary>
     <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
       `<li><a href="${listHref({ [key]: n })}"${current[key] === n ? ' aria-current="page"' : ""}>${esc(n)}<span>${k}</span></a></li>`).join("")}</ul>
-  </section>`;
+  </details>`;
   const kana = [...KANA_ROWS.map(([r]) => r), OTHER_ROW].map((r) => {
     const n = rowCount[r] ?? 0;
     const cur = current.kana === r ? ' aria-current="page"' : "";
@@ -982,7 +982,7 @@ ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">店内の棚</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-<p class="hint">ジャンルや年代のボタンを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">「公開年で探す」「ジャンルで探す」「監督で探す」を押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -2050,13 +2050,6 @@ function shelfGenresRaw(movies) {
   for (const m of movies) for (const x of m.genres ?? []) g[x] = (g[x] ?? 0) + 1;
   return GENRES.filter((x) => g[x]).map((x) => ({ id: `g:${x}`, name: x, n: g[x] }));
 }
-// 年代の棚（1920年代…）。作品がある年代だけ
-const shelfDecades = (movies) => memoized("shelfD", movies, () => shelfDecadesRaw(movies));
-function shelfDecadesRaw(movies) {
-  const c = {};
-  for (const m of movies) { const d = decadeOf(m.year); if (d) c[d] = (c[d] ?? 0) + 1; }
-  return Object.keys(c).map(Number).sort((a, b) => a - b).map((d) => ({ id: `y:${d}`, name: `${d}年代`, n: c[d] }));
-}
 // 検索の候補：入力した文字を含む作品と監督
 export function shelfSearch(movies, q) {
   const want = normName(q);
@@ -2116,7 +2109,6 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
 }
 // 店内の棚（トップページと仮画面の両方で使う）。id は最初に出す棚
 export function storeSection(movies, id = "") {
-  const genres = shelfGenres(movies);
   // 棚の中身はページが表示されたあとに読み込む（ページを作る時間を短くするため）
   const first = { id: id || shelfGenres(movies)[0]?.id || "" };
   const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
@@ -2127,12 +2119,8 @@ export function storeSection(movies, id = "") {
     <div id="store-dir-hits"></div>
   </form>
   <div class="store-bar">
-    <p class="store-map-h">ジャンルの棚</p>
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
-  <div class="store-chips store-genres">${genres.map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
-  <p class="store-map-h">年代の棚（古い年から順に、同じ年はあいうえお順）</p>
-  <div class="store-chips store-genres">${shelfDecades(movies).map((g) => `<button type="button" class="chip" data-go="${esc(g.id)}" data-name="${esc(g.name)}" aria-pressed="false">${esc(g.name)} <small>${g.n}</small></button>`).join("")}</div>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
