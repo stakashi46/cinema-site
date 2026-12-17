@@ -132,7 +132,6 @@ const directorIndex = (movies) => memoized("dir", movies, () => {
   for (const x of movies) for (const d of directorsOf(x)) { const k = normName(d); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(x); }
   return idx;
 });
-const DATALIST_MAX = 300;
 // 五十音順の順位（作品の slug → 何番目か）。並べ替えのたびに読みを比べ直さずに済むようにする
 const yomiRank = (movies) => memoized("yomi", movies, () => new Map([...movies].sort(byYomi).map((m, i) => [m.slug, i])));
 // slug の一覧に当たる作品を、その順番で取り出す（作品を1回なめるだけで済ませる）
@@ -182,13 +181,9 @@ function sideStats(movies) {
 }
 
 function sideHtml(movies, current, { rowCount, decadeCount, genreCount, directors, actors }) {
-  const personBox = (key, label, list, example) => `
+  const personBox = (key, label, list) => `
   <section class="side-box side-people side-people-${key}">
     <h2>${label}で探す</h2>
-    <form class="side-person" action="/list.html" method="get" role="search">
-      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="例：${example}" aria-label="${label}名で探す">${searchBtn}
-      <datalist id="dl-${key}">${list.slice(0, DATALIST_MAX).map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
-    </form>
     <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
       `<li><a href="${listHref({ [key]: n })}"${current[key] === n ? ' aria-current="page"' : ""}>${esc(n)}<span>${k}</span></a></li>`).join("")}</ul>
   </section>`;
@@ -208,7 +203,7 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount, director
   <form class="side-search" action="/list.html" method="get" role="search">
     <label class="side-search-label" for="side-q">作品・監督を検索</label>
     <div class="side-search-row">
-      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="作品名・監督名" enterkeyhint="search">${searchBtn}
+      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="例：黒澤明、サイコ" enterkeyhint="search">${searchBtn}
     </div>
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
@@ -217,16 +212,16 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount, director
     <h2>五十音で探す</h2>
     <div class="kana-grid">${kana}</div>
   </section>
-  <section class="side-box">
-    <h2>公開年で探す</h2>
+  <details class="side-box side-fold"${current.decade ? " open" : ""}>
+    <summary><h2>公開年で探す</h2></summary>
     <ul class="side-list">${decades}</ul>
-  </section>
-  <section class="side-box">
-    <h2>ジャンルで探す</h2>
+  </details>
+  <details class="side-box side-fold"${current.genre ? " open" : ""}>
+    <summary><h2>ジャンルで探す</h2></summary>
     <ul class="side-list">${genres}</ul>
-  </section>
-  ${personBox("director", "監督", directors, "黒澤明")}
-  ${personBox("cast", "出演者", actors, "三船敏郎")}
+  </details>
+  ${personBox("director", "監督", directors)}
+  ${personBox("cast", "出演者", actors)}
   <section class="side-box side-warehouse">
     <h2>Document Warehouse</h2>
     <ul class="side-list">
