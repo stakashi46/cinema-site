@@ -1314,3 +1314,15 @@ a.chip:hover small { color: inherit; }
 .shop-price { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .shop-price b { font-size: 15px; color: var(--velvet); }
 .shop-price small { margin-left: 2px; font-size: 11px; }
+
+/* 作品・監督の検索窓を目立たせる */
+.side-search { padding: 10px 10px 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--velvet) 8%, var(--surface)); border: 2px solid var(--velvet); }
+.side-search-label { display: block; margin: 0 0 8px; font-weight: 700; font-size: 14px; letter-spacing: .06em; color: var(--velvet); }
+.side-search-row { position: relative; }
+.side-search .search, .side-people-director .search { width: 100%; padding: 11px 44px 11px 12px; font-size: 16px; border: 2px solid var(--velvet); background: var(--surface); }
+.side-search .search:focus, .side-people-director .search:focus { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--velvet) 25%, transparent); }
+.side-search .search-btn, .side-people-director .search-btn { right: 5px; width: 36px; height: 36px; background: var(--velvet); color: var(--velvet-ink); }
+.side-search .search-btn:hover, .side-search .search-btn:focus-visible,
+.side-people-director .search-btn:hover, .side-people-director .search-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.side-people-director { border: 2px solid var(--velvet); }
+.side-people-director h2 { color: var(--velvet); font-size: 14px; }

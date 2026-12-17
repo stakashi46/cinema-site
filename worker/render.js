@@ -183,10 +183,10 @@ function sideStats(movies) {
 
 function sideHtml(movies, current, { rowCount, decadeCount, genreCount, directors, actors }) {
   const personBox = (key, label, list, example) => `
-  <section class="side-box side-people">
+  <section class="side-box side-people side-people-${key}">
     <h2>${label}で探す</h2>
     <form class="side-person" action="/list.html" method="get" role="search">
-      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="${label}名（例：${example}）" aria-label="${label}名で探す">${searchBtn}
+      <input class="search" type="search" name="${key}" list="dl-${key}" value="${esc(current[key] ?? "")}" placeholder="例：${example}" aria-label="${label}名で探す">${searchBtn}
       <datalist id="dl-${key}">${list.slice(0, DATALIST_MAX).map(([n]) => `<option value="${esc(n)}">`).join("")}</datalist>
     </form>
     <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
@@ -206,7 +206,10 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount, director
   return `
 <aside class="side" aria-label="作品を探す">
   <form class="side-search" action="/list.html" method="get" role="search">
-    <input class="search" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="タイトル・監督・俳優" aria-label="作品を検索">${searchBtn}
+    <label class="side-search-label" for="side-q">作品・監督を検索</label>
+    <div class="side-search-row">
+      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="作品名・監督名" enterkeyhint="search">${searchBtn}
+    </div>
   </form>
   <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
   <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
