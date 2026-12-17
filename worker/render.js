@@ -171,22 +171,10 @@ function sideStats(movies) {
     decadeCount[decadeOf(m.year)] = (decadeCount[decadeOf(m.year)] ?? 0) + 1;
     for (const g of m.genres ?? []) genreCount[g] = (genreCount[g] ?? 0) + 1;
   }
-  // 監督・出演者：作品数の多い順に上位を並べ、それ以外は入力欄の候補から選べるようにする
-  const tally = (pick) => {
-    const c = new Map();
-    for (const m of movies) for (const n of new Set(pick(m))) c.set(n, (c.get(n) ?? 0) + 1);
-    return [...c.entries()].sort((a, b) => b[1] - a[1] || jaCollator.compare(a[0], b[0]));
-  };
-  return { rowCount, decadeCount, genreCount, directors: tally(directorsOf), actors: tally(castOf) };
+  return { rowCount, decadeCount, genreCount };
 }
 
-function sideHtml(movies, current, { rowCount, decadeCount, genreCount, directors, actors }) {
-  const personBox = (key, label, list) => `
-  <details class="side-box side-fold side-people side-people-${key}"${current[key] ? " open" : ""}>
-    <summary><h2>${label}で探す</h2></summary>
-    <ul class="side-list">${list.slice(0, 8).map(([n, k]) =>
-      `<li><a href="${listHref({ [key]: n })}"${current[key] === n ? ' aria-current="page"' : ""}>${esc(n)}<span>${k}</span></a></li>`).join("")}</ul>
-  </details>`;
+function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
   const kana = [...KANA_ROWS.map(([r]) => r), OTHER_ROW].map((r) => {
     const n = rowCount[r] ?? 0;
     const cur = current.kana === r ? ' aria-current="page"' : "";
@@ -220,8 +208,6 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount, director
     <summary><h2>ジャンルで探す</h2></summary>
     <ul class="side-list">${genres}</ul>
   </details>
-  ${personBox("director", "監督", directors)}
-  ${personBox("cast", "出演者", actors)}
   <section class="side-box side-warehouse">
     <h2>Document Warehouse</h2>
     <ul class="side-list">
@@ -982,7 +968,7 @@ ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">店内の棚</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-<p class="hint">「50音」「公開年」「ジャンル」「監督」で探すを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">「50音」「公開年」「ジャンル」で探すを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -1015,6 +1001,9 @@ export function listPage(movies, counts, params) {
   let shown = [...movies];
   let heading = "すべての作品";
   let groups = null; // [[見出し, movies]]
+  // 監督・出演者・検索の結果は「あいうえお順」と「年代順」を切り替えられる
+  const canSort = Boolean(p.director || p.cast || p.q);
+  const sortBy = canSort ? (["yomi", "year"].includes(params.get("sort")) ? params.get("sort") : (p.q ? "yomi" : "year")) : "";
   if (p.kana) {
     shown = sortYomi(movies, shown.filter((m) => kanaRow(m.yomi) === p.kana));
     heading = p.kana === OTHER_ROW ? "英数字・その他で始まる作品" : `「${p.kana}」行の作品`;
@@ -1036,13 +1025,14 @@ export function listPage(movies, counts, params) {
     // 名前が一致する作品。なければ名前の一部が合う作品
     let hit = shown.filter((m) => names(m).includes(want));
     if (!hit.length && want) hit = shown.filter((m) => names(m).some((n) => n.includes(want)));
-    shown = hit.sort((a, b) => b.year - a.year || ycmp(a, b));
+    shown = sortBy === "yomi" ? sortYomi(movies, hit) : hit.sort((a, b) => b.year - a.year || ycmp(a, b));
     heading = `${key === "director" ? "監督" : "出演"}「${p[key]}」の作品`;
   } else if (p.q) {
     // 「・」や空白、全角・半角の違いを無視して比べる（ピンクフラミンゴ → ピンク・フラミンゴ）
     const t = normName(p.q);
     const st = searchText(movies);
-    shown = sortYomi(movies, shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t)));
+    shown = shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t));
+    shown = sortBy === "year" ? shown.sort((a, b) => b.year - a.year || ycmp(a, b)) : sortYomi(movies, shown);
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
     shown = sortYomi(movies, shown.filter((m) => counts[m.slug]?.trivia > 0));
@@ -1057,7 +1047,13 @@ export function listPage(movies, counts, params) {
   const all = shown;
   shown = shown.slice((cur - 1) * LIST_PER, cur * LIST_PER);
   if (groups) groups = groups.map(([label, list, id]) => [label, list.filter((m) => shown.includes(m)), id]).filter(([, list]) => list.length);
-  if (!groups && (p.kana || !Object.values(p).some(Boolean) || p.genre || p.q || p.ff)) {
+  if (!groups && sortBy === "year") {
+    // 年代順：1990年代…の見出しでまとめる（新しい年から）
+    const map = new Map();
+    for (const m of shown) { const d = decadeOf(m.year); if (!map.has(d)) map.set(d, []); map.get(d).push(m); }
+    groups = [...map.entries()].map(([d, list]) => [`${d}年代`, list]);
+  }
+  if (!groups && (p.kana || !Object.values(p).some(Boolean) || p.genre || p.q || p.ff || sortBy === "yomi")) {
     // 五十音の見出しでまとめる
     const map = new Map();
     for (const m of shown) {
@@ -1084,6 +1080,10 @@ export function listPage(movies, counts, params) {
 <h1 class="page-title">${esc(heading)}<span class="count-badge">${total}本</span></h1>
 ${pages > 1 ? `<p class="hint">${(cur - 1) * LIST_PER + 1}〜${(cur - 1) * LIST_PER + shown.length}本目を表示しています（全${pages}ページ）</p>` : ""}
 ${yearLinks}
+${canSort && total > 1 ? `<div class="chips sort-chips" role="group" aria-label="並べ方">${[["yomi", "あいうえお順"], ["year", "年代順"]].map(([k, label]) => {
+    const q = new URLSearchParams(params); q.delete("page"); q.set("sort", k);
+    return `<a class="chip" href="/list.html?${q}"${sortBy === k ? ' aria-current="true"' : ""}>${label}</a>`;
+  }).join("")}</div>` : ""}
 ${pager}
 ${content}
 ${pager}`;

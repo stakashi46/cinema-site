@@ -1342,3 +1342,8 @@ a.chip:hover small { color: inherit; }
 .store-kana-grid .kana-link:last-child { grid-column: auto; aspect-ratio: 1; font-family: var(--font-body); font-weight: 700; font-size: 11px; white-space: nowrap; letter-spacing: -.05em; }
 @media (max-width: 600px) { .store-kana-grid { gap: 4px; } .store-kana-grid .kana-link { font-size: 14px; border-radius: 6px; } .store-kana-grid .kana-link:last-child { font-size: 9px; } }
 .store-kana-grid button.kana-link:hover, .store-kana-grid .kana-link[aria-pressed="true"] { background: var(--velvet); color: var(--velvet-ink); }
+
+/* 並べ方の切り替え（あいうえお順・年代順） */
+.sort-chips { margin: 4px 0 20px; }
+.sort-chips .chip { padding: 6px 16px; font-size: 14px; }
+.sort-chips .chip[aria-current="true"] { background: var(--velvet); color: var(--velvet-ink); }
