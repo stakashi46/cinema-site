@@ -194,8 +194,6 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
       <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="例：黒澤明、サイコ" enterkeyhint="search">${searchBtn}
     </div>
   </form>
-  <a class="btn side-cta" href="/submit.html">作品を投稿する</a>
-  <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
   <details class="side-box side-fold"${current.kana ? " open" : ""}>
     <summary><h2>五十音で探す</h2></summary>
     <div class="kana-grid">${kana}</div>
@@ -208,6 +206,11 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
     <summary><h2>ジャンルで探す</h2></summary>
     <ul class="side-list">${genres}</ul>
   </details>
+  <section class="side-box side-post">
+    <h2>投稿する</h2>
+    <a class="btn btn-ghost side-cta" href="/submit.html">作品を投稿する</a>
+    <a class="side-sub" href="/card-photo.html">カード写真を投稿する ›</a>
+  </section>
   <section class="side-box side-warehouse">
     <h2>Document Warehouse</h2>
     <ul class="side-list">
