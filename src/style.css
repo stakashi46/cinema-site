@@ -1351,3 +1351,9 @@ a.chip:hover small { color: inherit; }
 /* 投稿ボタンは検索窓から離し、控えめに（押しまちがい防止） */
 .side-post .side-cta { display: block; width: 100%; box-sizing: border-box; }
 .side-post .side-sub { margin: 10px 0 0; }
+
+/* 50音の行の中を1文字で探す */
+.store-chars, .char-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.store-chars .chip, .char-chips .chip { min-width: 44px; padding: 8px 12px; font-size: 17px; text-align: center; font-family: var(--font-display); }
+.store-chars .chip:hover, .char-chips .chip:hover { background: var(--velvet); color: var(--velvet-ink); }
+.group-title[id^="c-"] { scroll-margin-top: 16px; }

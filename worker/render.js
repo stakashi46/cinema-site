@@ -1060,21 +1060,30 @@ export function listPage(movies, counts, params) {
     // 五十音の見出しでまとめる
     const map = new Map();
     for (const m of shown) {
-      const k = p.kana ? (m.yomi || "").charAt(0) : kanaRow(m.yomi);
+      const k = p.kana ? baseChar(toHiragana(String(m.yomi || "").trim()).charAt(0)) : kanaRow(m.yomi);
       if (!map.has(k)) map.set(k, []);
       map.get(k).push(m);
     }
-    groups = [...map.entries()].map(([k, list]) => [k === OTHER_ROW ? "英数字・その他" : k, list]);
+    groups = [...map.entries()].map(([k, list]) => [k === OTHER_ROW ? "英数字・その他" : k, list, p.kana ? `c-${k}` : undefined]);
   }
   groups ??= [[heading, shown]];
   const yearLinks = p.decade
     ? `<div class="chips" style="margin-bottom:24px">${Array.from({ length: 10 }, (_, i) => Number(p.decade) + i).filter((y) => all.some((m) => m.year === y))
       .map((y) => `<a class="chip" href="${shown.some((m) => m.year === y) ? "" : pageLink(params, all.findIndex((m) => m.year === y) / LIST_PER + 1)}#y${y}">${y}年</a>`).join("")}</div>` : "";
+  // 50音の行では「あ・い・う・え・お」の1文字ずつに飛べるボタンを出す（別のページにある字は、そのページへ）
+  const charLinks = p.kana && p.kana !== OTHER_ROW ? (() => {
+    const first = new Map();
+    all.forEach((m, i) => { const c = baseChar(toHiragana(String(m.yomi || "").trim()).charAt(0)); if (!first.has(c)) first.set(c, i); });
+    return `<div class="chips char-chips" role="group" aria-label="1文字で探す">${[...first].map(([c, i]) => {
+      const pg = Math.floor(i / LIST_PER) + 1;
+      return `<a class="chip" href="${pg === cur ? "" : pageLink(params, pg)}#c-${encodeURIComponent(c)}">${esc(c)}</a>`;
+    }).join("")}</div>`;
+  })() : "";
   const pager = pagerHtml(params, cur, pages);
   const content = shown.length
     ? groups.map(([label, list, id]) => `
 <section class="group">
-  <h2 class="group-title"${id ? ` id="y${id}"` : ""}>${esc(label)}<span>${list.length}本</span></h2>
+  <h2 class="group-title"${id ? ` id="${String(id).startsWith("c-") ? esc(id) : `y${id}`}"` : ""}>${esc(label)}<span>${list.length}本</span></h2>
   ${grid(list, counts)}
 </section>`).join("")
     : `<p class="empty">該当する作品はまだありません。<a href="/submit.html">作品を投稿</a>してみませんか？</p>`;
@@ -1082,7 +1091,7 @@ export function listPage(movies, counts, params) {
 <p class="section-label">作品をさがす</p>
 <h1 class="page-title">${esc(heading)}<span class="count-badge">${total}本</span></h1>
 ${pages > 1 ? `<p class="hint">${(cur - 1) * LIST_PER + 1}〜${(cur - 1) * LIST_PER + shown.length}本目を表示しています（全${pages}ページ）</p>` : ""}
-${yearLinks}
+${yearLinks}${charLinks}
 ${canSort && total > 1 ? `<div class="chips sort-chips" role="group" aria-label="並べ方">${[["yomi", "あいうえお順"], ["year", "年代順"]].map(([k, label]) => {
     const q = new URLSearchParams(params); q.delete("page"); q.set("sort", k);
     return `<a class="chip" href="/list.html?${q}"${sortBy === k ? ' aria-current="true"' : ""}>${label}</a>`;
@@ -2059,6 +2068,9 @@ const firstChar = (m) => {
   const c = toHiragana(String(m.yomi ?? "").trim()).charAt(0);
   return yomiKey(m.yomi).row === OTHER_ROW ? (/[a-z]/i.test(c) ? c.toUpperCase() : "英数") : c;
 };
+// 濁点・小さい字をのぞいた「もとの字」（が → か、ぉ → お）。50音の中の1文字で探すときに使う
+const SMALL_KANA = { "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お", "っ": "つ", "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "ゎ": "わ", "ゔ": "う" };
+const baseChar = (c) => { const h = SMALL_KANA[c] ?? c; return h.normalize("NFD").charAt(0); };
 const shelfKana = (movies) => memoized("shelfK", movies, () => {
   const c = {};
   for (const m of movies) { const r = yomiKey(m.yomi).row; c[r] = (c[r] ?? 0) + 1; }
@@ -2124,7 +2136,14 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
       s: syn.length > 90 ? `${syn.slice(0, 88)}…` : syn, u: href(m), f: face, row: divider,
       pop: m.pop ? { b: m.pop.body, n: m.pop.name } : null };
   });
-  return { ...shelf, total: all.length, offset: o, prev: o > 0 ? Math.max(0, o - SHELF_CHUNK) : null, next: o + chunk.length < all.length ? o + chunk.length : null, items };
+  // 50音の棚：「あ・い・う・え・お」など1文字ずつの入口（その字で始まる最初の作品）
+  let chars;
+  if (shelf.kind === "kana") {
+    const seen = new Map();
+    for (const m of all) { const c = baseChar(firstChar(m)); if (!seen.has(c)) seen.set(c, m.slug); }
+    chars = [...seen].map(([c, k]) => ({ c, k }));
+  }
+  return { ...shelf, chars, total: all.length, offset: o, prev: o > 0 ? Math.max(0, o - SHELF_CHUNK) : null, next: o + chunk.length < all.length ? o + chunk.length : null, items };
 }
 // 店内の棚（トップページと仮画面の両方で使う）。id は最初に出す棚
 export function storeSection(movies, id = "") {
@@ -2147,6 +2166,7 @@ export function storeSection(movies, id = "") {
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
+  <div class="store-chars" id="store-chars" role="group" aria-label="この棚の中を1文字で探す" hidden></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>

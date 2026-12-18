@@ -34,6 +34,10 @@
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
     $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この監督の作品は、まだありません";
     for (const b of store.querySelectorAll(".store-kana-grid [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
+    // 50音の棚では「あ・い・う・え・お」の1文字ずつの入口を出す
+    const ch = $("store-chars");
+    ch.hidden = !cur.chars?.length;
+    ch.innerHTML = (cur.chars ?? []).map((x) => `<button type="button" class="chip" data-char="${esc(x.k)}">${esc(x.c)}</button>`).join("");
     document.title = document.title.replace(/^[^｜]*/, `${cur.name}の棚（仮画面）`);
   }
   function drawMore() {
@@ -208,6 +212,8 @@
     if (t.closest("[data-peek-close]") || t === peek) { peek.close(); return; }
     const f = t.closest("[data-find]");
     if (f) { findMovie({ k: f.dataset.find, g: f.dataset.genre, t: f.dataset.title }); return; }
+    const ch = t.closest("[data-char]");
+    if (ch) { go(cur.id, { at: ch.dataset.char, fx: false, push: false }); return; }
     const g = t.closest("[data-go]");
     if (g && g.dataset.go !== cur.id) go(g.dataset.go, { label: g.dataset.name ?? null });
     // 左の「公開年・ジャンル・監督で探す」は、このページではその棚まで歩いて行く
