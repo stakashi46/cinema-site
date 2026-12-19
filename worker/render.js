@@ -157,7 +157,7 @@ const buildSuggest = (movies) => {
   const add = (name, kind) => { const x = people.get(name); if (x) x.n++; else people.set(name, { kind, n: 1 }); };
   for (const m of movies) { for (const d of new Set(directorsOf(m))) add(d, "director"); }
   for (const m of movies) { for (const c of new Set(castOf(m))) if (!people.has(c) || people.get(c).kind === "cast") add(c, "cast"); }
-  const list = [...people].map(([name, x]) => ({ name, kind: x.kind, n: x.n, key: looseKey(name), ...(x.kind === "director" && yomiOf(name) ? { key2: looseKey(yomiOf(name)) } : {}) }));
+  const list = [...people].map(([name, x]) => ({ name, kind: x.kind, n: x.n, key: looseKey(name), ...(yomiOf(name) ? { key2: looseKey(yomiOf(name)) } : {}) }));
   for (const m of movies) list.push({ name: m.title, kind: "movie", n: 0, m, key: looseKey(m.title), key2: looseKey(m.yomi) });
   return list.filter((x) => x.key.length >= 2).map((x) => ({ ...x, norm: normName(x.name) }));
 };
@@ -206,7 +206,7 @@ export function suggestFor(movies, q, { limit = 8, fuzzy = true } = {}) {
 let SUGGEST = null;
 const getSuggest = () => (SUGGEST ??= buildSuggest(staticMovies));
 // 作品ごとの「ゆるい形」の文字（作品名・読み・監督・出演者）。これも初めて使うときに1回だけ作る
-const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...directorsOf(m).map(yomiOf), ...castOf(m)].map(looseKey).join("\u0001");
+const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...directorsOf(m).map(yomiOf), ...castOf(m), ...castOf(m).map(yomiOf)].map(looseKey).join("\u0001");
 let LOOSE_TEXT = null;
 const getLooseText = () => (LOOSE_TEXT ??= new Map(staticMovies.map((m) => [m.slug, looseText(m)])));
 const suggestHref = (x) => x.kind === "movie" ? href(x.m) : listHref({ [x.kind]: x.name });
@@ -217,7 +217,7 @@ let YOMI = null;
 const yomiOf = (name) => (YOMI ??= new Map(Object.entries(peopleYomi).map(([k, v]) => [normName(k), v]))).get(normName(name)) ?? "";
 // 検索語をひらがなにそろえる（カタカナで打っても読みと比べられるように）。かな以外が混じるときは空
 const kanaQuery = (q) => { const h = toHiragana(normName(q)); return /^[ぁ-ゖー]{2,}$/.test(h) ? h : ""; };
-// 読みに kq を含む監督（正規化した名前の集まり）。530人ぶんを1回なめるだけ
+// 読みに kq を含む監督・出演者（正規化した名前の集まり）。読みの一覧を1回なめるだけ
 const yomiMatches = (kq) => {
   if (!kq) return new Set();
   yomiOf("");
@@ -1142,7 +1142,8 @@ export function listPage(movies, counts, params) {
     const ym0 = yomiMatches(kanaQuery(p.q));
     if (ym0.size) {
       const di = directorIndex(movies), have = new Set(shown.map((m) => m.slug));
-      for (const k of ym0) for (const m of di.get(k) ?? []) if (!have.has(m.slug)) { have.add(m.slug); shown.push(m); }
+      const ci = castIndex(movies);
+      for (const k of ym0) for (const m of [...(di.get(k) ?? []), ...(ci.get(k)?.list ?? [])]) if (!have.has(m.slug)) { have.add(m.slug); shown.push(m); }
     }
     const exactCount = shown.length;
     // 見つからないときは、表記ゆれを無視した「近い名前」の作品を出す
@@ -1157,7 +1158,7 @@ export function listPage(movies, counts, params) {
     // 名前が当てはまる監督・出演者（押すとその人の作品一覧）
     if (exactCount && t.length >= 2) {
       const kq = kanaQuery(p.q), ym = yomiMatches(kq);
-      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t) || (kind === "director" && ym.has(k))).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t || (kind === "director" && kq !== "" && yomiOf(k) === kq) }))
+      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t) || ym.has(k)).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t || (kq !== "" && yomiOf(k) === kq) }))
         .sort((a, b) => b.exact - a.exact || b.n - a.n).slice(0, 6);
       people = [...pick(directorIndex(movies), "director"), ...pick(castIndex(movies), "cast")];
     }
@@ -2221,11 +2222,12 @@ const castIndex = (movies) => memoized("cast", movies, () => {
 export function shelfSearch(movies, q) {
   const want = normName(q);
   if (!want) return { movies: [], directors: [], cast: [] };
-  const cast = [...castIndex(movies)].filter(([k]) => k.includes(want))
-    .sort((a, b) => (b[0] === want) - (a[0] === want) || b[1].list.length - a[1].list.length || jaCollator.compare(a[1].name, b[1].name))
-    .slice(0, 12).map(([k, x]) => ({ id: `c:${x.name}`, name: x.name, n: x.list.length, exact: k === want }));
-  const c = new Map();
   const kq = kanaQuery(q), ym = yomiMatches(kq);
+  const exactKey = (k) => k === want || (kq !== "" && yomiOf(k) === kq);
+  const cast = [...castIndex(movies)].filter(([k]) => k.includes(want) || ym.has(k))
+    .sort((a, b) => exactKey(b[0]) - exactKey(a[0]) || b[1].list.length - a[1].list.length || jaCollator.compare(a[1].name, b[1].name))
+    .slice(0, 12).map(([k, x]) => ({ id: `c:${x.name}`, name: x.name, n: x.list.length, exact: exactKey(k) }));
+  const c = new Map();
   for (const m of movies) for (const d of new Set(directorsOf(m))) { const nd = normName(d); if (nd.includes(want) || ym.has(nd)) c.set(d, (c.get(d) ?? 0) + 1); }
   const isExact = (d) => normName(d) === want || (kq !== "" && yomiOf(d) === kq);
   const directors = [...c].sort((a, b) => isExact(b[0]) - isExact(a[0]) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
