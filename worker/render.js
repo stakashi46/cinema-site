@@ -2187,7 +2187,15 @@ export function shelfSearch(movies, q) {
   const hit = movies.filter((m) => [m.title, m.yomi, m.original].some((x) => x && normName(x).includes(want)) && (m.genres ?? []).length);
   const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || (yomiKey(a[1].yomi).key < yomiKey(b[1].yomi).key ? -1 : 1)).slice(0, 12)
     .map(([r, m]) => ({ k: m.slug, t: m.title, y: m.year, g: m.genres[0], exact: r === 0 }));
-  return { movies: found, directors };
+  if (found.length || directors.length) return { movies: found, directors };
+  // 見つからないときは「もしかして」：表記ゆれを無視した近い監督名・作品名（出演者の棚はないので監督と作品だけ）
+  const near = suggestFor(movies, q, { limit: 16 });
+  const dirIdx = directorIndex(movies);
+  const maybeDirs = near.filter((x) => x.kind === "director").slice(0, 6)
+    .map((x) => ({ id: `d:${x.name}`, name: x.name, n: dirIdx.get(normName(x.name))?.length ?? x.n, exact: false }));
+  const maybeMovies = near.filter((x) => x.kind === "movie" && (x.m.genres ?? []).length).slice(0, 8)
+    .map((x) => ({ k: x.m.slug, t: x.m.title, y: x.m.year, g: x.m.genres[0], exact: false }));
+  return { movies: maybeMovies, directors: maybeDirs, maybe: maybeDirs.length + maybeMovies.length > 0 };
 }
 export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);

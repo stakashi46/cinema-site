@@ -170,7 +170,8 @@
       found = r;
       const mv = r.movies.map((m) => `<button type="button" class="chip" data-find="${esc(m.k)}" data-genre="${esc(m.g)}" data-title="${esc(m.t)}">${esc(m.t)} <small>${m.y}</small></button>`).join("");
       const dr = r.directors.map((d) => `<button type="button" class="chip" data-go="${esc(d.id)}" data-name="${esc(d.name)}">${esc(d.name)}監督 <small>${d.n}本</small></button>`).join("");
-      hits.innerHTML = (mv ? `<p class="store-hit-h">作品</p><div class="store-chips">${mv}</div>` : "")
+      hits.innerHTML = (r.maybe ? `<p class="store-maybe">「${esc(v)}」は見つかりませんでした。もしかして：</p>` : "")
+        + (mv ? `<p class="store-hit-h">作品</p><div class="store-chips">${mv}</div>` : "")
         + (dr ? `<p class="store-hit-h">監督</p><div class="store-chips">${dr}</div>` : "")
         || `<p class="hint">「${esc(v)}」に当てはまる作品・監督は、まだありません。</p>`;
     } catch {}
@@ -184,6 +185,7 @@
     await suggest();
     // 名前がぴったり合う監督 → ぴったり合う作品 → 作品の候補の先頭 → 監督の候補の先頭
     const { movies, directors } = found;
+    if (found.maybe) return; // 「もしかして」の候補は、押して選んでもらう
     const d = directors.find((x) => x.exact), m = movies.find((x) => x.exact);
     if (d) findDirector(d);
     else if (m) findMovie(m);

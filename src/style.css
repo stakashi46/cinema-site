@@ -1365,3 +1365,5 @@ a.chip:hover small { color: inherit; }
 .maybe .chip:hover { background: var(--velvet); color: var(--velvet-ink); }
 .maybe .chip small { margin-left: 6px; }
 .maybe-note { margin: 4px 0 12px; }
+
+.store-maybe { margin: 4px 0 6px; font-weight: 700; color: var(--gold); }
