@@ -2,6 +2,7 @@
 import config from "../config.json";
 import shopItems from "../data/shop.json";
 import staticMovies from "../data/movies.json";
+import peopleYomi from "../data/people-yomi.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
 
@@ -156,7 +157,7 @@ const buildSuggest = (movies) => {
   const add = (name, kind) => { const x = people.get(name); if (x) x.n++; else people.set(name, { kind, n: 1 }); };
   for (const m of movies) { for (const d of new Set(directorsOf(m))) add(d, "director"); }
   for (const m of movies) { for (const c of new Set(castOf(m))) if (!people.has(c) || people.get(c).kind === "cast") add(c, "cast"); }
-  const list = [...people].map(([name, x]) => ({ name, kind: x.kind, n: x.n, key: looseKey(name) }));
+  const list = [...people].map(([name, x]) => ({ name, kind: x.kind, n: x.n, key: looseKey(name), ...(x.kind === "director" && yomiOf(name) ? { key2: looseKey(yomiOf(name)) } : {}) }));
   for (const m of movies) list.push({ name: m.title, kind: "movie", n: 0, m, key: looseKey(m.title), key2: looseKey(m.yomi) });
   return list.filter((x) => x.key.length >= 2).map((x) => ({ ...x, norm: normName(x.name) }));
 };
@@ -205,11 +206,25 @@ export function suggestFor(movies, q, { limit = 8, fuzzy = true } = {}) {
 let SUGGEST = null;
 const getSuggest = () => (SUGGEST ??= buildSuggest(staticMovies));
 // 作品ごとの「ゆるい形」の文字（作品名・読み・監督・出演者）。これも初めて使うときに1回だけ作る
-const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...castOf(m)].map(looseKey).join("\u0001");
+const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...directorsOf(m).map(yomiOf), ...castOf(m)].map(looseKey).join("\u0001");
 let LOOSE_TEXT = null;
 const getLooseText = () => (LOOSE_TEXT ??= new Map(staticMovies.map((m) => [m.slug, looseText(m)])));
 const suggestHref = (x) => x.kind === "movie" ? href(x.m) : listHref({ [x.kind]: x.name });
 const suggestLabel = (x) => x.kind === "movie" ? `『${x.name}』<small>${x.m.year}</small>` : `${esc(x.name)}<small>${x.kind === "director" ? "監督" : "出演"}</small>`;
+
+// 監督名の読み（ひらがな）。「くろさわあきら」「くろさわ」でも黒澤明が見つかるようにする
+let YOMI = null;
+const yomiOf = (name) => (YOMI ??= new Map(Object.entries(peopleYomi).map(([k, v]) => [normName(k), v]))).get(normName(name)) ?? "";
+// 検索語をひらがなにそろえる（カタカナで打っても読みと比べられるように）。かな以外が混じるときは空
+const kanaQuery = (q) => { const h = toHiragana(normName(q)); return /^[ぁ-ゖー]{2,}$/.test(h) ? h : ""; };
+// 読みに kq を含む監督（正規化した名前の集まり）。530人ぶんを1回なめるだけ
+const yomiMatches = (kq) => {
+  if (!kq) return new Set();
+  yomiOf("");
+  const out = new Set();
+  for (const [k, y] of YOMI) if (y.includes(kq)) out.add(k);
+  return out;
+};
 
 // 監督名（表記ゆれを無視）→ その監督の作品
 const directorIndex = (movies) => memoized("dir", movies, () => {
@@ -1123,6 +1138,12 @@ export function listPage(movies, counts, params) {
     const t = normName(p.q);
     const st = searchText(movies);
     shown = shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t));
+    // ひらがなの監督名（くろさわあきら）：読みが合う監督の作品も加える
+    const ym0 = yomiMatches(kanaQuery(p.q));
+    if (ym0.size) {
+      const di = directorIndex(movies), have = new Set(shown.map((m) => m.slug));
+      for (const k of ym0) for (const m of di.get(k) ?? []) if (!have.has(m.slug)) { have.add(m.slug); shown.push(m); }
+    }
     const exactCount = shown.length;
     // 見つからないときは、表記ゆれを無視した「近い名前」の作品を出す
     if (!shown.length && looseKey(p.q).length >= 2) {
@@ -1135,7 +1156,8 @@ export function listPage(movies, counts, params) {
     if (!exactCount) suggestions = suggestFor(movies, p.q);
     // 名前が当てはまる監督・出演者（押すとその人の作品一覧）
     if (exactCount && t.length >= 2) {
-      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t)).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t }))
+      const kq = kanaQuery(p.q), ym = yomiMatches(kq);
+      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t) || (kind === "director" && ym.has(k))).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t || (kind === "director" && kq !== "" && yomiOf(k) === kq) }))
         .sort((a, b) => b.exact - a.exact || b.n - a.n).slice(0, 6);
       people = [...pick(directorIndex(movies), "director"), ...pick(castIndex(movies), "cast")];
     }
@@ -2203,9 +2225,11 @@ export function shelfSearch(movies, q) {
     .sort((a, b) => (b[0] === want) - (a[0] === want) || b[1].list.length - a[1].list.length || jaCollator.compare(a[1].name, b[1].name))
     .slice(0, 12).map(([k, x]) => ({ id: `c:${x.name}`, name: x.name, n: x.list.length, exact: k === want }));
   const c = new Map();
-  for (const m of movies) for (const d of new Set(directorsOf(m))) if (normName(d).includes(want)) c.set(d, (c.get(d) ?? 0) + 1);
-  const directors = [...c].sort((a, b) => (normName(b[0]) === want) - (normName(a[0]) === want) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
-    .slice(0, 12).map(([name, n]) => ({ id: `d:${name}`, name, n, exact: normName(name) === want }));
+  const kq = kanaQuery(q), ym = yomiMatches(kq);
+  for (const m of movies) for (const d of new Set(directorsOf(m))) { const nd = normName(d); if (nd.includes(want) || ym.has(nd)) c.set(d, (c.get(d) ?? 0) + 1); }
+  const isExact = (d) => normName(d) === want || (kq !== "" && yomiOf(d) === kq);
+  const directors = [...c].sort((a, b) => isExact(b[0]) - isExact(a[0]) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
+    .slice(0, 12).map(([name, n]) => ({ id: `d:${name}`, name, n, exact: isExact(name) }));
   const rank = (m) => { const t = normName(m.title); return t === want ? 0 : t.startsWith(want) ? 1 : t.includes(want) ? 2 : 3; };
   const hit = movies.filter((m) => [m.title, m.yomi, m.original].some((x) => x && normName(x).includes(want)) && (m.genres ?? []).length);
   const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || (yomiKey(a[1].yomi).key < yomiKey(b[1].yomi).key ? -1 : 1)).slice(0, 12)
