@@ -1,6 +1,7 @@
 // ページのHTMLを組み立てる
 import config from "../config.json";
 import shopItems from "../data/shop.json";
+import staticMovies from "../data/movies.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
 
@@ -31,7 +32,7 @@ const normName = (s) => {
   let v = normNameCache.get(k);
   if (v === undefined) {
     v = k.normalize("NFKC").toLowerCase().replace(/[\s・･·=.,、。:;!?'"’“”「」『』()\[\]〜~\-‐–—]/g, "");
-    if (normNameCache.size > 60000) normNameCache.clear();
+    if (normNameCache.size > 150000) normNameCache.clear();
     normNameCache.set(k, v);
   }
   return v;
@@ -126,6 +127,90 @@ function memoized(key, movies, make) {
   }
   return memo.get(sig);
 }
+// ---------- 「もしかして」：カタカナの表記ゆれを無視して近い名前・作品名を探す ----------
+// デヴィッド・リンチ／デビッドリンチ／ディビィットリンチ → どれも同じ「ゆるい形」にそろえる
+// ヴ→ブ、小さいァィゥェォ・ッ・ーを消す、濁点・半濁点を外す（ド→ト、パ→ハ）
+// 名前によく出る旧字体・異体字も同じ字にそろえる（黒澤＝黒沢、山﨑＝山崎）
+const ITAIJI = { "澤": "沢", "﨑": "崎", "嵜": "崎", "髙": "高", "邊": "辺", "邉": "辺", "齋": "斉", "齊": "斉", "斎": "斉", "濱": "浜", "廣": "広", "國": "国", "櫻": "桜", "眞": "真", "惠": "恵", "德": "徳", "藏": "蔵", "龍": "竜", "瀧": "滝", "條": "条", "壽": "寿", "實": "実", "淺": "浅", "槇": "槙", "冨": "富", "峯": "峰", "島": "島", "嶋": "島", "嶌": "島" };
+const ITAIJI_RE = new RegExp(`[${Object.keys(ITAIJI).join("")}]`, "g");
+const looseCache = new Map();
+const looseKey = (str) => {
+  const k = String(str ?? "");
+  let v = looseCache.get(k);
+  if (v === undefined) {
+    v = normName(k).replace(ITAIJI_RE, (c) => ITAIJI[c]).replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+      .replace(/ヴァ/g, "バ").replace(/ヴィ/g, "ビ").replace(/ヴェ/g, "ベ").replace(/ヴォ/g, "ボ").replace(/ヴ/g, "ブ")
+      .replace(/ヂ/g, "ジ").replace(/ヅ/g, "ズ").replace(/ヲ/g, "オ").replace(/[ァィゥェォッー]/g, "")
+      // のばす音の書き方のちがい（デイ＝デ、コウ＝コ）
+      .replace(/([エケセテネヘメレゲゼデベペ])イ/g, "$1").replace(/([オコソトノホモヨロゴゾドボポ])ウ/g, "$1")
+      .normalize("NFD").replace(/[\u3099\u309a]/g, "").normalize("NFC");
+    if (looseCache.size > 80000) looseCache.clear();
+    looseCache.set(k, v);
+  }
+  return v;
+};
+// 候補の名前（監督・出演者・作品名）と、そのゆるい形。
+// 重い下ごしらえなので、「見つからなかった」検索が初めて来たときに1回だけ作り、あとは使い回す
+const buildSuggest = (movies) => {
+  const people = new Map(); // 名前 → { kind, n }
+  const add = (name, kind) => { const x = people.get(name); if (x) x.n++; else people.set(name, { kind, n: 1 }); };
+  for (const m of movies) { for (const d of new Set(directorsOf(m))) add(d, "director"); }
+  for (const m of movies) { for (const c of new Set(castOf(m))) if (!people.has(c) || people.get(c).kind === "cast") add(c, "cast"); }
+  const list = [...people].map(([name, x]) => ({ name, kind: x.kind, n: x.n, key: looseKey(name) }));
+  for (const m of movies) list.push({ name: m.title, kind: "movie", n: 0, m, key: looseKey(m.title), key2: looseKey(m.yomi) });
+  return list.filter((x) => x.key.length >= 2).map((x) => ({ ...x, norm: normName(x.name) }));
+};
+// 2つの文字列の「違う文字の数」（max を超えたら打ち切る）
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// 検索語に近い候補（そのまま一致するものは除く）。まず「ゆるい形」で含むもの、なければ1〜2文字ちがいのもの
+export function suggestFor(movies, q, { limit = 8, fuzzy = true } = {}) {
+  const nq = normName(q), lq = looseKey(q);
+  if (lq.length < 2) return [];
+  const idx = getSuggest();
+  const exact = (x) => x.norm.includes(nq);
+  // fuzzy=false（作品がもう見つかっている）ときは、名前の書き方ちがい・作品名の書き出しが同じものだけ
+  let hits = idx.filter((x) => (fuzzy
+    ? x.key.includes(lq) || (x.key2 && x.key2.includes(lq))
+    : x.kind === "movie" ? x.key.startsWith(lq) : x.key.includes(lq)) && !exact(x)).map((x) => [0, x]);
+  if (!hits.length && fuzzy) {
+    const max = lq.length <= 4 ? 1 : 2;
+    hits = [];
+    for (const x of idx) {
+      // 1文字目が同じで、長さが近いものだけ比べる（全部と比べると時間がかかるため）
+      const near = (k) => k && k[0] === lq[0] && Math.abs(k.length - lq.length) <= max;
+      if (!near(x.key) && !near(x.key2)) continue;
+      if (exact(x)) continue;
+      const d = Math.min(editDistance(lq, x.key, max), x.key2 ? editDistance(lq, x.key2, max) : max + 1);
+      if (d <= max) hits.push([d, x]);
+    }
+  }
+  const order = { director: 0, cast: 1, movie: 2 };
+  return hits.sort((a, b) => a[0] - b[0] || order[a[1].kind] - order[b[1].kind] || b[1].n - a[1].n || a[1].key.length - b[1].key.length)
+    .slice(0, limit).map(([, x]) => x);
+}
+let SUGGEST = null;
+const getSuggest = () => (SUGGEST ??= buildSuggest(staticMovies));
+// 作品ごとの「ゆるい形」の文字（作品名・読み・監督・出演者）。これも初めて使うときに1回だけ作る
+const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...castOf(m)].map(looseKey).join("\u0001");
+let LOOSE_TEXT = null;
+const getLooseText = () => (LOOSE_TEXT ??= new Map(staticMovies.map((m) => [m.slug, looseText(m)])));
+const suggestHref = (x) => x.kind === "movie" ? href(x.m) : listHref({ [x.kind]: x.name });
+const suggestLabel = (x) => x.kind === "movie" ? `『${x.name}』<small>${x.m.year}</small>` : `${esc(x.name)}<small>${x.kind === "director" ? "監督" : "出演"}</small>`;
+
 // 監督名（表記ゆれを無視）→ その監督の作品
 const directorIndex = (movies) => memoized("dir", movies, () => {
   const idx = new Map();
@@ -1006,6 +1091,7 @@ export function listPage(movies, counts, params) {
   let groups = null; // [[見出し, movies]]
   // 監督・出演者・検索の結果は「あいうえお順」と「年代順」を切り替えられる
   const canSort = Boolean(p.director || p.cast || p.q);
+  let suggestions = [], looseHit = false;
   const sortBy = canSort ? (["yomi", "year"].includes(params.get("sort")) ? params.get("sort") : (p.q ? "yomi" : "year")) : "";
   if (p.kana) {
     shown = sortYomi(movies, shown.filter((m) => kanaRow(m.yomi) === p.kana));
@@ -1035,6 +1121,16 @@ export function listPage(movies, counts, params) {
     const t = normName(p.q);
     const st = searchText(movies);
     shown = shown.filter((m) => (st.get(m.slug) ?? [m.title, m.yomi, m.original, m.director, ...(m.cast ?? []), m.country].map(normName).join("\u0001")).includes(t));
+    const exactCount = shown.length;
+    // 見つからないときは、表記ゆれを無視した「近い名前」の作品を出す
+    if (!shown.length && looseKey(p.q).length >= 2) {
+      const lq = looseKey(p.q);
+      const lt = getLooseText();
+      shown = movies.filter((m) => (lt.get(m.slug) ?? looseText(m)).includes(lq));
+      looseHit = shown.length > 0;
+    }
+    // そのままの書き方で作品が見つからなかったときだけ「もしかして」を出す（見つかったときは今までどおり速く）
+    if (!exactCount) suggestions = suggestFor(movies, p.q);
     shown = sortBy === "year" ? shown.sort((a, b) => b.year - a.year || ycmp(a, b)) : sortYomi(movies, shown);
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
@@ -1086,11 +1182,14 @@ export function listPage(movies, counts, params) {
   <h2 class="group-title"${id ? ` id="${String(id).startsWith("c-") ? esc(id) : `y${id}`}"` : ""}>${esc(label)}<span>${list.length}本</span></h2>
   ${grid(list, counts)}
 </section>`).join("")
+    : suggestions.length ? `<p class="empty">ぴったりの作品は見つかりませんでした。上の「もしかして」の候補を押してみてください。</p>`
     : `<p class="empty">該当する作品はまだありません。<a href="/submit.html">作品を投稿</a>してみませんか？</p>`;
   const body = `
 <p class="section-label">作品をさがす</p>
 <h1 class="page-title">${esc(heading)}<span class="count-badge">${total}本</span></h1>
 ${pages > 1 ? `<p class="hint">${(cur - 1) * LIST_PER + 1}〜${(cur - 1) * LIST_PER + shown.length}本目を表示しています（全${pages}ページ）</p>` : ""}
+${looseHit ? `<p class="notice notice-warn maybe-note">「${esc(p.q)}」と同じ書き方は見つかりませんでした。書き方のちがう近い名前の作品を出しています。</p>` : ""}
+${suggestions.length ? `<div class="maybe"><p class="maybe-h">もしかして：</p><div class="chips">${suggestions.map((x) => `<a class="chip" href="${suggestHref(x)}">${suggestLabel(x)}</a>`).join("")}</div></div>` : ""}
 ${yearLinks}${charLinks}
 ${canSort && total > 1 ? `<div class="chips sort-chips" role="group" aria-label="並べ方">${[["yomi", "あいうえお順"], ["year", "年代順"]].map(([k, label]) => {
     const q = new URLSearchParams(params); q.delete("page"); q.set("sort", k);

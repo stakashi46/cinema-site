@@ -1357,3 +1357,11 @@ a.chip:hover small { color: inherit; }
 .store-chars .chip, .char-chips .chip { min-width: 44px; padding: 8px 12px; font-size: 17px; text-align: center; font-family: var(--font-display); }
 .store-chars .chip:hover, .char-chips .chip:hover { background: var(--velvet); color: var(--velvet-ink); }
 .group-title[id^="c-"] { scroll-margin-top: 16px; }
+
+/* もしかして（近い名前・作品名の候補） */
+.maybe { margin: 6px 0 18px; padding: 12px 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.maybe-h { margin: 0 0 8px; font-weight: 700; color: var(--gold); }
+.maybe .chip { font-size: 14px; padding: 6px 14px; background: var(--surface); border-color: var(--line); }
+.maybe .chip:hover { background: var(--velvet); color: var(--velvet-ink); }
+.maybe .chip small { margin-left: 6px; }
+.maybe-note { margin: 4px 0 12px; }
