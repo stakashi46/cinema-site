@@ -30,9 +30,9 @@
   const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
-    $("shelf-kind").textContent = { director: "監督の棚", decade: "年代の棚", kana: "50音の棚" }[cur.kind] ?? "ジャンルの棚";
+    $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
-    $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この監督の作品は、まだありません";
+    $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この棚の作品は、まだありません";
     for (const b of store.querySelectorAll(".store-kana-grid [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
     // 50音の棚では「あ・い・う・え・お」の1文字ずつの入口を出す
     const ch = $("store-chars");
@@ -91,6 +91,7 @@
   const LINES = {
     genre: [["えーと、{n}の棚は…", "あった！"], ["今日は{n}の気分！", "このへんかな"], ["{n}、{n}…", "見つけた！"]],
     director: [["{n}監督の作品は…", "ここだ！"], ["{n}監督、まとめて観たいな", "あった！"]],
+    cast: [["{n}が出ている映画は…", "ここだ！"], ["今日は{n}の出演作！", "あった！"]],
     kana: [["{n}の棚は…", "あった！"], ["{n}から探そう", "このへんだ！"]],
     decade: [["{n}の映画が観たいな", "このへんだ！"], ["{n}の棚は…", "あった！"], ["今日は{n}の気分！", "見つけた！"]],
     movie: [["『{t}』はどこかな…", "あった！"], ["『{t}』は{n}の棚かな？", "見つけた！"], ["今夜は『{t}』！", "ここだ！"]],
@@ -138,7 +139,7 @@
     const data = load(id, 0, at);
     try {
       if (fx && fxBox.checked) {
-        const kind = at ? "movie" : id.startsWith("d:") ? "director" : id.startsWith("y:") ? "decade" : id.startsWith("k:") ? "kana" : "genre";
+        const kind = at ? "movie" : id.startsWith("d:") ? "director" : id.startsWith("c:") ? "cast" : id.startsWith("y:") ? "decade" : id.startsWith("k:") ? "kana" : "genre";
         await walk({ kind: kind === "movie" ? "genre" : kind, name: label ?? id.slice(2), title, lines: kind });
       }
       cur = await data;
@@ -159,21 +160,23 @@
 
   // ---------- 作品名・監督名で探す ----------
   const form = $("store-dir"), q = $("store-dir-q"), hits = $("store-dir-hits");
-  let found = { movies: [], directors: [] }, timer = 0, seq = 0;
+  let found = { movies: [], directors: [], cast: [] }, timer = 0, seq = 0;
   async function suggest() {
     const v = q.value.trim();
     const my = ++seq;
-    if (!v) { found = { movies: [], directors: [] }; hits.innerHTML = ""; return; }
+    if (!v) { found = { movies: [], directors: [], cast: [] }; hits.innerHTML = ""; return; }
     try {
       const r = await getJson(`q=${encodeURIComponent(v)}`);
       if (my !== seq) return;
       found = r;
       const mv = r.movies.map((m) => `<button type="button" class="chip" data-find="${esc(m.k)}" data-genre="${esc(m.g)}" data-title="${esc(m.t)}">${esc(m.t)} <small>${m.y}</small></button>`).join("");
       const dr = r.directors.map((d) => `<button type="button" class="chip" data-go="${esc(d.id)}" data-name="${esc(d.name)}">${esc(d.name)}監督 <small>${d.n}本</small></button>`).join("");
+      const ca = (r.cast ?? []).map((c) => `<button type="button" class="chip" data-go="${esc(c.id)}" data-name="${esc(c.name)}">${esc(c.name)} <small>${c.n}本</small></button>`).join("");
       hits.innerHTML = (r.maybe ? `<p class="store-maybe">「${esc(v)}」は見つかりませんでした。もしかして：</p>` : "")
         + (mv ? `<p class="store-hit-h">作品</p><div class="store-chips">${mv}</div>` : "")
         + (dr ? `<p class="store-hit-h">監督</p><div class="store-chips">${dr}</div>` : "")
-        || `<p class="hint">「${esc(v)}」に当てはまる作品・監督は、まだありません。</p>`;
+        + (ca ? `<p class="store-hit-h">出演者</p><div class="store-chips">${ca}</div>` : "")
+        || `<p class="hint">「${esc(v)}」に当てはまる作品・監督・出演者は、まだありません。</p>`;
     } catch {}
   }
   const findMovie = (m) => { q.blur(); go(`g:${m.g}`, { label: m.g, at: m.k, title: m.t }); };
@@ -183,14 +186,17 @@
     e.preventDefault();
     clearTimeout(timer);
     await suggest();
-    // 名前がぴったり合う監督 → ぴったり合う作品 → 作品の候補の先頭 → 監督の候補の先頭
+    // 名前がぴったり合う監督 → 作品 → 出演者 → 作品の候補の先頭 → 監督の候補の先頭 → 出演者の候補の先頭
     const { movies, directors } = found;
+    const cast = found.cast ?? [];
     if (found.maybe) return; // 「もしかして」の候補は、押して選んでもらう
-    const d = directors.find((x) => x.exact), m = movies.find((x) => x.exact);
+    const d = directors.find((x) => x.exact), m = movies.find((x) => x.exact), c = cast.find((x) => x.exact);
     if (d) findDirector(d);
     else if (m) findMovie(m);
+    else if (c) findDirector(c);
     else if (movies[0]) findMovie(movies[0]);
     else if (directors[0]) findDirector(directors[0]);
+    else if (cast[0]) findDirector(cast[0]);
   });
 
   // ---------- 小窓（作品の情報） ----------
@@ -222,7 +228,7 @@
     const a = t.closest('.side a[href^="/list.html?"]');
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       const p = new URL(a.href).searchParams;
-      const id = p.has("kana") ? `k:${p.get("kana")}` : p.has("genre") ? `g:${p.get("genre")}` : p.has("decade") ? `y:${p.get("decade")}` : p.has("director") ? `d:${p.get("director")}` : "";
+      const id = p.has("kana") ? `k:${p.get("kana")}` : p.has("genre") ? `g:${p.get("genre")}` : p.has("decade") ? `y:${p.get("decade")}` : p.has("director") ? `d:${p.get("director")}` : p.has("cast") ? `c:${p.get("cast")}` : "";
       if ([...p.keys()].length === 1 && id) {
         e.preventDefault();
         if (id !== cur.id) go(id, { label: id.startsWith("y:") ? `${id.slice(2)}年代` : id.startsWith("k:") ? (id === "k:英数" ? "英数字" : `${id.slice(2)}行`) : null });

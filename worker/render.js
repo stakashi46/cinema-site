@@ -1056,7 +1056,7 @@ ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">店内の棚</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-<p class="hint">「50音」「公開年」「ジャンル」で探すを押すか、作品名・監督名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">「50音」「公開年」「ジャンル」で探すを押すか、作品名・監督名・出演者名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -2175,10 +2175,24 @@ const shelfKana = (movies) => memoized("shelfK", movies, () => {
   for (const m of movies) { const r = yomiKey(m.yomi).row; c[r] = (c[r] ?? 0) + 1; }
   return shelfKanaRows.map((r) => ({ id: `k:${r}`, name: r === OTHER_ROW ? "英数字" : `${r}行`, label: r === OTHER_ROW ? "英数" : r, n: c[r] ?? 0 }));
 });
-// 検索の候補：入力した文字を含む作品と監督
+// 出演者名（表記ゆれを無視）→ { 名前, 作品 }。出演者の棚と検索に使う
+const castIndex = (movies) => memoized("cast", movies, () => {
+  const idx = new Map();
+  for (const m of movies) for (const c of new Set(castOf(m))) {
+    const k = normName(c);
+    if (!k) continue;
+    if (!idx.has(k)) idx.set(k, { name: c, list: [] });
+    idx.get(k).list.push(m);
+  }
+  return idx;
+});
+// 検索の候補：入力した文字を含む作品・監督・出演者
 export function shelfSearch(movies, q) {
   const want = normName(q);
-  if (!want) return { movies: [], directors: [] };
+  if (!want) return { movies: [], directors: [], cast: [] };
+  const cast = [...castIndex(movies)].filter(([k]) => k.includes(want))
+    .sort((a, b) => (b[0] === want) - (a[0] === want) || b[1].list.length - a[1].list.length || jaCollator.compare(a[1].name, b[1].name))
+    .slice(0, 12).map(([k, x]) => ({ id: `c:${x.name}`, name: x.name, n: x.list.length, exact: k === want }));
   const c = new Map();
   for (const m of movies) for (const d of new Set(directorsOf(m))) if (normName(d).includes(want)) c.set(d, (c.get(d) ?? 0) + 1);
   const directors = [...c].sort((a, b) => (normName(b[0]) === want) - (normName(a[0]) === want) || b[1] - a[1] || jaCollator.compare(a[0], b[0]))
@@ -2187,15 +2201,18 @@ export function shelfSearch(movies, q) {
   const hit = movies.filter((m) => [m.title, m.yomi, m.original].some((x) => x && normName(x).includes(want)) && (m.genres ?? []).length);
   const found = hit.map((m) => [rank(m), m]).sort((a, b) => a[0] - b[0] || (yomiKey(a[1].yomi).key < yomiKey(b[1].yomi).key ? -1 : 1)).slice(0, 12)
     .map(([r, m]) => ({ k: m.slug, t: m.title, y: m.year, g: m.genres[0], exact: r === 0 }));
-  if (found.length || directors.length) return { movies: found, directors };
-  // 見つからないときは「もしかして」：表記ゆれを無視した近い監督名・作品名（出演者の棚はないので監督と作品だけ）
+  if (found.length || directors.length || cast.length) return { movies: found, directors, cast };
+  // 見つからないときは「もしかして」：表記ゆれを無視した近い監督名・出演者名・作品名
   const near = suggestFor(movies, q, { limit: 16 });
   const dirIdx = directorIndex(movies);
   const maybeDirs = near.filter((x) => x.kind === "director").slice(0, 6)
     .map((x) => ({ id: `d:${x.name}`, name: x.name, n: dirIdx.get(normName(x.name))?.length ?? x.n, exact: false }));
   const maybeMovies = near.filter((x) => x.kind === "movie" && (x.m.genres ?? []).length).slice(0, 8)
     .map((x) => ({ k: x.m.slug, t: x.m.title, y: x.m.year, g: x.m.genres[0], exact: false }));
-  return { movies: maybeMovies, directors: maybeDirs, maybe: maybeDirs.length + maybeMovies.length > 0 };
+  const cIdx = castIndex(movies);
+  const maybeCast = near.filter((x) => x.kind === "cast" && cIdx.has(normName(x.name))).slice(0, 6)
+    .map((x) => ({ id: `c:${x.name}`, name: x.name, n: cIdx.get(normName(x.name)).list.length, exact: false }));
+  return { movies: maybeMovies, directors: maybeDirs, cast: maybeCast, maybe: maybeDirs.length + maybeMovies.length + maybeCast.length > 0 };
 }
 export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);
@@ -2205,6 +2222,11 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     all = movies.filter((m) => directorsOf(m).some((d) => normName(d) === want));
     const name = all.length ? directorsOf(all[0]).find((d) => normName(d) === want) : id.slice(2);
     shelf = { id: `d:${name}`, name, kind: "director" };
+  } else if (String(id).startsWith("c:")) {
+    const x = castIndex(movies).get(normName(id.slice(2)));
+    all = x ? [...x.list] : [];
+    const name = x?.name ?? id.slice(2);
+    shelf = { id: `c:${name}`, name, kind: "cast" };
   } else if (String(id).startsWith("k:") && shelfKanaRows.includes(id.slice(2))) {
     const r = id.slice(2);
     all = movies.filter((m) => yomiKey(m.yomi).row === r);
@@ -2259,8 +2281,8 @@ export function storeSection(movies, id = "") {
   const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
   return `<section class="store" id="store" aria-label="店内の棚">
   <form class="store-dir" id="store-dir" autocomplete="off" role="search">
-    <label class="store-map-h" for="store-dir-q">作品名・監督名で探す</label>
-    <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
+    <label class="store-map-h" for="store-dir-q">作品名・監督名・出演者名で探す</label>
+    <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ、三船敏郎" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
     <div id="store-dir-hits"></div>
   </form>
   <details class="store-kana">
