@@ -1367,3 +1367,16 @@ a.chip:hover small { color: inherit; }
 .maybe-note { margin: 4px 0 12px; }
 
 .store-maybe { margin: 4px 0 6px; font-weight: 700; color: var(--gold); }
+
+/* 上の検索窓の候補（作品・監督・出演者） */
+.side-suggest { margin-top: 8px; padding: 6px 4px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); max-height: 60vh; overflow-y: auto; }
+.side-suggest ul { list-style: none; margin: 0; padding: 0; }
+.side-suggest-h { margin: 6px 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+.side-suggest-maybe { margin: 4px 8px; font-size: 12px; font-weight: 700; color: var(--gold); }
+.side-suggest a { display: flex; justify-content: space-between; gap: 6px; padding: 6px 8px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 700; color: var(--ink); }
+.side-suggest a:hover, .side-suggest a:focus-visible { background: var(--chip); }
+.side-suggest small { flex: none; font-weight: 400; font-size: 11px; color: var(--muted); align-self: center; }
+/* 検索結果の上の「名前が当てはまる人」 */
+.people-hit { margin: 4px 0 16px; }
+.people-hit-h { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.people-hit .chip small { margin-left: 6px; }

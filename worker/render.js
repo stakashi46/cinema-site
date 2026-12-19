@@ -274,10 +274,11 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
   return `
 <aside class="side" aria-label="作品を探す">
   <form class="side-search" action="/list.html" method="get" role="search">
-    <label class="side-search-label" for="side-q">作品・監督を検索</label>
+    <label class="side-search-label" for="side-q">作品・監督・出演者を検索</label>
     <div class="side-search-row">
-      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="例：黒澤明、サイコ" enterkeyhint="search">${searchBtn}
+      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="例：黒澤明、サイコ" enterkeyhint="search" autocomplete="off" aria-controls="side-suggest">${searchBtn}
     </div>
+    <div class="side-suggest" id="side-suggest" aria-live="polite" hidden></div>
   </form>
   <details class="side-box side-fold"${current.kana ? " open" : ""}>
     <summary><h2>五十音で探す</h2></summary>
@@ -360,7 +361,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
-<script src="/cards.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
+<script src="/cards.js" defer></script>
+<script src="/search.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cloudflareAnalyticsToken }))}'></script>` : ""}
 </head>
 <body>
@@ -1091,7 +1093,7 @@ export function listPage(movies, counts, params) {
   let groups = null; // [[見出し, movies]]
   // 監督・出演者・検索の結果は「あいうえお順」と「年代順」を切り替えられる
   const canSort = Boolean(p.director || p.cast || p.q);
-  let suggestions = [], looseHit = false;
+  let suggestions = [], looseHit = false, people = [];
   const sortBy = canSort ? (["yomi", "year"].includes(params.get("sort")) ? params.get("sort") : (p.q ? "yomi" : "year")) : "";
   if (p.kana) {
     shown = sortYomi(movies, shown.filter((m) => kanaRow(m.yomi) === p.kana));
@@ -1131,6 +1133,12 @@ export function listPage(movies, counts, params) {
     }
     // そのままの書き方で作品が見つからなかったときだけ「もしかして」を出す（見つかったときは今までどおり速く）
     if (!exactCount) suggestions = suggestFor(movies, p.q);
+    // 名前が当てはまる監督・出演者（押すとその人の作品一覧）
+    if (exactCount && t.length >= 2) {
+      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t)).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t }))
+        .sort((a, b) => b.exact - a.exact || b.n - a.n).slice(0, 6);
+      people = [...pick(directorIndex(movies), "director"), ...pick(castIndex(movies), "cast")];
+    }
     shown = sortBy === "year" ? shown.sort((a, b) => b.year - a.year || ycmp(a, b)) : sortYomi(movies, shown);
     heading = `「${p.q}」の検索結果`;
   } else if (p.ff) {
@@ -1189,6 +1197,7 @@ export function listPage(movies, counts, params) {
 <h1 class="page-title">${esc(heading)}<span class="count-badge">${total}本</span></h1>
 ${pages > 1 ? `<p class="hint">${(cur - 1) * LIST_PER + 1}〜${(cur - 1) * LIST_PER + shown.length}本目を表示しています（全${pages}ページ）</p>` : ""}
 ${looseHit ? `<p class="notice notice-warn maybe-note">「${esc(p.q)}」と同じ書き方は見つかりませんでした。書き方のちがう近い名前の作品を出しています。</p>` : ""}
+${people.length ? `<div class="people-hit"><p class="people-hit-h">名前が当てはまる人：</p><div class="chips">${people.map((x) => `<a class="chip" href="${listHref({ [x.kind]: x.name })}">${esc(x.name)}<small>${x.kind === "director" ? "監督" : "出演"} ${x.n}本</small></a>`).join("")}</div></div>` : ""}
 ${suggestions.length ? `<div class="maybe"><p class="maybe-h">もしかして：</p><div class="chips">${suggestions.map((x) => `<a class="chip" href="${suggestHref(x)}">${suggestLabel(x)}</a>`).join("")}</div></div>` : ""}
 ${yearLinks}${charLinks}
 ${canSort && total > 1 ? `<div class="chips sort-chips" role="group" aria-label="並べ方">${[["yomi", "あいうえお順"], ["year", "年代順"]].map(([k, label]) => {
