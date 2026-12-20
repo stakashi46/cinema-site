@@ -36,5 +36,14 @@ const noCard = movies.filter((m) => !existsSync(`src/og/${m.slug}.jpg`)).map((m)
 if (noCard.length) warnings.push(`シェア用カード画像がない作品が ${noCard.length} 本あります（node scripts/og/make-cards.cjs で作れます）: ${noCard.slice(0, 5).join(", ")}`);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nDisallow: /admin.html\nDisallow: /api/\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
 
+// あいうえお順の並びを前もって作っておく（サイトで毎回 8000本以上を並べ替えなくて済むように）
+{
+  const ja = new Intl.Collator("ja");
+  const hira = (x) => String(x ?? "").replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const order = movies.map((m, i) => [hira(m.yomi), m.year, i]).sort((a, b) => ja.compare(a[0], b[0]) || a[1] - b[1] || a[2] - b[2]).map((x) => movies[x[2]].slug);
+  mkdirSync("worker/gen", { recursive: true });
+  writeFileSync("worker/gen/yomi-order.json", JSON.stringify(order));
+}
+
 console.log(`✔ 作品 ${movies.length} 本のデータを確認し、${files.length + 1} 個のファイルを ${OUT}/ に書き出しました`);
 for (const w of warnings) console.log(`⚠ ${w}`);

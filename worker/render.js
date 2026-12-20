@@ -3,6 +3,8 @@ import config from "../config.json";
 import shopItems from "../data/shop.json";
 import staticMovies from "../data/movies.json";
 import peopleYomi from "../data/people-yomi.json";
+// あいうえお順の並び（slug の列）。デプロイのとき build.mjs が作っておく（毎回 8000本以上を並べ替えないため）
+import yomiSorted from "./gen/yomi-order.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
 import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
 
@@ -206,7 +208,7 @@ export function suggestFor(movies, q, { limit = 8, fuzzy = true } = {}) {
 let SUGGEST = null;
 const getSuggest = () => (SUGGEST ??= buildSuggest(staticMovies));
 // 作品ごとの「ゆるい形」の文字（作品名・読み・監督・出演者）。これも初めて使うときに1回だけ作る
-const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...directorsOf(m).map(yomiOf), ...castOf(m), ...castOf(m).map(yomiOf)].map(looseKey).join("\u0001");
+const looseText = (m) => [m.title, m.yomi, ...directorsOf(m), ...castOf(m)].map(looseKey).join("\u0001");
 let LOOSE_TEXT = null;
 const getLooseText = () => (LOOSE_TEXT ??= new Map(staticMovies.map((m) => [m.slug, looseText(m)])));
 const suggestHref = (x) => x.kind === "movie" ? href(x.m) : listHref({ [x.kind]: x.name });
@@ -215,8 +217,8 @@ const suggestLabel = (x) => x.kind === "movie" ? `『${x.name}』<small>${x.m.ye
 // 監督名の読み（ひらがな）。「くろさわあきら」「くろさわ」でも黒澤明が見つかるようにする
 let YOMI = null;
 const yomiOf = (name) => (YOMI ??= new Map(Object.entries(peopleYomi).map(([k, v]) => [normName(k), v]))).get(normName(name)) ?? "";
-// 検索語をひらがなにそろえる（カタカナで打っても読みと比べられるように）。かな以外が混じるときは空
-const kanaQuery = (q) => { const h = toHiragana(normName(q)); return /^[ぁ-ゖー]{2,}$/.test(h) ? h : ""; };
+// ひらがなで打った検索語だけ、人の名前の読みと比べる（カタカナの「トム」が「つとむ」に当たらないように）
+const kanaQuery = (q) => { const h = normName(q); return /^[ぁ-ゖー]{2,}$/.test(h) ? h : ""; };
 // 読みに kq を含む監督・出演者（正規化した名前の集まり）。読みの一覧を1回なめるだけ
 const yomiMatches = (kq) => {
   if (!kq) return new Set();
@@ -233,7 +235,7 @@ const directorIndex = (movies) => memoized("dir", movies, () => {
   return idx;
 });
 // 五十音順の順位（作品の slug → 何番目か）。並べ替えのたびに読みを比べ直さずに済むようにする
-const yomiRank = (movies) => memoized("yomi", movies, () => new Map([...movies].sort(byYomi).map((m, i) => [m.slug, i])));
+const yomiRank = (movies) => memoized("yomi", movies, () => new Map(yomiOrder(movies).map((i, r) => [movies[i].slug, r])));
 // slug の一覧に当たる作品を、その順番で取り出す（作品を1回なめるだけで済ませる）
 const pickSlugs = (movies, slugs) => {
   const want = new Set(slugs), got = new Map();
@@ -241,7 +243,25 @@ const pickSlugs = (movies, slugs) => {
   return slugs.map((x) => got.get(x)).filter(Boolean);
 };
 // あいうえお順の並び（作品の番号の列）。並べ替えは起動後に1回だけ
-const yomiOrder = (movies) => memoized("yomiIdx", movies, () => movies.map((m, i) => i).sort((a, b) => byYomi(movies[a], movies[b])));
+let STATIC_RANK = null;
+const yomiOrder = (movies) => memoized("yomiIdx", movies, () => {
+  STATIC_RANK ??= new Map(yomiSorted.map((slug, i) => [slug, i]));
+  // 前もって並べてある作品は、その順番の場所に置くだけ
+  const slots = new Array(yomiSorted.length), extra = [];
+  movies.forEach((m, i) => { const r = STATIC_RANK.get(m.slug); if (r === undefined || slots[r] !== undefined) extra.push(i); else slots[r] = i; });
+  const known = slots.filter((x) => x !== undefined);
+  if (!extra.length) return known;
+  // 投稿された作品など、まだ並びに入っていない作品だけ並べて、あとから差し込む
+  extra.sort((a, b) => byYomi(movies[a], movies[b]));
+  const out = [];
+  let k = 0;
+  for (const e of extra) {
+    while (k < known.length && byYomi(movies[known[k]], movies[e]) <= 0) out.push(known[k++]);
+    out.push(e);
+  }
+  while (k < known.length) out.push(known[k++]);
+  return out;
+});
 const sortYomi = (movies, list) => {
   // 作品の並びが同じあいだは、起動後に1回だけ並べた順番を使い回す（毎回 8000本以上を並べ替えないため）
   const order = yomiOrder(movies);
@@ -1158,9 +1178,16 @@ export function listPage(movies, counts, params) {
     // 名前が当てはまる監督・出演者（押すとその人の作品一覧）
     if (exactCount && t.length >= 2) {
       const kq = kanaQuery(p.q), ym = yomiMatches(kq);
-      const pick = (idx, kind) => [...idx].filter(([k]) => k.includes(t) || ym.has(k)).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t || (kq !== "" && yomiOf(k) === kq) }))
+      // 当てはまる名前は、見つかった作品の監督・出演者の中にしかない。まずそこから探し、いなければ索引は作らない
+      const hitName = (k) => k.includes(t) || ym.has(k);
+      const dWant = new Set(), cWant = new Set();
+      for (const m of shown) {
+        for (const d of directorsOf(m)) { const k = normName(d); if (hitName(k)) dWant.add(k); }
+        for (const c of castOf(m)) { const k = normName(c); if (k && hitName(k)) cWant.add(k); }
+      }
+      const pick = (idx, kind) => [...(kind === "director" ? dWant : cWant)].filter((k) => idx.has(k)).map((k) => [k, idx.get(k)]).map(([k, v]) => ({ kind, name: Array.isArray(v) ? directorsOf(v[0]).find((d) => normName(d) === k) ?? k : v.name, n: Array.isArray(v) ? v.length : v.list.length, exact: k === t || (kq !== "" && yomiOf(k) === kq) }))
         .sort((a, b) => b.exact - a.exact || b.n - a.n).slice(0, 6);
-      people = [...pick(directorIndex(movies), "director"), ...pick(castIndex(movies), "cast")];
+      people = [...(dWant.size ? pick(directorIndex(movies), "director") : []), ...(cWant.size ? pick(castIndex(movies), "cast") : [])];
     }
     shown = sortBy === "year" ? shown.sort((a, b) => b.year - a.year || ycmp(a, b)) : sortYomi(movies, shown);
     heading = `「${p.q}」の検索結果`;
