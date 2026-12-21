@@ -27,6 +27,36 @@
         <span class="post-link-title">${esc(label)}</span><span class="post-link-host">${esc(host)} ↗</span></a>`;
   };
 
+  // YouTube の動画なら、ページの中で再生できるようにする（押すまでは画像だけ。押したら動画を読み込む）
+  const youtubeId = (u) => {
+    if (!u) return "";
+    const host = u.hostname.replace(/^(www|m|music)\./, "");
+    let id = "";
+    if (host === "youtu.be") id = u.pathname.slice(1).split("/")[0];
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = u.pathname === "/watch" ? u.searchParams.get("v") ?? "" : (/^\/(?:shorts|embed|live)\/([^/?]+)/.exec(u.pathname)?.[1] ?? "");
+    }
+    return /^[\w-]{11}$/.test(id) ? id : "";
+  };
+  const videoBox = (p) => {
+    const id = youtubeId(safeUrl(p.url));
+    if (!id) return "";
+    const label = p.title || "動画";
+    return `<div class="post-video"><button type="button" class="yt-lite" data-yt="${id}" data-title="${esc(label)}" aria-label="動画を再生：${esc(label)}">
+        <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button></div>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.(".yt-lite");
+    if (!b) return;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.dataset.title || "動画";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    b.replaceWith(f);
+  });
+
   function postCard(p, root, showMovie) {
     const place = p.kind !== "trivia" && p.kind !== "link" && p.title
       ? `<h3 class="post-title">${esc(p.title)}${p.area ? `<span class="post-area">${esc(p.area)}</span>` : ""}</h3>` : "";
@@ -40,7 +70,7 @@
         </figure>` : "";
     return `<article class="post" data-kind="${esc(p.kind)}">
       <div class="post-head"><span class="kind kind-${esc(p.kind)}">${esc(p.kind_label)}</span>${movie}</div>
-      ${place}${p.kind === "link" ? linkBox(p) : ""}${img}
+      ${place}${videoBox(p)}${p.kind === "link" ? linkBox(p) : ""}${img}
       <p class="post-body">${esc(p.body)}</p>
       ${p.kind !== "link" ? linkBox(p) : ""}
       <p class="post-foot">${esc(p.name)}・${date(p.created_at)}</p>
