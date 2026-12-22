@@ -10,6 +10,7 @@ import { allMovies, countsByMovie, findMovie, trendingMovies } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
+import { quizJson, quizBody } from "./quiz.js";
 
 const PAGES = {
   "/": async (env, url) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "", url.searchParams.get("s") ?? ""),
@@ -29,6 +30,7 @@ const PAGES = {
   "/my.html": async () => page.myPage(),
   "/admin.html": async (env) => page.adminPage(await allMovies(env)),
   "/features.html": async (env) => page.featuresPage(await allMovies(env)),
+  "/quiz.html": async () => page.layout({ title: "映画カルト度 認定クイズ", current: "/quiz.html", path: "/quiz.html", description: "全20問の映画クイズ。写真の問題もあります。正解の数で、あなたの映画カルト度を認定します。", body: quizBody() }),
 };
 
 export default {
@@ -60,6 +62,9 @@ export default {
         const movies = await allMovies(env);
         const out = p.has("q") ? page.shelfSearch(movies, p.get("q").slice(0, 40)) : page.shelfJson(movies, p.get("s") ?? "", p.get("o"), p.get("at") ?? "");
         return new Response(JSON.stringify(out), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+      }
+      if (path === "/quiz.json") {
+        return new Response(quizJson(await allMovies(env)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
       }
       if (path === "/lottery.json") {
         return new Response(page.lotteryJson(await allMovies(env)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });

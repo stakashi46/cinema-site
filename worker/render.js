@@ -341,6 +341,7 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
   </section>
   <section class="side-box side-all">
     <ul class="side-list">
+      <li><a href="/quiz.html">映画カルト度 認定クイズ</a></li>
       <li><a href="/features.html"${current.features ? ' aria-current="page"' : ""}>特集（ジャンル・年代・監督別）</a></li>
       <li><a href="/list.html">すべての作品<span>${movies.length}</span></a></li>
       <li><a href="${listHref({ ff: 1 })}"${current.ff ? ' aria-current="page"' : ""}>Fun fact がある作品</a></li>
@@ -365,7 +366,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
   // シェアしたときの画像：作品ページは作品のカード画像（900×473）、それ以外はお店の看板（1200×630）
   const img = ogImage ?? { src: "/og.jpg", w: 1200, h: 630, alt: `${config.siteName}｜空想レンタルビデオ店` };
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
-  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
+  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/quiz.html", "クイズ"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
     .map(([h, label]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   return `<!doctype html>
 <html lang="ja">
@@ -2256,7 +2257,7 @@ export function featureUrls(movies) {
 }
 
 export function sitemap(movies) {
-  const urls = ["/", "/list.html", "/warehouse.html", ...AWARDS.map((a) => `/warehouse/${a.id}.html`), "/ranking.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...featureUrls(movies), ...movies.map(href)];
+  const urls = ["/", "/list.html", "/warehouse.html", ...AWARDS.map((a) => `/warehouse/${a.id}.html`), "/ranking.html", "/quiz.html", "/posts.html", "/submit.html", "/post.html", "/guidelines.html", "/about.html", ...featureUrls(movies), ...movies.map(href)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(config.siteUrl + u)}</loc></url>`).join("\n")}

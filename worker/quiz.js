@@ -1,0 +1,285 @@
+// 映画クイズ（/quiz.html と /quiz.json）
+// 問題はサイトの作品データ（監督・出演者・公開年・製作国・受賞記録・コモンズの写真）から、毎回ランダムに作ります。
+// それに加えて、手で書いた雑学問題（TRIVIA）を少しまぜます。
+// 1回20問。前半はやさしく、後半ほど難しくなります。正解数でカルト度を認定します。
+import { warehouseIndex, AWARDS } from "./warehouse.js";
+import seedPops from "../data/pops.json";
+import commonsPhotos from "../data/photos.json";
+
+// ---------- 手書きの雑学問題（level 1=やさしい 2=ふつう 3=むずかしい） ----------
+// a が正解。選択肢は表示するときに並べ替えます。
+const TRIVIA = [
+  { level: 1, q: "『タイタニック』（1997年）の監督は誰？", a: "ジェームズ・キャメロン", w: ["スティーヴン・スピルバーグ", "クリストファー・ノーラン", "リドリー・スコット"] },
+  { level: 1, q: "『となりのトトロ』を作ったアニメスタジオは？", a: "スタジオジブリ", w: ["東映アニメーション", "サンライズ", "京都アニメーション"] },
+  { level: 1, q: "映画『ジョーズ』で、海水浴客をおそう生き物は？", a: "サメ", w: ["ワニ", "タコ", "クジラ"] },
+  { level: 1, q: "『E.T.』（1982年）の監督は誰？", a: "スティーヴン・スピルバーグ", w: ["ジョージ・ルーカス", "ロン・ハワード", "ロバート・ゼメキス"] },
+  { level: 1, q: "『バック・トゥ・ザ・フューチャー』で、タイムマシンに改造される車は？", a: "デロリアン", w: ["ミニクーパー", "フォルクスワーゲン・ビートル", "フォード・マスタング"] },
+  { level: 1, q: "1954年の『ゴジラ』を作った映画会社は？", a: "東宝", w: ["松竹", "大映", "日活"] },
+  { level: 1, q: "『ハリー・ポッター』シリーズで、主人公ハリーを演じた俳優は？", a: "ダニエル・ラドクリフ", w: ["ルパート・グリント", "トム・フェルトン", "エディ・レッドメイン"] },
+  { level: 1, q: "『ローマの休日』で、王女アンを演じた女優は？", a: "オードリー・ヘプバーン", w: ["グレース・ケリー", "マリリン・モンロー", "エリザベス・テイラー"] },
+  { level: 1, q: "アカデミー賞の受賞者に贈られる金色の像の愛称は？", a: "オスカー", w: ["エミー", "グラミー", "トニー"] },
+  { level: 1, q: "『007』シリーズの主人公のスパイの名前は？", a: "ジェームズ・ボンド", w: ["イーサン・ハント", "ジェイソン・ボーン", "ジャック・ライアン"] },
+  { level: 1, q: "『千と千尋の神隠し』がアカデミー賞で受賞した部門は？", a: "長編アニメーション映画賞", w: ["作品賞", "外国語映画賞", "視覚効果賞"] },
+  { level: 2, q: "英語以外の言葉の映画で、初めてアカデミー作品賞をとった『パラサイト 半地下の家族』の監督は？", a: "ポン・ジュノ", w: ["パク・チャヌク", "ナ・ホンジン", "イ・チャンドン"] },
+  { level: 2, q: "『七人の侍』（1954年）の監督は？", a: "黒澤明", w: ["小津安二郎", "溝口健二", "成瀬巳喜男"] },
+  { level: 2, q: "『ムーンライト』や『ミッドサマー』をアメリカで配給した映画会社は？", a: "A24", w: ["NEON", "パラマウント", "ライオンズゲート"] },
+  { level: 2, q: "『2001年宇宙の旅』の監督は？", a: "スタンリー・キューブリック", w: ["アーサー・C・クラーク", "リドリー・スコット", "フランシス・フォード・コッポラ"] },
+  { level: 2, q: "『サイコ』（1960年）の監督は？", a: "アルフレッド・ヒッチコック", w: ["オーソン・ウェルズ", "ビリー・ワイルダー", "ウィリアム・ワイラー"] },
+  { level: 2, q: "『東京物語』（1953年）の監督は？", a: "小津安二郎", w: ["黒澤明", "木下惠介", "成瀬巳喜男"] },
+  { level: 2, q: "『ゴッドファーザー』（1972年）で、ドン・ヴィトー・コルレオーネを演じた俳優は？", a: "マーロン・ブランド", w: ["アル・パチーノ", "ロバート・デ・ニーロ", "ジェームズ・カーン"] },
+  { level: 2, q: "『カサブランカ』の舞台になった都市がある国は？", a: "モロッコ", w: ["エジプト", "アルジェリア", "チュニジア"] },
+  { level: 2, q: "カンヌ国際映画祭の最高賞の名前は？", a: "パルム・ドール", w: ["金熊賞", "金獅子賞", "金の貝殻賞"] },
+  { level: 2, q: "ヴェネツィア国際映画祭の最高賞の名前は？", a: "金獅子賞", w: ["金熊賞", "パルム・ドール", "金の豹賞"] },
+  { level: 2, q: "『ドライブ・マイ・カー』（2021年）の監督は？", a: "濱口竜介", w: ["是枝裕和", "黒沢清", "深田晃司"] },
+  { level: 2, q: "是枝裕和監督の『万引き家族』がパルム・ドールをとったのは何年？", a: "2018年", w: ["2016年", "2017年", "2019年"] },
+  { level: 3, q: "『市民ケーン』の冒頭で、主人公ケーンがつぶやく謎の言葉は？", a: "バラのつぼみ", w: ["雪の城", "金のりんご", "青い鳥"] },
+  { level: 3, q: "アカデミー賞で史上最多の11部門をとった3本に入っていないのは？", a: "ウエスト・サイド物語", w: ["ベン・ハー", "タイタニック", "ロード・オブ・ザ・リング／王の帰還"] },
+  { level: 3, q: "1895年にパリで、お客さんからお金をとる世界初の映画上映会を開いたのは？", a: "リュミエール兄弟", w: ["トーマス・エジソン", "ジョルジュ・メリエス", "D・W・グリフィス"] },
+  { level: 3, q: "カンヌ国際映画祭のパルム・ドールを2回とった日本人監督は？", a: "今村昌平", w: ["黒澤明", "是枝裕和", "大島渚"] },
+  { level: 3, q: "長編の「トーキー（音の出る映画）」の始まりとして知られる、1927年の映画は？", a: "ジャズ・シンガー", w: ["雨に唄えば", "メトロポリス", "キートンの大列車追跡"] },
+  { level: 3, q: "『月世界旅行』（1902年）を作った、フランスの映画監督は？", a: "ジョルジュ・メリエス", w: ["ルイ・リュミエール", "ジャン・ルノワール", "アベル・ガンス"] },
+  { level: 3, q: "第1回アカデミー賞で、作品賞（当時は最優秀作品賞）をとった映画は？", a: "つばさ", w: ["サンライズ", "第七天国", "ジャズ・シンガー"] },
+  { level: 3, q: "日本映画で初めてヴェネツィア国際映画祭の金獅子賞をとった作品は？", a: "羅生門", w: ["七人の侍", "雨月物語", "西鶴一代女"] },
+  { level: 3, q: "『アラビアのロレンス』（1962年）の監督は？", a: "デヴィッド・リーン", w: ["キャロル・リード", "ウィリアム・ワイラー", "ジョン・フォード"] },
+  { level: 3, q: "アルフレッド・ヒッチコックがアカデミー監督賞をとった回数は？", a: "0回", w: ["1回", "2回", "3回"] },
+  { level: 3, q: "アカデミー主演男優賞を、ただ1人3回とった俳優は？", a: "ダニエル・デイ＝ルイス", w: ["ジャック・ニコルソン", "トム・ハンクス", "ウォルター・ブレナン"] },
+  { level: 3, q: "『戦艦ポチョムキン』（1925年）の監督は？", a: "セルゲイ・エイゼンシュテイン", w: ["アンドレイ・タルコフスキー", "ジガ・ヴェルトフ", "フセヴォロド・プドフキン"] },
+  { level: 3, q: "1954年の『ゴジラ』の監督は？", a: "本多猪四郎", w: ["円谷英二", "黒澤明", "福田純"] },
+  { level: 3, q: "1950年代の終わりに「ヌーヴェル・ヴァーグ（新しい波）」と呼ばれる映画の動きが起きた国は？", a: "フランス", w: ["イタリア", "ドイツ", "イギリス"] },
+];
+
+// ---------- 道具 ----------
+const rnd = (n) => Math.floor(Math.random() * n);
+const pick = (arr) => arr[rnd(arr.length)];
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const clean = (n) => String(n ?? "").replace(/[（(][^）)]*[）)]/g, "").trim();
+const people = (s) => String(s ?? "").split(/[、,]/).map((x) => x.trim()).filter(Boolean);
+const countries = (s) => String(s ?? "").split(/[・、]/).map((x) => x.trim()).filter(Boolean);
+const decade = (y) => Math.floor(y / 10) * 10;
+// 正解と、正解と違う候補3つから選択肢を作る
+function choices(answer, pool, isBad = () => false) {
+  const out = [answer];
+  for (const c of shuffle(pool)) {
+    if (out.length >= 4) break;
+    if (!c || out.includes(c) || isBad(c)) continue;
+    out.push(c);
+  }
+  return out.length === 4 ? shuffle(out) : null;
+}
+const filmRef = (m) => ({ slug: m.slug, title: m.title, year: m.year });
+
+// ---------- 作品の「有名さ」で3段階に分ける ----------
+// 有名：おすすめ作品・大きな賞の受賞作・アメリカ／日本の1975年以降の作品など
+let POOL = null;
+function pool(movies) {
+  const sig = `${movies.length}:${movies[0]?.slug}:${movies[movies.length - 1]?.slug}`;
+  if (POOL?.sig === sig) return POOL;
+  const { bySlug } = warehouseIndex(movies);
+  const tiers = [[], [], [], []]; // 1..3 を使う
+  const film = movies.filter((m) => m.source !== "user" && m.title && m.year && m.director);
+  for (const m of film) {
+    const honors = bySlug.get(m.slug) ?? [];
+    const us = /アメリカ|日本/.test(m.country ?? "");
+    const oscar = honors.some((h) => h.award === "academy" || h.award === "japan-academy");
+    let fame = 0;
+    if (seedPops[m.slug]) fame += 6;
+    if (oscar) fame += 3;
+    fame += Math.min(honors.length, 3);
+    if (m.year >= 1975) fame += 1;
+    if (m.year >= 1995) fame += 1;
+    if (us) fame += 1;
+    m._fame = fame;
+    // やさしい：おすすめ作品か、アカデミー賞・日本アカデミー賞の記録がある1970年以降の作品
+    const easy = seedPops[m.slug] || (oscar && m.year >= 1970 && m.year <= new Date().getFullYear() - 2 && us && /[ぁ-んァ-ヶ一-龠]/.test(m.title));
+    tiers[easy ? 1 : fame >= 3 ? 2 : 3].push(m);
+  }
+  const directors = [[], [], [], []], cast = [[], [], [], []];
+  for (const t of [1, 2, 3]) {
+    directors[t] = [...new Set(tiers[t].flatMap((m) => people(m.director)))];
+    cast[t] = [...new Set(tiers[t].flatMap((m) => (m.cast ?? []).slice(0, 3)))];
+  }
+  const photos = film.filter((m) => commonsPhotos[m.slug]?.photo);
+  POOL = { sig, tiers, directors, cast, photos, all: film };
+  return POOL;
+}
+
+// ---------- 問題の種類 ----------
+function qDirector(P, level, used) {
+  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug)));
+  if (!m) return null;
+  const mine = people(m.director);
+  // 同じ国の、同じくらい有名な作品の監督から候補を選ぶ
+  const home = countries(m.country)[0] ?? "";
+  const near = [];
+  for (let t = 1; t <= level; t++) for (const x of P.tiers[t]) if ((x.country ?? "").startsWith(home)) near.push(x);
+  const cand = [...new Set(shuffle(near).slice(0, 80).flatMap((x) => people(x.director)))];
+  const c = choices(mine[0], cand.length >= 6 ? cand : P.directors[level], (d) => mine.includes(d));
+  return c && { kind: "監督", film: m, q: `『${m.title}』（${m.year}年）の監督は誰？`, choices: c, answer: mine[0] };
+}
+function qCast(P, level, used) {
+  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && (x.cast ?? []).length >= 2));
+  if (!m) return null;
+  const mine = (m.cast ?? []).map(clean);
+  const correct = pick(mine.slice(0, 2));
+  // 同じ国の作品に出ている俳優から、紛らわしい候補を選ぶ
+  const home = countries(m.country)[0] ?? "";
+  const near = P.all.filter((x) => (x.country ?? "").startsWith(home) && x.slug !== m.slug).slice(0, 4000);
+  const cand = [...new Set(shuffle(near).slice(0, 60).flatMap((x) => (x.cast ?? []).slice(0, 2).map(clean)))];
+  const c = choices(correct, cand, (n) => mine.includes(n) || people(m.director).includes(n));
+  return c && { kind: "出演者", film: m, q: `『${m.title}』（${m.year}年）に出演しているのは誰？`, choices: c, answer: correct };
+}
+function qYear(P, level, used) {
+  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && x.year >= 1900));
+  if (!m) return null;
+  const d = decade(m.year);
+  const now = decade(new Date().getFullYear());
+  const cand = [];
+  for (let x = d - 40; x <= d + 40; x += 10) if (x >= 1890 && x <= now && x !== d) cand.push(`${x}年代`);
+  const near = cand.sort((a, b) => Math.abs(parseInt(a) - d) - Math.abs(parseInt(b) - d)).slice(0, 4);
+  const c = choices(`${d}年代`, near);
+  return c && { kind: "公開年", film: m, q: `『${m.title}』（監督：${people(m.director)[0]}）が公開されたのはいつ？`, choices: c, answer: `${d}年代`, explain: `${m.year}年の作品です。` };
+}
+const COUNTRY_POOL = ["アメリカ", "イギリス", "フランス", "イタリア", "ドイツ", "日本", "韓国", "中国", "香港", "台湾", "スペイン", "スウェーデン", "デンマーク", "ロシア", "ソビエト連邦", "インド", "メキシコ", "ブラジル", "カナダ", "オーストラリア", "イラン", "ポーランド"];
+function qCountry(P, level, used) {
+  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && countries(x.country).length === 1 && COUNTRY_POOL.includes(countries(x.country)[0])));
+  if (!m) return null;
+  const correct = countries(m.country)[0];
+  const c = choices(correct, COUNTRY_POOL);
+  return c && { kind: "製作国", film: m, q: `『${m.title}』（${m.year}年・監督：${people(m.director)[0]}）は、どこの国の映画？`, choices: c, answer: correct };
+}
+function qOldest(P, level, used) {
+  const films = [];
+  for (const m of shuffle(P.tiers[level])) {
+    if (used.has(m.slug)) continue;
+    if (films.some((f) => Math.abs(f.year - m.year) < 4 || f.title === m.title)) continue;
+    films.push(m);
+    if (films.length === 4) break;
+  }
+  if (films.length < 4) return null;
+  const old = films.reduce((a, b) => (a.year <= b.year ? a : b));
+  return { kind: "公開年", film: old, q: "この中で、いちばん古い映画はどれ？", choices: shuffle(films.map((f) => f.title)), answer: old.title,
+    explain: films.slice().sort((a, b) => a.year - b.year).map((f) => `${f.title}（${f.year}年）`).join("、") };
+}
+// 受賞クイズ：アカデミー賞・カンヌ・ヴェネツィア・ベルリン・日本アカデミー賞の最高賞
+function qAward(P, level, used) {
+  const ids = level === 1 ? ["academy", "japan-academy"] : level === 2 ? ["academy", "cannes", "venice", "berlin", "japan-academy"] : ["cannes", "venice", "berlin", "academy"];
+  const a = AWARDS.find((x) => x.id === pick(ids));
+  if (!a) return null;
+  const [cat, catName] = a.cats[0];
+  const ok = (r) => !r.note && (r[cat] ?? []).length === 1 && r[cat][0].title;
+  const rows = a.rows.filter((r) => ok(r) && (level === 1 ? r.year >= 1985 : level === 2 ? r.year >= 1965 : r.year < 1990));
+  const r = pick(rows);
+  if (!r) return null;
+  const correct = r[cat][0].title;
+  const near = a.rows.filter((x) => ok(x) && x !== r && Math.abs(x.year - r.year) <= 12).map((x) => x[cat][0].title);
+  const c = choices(correct, near);
+  if (!c) return null;
+  const film = P.all.find((m) => m.title === correct && Math.abs(m.year - r.year) <= 2);
+  if (film && used.has(film.slug)) return null;
+  return { kind: "受賞", film: film ?? null, q: `${r.label}の${a.name}で、${catName.replace(/（.*）/, "")}をとった作品は？`, choices: c, answer: correct };
+}
+// 写真クイズ：ウィキメディア・コモンズの自由に使える写真（古いポスターや場面写真）
+function qPhoto(P, level, used) {
+  const list = P.photos.filter((m) => !used.has(m.slug));
+  const m = pick(level <= 2 ? list.filter((x) => x._fame >= 3).concat(list.filter((x) => x._fame >= 3).length ? [] : list) : list);
+  if (!m) return null;
+  const p = commonsPhotos[m.slug];
+  const near = P.photos.filter((x) => x.slug !== m.slug && Math.abs(x.year - m.year) <= 15).map((x) => x.title);
+  const c = choices(m.title, near.length >= 3 ? near : P.photos.map((x) => x.title));
+  return c && { kind: "写真", film: m, q: "この写真の映画はどれ？", choices: c, answer: m.title,
+    photo: { src: p.photo, page: p.page, license: p.license || "", artist: p.artist || "", credit: p.credit || "" } };
+}
+function qTrivia(level, usedTrivia) {
+  const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));
+  const t = pick(list);
+  if (!t) return null;
+  usedTrivia.add(t.q);
+  return { kind: "雑学", film: null, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a };
+}
+
+// ---------- 20問のセットを作る ----------
+// 1〜6問目：やさしい　7〜12問目：ふつう　13〜17問目：むずかしい　18〜20問目：とてもむずかしい
+const PLAN = [
+  [1, "trivia"], [1, "director"], [1, "year"], [1, "cast"], [1, "award"], [1, "photo"],
+  [2, "director"], [2, "trivia"], [2, "cast"], [2, "photo"], [2, "award"], [2, "country"],
+  [3, "director"], [3, "photo"], [3, "trivia"], [3, "oldest"], [3, "cast"],
+  [3, "award"], [3, "photo"], [3, "trivia"],
+];
+const MAKERS = { director: qDirector, cast: qCast, year: qYear, country: qCountry, oldest: qOldest, award: qAward, photo: qPhoto };
+const FALLBACK = ["director", "year", "cast", "country"];
+
+export function quizJson(movies) {
+  const P = pool(movies);
+  const used = new Set(), usedTrivia = new Set();
+  const questions = [];
+  PLAN.forEach(([level, kind], i) => {
+    let q = null;
+    for (let t = 0; t < 8 && !q; t++) {
+      const k = t < 4 ? kind : pick(FALLBACK);
+      q = k === "trivia" ? qTrivia(level, usedTrivia) : MAKERS[k](P, level, used);
+    }
+    if (!q) return;
+    if (q.film) used.add(q.film.slug);
+    questions.push({ n: i + 1, level: i >= 17 ? 4 : level, kind: q.kind, q: q.q, choices: q.choices, answer: q.answer,
+      explain: q.explain ?? "", film: q.film ? filmRef(q.film) : null, photo: q.photo ?? null });
+  });
+  return JSON.stringify({ questions });
+}
+
+// ---------- カルト度の認定 ----------
+export const RANKS = [
+  [0, "映画ビギナー", "これから観る映画がたくさん待っています！"],
+  [6, "映画ファン", "映画の楽しさを知っている人。次は古い名作にも挑戦を！"],
+  [11, "シネフィル", "映画通の仲間入り。友だちに映画をすすめる係に任命します。"],
+  [15, "映画マニア", "かなりの映画好き。レンタル店の棚を全部覚えているタイプ。"],
+  [19, "カルト映画マスター", "おそれいりました。あなたこそ S.S.B の名誉店長です。"],
+];
+
+export function quizBody() {
+  return `
+<section class="quiz" data-quiz>
+  <div class="quiz-start" data-quiz-start>
+    <p class="section-label">QUIZ CORNER</p>
+    <h1 class="page-title">映画カルト度 認定クイズ</h1>
+    <p>全20問。はじめはやさしく、だんだん難しくなります。写真の問題もあります。</p>
+    <p>正解の数で、あなたの<strong>映画カルト度</strong>を認定します。問題は毎回変わるので、何度でも挑戦できます。</p>
+    <ul class="quiz-ranks">
+      ${RANKS.map(([min, name], i) => `<li><b>${name}</b><span>${min}〜${RANKS[i + 1] ? RANKS[i + 1][0] - 1 : 20}問正解</span></li>`).join("")}
+    </ul>
+    <button type="button" class="btn btn-large" data-quiz-go>クイズをはじめる</button>
+    <p class="hint" data-quiz-msg aria-live="polite"></p>
+  </div>
+  <div class="quiz-play" data-quiz-play hidden>
+    <div class="quiz-top">
+      <span class="quiz-count" data-quiz-count></span>
+      <span class="quiz-level" data-quiz-level></span>
+      <span class="quiz-score" data-quiz-score></span>
+    </div>
+    <div class="quiz-bar" aria-hidden="true"><span data-quiz-bar></span></div>
+    <figure class="quiz-photo" data-quiz-photo hidden><img alt="クイズの写真" data-quiz-img><figcaption data-quiz-credit></figcaption></figure>
+    <h2 class="quiz-q" data-quiz-q></h2>
+    <div class="quiz-choices" data-quiz-choices></div>
+    <div class="quiz-feedback" data-quiz-feedback aria-live="polite"></div>
+    <button type="button" class="btn" data-quiz-next hidden>次の問題へ</button>
+  </div>
+  <div class="quiz-result" data-quiz-result hidden>
+    <p class="section-label">認定結果</p>
+    <canvas class="quiz-cert" width="1080" height="1080" data-quiz-cert aria-label="認定証の画像"></canvas>
+    <p class="quiz-result-text" data-quiz-result-text></p>
+    <div class="quiz-actions">
+      <button type="button" class="btn" data-quiz-share>認定証をシェア</button>
+      <a class="btn btn-ghost" data-quiz-x target="_blank" rel="noopener">Xでポストする</a>
+      <button type="button" class="btn btn-ghost" data-quiz-save>画像を保存</button>
+      <button type="button" class="btn btn-ghost" data-quiz-again>もう一度挑戦する</button>
+    </div>
+    <h2 class="quiz-review-h">答え合わせ</h2>
+    <ol class="quiz-review" data-quiz-review></ol>
+  </div>
+</section>
+<script>window.SSB_QUIZ_RANKS=${JSON.stringify(RANKS)};</script>
+<script src="/quiz.js" defer></script>`;
+}
