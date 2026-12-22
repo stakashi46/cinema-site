@@ -755,6 +755,57 @@ function xPostBox(movies) {
 </script>`;
 }
 
+// ---------- Instagram の「今日の1本」投稿 ----------
+// Instagram は文章入りの投稿画面を開くリンクがなく、画像が必ず要る。
+// 画像（縦 1080×1350）は管理ページのブラウザで作り（/insta.js）、文章はコピーして貼り付けてもらう
+// あらすじ本文と、注意書き（「暴力的な描写があります。」など。必ず別の行に置く）を分ける
+const NOTE_RE = /^(暴力的|残酷|性的)な描写があります。$/;
+const instaStory = (m) => {
+  const lines = String(m.catch || m.synopsis || "").split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  return { text: lines.filter((l) => !NOTE_RE.test(l)).join(" "), notes: lines.filter((l) => NOTE_RE.test(l)) };
+};
+function instaCaption(m, d) {
+  const tags = [...new Set([...(m.genres ?? []).slice(0, 3).map((g) => `#${genreNoun(g)}`), "#今日の1本", "#映画", "#映画好きな人と繋がりたい", "#映画鑑賞", "#おすすめ映画", "#ScreenSearchBox"])];
+  const st = instaStory(m);
+  const story = [st.text, ...st.notes].filter(Boolean).join("\n");
+  const sc = m.score !== null && m.score !== undefined ? `\n⭐ 点数：${score(m.score)}点` : "";
+  return `🎬 今日の1本（${d.m}月${d.day}日）\n『${m.title}』\n${m.year}年${m.director ? `／${directorsOf(m).join("・")}監督` : ""}${(m.cast ?? []).length ? `\n出演：${castOf(m).slice(0, 3).join("、")}` : ""}${sc}\n\n${story}\n\n▶ 作品ページ・みんなの点数は、プロフィールのリンク（Screen Search Box）から「${m.title}」で検索してください。\n\n${tags.join(" ")}`;
+}
+function instaPostBox(movies) {
+  if (!movies.length) return "";
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() + 9 * 3600 * 1000 + i * 86400000);
+    return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
+  });
+  return `
+<section class="x-post insta-post" aria-labelledby="insta-post-h">
+  <h2 id="insta-post-h">Instagram に「今日の1本」を投稿</h2>
+  <p class="hint">X と同じ作品です。Instagram 用の縦長の画像を自動で作ります。<br>
+  <b>スマホ</b>：「Instagramでシェア」を押すと文章がコピーされ、画像を Instagram に送れます。投稿画面で文章を貼り付けてください。<br>
+  <b>パソコン</b>：「画像を保存」と「文章をコピー」を押してから、instagram.com の「作成」で画像を選び、文章を貼り付けてください。</p>
+  ${days.map((d, i) => {
+    const m = pickOfDay(movies, d.key);
+    const img = m.shareImage || (m.source === "user" ? "" : `/og/${encodeURIComponent(m.slug)}.jpg`);
+    const info = { title: m.title, year: m.year, director: directorsOf(m).join("・"), genres: (m.genres ?? []).slice(0, 3), story: instaStory(m).text, notes: instaStory(m).notes, img, file: `ssb-${d.key}-${m.slug}.jpg`, date: `${d.m}月${d.day}日` };
+    return `<details class="x-day insta-day"${i === 0 ? " open" : ""} data-insta='${esc(JSON.stringify(info))}'>
+    <summary><b>${d.m}月${d.day}日（${d.w}）${i === 0 ? "・今日" : ""}</b>『${esc(m.title)}』</summary>
+    <div class="insta-body">
+      <div class="insta-preview" data-insta-preview><p class="hint">画像を作っています…</p></div>
+      <div class="insta-side">
+        <textarea class="x-text" rows="12" data-insta-text>${esc(instaCaption(m, d))}</textarea>
+        <div class="insta-actions">
+          <button type="button" class="btn" data-insta-share hidden>Instagramでシェア</button>
+          <button type="button" class="btn btn-ghost" data-insta-save>画像を保存</button>
+          <button type="button" class="btn btn-ghost" data-insta-copy>文章をコピー</button>
+        </div>
+        <p class="hint" data-insta-msg aria-live="polite"></p>
+      </div>
+    </div>
+  </details>`;
+  }).join("")}
+</section>`;
+}
+
 // くじ引き用の作品データ（/lottery.json）。トップページに埋め込むと重いので、くじを引くときに読み込む
 export function lotteryJson(movies) {
   return memoized("lot", movies, () => JSON.stringify(movies.map(lotItem)));
@@ -1953,6 +2004,7 @@ export function adminPage(movies = []) {
   </div>
   <p class="hint" id="share-msg" aria-live="polite" hidden></p>
   ${xPostBox(movies)}
+  ${instaPostBox(movies)}
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">
     <button type="button" class="chip" data-status-tab="pending" aria-pressed="true">確認待ち</button>
     <button type="button" class="chip" data-status-tab="approved" aria-pressed="false">公開中</button>
@@ -1970,7 +2022,7 @@ export function adminPage(movies = []) {
   <div class="post-list" id="admin-list"></div>
 </div>`;
   return layout({ title: "投稿の管理", path: "/admin.html", description: "管理ページ", body,
-    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/admin.js" defer></script>` });
+    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/insta.js" defer></script>\n<script src="/admin.js" defer></script>` });
 }
 
 // Document Warehouse（映画賞の記録倉庫）
