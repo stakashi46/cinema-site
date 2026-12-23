@@ -48,6 +48,15 @@ const TRIVIA = [
   { level: 3, q: "1950年代の終わりに「ヌーヴェル・ヴァーグ（新しい波）」と呼ばれる映画の動きが起きた国は？", a: "フランス", w: ["イタリア", "ドイツ", "イギリス"] },
 ];
 
+// ---------- 予告編クイズ（YouTube の公式予告編を埋め込んで出題） ----------
+// 動画はコピーせず、YouTube の埋め込みで表示します。公式の配給会社などが出している予告編だけを使います。
+// 題名が動画に映るので、題名そのものではなく、監督や年などを聞きます。
+const TRAILERS = [
+  { slug: "spirited-away", yt: "ByXuk9QqQkk", channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
+    level: 2, q: "この予告編の映画を作った監督は？", a: "宮崎駿", w: ["高畑勲", "細田守", "新海誠"],
+    explain: "『千と千尋の神隠し』（2001年）。ベルリン国際映画祭の金熊賞と、アカデミー長編アニメーション映画賞をとりました。" },
+];
+
 // ---------- 道具 ----------
 const rnd = (n) => Math.floor(Math.random() * n);
 const pick = (arr) => arr[rnd(arr.length)];
@@ -193,6 +202,13 @@ function qPhoto(P, level, used) {
   return c && { kind: "写真", film: m, q: "この写真の映画はどれ？", choices: c, answer: m.title,
     photo: { src: p.photo, page: p.page, license: p.license || "", artist: p.artist || "", credit: p.credit || "" } };
 }
+function qTrailer(P, level, used) {
+  const t = pick(TRAILERS.filter((x) => !used.has(x.slug)));
+  if (!t) return null;
+  const film = P.all.find((m) => m.slug === t.slug) ?? null;
+  return { kind: "予告編", film, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a, explain: t.explain,
+    video: { id: t.yt, channel: t.channel } };
+}
 function qTrivia(level, usedTrivia) {
   const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));
   const t = pick(list);
@@ -205,11 +221,11 @@ function qTrivia(level, usedTrivia) {
 // 1〜6問目：やさしい　7〜12問目：ふつう　13〜17問目：むずかしい　18〜20問目：とてもむずかしい
 const PLAN = [
   [1, "trivia"], [1, "director"], [1, "year"], [1, "cast"], [1, "award"], [1, "photo"],
-  [2, "director"], [2, "trivia"], [2, "cast"], [2, "photo"], [2, "award"], [2, "country"],
+  [2, "trailer"], [2, "trivia"], [2, "cast"], [2, "photo"], [2, "award"], [2, "country"],
   [3, "director"], [3, "photo"], [3, "trivia"], [3, "oldest"], [3, "cast"],
   [3, "award"], [3, "photo"], [3, "trivia"],
 ];
-const MAKERS = { director: qDirector, cast: qCast, year: qYear, country: qCountry, oldest: qOldest, award: qAward, photo: qPhoto };
+const MAKERS = { director: qDirector, cast: qCast, year: qYear, country: qCountry, oldest: qOldest, award: qAward, photo: qPhoto, trailer: qTrailer };
 const FALLBACK = ["director", "year", "cast", "country"];
 
 export function quizJson(movies) {
@@ -225,7 +241,7 @@ export function quizJson(movies) {
     if (!q) return;
     if (q.film) used.add(q.film.slug);
     questions.push({ n: i + 1, level: i >= 17 ? 4 : level, kind: q.kind, q: q.q, choices: q.choices, answer: q.answer,
-      explain: q.explain ?? "", film: q.film ? filmRef(q.film) : null, photo: q.photo ?? null });
+      explain: q.explain ?? "", film: q.film ? filmRef(q.film) : null, photo: q.photo ?? null, video: q.video ?? null });
   });
   return JSON.stringify({ questions });
 }
@@ -261,6 +277,7 @@ export function quizBody() {
     </div>
     <div class="quiz-bar" aria-hidden="true"><span data-quiz-bar></span></div>
     <figure class="quiz-photo" data-quiz-photo hidden><img alt="クイズの写真" data-quiz-img><figcaption data-quiz-credit></figcaption></figure>
+    <div class="quiz-video" data-quiz-video hidden><div class="post-video" data-quiz-vbox></div><p class="quiz-vcredit" data-quiz-vcredit></p></div>
     <h2 class="quiz-q" data-quiz-q></h2>
     <div class="quiz-choices" data-quiz-choices></div>
     <div class="quiz-feedback" data-quiz-feedback aria-live="polite"></div>

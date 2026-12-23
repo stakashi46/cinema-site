@@ -46,6 +46,23 @@
       if (info) cap.appendChild(document.createTextNode("（" + info + "）"));
       fig.hidden = false;
     } else { fig.hidden = true; $("[data-quiz-img]").removeAttribute("src"); }
+    var vw = $("[data-quiz-video]"), vb = $("[data-quiz-vbox]");
+    vb.textContent = "";
+    if (q.video) {
+      var btn = el("button", "yt-lite"); btn.type = "button"; btn.setAttribute("aria-label", "予告編を再生");
+      var img = el("img"); img.src = "https://i.ytimg.com/vi/" + q.video.id + "/hqdefault.jpg"; img.alt = "";
+      btn.appendChild(img); btn.appendChild(el("span", "yt-play"));
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + q.video.id + "?autoplay=1&rel=0";
+        f.title = "予告編"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        btn.replaceWith(f);
+      });
+      vb.appendChild(btn);
+      $("[data-quiz-vcredit]").textContent = "動画：YouTube（" + q.video.channel + "）";
+      vw.hidden = false;
+    } else vw.hidden = true;
     $("[data-quiz-q]").textContent = q.q;
     var box = $("[data-quiz-choices]"); box.textContent = "";
     q.choices.forEach(function (c, k) {
