@@ -1445,3 +1445,12 @@ a.chip:hover small { color: inherit; }
 .quiz-video { margin: 0 0 14px; }
 .quiz-video .post-video { margin: 0 auto; }
 .quiz-vcredit { font-size: 12px; color: var(--muted); margin: 6px 0 0; text-align: center; }
+.insta-steps { margin: 6px 0 14px; padding-left: 1.4em; line-height: 1.8; }
+.insta-go { width: 100%; justify-self: stretch; }
+.insta-msg { font-weight: 700; margin: 8px 0; line-height: 1.6; }
+.insta-msg:empty { display: none; }
+.insta-more { margin-top: 8px; }
+.insta-more summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.insta-more textarea { margin-top: 6px; }
+.insta-later { margin-top: 12px; }
+.insta-later > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }

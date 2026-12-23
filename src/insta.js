@@ -128,7 +128,7 @@
     const preview = box.querySelector("[data-insta-preview]");
     const ta = box.querySelector("[data-insta-text]");
     const msg = box.querySelector("[data-insta-msg]");
-    const shareBtn = box.querySelector("[data-insta-share]");
+    const goBtn = box.querySelector("[data-insta-go]");
     let file = null, started = false;
     const say = (t) => { msg.textContent = t; };
     const copy = async () => {
@@ -145,29 +145,38 @@
       img.alt = `『${info.title}』の Instagram 用画像`;
       img.src = URL.createObjectURL(blob);
       preview.replaceChildren(img);
-      if (navigator.canShare?.({ files: [file] })) shareBtn.hidden = false;
     }
     box.addEventListener("toggle", () => { if (box.open) make(); });
     if (box.open) make();
 
-    box.querySelector("[data-insta-copy]").addEventListener("click", async () => {
-      say((await copy()) ? "文章をコピーしました。Instagram の投稿画面で貼り付けてください。" : "コピーできませんでした。文章を長押しして選び、コピーしてください。");
-    });
-    box.querySelector("[data-insta-save]").addEventListener("click", () => {
-      if (!file) return say("画像を作っています。少し待ってからもう一度押してください。");
+    const save = () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(file); a.download = info.file;
       document.body.append(a); a.click(); a.remove();
-      say("画像を保存しました。");
+    };
+    box.querySelector("[data-insta-copy]").addEventListener("click", async () => {
+      say((await copy()) ? "文章をコピーしました。" : "コピーできませんでした。「文章を確認・直す」の文章を長押しして選び、コピーしてください。");
     });
-    shareBtn.addEventListener("click", async () => {
-      if (!file) return;
+    box.querySelector("[data-insta-save]").addEventListener("click", () => {
+      if (!file) return say("画像を作っています。少し待ってからもう一度押してください。");
+      save(); say("画像を保存しました。");
+    });
+    // ボタン1つで：文章をコピー ＋（スマホ）画像を Instagram に送る／（パソコン）画像を保存して instagram.com を開く
+    goBtn.addEventListener("click", async () => {
+      if (!file) return say("画像を作っています。少し待ってからもう一度押してください。");
       const copied = await copy();
-      try {
-        await navigator.share({ files: [file] });
-        say(copied ? "文章はコピー済みです。Instagram の投稿画面で貼り付けてください。" : "文章は「文章をコピー」でコピーしてください。");
-      } catch (e) {
-        if (e.name !== "AbortError") say("共有できませんでした。「画像を保存」してから Instagram で選んでください。");
+      const pasteMsg = copied ? "文章はコピー済みです。Instagram の文章の欄を長押しして「ペースト」してください。" : "文章をコピーできませんでした。「うまくいかないとき」の「文章だけコピー」を押してください。";
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          say("✔ " + pasteMsg);
+        } catch (e) {
+          if (e.name !== "AbortError") say("共有できませんでした。「うまくいかないとき」の「画像だけ保存」を使ってください。");
+        }
+      } else {
+        save();
+        window.open("https://www.instagram.com/", "_blank", "noopener");
+        say("✔ 画像を保存し、Instagram を開きました。左の「作成」から保存した画像を選んでください。" + (copied ? "文章はコピー済みなので、文章の欄で貼り付け（Ctrl+V）してください。" : pasteMsg));
       }
     });
   }

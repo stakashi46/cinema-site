@@ -778,13 +778,7 @@ function instaPostBox(movies) {
     const d = new Date(Date.now() + 9 * 3600 * 1000 + i * 86400000);
     return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
   });
-  return `
-<section class="x-post insta-post" aria-labelledby="insta-post-h">
-  <h2 id="insta-post-h">Instagram に「今日の1本」を投稿</h2>
-  <p class="hint">X と同じ作品です。Instagram 用の縦長の画像を自動で作ります。<br>
-  <b>スマホ</b>：「Instagramでシェア」を押すと文章がコピーされ、画像を Instagram に送れます。投稿画面で文章を貼り付けてください。<br>
-  <b>パソコン</b>：「画像を保存」と「文章をコピー」を押してから、instagram.com の「作成」で画像を選び、文章を貼り付けてください。</p>
-  ${days.map((d, i) => {
+  const dayBox = (d, i) => {
     const m = pickOfDay(movies, d.key);
     const img = m.shareImage || (m.source === "user" ? "" : `/og/${encodeURIComponent(m.slug)}.jpg`);
     const info = { title: m.title, year: m.year, director: directorsOf(m).join("・"), genres: (m.genres ?? []).slice(0, 3), story: instaStory(m).text, notes: instaStory(m).notes, img, file: `ssb-${d.key}-${m.slug}.jpg`, date: `${d.m}月${d.day}日` };
@@ -793,17 +787,36 @@ function instaPostBox(movies) {
     <div class="insta-body">
       <div class="insta-preview" data-insta-preview><p class="hint">画像を作っています…</p></div>
       <div class="insta-side">
-        <textarea class="x-text" rows="12" data-insta-text>${esc(instaCaption(m, d))}</textarea>
-        <div class="insta-actions">
-          <button type="button" class="btn" data-insta-share hidden>Instagramでシェア</button>
-          <button type="button" class="btn btn-ghost" data-insta-save>画像を保存</button>
-          <button type="button" class="btn btn-ghost" data-insta-copy>文章をコピー</button>
-        </div>
-        <p class="hint" data-insta-msg aria-live="polite"></p>
+        <button type="button" class="btn btn-large insta-go" data-insta-go>Instagramに投稿する</button>
+        <p class="insta-msg" data-insta-msg aria-live="polite"></p>
+        <details class="insta-more">
+          <summary>文章を確認・直す</summary>
+          <textarea class="x-text" rows="10" data-insta-text>${esc(instaCaption(m, d))}</textarea>
+        </details>
+        <details class="insta-more">
+          <summary>うまくいかないとき</summary>
+          <div class="insta-actions">
+            <button type="button" class="btn btn-ghost btn-small" data-insta-save>画像だけ保存</button>
+            <button type="button" class="btn btn-ghost btn-small" data-insta-copy>文章だけコピー</button>
+          </div>
+        </details>
       </div>
     </div>
   </details>`;
-  }).join("")}
+  };
+  return `
+<section class="x-post insta-post" aria-labelledby="insta-post-h">
+  <h2 id="insta-post-h">Instagram に「今日の1本」を投稿</h2>
+  <ol class="insta-steps">
+    <li>「<b>Instagramに投稿する</b>」を押す</li>
+    <li>Instagram で画像を選んで進む（スマホは、出てきた一覧から Instagram を選ぶ）</li>
+    <li>文章の欄を長押しして「<b>ペースト</b>」→ シェア</li>
+  </ol>
+  ${dayBox(days[0], 0)}
+  <details class="insta-later">
+    <summary>明日以降の分（6日分）</summary>
+    ${days.slice(1).map((d, i) => dayBox(d, i + 1)).join("")}
+  </details>
 </section>`;
 }
 
