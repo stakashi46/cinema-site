@@ -51,8 +51,9 @@ const TRIVIA = [
 // ---------- 予告編クイズ（YouTube の公式予告編を埋め込んで出題） ----------
 // 動画はコピーせず、YouTube の埋め込みで表示します。公式の配給会社などが出している予告編だけを使います。
 // 題名が動画に映るので、題名そのものではなく、監督や年などを聞きます。
+// start・end（秒）を書くと、予告編のその部分だけを再生します（最後の題名が出る場面を避けるのにも使えます）。
 const TRAILERS = [
-  { slug: "spirited-away", yt: "ByXuk9QqQkk", channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
+  { slug: "spirited-away", yt: "ByXuk9QqQkk", start: 15, end: 35, channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
     level: 2, q: "この予告編の映画を作った監督は？", a: "宮崎駿", w: ["高畑勲", "細田守", "新海誠"],
     explain: "『千と千尋の神隠し』（2001年）。ベルリン国際映画祭の金熊賞と、アカデミー長編アニメーション映画賞をとりました。" },
 ];
@@ -207,7 +208,7 @@ function qTrailer(P, level, used) {
   if (!t) return null;
   const film = P.all.find((m) => m.slug === t.slug) ?? null;
   return { kind: "予告編", film, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a, explain: t.explain,
-    video: { id: t.yt, channel: t.channel } };
+    video: { id: t.yt, channel: t.channel, start: t.start ?? 0, end: t.end ?? 0 } };
 }
 function qTrivia(level, usedTrivia) {
   const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));

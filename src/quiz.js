@@ -54,13 +54,14 @@
       btn.appendChild(img); btn.appendChild(el("span", "yt-play"));
       btn.addEventListener("click", function () {
         var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + q.video.id + "?autoplay=1&rel=0";
+        f.src = "https://www.youtube-nocookie.com/embed/" + q.video.id + "?autoplay=1&rel=0" + (q.video.start ? "&start=" + q.video.start : "") + (q.video.end ? "&end=" + q.video.end : "");
         f.title = "予告編"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
         f.referrerPolicy = "strict-origin-when-cross-origin";
         btn.replaceWith(f);
       });
       vb.appendChild(btn);
-      $("[data-quiz-vcredit]").textContent = "動画：YouTube（" + q.video.channel + "）";
+      var secs = q.video.end ? (q.video.end - (q.video.start || 0)) : 0;
+      $("[data-quiz-vcredit]").textContent = (secs ? "予告編の一部（約" + secs + "秒）／" : "") + "動画：YouTube（" + q.video.channel + "）";
       vw.hidden = false;
     } else vw.hidden = true;
     $("[data-quiz-q]").textContent = q.q;
