@@ -53,7 +53,7 @@ const TRIVIA = [
 // 題名が動画に映るので、題名そのものではなく、監督や年などを聞きます。
 // start・end（秒）を書くと、予告編のその部分だけを再生します（最後の題名が出る場面を避けるのにも使えます）。
 const TRAILERS = [
-  { slug: "spirited-away", yt: "ByXuk9QqQkk", start: 15, end: 35, channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
+  { slug: "spirited-away", yt: "ByXuk9QqQkk", start: 15, end: 25, channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
     level: 2, q: "この予告編の映画を作った監督は？", a: "宮崎駿", w: ["高畑勲", "細田守", "新海誠"],
     explain: "『千と千尋の神隠し』（2001年）。ベルリン国際映画祭の金熊賞と、アカデミー長編アニメーション映画賞をとりました。" },
 ];
