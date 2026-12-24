@@ -482,20 +482,10 @@ function watchBox(m) {
 }
 
 // ---------- クイズコーナー（トップページの店内販売コーナーの上） ----------
-// アイコンはサイトオリジナル（カチンコと「？」の吹き出し）
+// アイコンはサイトオリジナル（「QUIZ」と書いた吹き出し。シンプルでひと目でわかる形）
 const QUIZ_ICON = `<svg class="quiz-corner-icon" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
-  <rect x="6" y="6" width="108" height="108" rx="22" fill="#14101f"/>
-  <rect x="6" y="6" width="108" height="108" rx="22" fill="none" stroke="#f6d743" stroke-width="5"/>
-  <g transform="translate(20 40)">
-    <rect x="0" y="16" width="60" height="44" rx="5" fill="#3fd0c9"/>
-    <rect x="0" y="16" width="60" height="10" fill="#120c20"/>
-    <path d="M6 16l8-10M20 16l8-10M34 16l8-10M48 16l8-10" stroke="#ffffff" stroke-width="5"/>
-    <path d="M-2 8L58 -6" stroke="#120c20" stroke-width="10" stroke-linecap="round"/>
-    <path d="M6 6l6-1.5M20 2.6l6-1.5M34 -0.8l6-1.5M48 -4.2l6-1.5" stroke="#ffffff" stroke-width="5"/>
-  </g>
-  <circle cx="86" cy="36" r="20" fill="#ff4f9a"/>
-  <path d="M78 20l-6 -8" stroke="#ff4f9a" stroke-width="6" stroke-linecap="round"/>
-  <text x="86" y="45" text-anchor="middle" font-family="Dela Gothic One, sans-serif" font-size="28" fill="#ffffff">?</text>
+  <path d="M67.6 97.3A44 44 0 1 1 88.3 87.7L93 111Z" fill="#ffffff" stroke="#f6d743" stroke-width="9" stroke-linejoin="round"/>
+  <text x="60" y="64" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="30" fill="#14101f">QUIZ</text>
 </svg>`;
 function quizCorner() {
   return `
