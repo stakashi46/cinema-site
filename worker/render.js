@@ -515,7 +515,7 @@ function shopShelf(items, { heading = "店内販売コーナー", note = "" } = 
       <div class="shop-body">
         ${it.pop ? `<p class="shop-pop">${esc(it.pop)}</p>` : ""}
         <p class="shop-title"><a href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.title)}</a></p>
-        ${it.price ? `<p class="shop-price">価格 <b>${Number(it.price).toLocaleString("ja-JP")}円</b><small>（${esc(it.price_at)}時点）</small></p>` : ""}
+        ${it.price ? `<p class="shop-price">価格 <b>${Number(it.price).toLocaleString("ja-JP")}円${it.price_from ? "〜" : ""}</b><small>（${esc(it.price_at)}時点）</small></p>` : ""}
         <p class="shop-meta">${it.maker ? `${esc(it.maker)}・` : ""}${esc(it.store)}</p>
         <a class="btn btn-small" href="${esc(it.url)}" target="_blank" rel="sponsored noopener nofollow">${esc(it.store)}で見る</a>
       </div>
