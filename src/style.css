@@ -1454,3 +1454,5 @@ a.chip:hover small { color: inherit; }
 .insta-more textarea { margin-top: 6px; }
 .insta-later { margin-top: 12px; }
 .insta-later > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.quiz-vplay { background: radial-gradient(circle at 50% 40%, #3a1420, #000 75%); }
+.quiz-vlabel { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; color: #fff; font-size: .95rem; letter-spacing: .05em; }

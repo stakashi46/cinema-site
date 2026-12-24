@@ -5,6 +5,7 @@
 import { warehouseIndex, AWARDS } from "./warehouse.js";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
+import trailerList from "../data/trailers.json";
 
 // ---------- 手書きの雑学問題（level 1=やさしい 2=ふつう 3=むずかしい） ----------
 // a が正解。選択肢は表示するときに並べ替えます。
@@ -105,7 +106,8 @@ function pool(movies) {
     m._fame = fame;
     // やさしい：おすすめ作品か、アカデミー賞・日本アカデミー賞の記録がある1970年以降の作品
     const easy = seedPops[m.slug] || (oscar && m.year >= 1970 && m.year <= new Date().getFullYear() - 2 && us && /[ぁ-んァ-ヶ一-龠]/.test(m.title));
-    tiers[easy ? 1 : fame >= 3 ? 2 : 3].push(m);
+    m._tier = easy ? 1 : fame >= 3 ? 2 : 3;
+    tiers[m._tier].push(m);
   }
   const directors = [[], [], [], []], cast = [[], [], [], []];
   for (const t of [1, 2, 3]) {
@@ -113,7 +115,7 @@ function pool(movies) {
     cast[t] = [...new Set(tiers[t].flatMap((m) => (m.cast ?? []).slice(0, 3)))];
   }
   const photos = film.filter((m) => commonsPhotos[m.slug]?.photo);
-  POOL = { sig, tiers, directors, cast, photos, all: film };
+  POOL = { sig, tiers, directors, cast, photos, all: film, bySlug: new Map(film.map((m) => [m.slug, m])) };
   return POOL;
 }
 
@@ -203,12 +205,36 @@ function qPhoto(P, level, used) {
   return c && { kind: "写真", film: m, q: "この写真の映画はどれ？", choices: c, answer: m.title,
     photo: { src: p.photo, page: p.page, license: p.license || "", artist: p.artist || "", credit: p.credit || "" } };
 }
+// 予告編クイズ：手書きの TRAILERS と、data/trailers.json（ウィキデータに公式チャンネルつきで登録された予告編）から出題。
+// 予告編は約10秒だけ（start〜end）再生します。最後に題名が出る場面は避けています。
 function qTrailer(P, level, used) {
-  const t = pick(TRAILERS.filter((x) => !used.has(x.slug)));
+  const hand = TRAILERS.filter((x) => !used.has(x.slug) && x.level === level);
+  if (hand.length && rnd(4) === 0) {
+    const t = pick(hand);
+    const film = P.all.find((m) => m.slug === t.slug) ?? null;
+    return { kind: "予告編", film, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a, explain: t.explain,
+      video: { id: t.yt, channel: t.channel, start: t.start ?? 0, end: t.end ?? 0 } };
+  }
+  const bySlug = P.bySlug;
+  const list = trailerList.filter((t) => !used.has(t.slug) && bySlug.has(t.slug) && (level >= 3 ? bySlug.get(t.slug)._fame >= 2 : bySlug.get(t.slug)._tier <= 2));
+  const t = pick(list);
   if (!t) return null;
-  const film = P.all.find((m) => m.slug === t.slug) ?? null;
-  return { kind: "予告編", film, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a, explain: t.explain,
-    video: { id: t.yt, channel: t.channel, start: t.start ?? 0, end: t.end ?? 0 } };
+  const m = bySlug.get(t.slug);
+  const video = { id: t.yt, channel: t.ch, start: t.start ?? 30, end: t.end ?? 40 };
+  const explain = `『${m.title}』（${m.year}年・監督：${people(m.director)[0]}）の予告編でした。`;
+  if (level >= 3) {
+    // むずかしい：監督を当てる
+    const mine = people(m.director);
+    const home = countries(m.country)[0] ?? "";
+    const cand = [...new Set(shuffle(P.all.filter((x) => (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 15 && x._fame >= 2)).slice(0, 80).flatMap((x) => people(x.director)))];
+    const c = choices(mine[0], cand, (d) => mine.includes(d));
+    return c && { kind: "予告編", film: m, q: "この予告編の映画の監督は誰？", choices: c, answer: mine[0], explain, video };
+  }
+  // やさしい・ふつう：どの映画の予告編かを当てる（同じ国・近い年の作品をまぜる）
+  const home = countries(m.country)[0] ?? "";
+  const near = P.all.filter((x) => x.slug !== m.slug && (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 8 && x._tier <= Math.max(level, 2)).map((x) => x.title);
+  const c = choices(m.title, near, (n) => n === m.title);
+  return c && { kind: "予告編", film: m, q: "この予告編の映画はどれ？", choices: c, answer: m.title, explain, video };
 }
 function qTrivia(level, usedTrivia) {
   const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));
@@ -221,9 +247,9 @@ function qTrivia(level, usedTrivia) {
 // ---------- 20問のセットを作る ----------
 // 1〜6問目：やさしい　7〜12問目：ふつう　13〜17問目：むずかしい　18〜20問目：とてもむずかしい
 const PLAN = [
-  [1, "trivia"], [1, "director"], [1, "year"], [1, "cast"], [1, "award"], [1, "photo"],
-  [2, "trailer"], [2, "trivia"], [2, "cast"], [2, "photo"], [2, "award"], [2, "country"],
-  [3, "director"], [3, "photo"], [3, "trivia"], [3, "oldest"], [3, "cast"],
+  [1, "trivia"], [1, "director"], [1, "trailer"], [1, "cast"], [1, "award"], [1, "photo"],
+  [2, "trailer"], [2, "trivia"], [2, "cast"], [2, "photo"], [2, "trailer"], [2, "country"],
+  [3, "director"], [3, "trailer"], [3, "trivia"], [3, "oldest"], [3, "cast"],
   [3, "award"], [3, "photo"], [3, "trivia"],
 ];
 const MAKERS = { director: qDirector, cast: qCast, year: qYear, country: qCountry, oldest: qOldest, award: qAward, photo: qPhoto, trailer: qTrailer };

@@ -50,8 +50,10 @@
     vb.textContent = "";
     if (q.video) {
       var btn = el("button", "yt-lite"); btn.type = "button"; btn.setAttribute("aria-label", "予告編を再生");
-      var img = el("img"); img.src = "https://i.ytimg.com/vi/" + q.video.id + "/hqdefault.jpg"; img.alt = "";
-      btn.appendChild(img); btn.appendChild(el("span", "yt-play"));
+      // サムネイルには題名が写っていることが多いので出さない（答えがわかってしまうため）
+      btn.classList.add("quiz-vplay");
+      btn.appendChild(el("span", "yt-play"));
+      var lab = el("span", "quiz-vlabel"); lab.textContent = "タップして予告編を再生"; btn.appendChild(lab);
       btn.addEventListener("click", function () {
         var f = document.createElement("iframe");
         f.src = "https://www.youtube-nocookie.com/embed/" + q.video.id + "?autoplay=1&rel=0" + (q.video.start ? "&start=" + q.video.start : "") + (q.video.end ? "&end=" + q.video.end : "");
