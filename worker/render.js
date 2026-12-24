@@ -534,10 +534,12 @@ const todaysShop = (n) => {
   return [...shopItems].sort((a, b) => hashStr(`shop:${key}:${a.id}`) - hashStr(`shop:${key}:${b.id}`)).slice(0, n);
 };
 // その作品専用の商品（movies に slug がある）を先に、次に同じジャンル向けの商品を出す
-const shopFor = (m) => [
-  ...shopItems.filter((it) => (it.movies ?? []).includes(m.slug)),
-  ...shopItems.filter((it) => !(it.movies ?? []).length && (it.genres ?? []).some((g) => (m.genres ?? []).includes(g))),
-].slice(0, 2);
+// その作品専用の商品は4つまで全部出す。足りないときだけ同じジャンル向けの商品で2つまで埋める
+const shopFor = (m) => {
+  const own = shopItems.filter((it) => (it.movies ?? []).includes(m.slug)).slice(0, 4);
+  const genre = shopItems.filter((it) => !(it.movies ?? []).length && (it.genres ?? []).some((g) => (m.genres ?? []).includes(g)));
+  return [...own, ...genre].slice(0, Math.max(2, own.length));
+};
 
 // ---------- 投稿（Fun fact・ロケ地・リンク） ----------
 const kindTabs = () => `
