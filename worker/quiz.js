@@ -52,11 +52,11 @@ const TRIVIA = [
 
 // ---------- 予告編クイズ（YouTube の公式予告編を埋め込んで出題） ----------
 // 動画はコピーせず、YouTube の埋め込みで表示します。公式の配給会社などが出している予告編だけを使います。
-// 題名が動画に映るので、題名そのものではなく、監督や年などを聞きます。
+// YouTube の画面には動画の題名が出るので、題名そのものではなく、主演・監督・公開年などを聞きます。
 // start・end（秒）を書くと、予告編のその部分だけを再生します（最後の題名が出る場面を避けるのにも使えます）。
 const TRAILERS = [
   { slug: "spirited-away", yt: "ByXuk9QqQkk", start: 15, end: 25, channel: "Crunchyroll ANZ（オーストラリア・ニュージーランドの公式配給）",
-    level: 2, q: "この予告編の映画を作った監督は？", a: "宮崎駿", w: ["高畑勲", "細田守", "新海誠"],
+    level: 2, q: "予告編の映画『千と千尋の神隠し』。監督は誰？", a: "宮崎駿", w: ["高畑勲", "細田守", "新海誠"],
     explain: "『千と千尋の神隠し』（2001年）。ベルリン国際映画祭の金熊賞と、アカデミー長編アニメーション映画賞をとりました。" },
 ];
 
@@ -242,20 +242,29 @@ function qTrailer(P, level, used) {
   if (!t) return null;
   const m = bySlug.get(t.slug);
   const video = { id: t.yt, channel: t.ch, start: t.start ?? 30, end: t.end ?? 40 };
-  const explain = `『${m.title}』（${m.year}年・監督：${people(m.director)[0]}）の予告編でした。`;
-  if (level >= 3) {
-    // むずかしい：監督を当てる
-    const mine = people(m.director);
-    const home = countries(m.country)[0] ?? "";
-    const cand = [...new Set(shuffle(P.all.filter((x) => (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 15 && x._fame >= 2)).slice(0, 80).flatMap((x) => people(x.director)))];
-    const c = choices(mine[0], cand, (d) => mine.includes(d));
-    return c && { kind: "予告編", film: m, q: "この予告編の映画の監督は誰？", choices: c, answer: mine[0], explain, video };
-  }
-  // やさしい・ふつう：どの映画の予告編かを当てる（同じ国・近い年の作品をまぜる）
+  // YouTube の画面には動画の題名が出るので、映画の題名は問題文で先に見せて、主演・監督・公開年を聞く
+  const name = `『${m.title}』`;
   const home = countries(m.country)[0] ?? "";
-  const near = P.all.filter((x) => x.slug !== m.slug && (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 8 && x._tier <= Math.max(level, 2)).map((x) => x.title);
-  const c = choices(m.title, near, (n) => n === m.title);
-  return c && { kind: "予告編", film: m, q: "この予告編の映画はどれ？", choices: c, answer: m.title, explain, video };
+  const near = shuffle(P.all.filter((x) => x.slug !== m.slug && (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 15 && x._tier <= 2)).slice(0, 80);
+  if (level <= 1 && (m.cast ?? []).length) {
+    const mine = (m.cast ?? []).map(clean);
+    const cand = [...new Set(near.flatMap((x) => (x.cast ?? []).slice(0, 2).map(clean)))];
+    const c = choices(mine[0], cand, (n) => mine.includes(n) || people(m.director).includes(n));
+    if (c) return { kind: "予告編", film: m, q: `予告編の映画${name}。主演は誰？`, choices: c, answer: mine[0], video,
+      explain: `${name}（${m.year}年）の主演は${mine[0]}です。` };
+  }
+  if (level <= 2) {
+    const mine = people(m.director);
+    const cand = [...new Set(near.flatMap((x) => people(x.director)))];
+    const c = choices(mine[0], cand, (d) => mine.includes(d));
+    if (c) return { kind: "予告編", film: m, q: `予告編の映画${name}。監督は誰？`, choices: c, answer: mine[0], video,
+      explain: `${name}（${m.year}年）の監督は${mine[0]}です。` };
+  }
+  // むずかしい：公開年をぴったり当てる
+  const years = [m.year - 2, m.year - 1, m.year + 1, m.year + 2, m.year - 3, m.year + 3].filter((y) => y <= new Date().getFullYear());
+  const c = choices(`${m.year}年`, years.map((y) => `${y}年`));
+  return c && { kind: "予告編", film: m, q: `予告編の映画${name}。公開されたのは何年？`, choices: c, answer: `${m.year}年`, video,
+    explain: `${name}は${m.year}年の作品です。` };
 }
 function qTrivia(level, usedTrivia) {
   const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));

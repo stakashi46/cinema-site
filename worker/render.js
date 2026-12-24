@@ -481,6 +481,36 @@ function watchBox(m) {
     </section>`;
 }
 
+// ---------- クイズコーナー（トップページの店内販売コーナーの上） ----------
+// アイコンはサイトオリジナル（カチンコと「？」の吹き出し）
+const QUIZ_ICON = `<svg class="quiz-corner-icon" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+  <rect x="6" y="6" width="108" height="108" rx="22" fill="#14101f"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" fill="none" stroke="#f6d743" stroke-width="5"/>
+  <g transform="translate(20 40)">
+    <rect x="0" y="16" width="60" height="44" rx="5" fill="#3fd0c9"/>
+    <rect x="0" y="16" width="60" height="10" fill="#120c20"/>
+    <path d="M6 16l8-10M20 16l8-10M34 16l8-10M48 16l8-10" stroke="#ffffff" stroke-width="5"/>
+    <path d="M-2 8L58 -6" stroke="#120c20" stroke-width="10" stroke-linecap="round"/>
+    <path d="M6 6l6-1.5M20 2.6l6-1.5M34 -0.8l6-1.5M48 -4.2l6-1.5" stroke="#ffffff" stroke-width="5"/>
+  </g>
+  <circle cx="86" cy="36" r="20" fill="#ff4f9a"/>
+  <path d="M78 20l-6 -8" stroke="#ff4f9a" stroke-width="6" stroke-linecap="round"/>
+  <text x="86" y="45" text-anchor="middle" font-family="Dela Gothic One, sans-serif" font-size="28" fill="#ffffff">?</text>
+</svg>`;
+function quizCorner() {
+  return `
+<section class="quiz-corner" aria-labelledby="quiz-corner-h">
+  <a class="quiz-corner-link" href="/quiz.html">${QUIZ_ICON}
+    <span class="quiz-corner-text">
+      <span class="quiz-corner-label">QUIZ CORNER</span>
+      <span class="quiz-corner-title" id="quiz-corner-h">映画クイズ</span>
+      <span class="quiz-corner-sub">毎日0時に変わる「今日の5問」と、10問の「カルト度 認定クイズ」。キャッチコピー・あらすじ・予告編の問題に挑戦！</span>
+    </span>
+    <span class="btn quiz-corner-btn">挑戦する</span>
+  </a>
+</section>`;
+}
+
 // ---------- 販売コーナー（アフィリエイト・PR） ----------
 // data/shop.json の商品を、ビデオ屋の「販売コーナー」風の棚に並べる。genres があれば作品ページで同じジャンルの作品にだけ出す
 function shopShelf(items, { heading = "店内販売コーナー", note = "" } = {}) {
@@ -1133,8 +1163,8 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
     <p class="sub-tagline">${esc(config.subTagline)}</p>
   </div>
 </section>
-<div class="house-rules">
-  <p class="house-rules-title">投稿のかんたんルール</p>
+<details class="house-rules">
+  <summary class="house-rules-title">投稿のかんたんルール</summary>
   <ol>
     <li><b>作品ページは「事実」</b>：公開年・監督・主演・あらすじ・脚本・撮影・音楽・受賞歴など、客観的な情報を載せます。</li>
     <li><b>感想と点数は「語り場」へ</b>：点数はひとり1つ。みんなの点数の平均が、作品の点数になります。</li>
@@ -1142,12 +1172,13 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
     <li><b>写真は自分で撮ったもの</b>か、引用・使用許可のルールを守ったものだけ。リンクは「リンクを紹介」から投稿できます。</li>
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
-</div>
+</details>
 ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
 ${halloweenShelf(movies, counts)}
 ${lotterySection(movies)}
 ${trendingSection(movies, counts, trending)}
+${quizCorner()}
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
 ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>

@@ -1485,3 +1485,21 @@ a.chip:hover small { color: inherit; }
 .quiz-mame-h { font-weight: 700; margin: 0 0 4px; }
 .quiz-mame ul { margin: 0; padding-left: 1.2em; line-height: 1.7; }
 .quiz-rv-link { font-size: 13px; }
+/* 投稿のかんたんルール：畳んでおく */
+details.house-rules > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; margin: 0; }
+details.house-rules > summary::-webkit-details-marker { display: none; }
+details.house-rules > summary::after { content: "＋ ひらく"; margin-left: auto; font-size: 12px; font-weight: 700; color: var(--velvet); }
+details.house-rules[open] > summary::after { content: "－ とじる"; }
+details.house-rules[open] > summary { margin-bottom: 6px; }
+/* トップページのクイズコーナー */
+.quiz-corner { margin: 28px 0; }
+.quiz-corner-link { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: var(--radius); text-decoration: none; color: #fff;
+  background: linear-gradient(120deg, #2a1640, #14101f 60%, #3a1420); border: 2px solid #f6d743; box-shadow: 0 0 0 3px color-mix(in srgb, #ff4f9a 35%, transparent); }
+.quiz-corner-link:hover { transform: translateY(-2px); transition: transform .15s; }
+.quiz-corner-icon { flex: none; width: 84px; height: 84px; }
+.quiz-corner-text { display: grid; gap: 2px; min-width: 0; }
+.quiz-corner-label { font-size: 12px; letter-spacing: .15em; color: #3fd0c9; font-weight: 700; }
+.quiz-corner-title { font-family: var(--font-display); font-size: 24px; color: #f6d743; }
+.quiz-corner-sub { font-size: 13px; line-height: 1.6; color: #e9e4f7; }
+.quiz-corner-btn { flex: none; margin-left: auto; }
+@media (max-width: 560px) { .quiz-corner-link { flex-wrap: wrap; } .quiz-corner-icon { width: 64px; height: 64px; } .quiz-corner-btn { width: 100%; text-align: center; } }
