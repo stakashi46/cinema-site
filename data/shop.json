@@ -553,5 +553,37 @@
   "pop": "観終わったあと、夜の部屋が少しこわくなる名作を胸に。",
   "price": 2999,
   "price_at": "2026/12/24"
+ },
+ {
+  "id": "guyver-dark-hero-tee",
+  "title": "強殖装甲ガイバー ダークヒーロー Tシャツ（HARDCORE CHOCOLATE・メガスマッシャーブラック）",
+  "maker": "ハードコアチョコレート",
+  "store": "楽天市場",
+  "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00rxp04.2bo11f94.g00rxp04.2bo12a6a%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Flevel6%252F619722%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Flevel6%252Fi%252F10022631%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
+  "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/level6/cabinet/level6/rakuten_item4/619722-r.jpg?_ex=128x128",
+  "pixel": "https://www16.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
+  "genres": [
+   "SF",
+   "アクション"
+  ],
+  "pop": "ビデオ屋の特撮の棚で見つけた、あのダークヒーローを一枚に。",
+  "price": 6000,
+  "price_at": "2026/12/24"
+ },
+ {
+  "id": "it-movie-tee",
+  "title": "IT/イット 古着風ムービープリントTシャツ（綿100％・アイボリー／スミクロ）",
+  "maker": "ニッセン",
+  "store": "楽天市場",
+  "url": "https://rpx.a8.net/svt/ejp?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00r2gr4.2bo1118a.g00r2gr4.2bo1251e%2Fa26120291966_4BIH3K_G69YEQ_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fnissen-r%252Fzzy4526b1540%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fnissen-r%252Fi%252F11068058%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283",
+  "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/nissen-r/cabinet/item/zzy45/zzy4526b1500/zzy4526b1540_l_a001.jpg?_ex=128x128",
+  "pixel": "https://www17.a8.net/0.gif?a8mat=4BIH3K+G69YEQ+2HOM+BWGDT",
+  "movies": [
+   "it-2017",
+   "it-chapter-two"
+  ],
+  "pop": "赤い風船を見かけたら、ちょっと遠回り。古着風で普段にも。",
+  "price": 2739,
+  "price_at": "2026/12/24"
  }
 ]
