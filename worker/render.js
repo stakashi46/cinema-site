@@ -308,6 +308,9 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
     `<li><a href="${listHref({ genre: g })}"${current.genre === g ? ' aria-current="page"' : ""}>${esc(g)}<span>${n}</span></a></li>`).join("");
   return `
 <aside class="side" aria-label="作品を探す">
+  <details class="side-find"${Object.values(current).some(Boolean) && !current.warehouse && !current.features ? " open" : ""}>
+  <summary class="side-find-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>作品をさがす</summary>
+  <div class="side-find-body">
   <form class="side-search" action="/list.html" method="get" role="search">
     <label class="side-search-label" for="side-q">作品・監督・出演者を検索</label>
     <div class="side-search-row">
@@ -326,6 +329,8 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
   <details class="side-box side-fold"${current.genre ? " open" : ""}>
     <summary><h2>ジャンルで探す</h2></summary>
     <ul class="side-list">${genres}</ul>
+  </details>
+  </div>
   </details>
   <section class="side-box side-post">
     <h2>投稿する</h2>
@@ -485,14 +490,13 @@ function watchBox(m) {
 // アイコンはサイトオリジナル（「QUIZ」と書いた吹き出し。シンプルでひと目でわかる形）
 const QUIZ_ICON = `<svg class="quiz-corner-icon" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
   <path d="M67.6 97.3A44 44 0 1 1 88.3 87.7L93 111Z" fill="#ffffff" stroke="#f6d743" stroke-width="9" stroke-linejoin="round"/>
-  <text x="60" y="64" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="30" fill="#14101f">QUIZ</text>
+  <text x="60" y="64" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="33" fill="#14101f" stroke="#14101f" stroke-width="2" paint-order="stroke">QUIZ</text>
 </svg>`;
 function quizCorner() {
   return `
 <section class="quiz-corner" aria-labelledby="quiz-corner-h">
   <a class="quiz-corner-link" href="/quiz.html">${QUIZ_ICON}
     <span class="quiz-corner-text">
-      <span class="quiz-corner-label">QUIZ CORNER</span>
       <span class="quiz-corner-title" id="quiz-corner-h">映画クイズ</span>
       <span class="quiz-corner-sub">毎日0時に変わる「今日の5問」と、10問の「カルト度 認定クイズ」。キャッチコピー・あらすじ・予告編の問題に挑戦！</span>
     </span>
@@ -1179,7 +1183,7 @@ ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">店内の棚</h1>
   <a class="btn btn-ghost btn-small" href="/list.html">すべての作品（${movies.length}本）</a>
 </div>
-<p class="hint">「50音」「公開年」「ジャンル」で探すを押すか、作品名・監督名・出演者名で探すと、その棚まで歩いて行けます。</p>
+<p class="hint">いちばん手前は、今月日本で公開された作品の「新作の棚」です。「作品をさがす」から50音・公開年・ジャンルを選ぶか、作品名・監督名・出演者名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
   return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
@@ -2367,7 +2371,12 @@ export function shelfSearch(movies, q) {
 export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);
   let shelf, all;
-  if (String(id).startsWith("d:")) {
+  if (id === "new") {
+    const { key, m } = jstToday();
+    const ym = key.slice(0, 7);
+    all = movies.filter((x) => String(x.jp ?? "").startsWith(ym));
+    shelf = { id: "new", name: `${m}月の新作`, kind: "new" };
+  } else if (String(id).startsWith("d:")) {
     const want = normName(id.slice(2));
     all = movies.filter((m) => directorsOf(m).some((d) => normName(d) === want));
     const name = all.length ? directorsOf(all[0]).find((d) => normName(d) === want) : id.slice(2);
@@ -2393,11 +2402,13 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
   // あいうえお順（英数字で始まる作品は棚の最後）。軽い並べ替えの目印を使う
   // 年代の棚は、公開年の古い順。同じ年の中はあいうえお順。仕切り板は年ごと
   const byYear = shelf.kind === "decade";
-  all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
+  // 今月の新作は、日本の公開日の順。仕切り板は公開日ごと
+  if (shelf.kind === "new") all = all.map((m) => [m.jp + yomiKey(m.yomi).key, m]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1]);
+  else all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
     ? (a, b) => a[1].year - b[1].year || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
     : (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
   // 50音の棚は、最初の1文字ごとに仕切り板を立てる
-  const rowOf = (m) => (byYear ? `${m.year}年` : shelf.kind === "kana" ? firstChar(m) : yomiKey(m.yomi).row);
+  const rowOf = (m) => (shelf.kind === "new" ? `${Number(m.jp.slice(5, 7))}/${Number(m.jp.slice(8, 10))}公開` : byYear ? `${m.year}年` : shelf.kind === "kana" ? firstChar(m) : yomiKey(m.yomi).row);
   // at（作品の slug）があれば、その作品が入っている段から並べる
   const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
   const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
@@ -2427,7 +2438,7 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
 // 店内の棚（トップページと仮画面の両方で使う）。id は最初に出す棚
 export function storeSection(movies, id = "") {
   // 棚の中身はページが表示されたあとに読み込む（ページを作る時間を短くするため）
-  const first = { id: id || shelfGenres(movies)[0]?.id || "" };
+  const first = { id: id || "new" };
   const j = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
   return `<section class="store" id="store" aria-label="店内の棚">
   <form class="store-dir" id="store-dir" autocomplete="off" role="search">
@@ -2435,6 +2446,7 @@ export function storeSection(movies, id = "") {
     <div class="store-dir-row"><input type="search" id="store-dir-q" class="store-filter" placeholder="例：七人の侍、スピルバーグ、三船敏郎" enterkeyhint="go"><button type="submit" class="btn btn-small">探す</button></div>
     <div id="store-dir-hits"></div>
   </form>
+  <div class="store-new"><button type="button" class="btn btn-small" data-go="new" data-name="今月の新作">今月の新作の棚へ</button></div>
   <details class="store-kana">
     <summary class="store-map-h">50音で探す</summary>
     <div class="store-kana-grid">${shelfKana(movies).map((k) => k.n
@@ -2446,7 +2458,7 @@ export function storeSection(movies, id = "") {
   </div>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
   <div class="store-chars" id="store-chars" role="group" aria-label="この棚の中を1文字で探す" hidden></div>
-  <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です。</p>
+  <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です（今月の新作の棚は、日本で公開された日の順）。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
   <button type="button" class="btn btn-ghost store-more" id="store-more" hidden></button>

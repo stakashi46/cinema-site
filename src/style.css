@@ -1496,10 +1496,24 @@ details.house-rules[open] > summary { margin-bottom: 6px; }
 .quiz-corner-link { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: var(--radius); text-decoration: none; color: #fff;
   background: linear-gradient(120deg, #2a1640, #14101f 60%, #3a1420); border: 2px solid #f6d743; box-shadow: 0 0 0 3px color-mix(in srgb, #ff4f9a 35%, transparent); }
 .quiz-corner-link:hover { transform: translateY(-2px); transition: transform .15s; }
-.quiz-corner-icon { flex: none; width: 84px; height: 84px; }
+.quiz-corner-icon { flex: none; width: 116px; height: 116px; }
 .quiz-corner-text { display: grid; gap: 2px; min-width: 0; }
 .quiz-corner-label { font-size: 12px; letter-spacing: .15em; color: #3fd0c9; font-weight: 700; }
 .quiz-corner-title { font-family: var(--font-display); font-size: 24px; color: #f6d743; }
 .quiz-corner-sub { font-size: 13px; line-height: 1.6; color: #e9e4f7; }
 .quiz-corner-btn { flex: none; margin-left: auto; }
-@media (max-width: 560px) { .quiz-corner-link { flex-wrap: wrap; } .quiz-corner-icon { width: 64px; height: 64px; } .quiz-corner-btn { width: 100%; text-align: center; } }
+@media (max-width: 560px) { .quiz-corner-link { flex-wrap: wrap; } .quiz-corner-icon { width: 104px; height: 104px; } .quiz-corner-btn { width: 100%; text-align: center; } }
+/* 今月の新作の棚 */
+.store-new { margin: 10px 0; }
+.shelf-divider.is-date { text-orientation: mixed; letter-spacing: 0; font-size: 12px; }
+/* 作品をさがす：1つのボタンにまとめる（中に検索・50音・公開年・ジャンル） */
+.side-find { margin-bottom: 12px; }
+.side-find > summary { list-style: none; }
+.side-find > summary::-webkit-details-marker { display: none; }
+.side-find-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 999px; cursor: pointer;
+  background: var(--velvet); color: var(--velvet-ink); font-weight: 700; font-size: 17px; letter-spacing: .08em; box-shadow: 0 3px 0 color-mix(in srgb, var(--velvet) 55%, #000); }
+.side-find-btn::after { content: "▼"; font-size: 11px; margin-left: 4px; transition: transform .2s; }
+.side-find[open] > .side-find-btn::after { transform: rotate(180deg); }
+.side-find-btn:hover { filter: brightness(1.08); }
+.side-find-body { display: grid; gap: 10px; margin-top: 12px; }
+.side-find-body > .side-box { margin: 0; }

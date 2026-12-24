@@ -24,16 +24,18 @@
     <span class="poster${m.p ? " has-photo" : ""}">${m.p ? `<img class="poster-img" src="${esc(m.p)}" alt="" loading="lazy" decoding="async">` : ""}<span class="poster-title">${esc(m.st || m.t)}</span><span class="poster-year">${m.y}</span></span>
     <span class="pop-tag"><b>${m.pop ? "推しポップ" : "ピックアップ"}</b><span class="pop-text">${esc(m.pop ? m.pop.b : m.s)}</span>${m.pop ? `<small>— ${esc(m.pop.n)}</small>` : ""}</span></button>`;
   // 行（あ行・か行…）の仕切り板
-  const divider = (row) => /^\d{4}年$/.test(row)
+  const divider = (row) => /公開$/.test(row)
+    ? `<span class="shelf-divider is-year is-date" aria-label="${esc(row)}">${esc(row.replace(/公開$/, ""))}</span>`
+    : /^\d{4}年$/.test(row)
     ? `<span class="shelf-divider is-year" aria-label="${esc(row)}">${esc(row.replace(/年$/, ""))}</span>`
     : `<span class="shelf-divider" aria-label="${esc(row)}">${esc(row.replace(/行$/, ""))}</span>`;
   const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
-    $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚" }[cur.kind] ?? "ジャンルの棚";
+    $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚", new: "今月の日本公開" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
-    $("shelf-count").textContent = cur.total ? `${cur.total}本` : "この棚の作品は、まだありません";
-    for (const b of store.querySelectorAll(".store-kana-grid [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
+    $("shelf-count").textContent = cur.total ? `${cur.total}本` : cur.kind === "new" ? "今月の新作は、公開されしだい並べていきます" : "この棚の作品は、まだありません";
+    for (const b of store.querySelectorAll(".store-kana-grid [data-go], .store-new [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
     // 50音の棚では「あ・い・う・え・お」の1文字ずつの入口を出す
     const ch = $("store-chars");
     ch.hidden = !cur.chars?.length;

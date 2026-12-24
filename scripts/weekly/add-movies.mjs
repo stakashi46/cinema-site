@@ -31,11 +31,12 @@ for (const [i, x] of items.entries()) {
   for (const g of x.genres ?? []) if (!GENRES.includes(g)) problems.push(`${at}: ジャンル「${g}」は使えません`);
   const lines = String(x.synopsis ?? "").split("\n");
   for (const l of lines.slice(1)) if (!NOTES.includes(l)) problems.push(`${at}: あらすじの2行目以降は注意書き（${NOTES.join(" / ")}）だけにしてください`);
+  if (x.jp && !/^\d{4}-\d{2}-\d{2}$/.test(x.jp)) problems.push(`${at}: jp（日本公開日）は 2026-12-04 の形で書いてください`);
   if (/"/.test(x.synopsis ?? "")) problems.push(`${at}: あらすじに半角の " は使わず「」にしてください`);
   slugs.add(x.slug); keys.add(`${norm(x.title)}|${x.year}`);
   add.push({ slug: x.slug, title: x.title, yomi: x.yomi, original: x.original ?? "", year: Number(x.year), director: x.director,
     cast: x.cast ?? [], runtime: Number(x.runtime) || null, country: x.country ?? "", genres: x.genres, score: null, hue: hue(x.slug),
-    added: today, catch: "", review: [], recommend: [], synopsis: x.synopsis, writer: "", cinematographer: "", music: "" });
+    added: today, catch: "", review: [], recommend: [], synopsis: x.synopsis, writer: "", cinematographer: "", music: "", ...(x.jp ? { jp: x.jp } : {}) });
 }
 if (problems.length) { for (const p of problems) console.error(`✘ ${p}`); process.exit(1); }
 movies.push(...add);
