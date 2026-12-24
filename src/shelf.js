@@ -32,6 +32,8 @@
   const html = (list) => list.map((m) => { items[m.k] = m; return (m.row ? divider(m.row) : "") + (m.f ? face(m) : spine(m)); }).join("");
 
   function drawHead() {
+    // 今月の新作の棚は、新作コーナーらしく黒いケースで並べる
+    $("store-shelf").classList.toggle("is-new", cur.kind === "new");
     $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚", new: "今月の日本公開" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
     $("shelf-count").textContent = cur.total ? `${cur.total}本` : cur.kind === "new" ? "今月の新作は、公開されしだい並べていきます" : "この棚の作品は、まだありません";

@@ -1517,3 +1517,6 @@ details.house-rules[open] > summary { margin-bottom: 6px; }
 .side-find-btn:hover { filter: brightness(1.08); }
 .side-find-body { display: grid; gap: 10px; margin-top: 12px; }
 .side-find-body > .side-box { margin: 0; }
+/* 今月の新作の棚：ソフトは黒いケース */
+.store-shelf.is-new .spine { background: linear-gradient(90deg, #08080a, #26262b 45%, #060608); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 2px 0 rgb(0 0 0 / .5); }
+.store-shelf.is-new .spine-year { color: var(--gold); opacity: 1; }

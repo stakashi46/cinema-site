@@ -2408,7 +2408,7 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
     ? (a, b) => a[1].year - b[1].year || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
     : (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
   // 50音の棚は、最初の1文字ごとに仕切り板を立てる
-  const rowOf = (m) => (shelf.kind === "new" ? `${Number(m.jp.slice(5, 7))}/${Number(m.jp.slice(8, 10))}公開` : byYear ? `${m.year}年` : shelf.kind === "kana" ? firstChar(m) : yomiKey(m.yomi).row);
+  const rowOf = (m) => (shelf.kind === "new" ? "" : byYear ? `${m.year}年` : shelf.kind === "kana" ? firstChar(m) : yomiKey(m.yomi).row);
   // at（作品の slug）があれば、その作品が入っている段から並べる
   const atIdx = at ? all.findIndex((m) => m.slug === at) : -1;
   const o = atIdx >= 0 ? Math.floor(atIdx / SHELF_CHUNK) * SHELF_CHUNK : Math.max(0, Math.min(Number(offset) || 0, all.length));
