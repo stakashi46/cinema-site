@@ -399,7 +399,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <meta name="twitter:image" content="${esc(config.siteUrl + img.src)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Boku&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Permanent+Marker&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>
@@ -490,7 +490,7 @@ function watchBox(m) {
 // アイコンはサイトオリジナル（「QUIZ」と書いた吹き出し。シンプルでひと目でわかる形）
 const QUIZ_ICON = `<svg class="quiz-corner-icon" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
   <path d="M67.6 97.3A44 44 0 1 1 88.3 87.7L93 111Z" fill="#ffffff" stroke="#f6d743" stroke-width="9" stroke-linejoin="round"/>
-  <text x="60" y="64" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="33" fill="#14101f" stroke="#14101f" stroke-width="2" paint-order="stroke">QUIZ</text>
+  <text x="60" y="64" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="33" fill="#14101f" stroke="#14101f" stroke-width="2" paint-order="stroke">QUIZ</text>
 </svg>`;
 function quizCorner() {
   return `
@@ -1004,7 +1004,7 @@ const KEEPERS = [
     <path d="M118 120 Q112 98 126 82 Q151 96 176 82 Q190 98 184 120 Z" fill="#3a3346"/>
     <ellipse cx="151" cy="112" rx="40" ry="16" fill="#3a3346"/>
     <rect x="128" y="86" width="22" height="11" rx="2" fill="#fff" stroke-width="1.6"/>
-    <text x="139" y="94.5" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none">店長</text>
+    <text x="139" y="94.5" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none">店長</text>
     <ellipse cx="114" cy="50" rx="6" ry="9" fill="#f0c09a"/>
     <ellipse cx="188" cy="50" rx="6" ry="9" fill="#f0c09a"/>
     <path d="M114 34 Q114 8 151 8 Q188 8 188 34 L190 58 Q190 88 151 88 Q112 88 112 58 Z" fill="#f0c09a"/>
@@ -1031,7 +1031,7 @@ const KEEPERS = [
     <path d="M132 80 L140 92 L146 84 L151 96 L157 84 L163 92 L170 80" fill="#9fc48a" stroke-width="2"/>
     <path d="M110 104 L118 98 L114 112 M186 96 L192 106 L182 104" fill="none" stroke="#3a2f4a" stroke-width="2"/>
     <rect x="148" y="86" width="22" height="11" rx="2" fill="#fff" stroke-width="1.6" transform="rotate(14 159 91)"/>
-    <text x="159" y="94.5" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none" transform="rotate(14 159 91)">店員</text>
+    <text x="159" y="94.5" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="8" fill="#120c20" stroke="none" transform="rotate(14 159 91)">店員</text>
     <rect x="140" y="70" width="22" height="12" fill="#9fc48a"/>
     <ellipse cx="120" cy="54" rx="5" ry="8" fill="#9fc48a"/><ellipse cx="182" cy="56" rx="5" ry="7" fill="#9fc48a"/>
     <path d="M121 40 Q120 14 151 12 Q182 14 181 40 L183 62 Q182 86 151 86 Q120 86 119 62 Z" fill="#9fc48a"/>

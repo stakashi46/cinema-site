@@ -5,7 +5,7 @@
   const W = 1080, H = 1350;
   const INK = "#120c20", PAPER = "#f4eefc", ACCENT = "#ff4f9a", SUB = "#c9bde0";
   const DISPLAY = '"Dela Gothic One", "Hiragino Sans", sans-serif';
-  const BODY = '"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif';
+  const BODY = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif';
   const MARKER = '"Permanent Marker", cursive';
   const NO_START = /^[ーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎ、。，．・：；！？!?）」』】〉》\]\)…]/u;
 

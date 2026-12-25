@@ -212,7 +212,7 @@
     g.fillStyle = "#3fd0c9"; g.font = "76px " + font; g.fillText(points + " 点", W / 2, 700);
     g.fillStyle = "#ffffff"; g.font = "34px " + font; g.fillText(correct + " / " + qs.length + " 問正解・最大 " + maxCombo + " コンボ", W / 2, 790);
     var d = new Date();
-    g.fillStyle = "#cfc8e6"; g.font = '30px "Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+    g.fillStyle = "#cfc8e6"; g.font = '30px "Noto Sans JP","Hiragino Sans",sans-serif';
     g.fillText(d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日", W / 2, 860);
     g.fillStyle = "#f6d743"; g.font = "38px " + font; g.fillText("Screen Search Box", W / 2, 930);
   }

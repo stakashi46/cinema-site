@@ -10,11 +10,11 @@
   --gold: #946a17;
   --chip: #e8eaf0;
   --poster-l: 34%;
-  /* 見出しは行書風の筆文字。ロゴ・「空想レンタルビデオ店」・数字だけは太いゴシックのまま */
-  --font-display: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  /* 見出し・本文は Noto Sans JP。ロゴ・「空想レンタルビデオ店」・数字だけは太いゴシックのまま */
+  --font-display: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --font-logo: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
-  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --radius: 10px;
 }
 @media (prefers-color-scheme: dark) {
@@ -65,7 +65,7 @@ img { max-width: 100%; }
 .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--velvet); }
 
 main { padding-block: 32px 64px; }
-.page-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 4vw, 34px); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+.page-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 4vw, 34px); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
 .sub-tagline { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
 .lead { color: var(--muted); margin: 0 0 28px; }
 .section-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--velvet); margin: 0 0 12px; }
@@ -122,7 +122,7 @@ main { padding-block: 32px 64px; }
   padding: 24px;
   margin-bottom: 40px;
 }
-.feature h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.3; margin: 0 0 6px; }
+.feature h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.3; margin: 0 0 6px; }
 .feature .catch { font-size: 18px; font-weight: 700; margin: 12px 0; }
 .feature p { margin: 0 0 16px; color: var(--muted); max-width: 60ch; }
 @media (max-width: 600px) {
@@ -200,7 +200,7 @@ main { padding-block: 32px 64px; }
 .crumbs a { color: var(--muted); }
 .movie { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 40px; align-items: start; }
 .movie-side { display: grid; gap: 16px; position: sticky; top: 16px; }
-.movie-head h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.movie-head h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
 .original { color: var(--muted); margin: 4px 0 0; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 20px 0; font-size: 14px; }
 .facts dt { color: var(--muted); }
@@ -401,7 +401,7 @@ a.kana-link:hover { background: var(--velvet); color: var(--velvet-ink); }
 /* ---------- 一覧ページ ---------- */
 .count-badge { font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--muted); margin-left: 12px; vertical-align: middle; }
 .group { margin-bottom: 40px; scroll-margin-top: 16px; }
-.group-title { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); display: flex; align-items: baseline; gap: 10px; scroll-margin-top: 16px; }
+.group-title { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); display: flex; align-items: baseline; gap: 10px; scroll-margin-top: 16px; }
 .group-title span { font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--muted); }
 .facts dd a { color: inherit; }
 .reviewer { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
@@ -721,7 +721,7 @@ figure.post-photo { margin: 0; }
 .lot-body { min-width: 0; display: grid; gap: 6px; }
 .lot-label { margin: 0; display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); color: var(--gold); letter-spacing: .1em; font-size: 15px; }
 .lot-label small { font-family: var(--font-body); letter-spacing: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
-.lot-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.25; }
+.lot-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.25; }
 .lot-title a { text-decoration: none; color: inherit; }
 .lot-title a:hover { color: var(--velvet); }
 .lot-meta { margin: 0; font-size: 13px; color: var(--muted); }
@@ -933,7 +933,7 @@ figure.post-photo { margin: 0; }
 
 /* 店内販売コーナー（PR） */
 .shop { background: var(--surface); border: 3px solid #111; border-radius: var(--radius); padding: 16px 18px; margin: 28px 0; box-shadow: 5px 5px 0 #6b2bd9; }
-.shop-head { font-size: 18px; margin: 0 0 2px; font-family: var(--font-display); font-weight: 400; letter-spacing: .02em; }
+.shop-head { font-size: 18px; margin: 0 0 2px; font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; }
 .shop .pr { display: inline-block; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; border: 1px solid var(--muted); color: var(--muted); border-radius: 4px; padding: 0 6px; margin-right: 8px; vertical-align: 3px; }
 .shop-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
 .shop-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
@@ -1408,7 +1408,7 @@ a.chip:hover small { color: inherit; }
 .quiz-ranks li:last-child b { color: var(--velvet); }
 .quiz-ranks span { color: var(--muted); font-size: 14px; }
 .quiz-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-weight: 700; }
-.quiz-count { font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.quiz-count { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
 .quiz-level { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--chip); }
 .quiz-level[data-level="2"] { background: #3fd0c9; color: #120c20; }
 .quiz-level[data-level="3"] { background: #ff4f9a; color: #120c20; }

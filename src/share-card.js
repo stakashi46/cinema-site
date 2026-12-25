@@ -6,7 +6,7 @@
   const W = 1200, H = 630;
   const INK = "#120c20";
   const DISPLAY = '"Dela Gothic One", "Hiragino Sans", sans-serif';
-  const BODY = '"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif';
+  const BODY = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif';
   const MARKER = '"Permanent Marker", cursive';
   // 縦書きで横に倒す文字（長音・ダッシュ・カッコなど）
   const ROTATE = new Set([..."ー－―〜~…‥-—（）()「」『』【】〈〉《》［］[]＜＞<>=＝:："]);
