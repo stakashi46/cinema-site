@@ -85,7 +85,6 @@ const card = (m, counts, rank) => `
         <h3 class="card-title"${cardTitle(m) !== m.title ? ` title="${esc(m.title)}"` : ""}>${esc(cardTitle(m))}</h3>
         <dl class="card-people">
           ${m.director ? `<div><dt>監督</dt><dd>${esc(m.director)}</dd></div>` : ""}
-          ${(m.cast ?? []).length ? `<div><dt>主演</dt><dd>${m.cast.slice(0, 2).map(esc).join("、")}</dd></div>` : ""}
         </dl>
         <div class="card-meta"><span>${(m.genres ?? []).map(esc).join("・")}</span><span class="score">${score(m.score)}<small>/10</small></span></div>
         </a>
@@ -117,6 +116,8 @@ function packageBack(m) {
 }
 
 const grid = (movies, counts) => `<div class="grid">${movies.map((m) => card(m, counts)).join("")}</div>`;
+// 最初の n 本だけ見せる棚（残りは「もっと見る」で開く）
+const moreGrid = (movies, counts, n = 6) => `<div class="grid" data-more="${n}">${movies.map((m) => card(m, counts)).join("")}</div>`;
 
 // 左袖：五十音・公開年・ジャンルで探す
 // 作品の一覧が同じあいだは、集計結果を使い回す（作品数が多く、毎回数えると重いため）
@@ -367,6 +368,15 @@ function logoTv() {
   return `<svg class="logo-tv" viewBox="0 0 48 44" aria-hidden="true"><path d="M17 9 L11 2 M29 9 L37 1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M4 11 Q3 9 6 9 L43 10 Q46 10 45 13 L44 36 Q44 39 41 39 L7 40 Q4 40 4 37 Z" fill="#ff4f9a" stroke="#120c20" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 15 L35 14 L34 34 L10 35 Z" fill="#3fd0c9" stroke="#120c20" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 19 L28 24.5 L18 30 Z" fill="#f6d743" stroke="#120c20" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="19" r="2.2" fill="#120c20"/><circle cx="40" cy="27" r="2.2" fill="#120c20"/><path d="M10 40 L8 43 M38 39 L40 43" stroke="#120c20" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 }
 
+// スマホの画面下に固定するメニュー（片手で押せる5つ）
+const TAB_BAR = [
+  ["/index.html", "トップ", '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'],
+  ["/list.html", "さがす", '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'],
+  ["/ranking.html", "ランキング", '<path d="M5 20V12M12 20V5M19 20v-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'],
+  ["/quiz.html", "クイズ", '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/>'],
+  ["/my.html", "マイ棚", '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.6-.8 3 15.2-3.7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" transform="translate(-1 0)"/>'],
+];
+
 export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website", ogImage = null }) {
   // シェアしたときの画像：作品ページは作品のカード画像（900×473）、それ以外はお店の看板（1200×630）
   const img = ogImage ?? { src: "/og.jpg", w: 1200, h: 630, alt: `${config.siteName}｜空想レンタルビデオ店` };
@@ -399,7 +409,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <meta name="twitter:image" content="${esc(config.siteUrl + img.src)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Permanent+Marker&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Permanent+Marker&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Bebas+Neue&family=Oswald:wght@500;600&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>
@@ -423,8 +433,21 @@ ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
   <span>© ${thisYear()} ${esc(config.siteName)}</span>
   <nav aria-label="フッター"><a href="/guidelines.html">投稿ガイドライン</a><a href="/about.html">運営者情報</a><a href="/about.html#ads">広告について</a><a href="/about.html#privacy">プライバシーポリシー</a></nav>
 </div></footer>
+<nav class="tab-bar" aria-label="スマホ用メニュー">${TAB_BAR.map(([h, label, icon]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${icon}</svg><span>${label}</span></a>`).join("")}</nav>
 <button type="button" class="to-top" data-to-top aria-label="ページのいちばん上に戻る" title="上に戻る"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script>
+(function () {
+  // 作品が多い棚は、最初の数本だけ見せて「もっと見る」で残りを開く
+  document.querySelectorAll("[data-more]").forEach(function (g) {
+    var n = Number(g.dataset.more) || 6, items = Array.prototype.slice.call(g.children);
+    if (items.length <= n) return;
+    items.slice(n).forEach(function (el) { el.hidden = true; });
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "more-btn"; b.textContent = "もっと見る（あと" + (items.length - n) + "本）";
+    b.addEventListener("click", function () { items.forEach(function (el) { el.hidden = false; }); b.remove(); });
+    g.insertAdjacentElement("afterend", b);
+  });
+})();
 (function () {
   var top = document.querySelector("[data-to-top]");
   if (top) top.addEventListener("click", function () {
@@ -664,7 +687,7 @@ function babyShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
     <h2 class="index-title" id="baby-h">本日の店員（バブ）のおすすめ</h2>
     <span class="hint">赤ちゃんが主役の映画しかすすめません。バブ。</span>
   </div>
-  ${grid(list, counts)}
+  ${moreGrid(list, counts)}
 </section>`;
 }
 
@@ -682,7 +705,7 @@ function friday13Shelf(movies, counts, { limit = 0, exclude = "" } = {}) {
     <h2 class="index-title" id="f13-h">本日の店長（13日の金曜日）のおすすめ</h2>
     <span class="hint">今日はホッケーマスクで店に立つ日。スプラッターとホラーしかすすめません。</span>
   </div>
-  ${grid(list, counts)}
+  ${moreGrid(list, counts)}
 </section>`;
 }
 
@@ -701,7 +724,7 @@ function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
     <h2 class="index-title" id="hw-h">ハロウィン週の店員（動く死体）のおすすめ</h2>
     <span class="hint">10月最後の週だけ働く店員です。ゾンビ映画とハロウィン映画しかすすめません。ウ〜…</span>
   </div>
-  ${grid(list, counts)}
+  ${moreGrid(list, counts)}
 </section>`;
 }
 
@@ -889,7 +912,7 @@ function trendingSection(movies, counts, trending) {
     <h2 class="index-title" id="trend-h">いま語られている作品</h2>
     <span class="hint">語り場の書き込みが多い順</span>
   </div>
-  <div class="grid">${items.join("")}</div>
+  <div class="grid" data-more="6">${items.join("")}</div>
 </section>`;
 }
 
@@ -1160,6 +1183,8 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </details>
+${keeperCorner()}
+${moodCorner()}
 ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
 ${halloweenShelf(movies, counts)}
@@ -1202,8 +1227,59 @@ function pagerHtml(params, cur, pages) {
   return `<nav class="chips pager" aria-label="ページ送り" style="margin:16px 0">${cur > 1 ? `<a class="chip" href="${esc(pageLink(params, cur - 1))}">‹ 前へ</a>` : ""}${items}${cur < pages ? `<a class="chip" href="${esc(pageLink(params, cur + 1))}">次へ ›</a>` : ""}</nav>`;
 }
 
+// 「今日の気分で探す」：作品の情報（時間・ジャンル・年・受賞歴・注意書き）から当てはまる作品を選ぶ
+const hasNote = (m) => /描写があります/.test(m.synopsis ?? "");
+const FEEL_GOOD = ["コメディ", "家族", "ミュージカル", "音楽"];
+const FEEL_BAD = ["ホラー", "戦争", "犯罪", "サスペンス"];
+const MOODS = {
+  short: { label: "90分以内でサクッと観られる作品", chip: "90分以内でサクッと", test: (m) => m.runtime > 0 && m.runtime <= 90 },
+  "2h": { label: "2時間以内で観られる作品", chip: "2時間以内で観たい", test: (m) => m.runtime > 0 && m.runtime <= 120 },
+  feelgood: { label: "後味のいい作品（コメディ・家族・音楽）", chip: "後味のいい映画", test: (m) => (m.genres ?? []).some((g) => FEEL_GOOD.includes(g)) && !(m.genres ?? []).some((g) => FEEL_BAD.includes(g)) && !hasNote(m) },
+  rental: { label: "レンタル全盛期（1980〜90年代）の作品", chip: "昔観たあの頃の映画", test: (m) => m.year >= 1980 && m.year <= 1999 },
+  award: { label: "映画賞を受賞・ノミネートされた作品", chip: "賞を獲った傑作を発掘", test: (m) => (m.awards ?? []).length > 0 },
+};
+function moodCorner() {
+  return `
+<section class="mood-corner" aria-labelledby="mood-h">
+  <div class="community-head index-head">
+    <h2 class="index-title" id="mood-h">今日の気分で探す</h2>
+    <span class="hint">次に観る1本がすぐ決まる入口です</span>
+  </div>
+  <div class="mood-chips">${Object.entries(MOODS).map(([k, x]) => `<a class="mood-chip" href="${listHref({ mood: k })}">${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/features.html">好きな監督から探す</a></div>
+</section>`;
+}
+
+// ---------- 本日の店員：プロフィール・得意ジャンル・ひとこと（どの店員かは <head> の小さなスクリプトが決め、CSSで出し分ける） ----------
+const KEEPER_PROFILES = [
+  { genre: "アクション", like: "90年代のアクションとSF", say: "アクションの棚の場所は全部覚えてます。延滞には厳しいです。" },
+  { genre: "青春", like: "青春映画と深夜のコメディ", say: "眠そうに見えますが起きてます。深夜に観る青春映画ならまかせて。" },
+  { genre: "ミステリー", like: "ミステリーと原作もの", say: "原作を読んでから観る派です。犯人は言いません。" },
+  { genre: "音楽", like: "音楽映画とミュージカル", say: "サントラがいい映画しか認めません。今日はクセが強めです。" },
+  { genre: "家族", like: "家族の映画と恋愛もの", say: "泣ける映画ならおばちゃんに聞いて。ハンカチも貸すわよ。" },
+  { genre: "家族", like: "赤ちゃんが出てくる映画", say: "バブ。（365回に1回しか会えないレア店員です）" },
+  { genre: "ホラー", like: "スプラッターとホラー", say: "今日はホッケーマスクで店に立つ日。ホラー以外はすすめません。" },
+  { genre: "ホラー", like: "ゾンビ映画とハロウィン映画", say: "ウ〜…（10月最後の週だけ働いています）" },
+];
+function keeperCorner() {
+  const card = (x, i) => `<div class="kp-card kp-card-${i}">
+    <p class="kp-card-label">本日の店員</p>
+    <p class="kp-card-name">${esc(KEEPERS[i][0])}</p>
+    <p class="kp-card-say">「${esc(x.say)}」</p>
+    <dl class="kp-card-dl"><div><dt>得意ジャンル</dt><dd>${esc(x.like)}</dd></div></dl>
+    <a class="btn btn-small" href="${genreHref(x.genre)}">この店員のおすすめを見る ›</a>
+  </div>`;
+  return `
+<section class="keeper-corner" aria-labelledby="kp-h">
+  <h2 class="sr-only" id="kp-h">本日の店員</h2>
+  ${KEEPER_PROFILES.map(card).join("")}
+  <div class="kp-pick"><p class="kp-pick-h">店員を指名して探す</p>
+    <div class="chips">${KEEPER_PROFILES.slice(0, KEEPER_COUNT).map((x, i) => `<a class="chip" href="${genreHref(x.genre)}">${esc(KEEPERS[i][0])}<small>${esc(x.genre)}</small></a>`).join("")}</div>
+  </div>
+</section>`;
+}
+
 export function listPage(movies, counts, params) {
-  const p = Object.fromEntries(["kana", "decade", "year", "genre", "director", "cast", "q", "ff"].map((k) => [k, params.get(k) ?? ""]));
+  const p = Object.fromEntries(["kana", "decade", "year", "genre", "director", "cast", "q", "ff", "mood"].map((k) => [k, params.get(k) ?? ""]));
   const pageNo = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   const ycmp = yomiCmp(movies);
   let shown = [...movies];
@@ -1274,6 +1350,9 @@ export function listPage(movies, counts, params) {
     }
     shown = sortBy === "year" ? shown.sort((a, b) => b.year - a.year || ycmp(a, b)) : sortYomi(movies, shown);
     heading = `「${p.q}」の検索結果`;
+  } else if (p.mood && MOODS[p.mood]) {
+    shown = sortYomi(movies, shown.filter(MOODS[p.mood].test));
+    heading = MOODS[p.mood].label;
   } else if (p.ff) {
     shown = sortYomi(movies, shown.filter((m) => counts[m.slug]?.trivia > 0));
     heading = "Fun fact がある作品";
@@ -1293,7 +1372,7 @@ export function listPage(movies, counts, params) {
     for (const m of shown) { const d = decadeOf(m.year); if (!map.has(d)) map.set(d, []); map.get(d).push(m); }
     groups = [...map.entries()].map(([d, list]) => [`${d}年代`, list]);
   }
-  if (!groups && (p.kana || !Object.values(p).some(Boolean) || p.genre || p.q || p.ff || sortBy === "yomi")) {
+  if (!groups && (p.kana || !Object.values(p).some(Boolean) || p.genre || p.q || p.ff || p.mood || sortBy === "yomi")) {
     // 五十音の見出しでまとめる
     const map = new Map();
     for (const m of shown) {
