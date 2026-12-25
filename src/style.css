@@ -1525,7 +1525,7 @@ details.house-rules[open] > summary { margin-bottom: 6px; }
 .store-shelf[data-kind="new"] .spine-year { color: var(--gold); opacity: 1; }
 
 /* ==========================================================
-   レンタルビデオ店リニューアル（見出し・カード・スマホ下部メニュー・気分で探す・本日の店員）
+   レンタルビデオ店リニューアル（見出し・カード・スマホ下部メニュー・気分で探す）
    ========================================================== */
 h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .page-title, .movie-head h1 { font-weight: 900; letter-spacing: .01em; }
@@ -1556,26 +1556,6 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .mood-chip:nth-child(2n) { border-left-color: var(--gold); }
 .mood-chip:hover { background: var(--chip); }
 
-/* 本日の店員（貸出票のようなカード）。いま働いている店員だけを出す */
-.keeper-corner { margin: 24px 0 8px; display: grid; gap: 14px; }
-.kp-card {
-  display: none; position: relative; padding: 16px 18px 16px 22px; border-radius: 6px;
-  background: var(--surface); border: 1px solid var(--line);
-}
-.kp-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--velvet-fill); border-radius: 6px 0 0 6px; }
-.kp-card-label { margin: 0; font-family: var(--font-en); letter-spacing: .14em; font-size: 15px; color: var(--gold); }
-.kp-card-label::after { content: " / STAFF"; }
-.kp-card-name { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 20px; line-height: 1.4; }
-.kp-card-say { margin: 4px 0 8px; font-size: 15px; }
-.kp-card-dl { margin: 0 0 12px; font-size: 13px; }
-.kp-card-dl div { display: flex; gap: 8px; }
-.kp-card-dl dt { color: var(--muted); }
-.kp-card-dl dd { margin: 0; font-weight: 700; }
-:root:not([data-kp]) .kp-card-0,
-:root[data-kp="0"] .kp-card-0, :root[data-kp="1"] .kp-card-1, :root[data-kp="2"] .kp-card-2, :root[data-kp="3"] .kp-card-3,
-:root[data-kp="4"] .kp-card-4, :root[data-kp="5"] .kp-card-5, :root[data-kp="6"] .kp-card-6, :root[data-kp="7"] .kp-card-7 { display: block; }
-.kp-pick-h { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
-
 /* スマホ：画面下に固定メニュー */
 .tab-bar { display: none; }
 @media (max-width: 760px) {
@@ -1591,4 +1571,3 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 }
 @media print { .tab-bar { display: none; } }
 
-.kp-pick .chip small { margin-left: 6px; }

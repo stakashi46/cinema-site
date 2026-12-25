@@ -1183,7 +1183,6 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </details>
-${keeperCorner()}
 ${moodCorner()}
 ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
@@ -1246,35 +1245,6 @@ function moodCorner() {
     <span class="hint">次に観る1本がすぐ決まる入口です</span>
   </div>
   <div class="mood-chips">${Object.entries(MOODS).map(([k, x]) => `<a class="mood-chip" href="${listHref({ mood: k })}">${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/features.html">好きな監督から探す</a></div>
-</section>`;
-}
-
-// ---------- 本日の店員：プロフィール・得意ジャンル・ひとこと（どの店員かは <head> の小さなスクリプトが決め、CSSで出し分ける） ----------
-const KEEPER_PROFILES = [
-  { genre: "アクション", like: "90年代のアクションとSF", say: "アクションの棚の場所は全部覚えてます。延滞には厳しいです。" },
-  { genre: "青春", like: "青春映画と深夜のコメディ", say: "眠そうに見えますが起きてます。深夜に観る青春映画ならまかせて。" },
-  { genre: "ミステリー", like: "ミステリーと原作もの", say: "原作を読んでから観る派です。犯人は言いません。" },
-  { genre: "音楽", like: "音楽映画とミュージカル", say: "サントラがいい映画しか認めません。今日はクセが強めです。" },
-  { genre: "家族", like: "家族の映画と恋愛もの", say: "泣ける映画ならおばちゃんに聞いて。ハンカチも貸すわよ。" },
-  { genre: "家族", like: "赤ちゃんが出てくる映画", say: "バブ。（365回に1回しか会えないレア店員です）" },
-  { genre: "ホラー", like: "スプラッターとホラー", say: "今日はホッケーマスクで店に立つ日。ホラー以外はすすめません。" },
-  { genre: "ホラー", like: "ゾンビ映画とハロウィン映画", say: "ウ〜…（10月最後の週だけ働いています）" },
-];
-function keeperCorner() {
-  const card = (x, i) => `<div class="kp-card kp-card-${i}">
-    <p class="kp-card-label">本日の店員</p>
-    <p class="kp-card-name">${esc(KEEPERS[i][0])}</p>
-    <p class="kp-card-say">「${esc(x.say)}」</p>
-    <dl class="kp-card-dl"><div><dt>得意ジャンル</dt><dd>${esc(x.like)}</dd></div></dl>
-    <a class="btn btn-small" href="${genreHref(x.genre)}">この店員のおすすめを見る ›</a>
-  </div>`;
-  return `
-<section class="keeper-corner" aria-labelledby="kp-h">
-  <h2 class="sr-only" id="kp-h">本日の店員</h2>
-  ${KEEPER_PROFILES.map(card).join("")}
-  <div class="kp-pick"><p class="kp-pick-h">店員を指名して探す</p>
-    <div class="chips">${KEEPER_PROFILES.slice(0, KEEPER_COUNT).map((x, i) => `<a class="chip" href="${genreHref(x.genre)}">${esc(KEEPERS[i][0])}<small>${esc(x.genre)}</small></a>`).join("")}</div>
-  </div>
 </section>`;
 }
 
