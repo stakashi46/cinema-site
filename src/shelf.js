@@ -288,16 +288,23 @@
   }
   $("month-prev").addEventListener("click", () => month("prev"));
   $("month-next").addEventListener("click", () => month("next"));
-  let sx = 0, sy = 0, st = 0;
-  const wrap = store.querySelector(".store-shelf-wrap");
-  wrap.addEventListener("touchstart", (e) => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
-  wrap.addEventListener("touchend", (e) => {
-    if (!st || cur.kind !== "new") return;
-    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    st = 0;
-    // 横に大きく動かしたときだけ（縦のスクロールとは区別する）。右へ動かすと前の月、左へ動かすと次の月
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) month(dx > 0 ? "prev" : "next");
+  // 看板・月のボタンの列・棚のどこでスワイプしてもよい。指を動かしている途中で判定する
+  // （スマホによっては、横に動かすと「指を離した」合図が届かないことがあるため）
+  let sx = 0, sy = 0, armed = false;
+  const zone = (el) => el && el.closest && el.closest(".shelf-sign, .month-nav, .store-shelf-wrap");
+  store.addEventListener("touchstart", (e) => {
+    armed = e.touches.length === 1 && cur.kind === "new" && Boolean(zone(e.target));
+    if (armed) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
   }, { passive: true });
+  store.addEventListener("touchmove", (e) => {
+    if (!armed) return;
+    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) { armed = false; return; } // 縦のスクロール
+    // 右へ動かすと前の月、左へ動かすと次の月
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { armed = false; month(dx > 0 ? "prev" : "next"); }
+  }, { passive: true });
+  store.addEventListener("touchend", () => { armed = false; }, { passive: true });
+  store.addEventListener("touchcancel", () => { armed = false; }, { passive: true });
 
   addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
   // 最初の棚を読み込む（ページはすでに表示されている）
