@@ -1572,13 +1572,15 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 @media print { .tab-bar { display: none; } }
 
 
-/* 新作の棚：前の月・次の月（右にスワイプで前の月） */
-.month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
-.month-btn { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-.month-btn:hover { background: var(--chip); }
-.month-btn[hidden] { display: inline-block !important; visibility: hidden; }
-.month-swipe { font-size: 12px; color: var(--muted); text-align: center; flex: 1; }
-.store-shelf-wrap, .store .shelf-sign, .month-nav { touch-action: pan-y; }
+/* 新作の棚：看板の左下に前の月、右下に次の月（右にスワイプで前の月） */
+.store .shelf-sign { position: relative; }
+.month-btn {
+  position: absolute; bottom: 8px; font: inherit; font-family: var(--font-num), var(--font-body); font-size: 15px; font-weight: 600; line-height: 1;
+  cursor: pointer; padding: 6px 10px; border-radius: 4px; border: 1px solid rgb(229 183 93 / .55); background: transparent; color: #e5b75d;
+}
+.month-btn:hover { background: rgb(229 183 93 / .15); }
+.month-prev { left: 10px; } .month-next { right: 10px; }
+.store-shelf-wrap, .store .shelf-sign { touch-action: pan-y; }
 .store-shelf.slide-prev { animation: shelf-slide-prev .35s ease-out; }
 .store-shelf.slide-next { animation: shelf-slide-next .35s ease-out; }
 @keyframes shelf-slide-prev { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -2506,11 +2506,10 @@ export function storeSection(movies, id = "") {
   <div class="store-bar">
     <label class="store-fx"><input type="checkbox" id="store-fx" checked> 歩くマンガ</label>
   </div>
-  <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
+  <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span><button type="button" class="month-btn month-prev" id="month-prev" hidden></button><button type="button" class="month-btn month-next" id="month-next" hidden></button></div>
   <div class="store-chars" id="store-chars" role="group" aria-label="この棚の中を1文字で探す" hidden></div>
   <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です（新作の棚は、日本で公開された日の順。右にスワイプすると前の月の新作が出ます）。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
-  <div class="month-nav" id="month-nav" hidden><button type="button" class="month-btn" id="month-prev"></button><span class="month-swipe">右にスワイプで前の月へ</span><button type="button" class="month-btn" id="month-next"></button></div>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
   <button type="button" class="btn btn-ghost store-more" id="store-more" hidden></button>
 </section>

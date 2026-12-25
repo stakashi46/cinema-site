@@ -41,12 +41,12 @@
     ch.hidden = !cur.chars?.length;
     ch.innerHTML = (cur.chars ?? []).map((x) => `<button type="button" class="chip" data-char="${esc(x.k)}">${esc(x.c)}</button>`).join("");
     // 新作の棚：前の月・次の月へのボタン（右にスワイプでも前の月へ）
-    const mn = $("month-nav"), mo = cur.kind === "new" ? cur.month : null;
-    mn.hidden = !mo;
-    if (mo) {
-      $("month-prev").hidden = !mo.prev; $("month-prev").textContent = mo.prev ? `‹ ${mo.prev.label}の新作` : "";
-      $("month-next").hidden = !mo.next; $("month-next").textContent = mo.next ? `${mo.next.label}の新作 ›` : "";
-    }
+    // 看板の左下に前の月、右下に次の月（押しても、スワイプしても切り替わる）
+    const mo = cur.kind === "new" ? cur.month : null;
+    $("month-prev").hidden = !mo?.prev; $("month-prev").textContent = mo?.prev ? `‹ ${mo.prev.label}` : "";
+    $("month-next").hidden = !mo?.next; $("month-next").textContent = mo?.next ? `${mo.next.label} ›` : "";
+    $("month-prev").setAttribute("aria-label", mo?.prev ? `${mo.prev.label}の新作へ` : "");
+    $("month-next").setAttribute("aria-label", mo?.next ? `${mo.next.label}の新作へ` : "");
     document.title = document.title.replace(/^[^｜]*/, `${cur.name}の棚（仮画面）`);
   }
   function drawMore() {
@@ -291,7 +291,7 @@
   // 看板・月のボタンの列・棚のどこでスワイプしてもよい。指を動かしている途中で判定する
   // （スマホによっては、横に動かすと「指を離した」合図が届かないことがあるため）
   let sx = 0, sy = 0, armed = false;
-  const zone = (el) => el && el.closest && el.closest(".shelf-sign, .month-nav, .store-shelf-wrap");
+  const zone = (el) => el && el.closest && el.closest(".shelf-sign, .store-shelf-wrap");
   store.addEventListener("touchstart", (e) => {
     armed = e.touches.length === 1 && cur.kind === "new" && Boolean(zone(e.target));
     if (armed) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
