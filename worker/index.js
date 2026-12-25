@@ -30,7 +30,7 @@ const PAGES = {
   "/my.html": async () => page.myPage(),
   "/admin.html": async (env) => page.adminPage(await allMovies(env)),
   "/features.html": async (env) => page.featuresPage(await allMovies(env)),
-  "/quiz.html": async () => page.layout({ title: "映画クイズ", current: "/quiz.html", path: "/quiz.html", description: "毎日変わる「今日の5問」と、全10問の映画カルト度 認定クイズ。キャッチコピー・あらすじ・予告編の問題に、制限時間とコンボで挑戦。", body: quizBody() }),
+  "/quiz.html": async () => page.layout({ title: "映画クイズ", current: "/quiz.html", path: "/quiz.html", description: "毎日変わる「今日の5問」と、全10問の映画カルト度 認定クイズ。キャッチコピー・あらすじ・写真の問題に、制限時間とコンボで挑戦。", body: quizBody() }),
 };
 
 export default {

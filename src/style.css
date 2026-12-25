@@ -1586,3 +1586,19 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 @keyframes shelf-slide-prev { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes shelf-slide-next { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .store-shelf.slide-prev, .store-shelf.slide-next { animation: none; } }
+
+/* スタンプで感想（作品ページの語り場の上） */
+.stamps { margin: 14px 0 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.stamps-h { font-size: 16px; margin: 0 0 4px; }
+.stamps .hint { margin: 0 0 10px; }
+.stamp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stamp { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: transform .12s, background .15s, border-color .15s; }
+.stamp:hover { border-color: var(--velvet); }
+.stamp:active { transform: scale(.94); }
+.stamp-e { font-size: 20px; line-height: 1; }
+.stamp-n { font-family: var(--font-num, inherit); font-weight: 600; min-width: 1ch; opacity: .75; }
+.stamp.is-on { background: var(--velvet-fill); border-color: var(--velvet-fill); color: var(--velvet-fill-ink); }
+.stamp.is-on .stamp-n { opacity: 1; }
+.stamp.pop-in .stamp-e { animation: stamp-pop .35s ease; }
+@keyframes stamp-pop { 0% { transform: scale(1); } 45% { transform: scale(1.45) rotate(-8deg); } 100% { transform: scale(1); } }
+@media (max-width: 520px) { .stamp { padding: 6px 10px; font-size: 13px; } .stamp-e { font-size: 18px; } }

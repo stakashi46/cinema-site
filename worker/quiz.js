@@ -317,12 +317,13 @@ function mame(P, m) {
 // ---------- 問題のセットを作る ----------
 // 認定クイズ：10問。1〜4問目やさしい、5〜8問目ふつう、9〜10問目むずかしい
 const PLAN = [
-  [1, "catch"], [1, "duelOld"], [1, "trailer"], [1, "synopsis"],
-  [2, "trivia"], [2, "photo"], [2, "trailer"], [2, "catch"],
+  // 予告編（動画）の問題は、うまく動かないことがあるため休止中（MAKERS には残してある）
+  [1, "catch"], [1, "duelOld"], [1, "duelLong"], [1, "synopsis"],
+  [2, "trivia"], [2, "photo"], [2, "director"], [2, "catch"],
   [3, "synopsis"], [3, "director"],
 ];
 // 今日の5問：日付で決まる問題。みんな同じ問題に挑戦する
-const DAILY_PLAN = [[1, "catch"], [1, "duelOld"], [2, "trailer"], [2, "synopsis"], [3, "duelLong"]];
+const DAILY_PLAN = [[1, "catch"], [1, "duelOld"], [2, "director"], [2, "synopsis"], [3, "duelLong"]];
 const MAKERS = { director: qDirector, photo: qPhoto, trailer: qTrailer, catch: qCatch, synopsis: qSynopsis, duelOld: qDuelOld, duelLong: qDuelLong };
 const FALLBACK = ["catch", "synopsis", "duelOld", "director", "duelLong"];
 // 制限時間（秒）。予告編は動画を見る時間、あらすじは読む時間を足す
@@ -383,13 +384,13 @@ export function quizBody() {
       </div>
       <div class="quiz-mode">
         <h2>映画カルト度 認定クイズ</h2>
-        <p>全10問。キャッチコピー、あらすじ、予告編、どっちが古い？など、いろいろな問題が出ます。問題は毎回変わります。</p>
+        <p>全10問。キャッチコピー、あらすじ、写真、どっちが古い？など、いろいろな問題が出ます。問題は毎回変わります。</p>
         <button type="button" class="btn btn-large btn-ghost" data-quiz-go>認定クイズをはじめる</button>
       </div>
     </div>
     <h2 class="quiz-rules-h">遊び方</h2>
     <ul class="quiz-rules">
-      <li>1問ごとに<b>制限時間</b>があります（ふつうは15秒。予告編・あらすじの問題は長め）。</li>
+      <li>1問ごとに<b>制限時間</b>があります（ふつうは15秒。あらすじの問題は長め）。</li>
       <li>正解すると100点。<b>早く答えるほどボーナス</b>（最大100点）がつきます。</li>
       <li>続けて正解すると<b>コンボ</b>！2連続で+50点、3連続で+100点…（最大+200点）。</li>
       <li>答えたあとの「豆知識」ボタンで、その映画のちょっとした話が読めます。</li>

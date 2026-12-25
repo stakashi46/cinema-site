@@ -521,7 +521,7 @@ function quizCorner() {
   <a class="quiz-corner-link" href="/quiz.html">${QUIZ_ICON}
     <span class="quiz-corner-text">
       <span class="quiz-corner-title" id="quiz-corner-h">映画クイズ</span>
-      <span class="quiz-corner-sub">毎日0時に変わる「今日の5問」と、10問の「カルト度 認定クイズ」。キャッチコピー・あらすじ・予告編の問題に挑戦！</span>
+      <span class="quiz-corner-sub">毎日0時に変わる「今日の5問」と、10問の「カルト度 認定クイズ」。キャッチコピー・あらすじ・写真の問題に挑戦！</span>
     </span>
     <span class="btn quiz-corner-btn">挑戦する</span>
   </a>
@@ -627,6 +627,21 @@ function popBox(m) {
 </section>`;
 }
 
+// スタンプ（コメントを書かない人も、ワンタップで感想を残せる）
+const STAMP_LIST = [
+  ["up", "👍", "よかった"], ["down", "👎", "いまいち"], ["cry", "😭", "泣けた"], ["laugh", "😂", "笑えた"],
+  ["scary", "😱", "怖かった"], ["hot", "🔥", "アツい"], ["think", "🤔", "考えさせられた"], ["heart", "💗", "キュンとした"],
+];
+function stampBox(m) {
+  return `
+<section class="stamps" id="stamps" aria-labelledby="stamps-h" data-stamps data-movie="${esc(m.slug)}">
+  <h2 id="stamps-h" class="stamps-h">スタンプで感想</h2>
+  <p class="hint">タップするだけで感想を残せます（いくつでも・もう一度で取り消し）。</p>
+  <div class="stamp-row">${STAMP_LIST.map(([k, e, l]) => `<button type="button" class="stamp" data-stamp="${k}" aria-pressed="false"><span class="stamp-e" aria-hidden="true">${e}</span><span class="stamp-l">${l}</span><b class="stamp-n" data-n>0</b></button>`).join("")}</div>
+  <p class="hint" data-stamp-msg aria-live="polite"></p>
+</section>`;
+}
+
 function chatBox(m) {
   return `
 <section class="chat" id="chat" aria-labelledby="chat-h" data-chat data-movie="${esc(m.slug)}">
@@ -634,6 +649,7 @@ function chatBox(m) {
   <h2 id="chat-h" class="page-title">『${esc(m.title)}』好きの語り場</h2>
   <p class="lead">この作品が好きな人同士で、気軽に語り合いましょう。ネタバレを書くときは、最初に「※ネタバレ」と付けてください（タップするまで隠れます）。</p>
   <p class="lead">書き込むときに<b>点数（10点満点）</b>も付けられます。みんなの点数の平均が、作品の点数になります。点数はひとり1つまでで、付け直すと新しい点数に置きかわります。</p>
+  ${stampBox(m)}
   <div class="chat-log" data-log aria-live="polite" tabindex="0">
     <p class="empty" data-status>メッセージを読み込んでいます…</p>
   </div>
@@ -1516,7 +1532,7 @@ ${halloweenShelf(movies, {}, { limit: 4, exclude: m.slug })}`;
     ogImage: m.shareImage ? { src: m.shareImage, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` }
       : m.source === "user" ? null : { src: `/og/${encodeURIComponent(m.slug)}.jpg`, w: 900, h: 473, alt: `${m.title}（${m.year}）のカード` },
     description: `${m.title}（${m.year}年${m.director ? `・${m.director}監督` : ""}）の作品情報・あらすじ・みんなの点数と Fun fact。${m.catch ?? ""}`, body, jsonLd,
-    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>`,
+    head: `\n<script src="/posts.js" defer></script>\n<script src="/chat.js" defer></script>\n<script src="/marks.js" defer></script>\n<script src="/pops.js" defer></script>\n<script src="/stamps.js" defer></script>`,
   });
 }
 

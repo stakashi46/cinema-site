@@ -92,6 +92,11 @@ export function ensureSchema(db) {
         pop_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (pop_id, ip_hash))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS pop_reports (
         pop_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (pop_id, ip_hash))`),
+      // スタンプ（コメントなしで気軽に残せる感想）。ひとりが同じスタンプを押せるのは1回
+      db.prepare(`CREATE TABLE IF NOT EXISTS stamps (
+        movie TEXT NOT NULL, ip_hash TEXT NOT NULL, kind TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        PRIMARY KEY (movie, ip_hash, kind))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])

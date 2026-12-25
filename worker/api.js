@@ -755,6 +755,37 @@ async function reportPop(env, request, id) {
   return json({ ok: true });
 }
 
+// ---------- スタンプ（コメントを書かなくても、ワンタップで感想を残せる） ----------
+// up と down は、どちらか一方だけ。ほかのスタンプはいくつでも押せる。もう一度押すと取り消し
+export const STAMPS = ["up", "down", "cry", "laugh", "scary", "hot", "think", "heart"];
+async function stampState(env, movie, ip) {
+  const { results } = await env.DB.prepare("SELECT kind, COUNT(*) AS n, SUM(ip_hash = ?) AS mine FROM stamps WHERE movie = ? GROUP BY kind").bind(ip, movie).all();
+  const counts = {}, mine = [];
+  for (const r of results) { counts[r.kind] = r.n; if (r.mine) mine.push(r.kind); }
+  return { counts, mine };
+}
+async function listStamps(env, request, url) {
+  const movie = String(url.searchParams.get("movie") ?? "");
+  if (!movie) return fail(400, "作品が見つかりません。");
+  return json(await stampState(env, movie, await ipHash(request)));
+}
+async function toggleStamp(env, request) {
+  const data = await request.json().catch(() => ({}));
+  const movie = String(data.movie ?? ""), kind = String(data.kind ?? "");
+  if (!STAMPS.includes(kind)) return fail(400, "スタンプを選び直してください。");
+  if (!(await findMovie(env, movie))) return fail(400, "作品が見つかりません。");
+  const ip = await ipHash(request);
+  const del = await env.DB.prepare("DELETE FROM stamps WHERE movie = ? AND ip_hash = ? AND kind = ?").bind(movie, ip, kind).run();
+  if (!del.meta.changes) {
+    const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM stamps WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')").bind(ip).first();
+    if (n >= 120) return fail(429, "スタンプを押しすぎです。時間をおいてお試しください。");
+    const other = kind === "up" ? "down" : kind === "down" ? "up" : null;
+    if (other) await env.DB.prepare("DELETE FROM stamps WHERE movie = ? AND ip_hash = ? AND kind = ?").bind(movie, ip, other).run();
+    await env.DB.prepare("INSERT OR IGNORE INTO stamps (movie, ip_hash, kind) VALUES (?, ?, ?)").bind(movie, ip, kind).run();
+  }
+  return json({ ok: true, ...(await stampState(env, movie, ip)) });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -788,6 +819,8 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "chat" && !b && m === "GET") return listChat(env, url);
   if (a === "chat" && !b && m === "POST") return createChat(env, request);
   if (a === "chat" && b && c === "report" && m === "POST") return reportChat(env, request, Number(b));
+  if (a === "stamps" && !b && m === "GET") return listStamps(env, request, url);
+  if (a === "stamps" && !b && m === "POST") return toggleStamp(env, request);
   if (a === "marks") return handleMarks(env, request, url, b);
   if (a === "pops" && !b && m === "GET") return listPops(env, request, url);
   if (a === "pops" && !b && m === "POST") return createPop(env, request);
