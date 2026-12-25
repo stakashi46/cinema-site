@@ -1412,7 +1412,6 @@ a.chip:hover small { color: inherit; }
 .quiz-level { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--chip); }
 .quiz-level[data-level="2"] { background: #3fd0c9; color: #120c20; }
 .quiz-level[data-level="3"] { background: #ff4f9a; color: #120c20; }
-.quiz-level[data-level="4"] { background: #120c20; color: #f6d743; outline: 2px solid #f6d743; }
 .quiz-score { margin-left: auto; color: var(--muted); font-size: 14px; }
 .quiz-bar { height: 6px; background: var(--chip); border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
 .quiz-bar span { display: block; height: 100%; background: var(--velvet); transition: width .3s; }
@@ -1507,7 +1506,6 @@ details.house-rules[open] > summary { margin-bottom: 6px; }
 @media (max-width: 560px) { .quiz-corner-link { flex-wrap: wrap; } .quiz-corner-icon { width: 104px; height: 104px; } .quiz-corner-btn { width: 100%; text-align: center; } }
 /* 今月の新作の棚 */
 .store-new { margin: 10px 0; }
-.shelf-divider.is-date { text-orientation: mixed; letter-spacing: 0; font-size: 12px; }
 /* 作品をさがす：1つのボタンにまとめる（中に検索・50音・公開年・ジャンル） */
 .side-find { margin-bottom: 12px; }
 .side-find > summary { list-style: none; }
@@ -1520,5 +1518,5 @@ details.house-rules[open] > summary { margin-bottom: 6px; }
 .side-find-body { display: grid; gap: 10px; margin-top: 12px; }
 .side-find-body > .side-box { margin: 0; }
 /* 今月の新作の棚：ソフトは黒いケース */
-.store-shelf.is-new .spine { background: linear-gradient(90deg, #08080a, #26262b 45%, #060608); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 2px 0 rgb(0 0 0 / .5); }
-.store-shelf.is-new .spine-year { color: var(--gold); opacity: 1; }
+.store-shelf[data-kind="new"] .spine { background: linear-gradient(90deg, #08080a, #26262b 45%, #060608); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 2px 0 rgb(0 0 0 / .5); }
+.store-shelf[data-kind="new"] .spine-year { color: var(--gold); opacity: 1; }

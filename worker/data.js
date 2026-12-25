@@ -2,7 +2,7 @@
 import staticMovies from "../data/movies.json";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
-import { cleanTitle, normTitle } from "./lib.js";
+import { cleanTitle, normTitle, jstToday, hashStr } from "./lib.js";
 import { shortTitle, franchiseSet } from "./short.js";
 
 export const STAFF_NAME = "S.S.B店員";
@@ -212,11 +212,6 @@ async function cardPhotos(env, slug) {
   }]));
 }
 
-function dayHash(s) {
-  let h = 2166136261;
-  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
-  return h;
-}
 
 // 作品ごとに、いちばん「いいね」が多い推しポップ（同じなら先に書かれたもの）{ slug: { id, name, body, likes } }
 async function topPops(env) {
@@ -246,9 +241,9 @@ export async function allMovies(env) {
   for (const u of users) list.push({ ...withRatings(u, ratings[u.slug]), ...photos[u.slug], pop: pops[u.slug] ?? null, popToday: false, short: shortTitle(u.title, ADMIN_FRANCHISE) });
   // カードにポップを貼るのは、その日の厳選3作品だけ（日本時間の日付で決まる。同じ日はだれが見ても同じ）
   // ポップのある作品は毎回新しく作ったものなので、ここで書き換えても使い回しの作品には影響しない
-  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const day = jstToday().key;
   const withPop = list.filter((m) => m.pop);
-  const picks = new Set(withPop.map((m) => m.slug).sort((x, y) => dayHash(`${day}:${x}`) - dayHash(`${day}:${y}`)).slice(0, 3));
+  const picks = new Set(withPop.map((m) => m.slug).sort((x, y) => hashStr(`${day}:${x}`) - hashStr(`${day}:${y}`)).slice(0, 3));
   for (const m of withPop) m.popToday = picks.has(m.slug);
   return list;
 }

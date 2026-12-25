@@ -6,7 +6,7 @@ import peopleYomi from "../data/people-yomi.json";
 // あいうえお順の並び（slug の列）。デプロイのとき build.mjs が作っておく（毎回 8000本以上を並べ替えないため）
 import yomiSorted from "./gen/yomi-order.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
-import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator } from "./lib.js";
+import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator, jstToday, hashStr } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
@@ -643,15 +643,6 @@ function chatBox(m) {
 // いま語られている作品（カード＋最新の書き込みの吹き出し）
 // ---------- 今日の1本（くじ引き） ----------
 // 日本時間の日付から、その日の1本を決める（同じ日はだれが見ても同じ作品）
-function jstToday() {
-  const d = new Date(Date.now() + 9 * 3600 * 1000);
-  return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
-}
-function hashStr(s) {
-  let h = 2166136261;
-  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
-  return h;
-}
 const shortText = (s, n) => {
   const t = String(s ?? "").replace(/\s+/g, " ").trim();
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
@@ -2374,9 +2365,11 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);
   let shelf, all;
   if (id === "new") {
+    // 今月の新作は、日本の公開日の順（仕切り板なし）。いちばんよく開く棚なので、並べた結果を覚えておく
     const { key, m } = jstToday();
     const ym = key.slice(0, 7);
-    all = movies.filter((x) => String(x.jp ?? "").startsWith(ym));
+    all = memoized(`shelfNew:${ym}`, movies, () => movies.filter((x) => String(x.jp ?? "").startsWith(ym))
+      .map((x) => [x.jp + yomiKey(x.yomi).key, x]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1]));
     shelf = { id: "new", name: `${m}月の新作`, kind: "new" };
   } else if (String(id).startsWith("d:")) {
     const want = normName(id.slice(2));
@@ -2404,9 +2397,7 @@ export function shelfJson(movies, id = "", offset = 0, at = "") {
   // あいうえお順（英数字で始まる作品は棚の最後）。軽い並べ替えの目印を使う
   // 年代の棚は、公開年の古い順。同じ年の中はあいうえお順。仕切り板は年ごと
   const byYear = shelf.kind === "decade";
-  // 今月の新作は、日本の公開日の順。仕切り板は公開日ごと
-  if (shelf.kind === "new") all = all.map((m) => [m.jp + yomiKey(m.yomi).key, m]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1]);
-  else all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
+  if (shelf.kind !== "new") all = all.map((m) => [yomiKey(m.yomi).key, m]).sort(byYear
     ? (a, b) => a[1].year - b[1].year || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
     : (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1].year - b[1].year)).map((x) => x[1]);
   // 50音の棚は、最初の1文字ごとに仕切り板を立てる

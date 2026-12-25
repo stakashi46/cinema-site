@@ -1,8 +1,9 @@
 // 映画クイズ（/quiz.html と /quiz.json）
 // 問題はサイトの作品データ（監督・出演者・公開年・製作国・受賞記録・コモンズの写真）から、毎回ランダムに作ります。
 // それに加えて、手で書いた雑学問題（TRIVIA）を少しまぜます。
-// 1回20問。前半はやさしく、後半ほど難しくなります。正解数でカルト度を認定します。
-import { warehouseIndex, AWARDS } from "./warehouse.js";
+// 認定クイズは1回10問（前半はやさしく、後半ほど難しい）。点数でカルト度を認定します。「今日の5問」は日付で決まる5問。
+import { warehouseIndex } from "./warehouse.js";
+import { jstToday } from "./lib.js";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
 import trailerList from "../data/trailers.json";
@@ -114,14 +115,13 @@ function pool(movies) {
     if (m.year >= 1975) fame += 1;
     if (m.year >= 1995) fame += 1;
     if (us) fame += 1;
-    m._fame = fame;
     // やさしい：おすすめ作品・クイズ用キャッチコピーのある作品・公式予告編のある作品、
     // それに1975年以降のアカデミー賞／日本アカデミー賞の「作品賞」と「監督賞」の作品
     const top = honors.some((h) => (h.award === "academy" || h.award === "japan-academy") && /作品賞|監督賞/.test(h.label));
     const known = seedPops[m.slug] || catchCopy[m.slug] || m.catch || TRAILER_SLUGS.has(m.slug);
     const easy = known || (top && m.year >= 1975 && us);
     // ふつう：アカデミー賞・日本アカデミー賞・三大映画祭の最高賞などの記録がある1960年以降の作品
-    const big = honors.some((h) => h.award !== "academy" && h.award !== "japan-academy" ? /パルム|金獅子|金熊/.test(h.label) : true);
+    const big = oscar || honors.some((h) => /パルム|金獅子|金熊/.test(h.label));
     fame = easy ? 9 : big && m.year >= 1960 ? 4 : Math.min(fame, 2);
     m._fame = fame;
     m._tier = easy ? 1 : fame >= 4 ? 2 : 3;
@@ -131,12 +131,20 @@ function pool(movies) {
   // 知らない作品ばかりにならないよう、「むずかしい」も有名な作品（ふつう）から出す
   tiers[3] = tiers[2];
   const directors = [[], [], [], []], cast = [[], [], [], []];
-  for (const t of [1, 2, 3]) {
+  for (const t of [1, 2]) {
     directors[t] = [...new Set(tiers[t].flatMap((m) => people(m.director)))];
     cast[t] = [...new Set(tiers[t].flatMap((m) => (m.cast ?? []).slice(0, 3)))];
   }
+  directors[3] = directors[2]; cast[3] = cast[2];
+  // 豆知識の「監督のほかの作品」用：監督名 → 有名な順の作品（やさしい・ふつうの作品だけ）
+  const byDirector = new Map();
+  for (const m of film) {
+    if (m._tier > 2) continue;
+    for (const d of people(m.director)) { if (!byDirector.has(d)) byDirector.set(d, []); byDirector.get(d).push(m); }
+  }
+  for (const list of byDirector.values()) list.sort((x, y) => (y._fame ?? 0) - (x._fame ?? 0));
   const photos = film.filter((m) => commonsPhotos[m.slug]?.photo);
-  POOL = { sig, tiers, directors, cast, photos, all: film, bySlug: new Map(film.map((m) => [m.slug, m])) };
+  POOL = { sig, thisYear, tiers, directors, cast, photos, byDirector, all: film, bySlug: new Map(film.map((m) => [m.slug, m])) };
   return POOL;
 }
 
@@ -152,68 +160,6 @@ function qDirector(P, level, used) {
   const cand = [...new Set(shuffle(near).slice(0, 80).flatMap((x) => people(x.director)))];
   const c = choices(mine[0], cand.length >= 6 ? cand : P.directors[level], (d) => mine.includes(d));
   return c && { kind: "監督", film: m, q: `『${m.title}』（${m.year}年）の監督は誰？`, choices: c, answer: mine[0] };
-}
-function qCast(P, level, used) {
-  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && (x.cast ?? []).length >= 2));
-  if (!m) return null;
-  const mine = (m.cast ?? []).map(clean);
-  const correct = pick(mine.slice(0, 2));
-  // 同じ国の作品に出ている俳優から、紛らわしい候補を選ぶ
-  const home = countries(m.country)[0] ?? "";
-  const near = P.all.filter((x) => (x.country ?? "").startsWith(home) && x.slug !== m.slug).slice(0, 4000);
-  const cand = [...new Set(shuffle(near).slice(0, 60).flatMap((x) => (x.cast ?? []).slice(0, 2).map(clean)))];
-  const c = choices(correct, cand, (n) => mine.includes(n) || people(m.director).includes(n));
-  return c && { kind: "出演者", film: m, q: `『${m.title}』（${m.year}年）に出演しているのは誰？`, choices: c, answer: correct };
-}
-function qYear(P, level, used) {
-  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && x.year >= 1900));
-  if (!m) return null;
-  const d = decade(m.year);
-  const now = decade(new Date().getFullYear());
-  const cand = [];
-  for (let x = d - 40; x <= d + 40; x += 10) if (x >= 1890 && x <= now && x !== d) cand.push(`${x}年代`);
-  const near = cand.sort((a, b) => Math.abs(parseInt(a) - d) - Math.abs(parseInt(b) - d)).slice(0, 4);
-  const c = choices(`${d}年代`, near);
-  return c && { kind: "公開年", film: m, q: `『${m.title}』（監督：${people(m.director)[0]}）が公開されたのはいつ？`, choices: c, answer: `${d}年代`, explain: `${m.year}年の作品です。` };
-}
-const COUNTRY_POOL = ["アメリカ", "イギリス", "フランス", "イタリア", "ドイツ", "日本", "韓国", "中国", "香港", "台湾", "スペイン", "スウェーデン", "デンマーク", "ロシア", "ソビエト連邦", "インド", "メキシコ", "ブラジル", "カナダ", "オーストラリア", "イラン", "ポーランド"];
-function qCountry(P, level, used) {
-  const m = pick(P.tiers[level].filter((x) => !used.has(x.slug) && countries(x.country).length === 1 && COUNTRY_POOL.includes(countries(x.country)[0])));
-  if (!m) return null;
-  const correct = countries(m.country)[0];
-  const c = choices(correct, COUNTRY_POOL);
-  return c && { kind: "製作国", film: m, q: `『${m.title}』（${m.year}年・監督：${people(m.director)[0]}）は、どこの国の映画？`, choices: c, answer: correct };
-}
-function qOldest(P, level, used) {
-  const films = [];
-  for (const m of shuffle(P.tiers[level])) {
-    if (used.has(m.slug)) continue;
-    if (films.some((f) => Math.abs(f.year - m.year) < 4 || f.title === m.title)) continue;
-    films.push(m);
-    if (films.length === 4) break;
-  }
-  if (films.length < 4) return null;
-  const old = films.reduce((a, b) => (a.year <= b.year ? a : b));
-  return { kind: "公開年", film: old, q: "この中で、いちばん古い映画はどれ？", choices: shuffle(films.map((f) => f.title)), answer: old.title,
-    explain: films.slice().sort((a, b) => a.year - b.year).map((f) => `${f.title}（${f.year}年）`).join("、") };
-}
-// 受賞クイズ：アカデミー賞・カンヌ・ヴェネツィア・ベルリン・日本アカデミー賞の最高賞
-function qAward(P, level, used) {
-  const ids = level === 1 ? ["academy", "japan-academy"] : level === 2 ? ["academy", "cannes", "venice", "berlin", "japan-academy"] : ["cannes", "venice", "berlin", "academy"];
-  const a = AWARDS.find((x) => x.id === pick(ids));
-  if (!a) return null;
-  const [cat, catName] = a.cats[0];
-  const ok = (r) => !r.note && (r[cat] ?? []).length === 1 && r[cat][0].title;
-  const rows = a.rows.filter((r) => ok(r) && (level === 1 ? r.year >= 1985 : level === 2 ? r.year >= 1965 : r.year < 1990));
-  const r = pick(rows);
-  if (!r) return null;
-  const correct = r[cat][0].title;
-  const near = a.rows.filter((x) => ok(x) && x !== r && Math.abs(x.year - r.year) <= 12).map((x) => x[cat][0].title);
-  const c = choices(correct, near);
-  if (!c) return null;
-  const film = P.all.find((m) => m.title === correct && Math.abs(m.year - r.year) <= 2);
-  if (film && used.has(film.slug)) return null;
-  return { kind: "受賞", film: film ?? null, q: `${r.label}の${a.name}で、${catName.replace(/（.*）/, "")}をとった作品は？`, choices: c, answer: correct };
 }
 // 写真クイズ：ウィキメディア・コモンズの自由に使える写真（古いポスターや場面写真）
 function qPhoto(P, level, used) {
@@ -246,8 +192,9 @@ function qTrailer(P, level, used) {
   const name = `『${m.title}』`;
   const home = countries(m.country)[0] ?? "";
   const near = shuffle(P.all.filter((x) => x.slug !== m.slug && (x.country ?? "").startsWith(home) && Math.abs(x.year - m.year) <= 15 && x._tier <= 2)).slice(0, 80);
-  if (level <= 1 && (m.cast ?? []).length) {
-    const mine = (m.cast ?? []).map(clean);
+  const cast = (m.cast ?? []).map(clean);
+  if (level <= 1 && cast.length) {
+    const mine = cast;
     const cand = [...new Set(near.flatMap((x) => (x.cast ?? []).slice(0, 2).map(clean)))];
     const c = choices(mine[0], cand, (n) => mine.includes(n) || people(m.director).includes(n));
     if (c) return { kind: "予告編", film: m, q: `予告編の映画${name}。主演は誰？`, choices: c, answer: mine[0], video,
@@ -261,7 +208,7 @@ function qTrailer(P, level, used) {
       explain: `${name}（${m.year}年）の監督は${mine[0]}です。` };
   }
   // むずかしい：公開年をぴったり当てる
-  const years = [m.year - 2, m.year - 1, m.year + 1, m.year + 2, m.year - 3, m.year + 3].filter((y) => y <= new Date().getFullYear());
+  const years = [m.year - 2, m.year - 1, m.year + 1, m.year + 2, m.year - 3, m.year + 3].filter((y) => y <= P.thisYear);
   const c = choices(`${m.year}年`, years.map((y) => `${y}年`));
   return c && { kind: "予告編", film: m, q: `予告編の映画${name}。公開されたのは何年？`, choices: c, answer: `${m.year}年`, video,
     explain: `${name}は${m.year}年の作品です。` };
@@ -356,7 +303,7 @@ function mame(P, m) {
   if (h.length) out.push(`${h.join("、")}に選ばれています。`);
   const d = people(m.director)[0];
   if (d) {
-    const other = P.all.filter((x) => x.slug !== m.slug && x._tier <= 2 && people(x.director).includes(d)).sort((x, y) => (y._fame ?? 0) - (x._fame ?? 0)).slice(0, 2);
+    const other = (P.byDirector.get(d) ?? []).filter((x) => x.slug !== m.slug).slice(0, 2);
     if (other.length) out.push(`監督の${d}は、${other.map((x) => `『${x.title}』（${x.year}年）`).join("や")}も手がけています。`);
   }
   if (m.original && m.original !== m.title && /[A-Za-z]/.test(m.original)) out.push(`原題は「${m.original}」です。`);
@@ -376,23 +323,19 @@ const PLAN = [
 ];
 // 今日の5問：日付で決まる問題。みんな同じ問題に挑戦する
 const DAILY_PLAN = [[1, "catch"], [1, "duelOld"], [2, "trailer"], [2, "synopsis"], [3, "duelLong"]];
-const MAKERS = { director: qDirector, cast: qCast, year: qYear, country: qCountry, oldest: qOldest, award: qAward, photo: qPhoto, trailer: qTrailer,
-  catch: qCatch, synopsis: qSynopsis, duelOld: qDuelOld, duelLong: qDuelLong };
+const MAKERS = { director: qDirector, photo: qPhoto, trailer: qTrailer, catch: qCatch, synopsis: qSynopsis, duelOld: qDuelOld, duelLong: qDuelLong };
 const FALLBACK = ["catch", "synopsis", "duelOld", "director", "duelLong"];
 // 制限時間（秒）。予告編は動画を見る時間、あらすじは読む時間を足す
 const TIME = { "予告編": 30, "あらすじ": 25, "キャッチコピー": 20 };
 
-// 日本時間の今日の日付（YYYY-MM-DD）
-export function todayJst() {
-  return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-}
-
+let DAILY = null; // { key, json }：今日の5問（日付と作品データが同じなら作り直さない）
 export function quizJson(movies, opts = {}) {
   const daily = !!opts.daily;
-  const date = todayJst();
+  const date = jstToday().key;
+  const P = pool(movies);
+  if (daily && DAILY?.key === date + P.sig) return DAILY.json;
   RAND = daily ? seeded("ssb-daily-" + date) : Math.random;
   try {
-    const P = pool(movies);
     const used = new Set(), usedTrivia = new Set();
     const questions = [];
     (daily ? DAILY_PLAN : PLAN).forEach(([level, kind], i) => {
@@ -408,7 +351,9 @@ export function quizJson(movies, opts = {}) {
         explain: q.explain ?? "", film: q.film ? filmRef(q.film) : null, photo: q.photo ?? null, video: q.video ?? null,
         mame: mame(P, q.film), time: TIME[q.kind] ?? 15 });
     });
-    return JSON.stringify({ daily, date, questions });
+    const json = JSON.stringify({ date, questions });
+    if (daily) DAILY = { key: date + P.sig, json };
+    return json;
   } finally {
     RAND = Math.random;
   }

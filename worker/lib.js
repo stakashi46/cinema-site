@@ -90,3 +90,15 @@ export const findNgWords = (s) => NG_WORDS.filter((w) => String(s ?? "").include
 export const hasNgWord = (s) => findNgWords(s).length > 0;
 export const ngMessage = (words, label) =>
   `${label ? `「${label}」に、` : ""}使えない言葉「${words.join("」「")}」が入っています。この部分の表現を変えてください。`;
+
+// 日本時間の今日（key は YYYY-MM-DD）。「今日の1本」「今日の5問」「店内販売の入れ替え」などで共通に使う
+export function jstToday() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { key: d.toISOString().slice(0, 10), m: d.getUTCMonth() + 1, day: d.getUTCDate(), w: "日月火水木金土"[d.getUTCDay()] };
+}
+// 文字列から決まる数（FNV-1a）。日付ごとの並べ替えなど、同じ日はだれが見ても同じ結果にしたいときに使う
+export function hashStr(s) {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return h;
+}

@@ -41,12 +41,15 @@
     box.appendChild(x);
   }
 
+  // 問題を読み込んでいるあいだは、2つの開始ボタンを押せなくする
+  function lock(v) { root.querySelectorAll("[data-quiz-go],[data-quiz-daily]").forEach(function (b) { b.disabled = v; }); }
+
   function start(m) {
     mode = m;
     if (mode === "daily" && loadDaily(todayJst())) { refreshStart(); return; }
     var msg = $("[data-quiz-msg]");
     msg.textContent = "問題を用意しています…";
-    root.querySelectorAll("[data-quiz-go],[data-quiz-daily]").forEach(function (b) { b.disabled = true; });
+    lock(true);
     fetch("/quiz.json" + (mode === "daily" ? "?daily=1" : ""), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       qs = d.questions || []; date = d.date || todayJst();
       i = 0; points = 0; correct = 0; combo = 0; maxCombo = 0; log = [];
@@ -54,16 +57,17 @@
       msg.textContent = "";
       show("play"); render();
     }).catch(function () { msg.textContent = "問題を読み込めませんでした。時間をおいてもう一度お試しください。"; })
-      .then(function () { root.querySelectorAll("[data-quiz-go],[data-quiz-daily]").forEach(function (b) { b.disabled = false; }); });
+      .then(function () { lock(false); });
   }
 
   // ---------- 制限時間 ----------
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  // 0.1秒ごとに呼ばれるので、要素は最初に1回だけ探しておき、秒の数字は変わったときだけ書きかえる
+  var tBox = $("[data-quiz-timer]"), tBar = $("[data-quiz-tbar]"), tNum = $("[data-quiz-tnum]"), tShown = -1;
   function tick() {
-    var left = Math.max(0, limit - (performance.now() - t0));
-    $("[data-quiz-tbar]").style.width = (left / limit * 100) + "%";
-    $("[data-quiz-tnum]").textContent = Math.ceil(left / 1000);
-    $("[data-quiz-timer]").classList.toggle("is-hurry", left < 5000);
+    var left = Math.max(0, limit - (performance.now() - t0)), sec = Math.ceil(left / 1000);
+    tBar.style.width = (left / limit * 100) + "%";
+    if (sec !== tShown) { tShown = sec; tNum.textContent = sec; tBox.classList.toggle("is-hurry", sec <= 5); }
     if (left <= 0) answer(null, null);
   }
 
@@ -130,7 +134,7 @@
     // 制限時間スタート
     stopTimer();
     limit = (q.time || 15) * 1000; t0 = performance.now();
-    $("[data-quiz-timer]").hidden = false;
+    tBox.hidden = false; tShown = -1;
     tick(); timer = setInterval(tick, 100);
   }
 
@@ -166,8 +170,7 @@
       var mb = el("button", "btn btn-ghost quiz-mame-btn", "💡 豆知識");
       mb.type = "button"; mb.setAttribute("aria-expanded", "false");
       var mbox = el("div", "quiz-mame"); mbox.hidden = true;
-      var h = el("p", "quiz-mame-h", q.film ? "『" + q.film.title + "』の豆知識" : "豆知識");
-      mbox.appendChild(h);
+      mbox.appendChild(el("p", "quiz-mame-h", q.film ? "『" + q.film.title + "』の豆知識" : "豆知識"));
       var ul = el("ul");
       q.mame.forEach(function (t) { ul.appendChild(el("li", "", t)); });
       mbox.appendChild(ul);
