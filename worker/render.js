@@ -2413,13 +2413,21 @@ export function shelfSearch(movies, q) {
 export function shelfJson(movies, id = "", offset = 0, at = "") {
   const genres = shelfGenres(movies);
   let shelf, all;
-  if (id === "new") {
-    // 今月の新作は、日本の公開日の順（仕切り板なし）。いちばんよく開く棚なので、並べた結果を覚えておく
-    const { key, m } = jstToday();
-    const ym = key.slice(0, 7);
+  if (id === "new" || /^new:\d{4}-\d{2}$/.test(String(id))) {
+    // 新作の棚は、日本の公開日の順（仕切り板なし）。「new」は今月、「new:2026-11」はその月。
+    // 横にスワイプすると、前の月・次の月の新作の棚に切り替わる（今月より先へは行かない）
+    const thisYm = jstToday().key.slice(0, 7);
+    let ym = id === "new" ? thisYm : id.slice(4);
+    if (ym > thisYm) ym = thisYm;
+    const first = memoized("jpFirst", movies, () => movies.reduce((a, x) => (x.jp && String(x.jp).slice(0, 7) < a ? String(x.jp).slice(0, 7) : a), thisYm));
+    if (ym < first) ym = first;
+    const shift = (k) => { const [y, mo] = ym.split("-").map(Number); const d = new Date(Date.UTC(y, mo - 1 + k, 1)); return d.toISOString().slice(0, 7); };
     all = memoized(`shelfNew:${ym}`, movies, () => movies.filter((x) => String(x.jp ?? "").startsWith(ym))
       .map((x) => [x.jp + yomiKey(x.yomi).key, x]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1]));
-    shelf = { id: "new", name: `${m}月の新作`, kind: "new" };
+    const label = (k) => `${Number(k.slice(5))}月`;
+    const prev = ym > first ? shift(-1) : null, next = ym < thisYm ? shift(1) : null;
+    shelf = { id: ym === thisYm ? "new" : `new:${ym}`, name: `${ym.slice(0, 4) === thisYm.slice(0, 4) ? "" : `${ym.slice(0, 4)}年`}${label(ym)}の新作`, kind: "new",
+      month: { cur: ym === thisYm, prev: prev && { id: `new:${prev}`, label: label(prev) }, next: next && { id: next === thisYm ? "new" : `new:${next}`, label: label(next) } } };
   } else if (String(id).startsWith("d:")) {
     const want = normName(id.slice(2));
     all = movies.filter((m) => directorsOf(m).some((d) => normName(d) === want));
@@ -2500,8 +2508,9 @@ export function storeSection(movies, id = "") {
   </div>
   <div class="shelf-sign"><span class="shelf-kind" id="shelf-kind"></span><h2 id="shelf-name"></h2><span class="shelf-count" id="shelf-count"></span></div>
   <div class="store-chars" id="store-chars" role="group" aria-label="この棚の中を1文字で探す" hidden></div>
-  <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です（今月の新作の棚は、日本で公開された日の順）。</p>
+  <p class="hint">背表紙や表紙を押すと、写真・監督・あらすじが出ます。棚は、あいうえお順です（新作の棚は、日本で公開された日の順。右にスワイプすると前の月の新作が出ます）。</p>
   <button type="button" class="btn btn-ghost store-more" id="store-prev" hidden></button>
+  <div class="month-nav" id="month-nav" hidden><button type="button" class="month-btn" id="month-prev"></button><span class="month-swipe">右にスワイプで前の月へ</span><button type="button" class="month-btn" id="month-next"></button></div>
   <div class="store-shelf-wrap"><div class="spine-shelf store-shelf" id="store-shelf"></div></div>
   <button type="button" class="btn btn-ghost store-more" id="store-more" hidden></button>
 </section>

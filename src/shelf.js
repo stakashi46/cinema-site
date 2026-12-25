@@ -32,14 +32,21 @@
   function drawHead() {
     // 棚の種類（CSS で今月の新作の棚を黒いケースにするのに使う）
     $("store-shelf").dataset.kind = cur.kind;
-    $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚", new: "今月の日本公開" }[cur.kind] ?? "ジャンルの棚";
+    $("shelf-kind").textContent = { director: "監督の棚", cast: "出演者の棚", decade: "年代の棚", kana: "50音の棚", new: cur.month && !cur.month.cur ? "日本公開" : "今月の日本公開" }[cur.kind] ?? "ジャンルの棚";
     $("shelf-name").textContent = cur.kind === "director" ? `${cur.name}監督` : cur.name;
-    $("shelf-count").textContent = cur.total ? `${cur.total}本` : cur.kind === "new" ? "今月の新作は、公開されしだい並べていきます" : "この棚の作品は、まだありません";
+    $("shelf-count").textContent = cur.total ? `${cur.total}本` : cur.kind === "new" ? (cur.month && !cur.month.cur ? "この月の新作は、まだ並んでいません" : "今月の新作は、公開されしだい並べていきます") : "この棚の作品は、まだありません";
     for (const b of store.querySelectorAll(".store-kana-grid [data-go], .store-new [data-go]")) b.setAttribute("aria-pressed", String(b.dataset.go === cur.id));
     // 50音の棚では「あ・い・う・え・お」の1文字ずつの入口を出す
     const ch = $("store-chars");
     ch.hidden = !cur.chars?.length;
     ch.innerHTML = (cur.chars ?? []).map((x) => `<button type="button" class="chip" data-char="${esc(x.k)}">${esc(x.c)}</button>`).join("");
+    // 新作の棚：前の月・次の月へのボタン（右にスワイプでも前の月へ）
+    const mn = $("month-nav"), mo = cur.kind === "new" ? cur.month : null;
+    mn.hidden = !mo;
+    if (mo) {
+      $("month-prev").hidden = !mo.prev; $("month-prev").textContent = mo.prev ? `‹ ${mo.prev.label}の新作` : "";
+      $("month-next").hidden = !mo.next; $("month-next").textContent = mo.next ? `${mo.next.label}の新作 ›` : "";
+    }
     document.title = document.title.replace(/^[^｜]*/, `${cur.name}の棚（仮画面）`);
   }
   function drawMore() {
@@ -269,6 +276,29 @@
     } catch { notice("前のほうを読み込めませんでした。もう一度押してください。"); }
     b.disabled = false;
   });
+  // ---------- 新作の棚：横にスワイプして月を切り替える ----------
+  async function month(dir) {
+    const to = cur.kind === "new" && cur.month ? cur.month[dir] : null;
+    if (!to || busy) return;
+    await go(to.id, { fx: false });
+    const sh = $("store-shelf");
+    sh.classList.remove("slide-prev", "slide-next");
+    void sh.offsetWidth;
+    sh.classList.add(dir === "prev" ? "slide-prev" : "slide-next");
+  }
+  $("month-prev").addEventListener("click", () => month("prev"));
+  $("month-next").addEventListener("click", () => month("next"));
+  let sx = 0, sy = 0, st = 0;
+  const wrap = store.querySelector(".store-shelf-wrap");
+  wrap.addEventListener("touchstart", (e) => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+  wrap.addEventListener("touchend", (e) => {
+    if (!st || cur.kind !== "new") return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    st = 0;
+    // 横に大きく動かしたときだけ（縦のスクロールとは区別する）。右へ動かすと前の月、左へ動かすと次の月
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) month(dx > 0 ? "prev" : "next");
+  }, { passive: true });
+
   addEventListener("popstate", (e) => go(e.state?.s ?? new URLSearchParams(location.search).get("s") ?? "", { push: false, fx: false }));
   // 最初の棚を読み込む（ページはすでに表示されている）
   (async () => {
