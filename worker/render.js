@@ -2102,7 +2102,7 @@ export function adminPage(movies = []) {
   <p class="hint" id="share-msg" aria-live="polite" hidden></p>
   <section class="x-post x-auto" id="x-auto" aria-labelledby="x-auto-h" hidden>
     <h2 id="x-auto-h">X 自動投稿</h2>
-    <p class="hint">「承認」した文章を、毎日20時（日本時間）に古い順で1件ずつ投稿します。「今すぐ投稿」で、すぐに投稿することもできます。</p>
+    <p class="hint">「承認」した文章を、毎日20時（日本時間）に1件ずつ投稿します。写真がある作品（📷）を優先し、その中では古い順です。「今すぐ投稿」で、すぐに投稿することもできます。</p>
     <div class="x-auto-status" data-xa-status><p class="hint">読み込んでいます…</p></div>
     <details class="x-add">
       <summary><b>新しい文章を追加</b></summary>

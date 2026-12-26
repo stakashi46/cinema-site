@@ -18,6 +18,7 @@
 
   const item = (r) => `<article class="post-card x-item" data-id="${r.id}">
     <p><b>『${esc(r.title)}』</b> <span class="origin-badge${r.status === "approved" ? " is-auto" : r.status === "posted" ? "" : " is-manual"}">${LABEL[r.status] || r.status}</span>
+      ${r.photo ? `<span class="origin-badge is-edited">📷 写真あり</span>` : ""}${r.next ? ` <b class="hint">← 次に投稿</b>` : ""}
       ${r.posted_at ? `<span class="hint">${new Date(r.posted_at).toLocaleString("ja-JP")}${r.tweet_id ? ` ・ <a href="https://x.com/i/web/status/${esc(r.tweet_id)}" target="_blank" rel="noopener">投稿を見る</a>` : ""}</span>` : ""}</p>
     ${r.status === "posted" ? `<p class="x-full">${esc(r.full).replace(/\n/g, "<br>")}</p>` : `
     <textarea class="x-text" rows="5" data-xa-text>${esc(r.text)}</textarea>

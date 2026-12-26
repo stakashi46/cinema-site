@@ -110,11 +110,21 @@ async function postRow(env, row) {
   }
 }
 
-// 定時実行（wrangler.jsonc の triggers.crons）：承認済みのいちばん古い1件を投稿
+// 作品に写真があるか（管理人が登録したカード写真、またはウィキメディア・コモンズの写真）
+const hasPhoto = async (env, slug) => Boolean((await findMovie(env, slug))?.photo);
+
+// 次に投稿する1件：承認済みのうち、写真がある作品を優先し、その中で古い順
+async function nextRow(env) {
+  const { results } = await env.DB.prepare("SELECT * FROM x_queue WHERE status = 'approved' ORDER BY id").all();
+  for (const r of results) if (await hasPhoto(env, r.movie)) return r;
+  return results[0] ?? null;
+}
+
+// 定時実行（wrangler.jsonc の triggers.crons）：次の1件を投稿
 export async function scheduledPost(env) {
   if (!env.DB || !env.X_CLIENT_ID || !env.X_CLIENT_SECRET) return;
   await ensureXSchema(env.DB);
-  const row = await env.DB.prepare("SELECT * FROM x_queue WHERE status = 'approved' ORDER BY id LIMIT 1").first();
+  const row = await nextRow(env);
   if (row) await postRow(env, row);
 }
 
@@ -150,10 +160,14 @@ export async function xAdmin(env, request, sub) {
   if (sub === "status" && request.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM x_queue ORDER BY CASE status WHEN 'approved' THEN 0 WHEN 'draft' THEN 1 ELSE 2 END, id DESC LIMIT 100").all();
     const items = [];
+    const next = await nextRow(env);
     for (const r of results) {
       const m = await findMovie(env, r.movie);
-      items.push({ ...r, title: m?.title ?? "（作品が見つかりません）", full: fullText(r), length: xLength(fullText(r)) });
+      items.push({ ...r, title: m?.title ?? "（作品が見つかりません）", photo: Boolean(m?.photo), next: r.id === next?.id, full: fullText(r), length: xLength(fullText(r)) });
     }
+    // 表示順：承認済み → 下書き → 投稿済み。同じ中では写真がある作品を先に
+    const rank = { approved: 0, draft: 1, posted: 2 };
+    items.sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || (a.status === "posted" ? 0 : b.photo - a.photo) || (a.status === "posted" ? b.id - a.id : a.id - b.id));
     return json({ configured, connected: Boolean(await getKV(env, "refresh_token")), username: await getKV(env, "username"), items });
   }
   if (request.method !== "POST") return fail(404, "見つかりません。");
