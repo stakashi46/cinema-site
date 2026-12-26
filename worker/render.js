@@ -2079,10 +2079,12 @@ export function adminPage(movies = []) {
   const body = `
 <p class="section-label">管理</p>
 <h1 class="page-title">投稿の管理</h1>
-<form id="login" class="post-form admin-login">
+<form id="login" class="post-form admin-login" action="/admin.html" method="post">
+  <!-- iPhone などのパスワード自動入力が、保存したパスワードを見つけやすいように、ユーザー名の欄を見えない形で置く -->
+  <input class="sr-only" type="text" name="username" autocomplete="username" value="admin" tabindex="-1" aria-hidden="true">
   <div class="field">
     <label for="admin-password">管理用パスワード</label>
-    <input id="admin-password" type="password" autocomplete="current-password" required>
+    <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
   </div>
   <p class="hint" id="login-msg" aria-live="polite"></p>
   <button class="btn" type="submit">ログイン</button>
