@@ -178,6 +178,9 @@ const commonsOf = (slug) => {
   const p = commonsPhotos[slug];
   return p ? { photo: p.photo, photoCredit: p.credit, photoPage: p.page, photoLicense: p.license, photoArtist: p.artist } : {};
 };
+// コモンズの写真から作ったシェア用カード画像の「元の写真」の印（写真が変わったら作り直すため）
+export const commonsKey = (slug) => (commonsPhotos[slug] ? `commons:${commonsPhotos[slug].photo}` : null);
+export const commonsPhoto = (slug) => commonsPhotos[slug] ?? null;
 // カードに出す短い題名は、起動時に1回だけ計算しておく（毎回の表示で計算すると、無料プランの計算時間を超えるため）
 const ADMIN_FRANCHISE = franchiseSet(staticMovies.map((m) => m.title));
 const ADMIN_MOVIES = staticMovies.map((m) => ({ ...m, ...commonsOf(m.slug), source: "admin", short: shortTitle(m.title, ADMIN_FRANCHISE) }));
@@ -209,12 +212,18 @@ async function cardPhotos(env, slug) {
     LEFT JOIN share_images s ON s.movie = c.movie AND s.photo_v = c.updated_at`;
   const q = slug ? env.DB.prepare(`${sql} WHERE c.movie = ?`).bind(slug) : env.DB.prepare(sql);
   const { results } = await q.all();
-  return Object.fromEntries(results.map((r) => [r.movie, {
+  // コモンズの写真から作ったシェア用カード画像（カード写真が登録されていない作品だけ。写真の情報はコモンズのものをそのまま使う）
+  const cq = slug ? env.DB.prepare("SELECT movie, photo_v, updated_at FROM share_images WHERE photo_v LIKE 'commons:%' AND movie = ?").bind(slug)
+    : env.DB.prepare("SELECT movie, photo_v, updated_at FROM share_images WHERE photo_v LIKE 'commons:%'");
+  const own = new Set(results.map((r) => r.movie));
+  const commons = (await cq.all()).results.filter((r) => !own.has(r.movie) && r.photo_v === commonsKey(r.movie))
+    .map((r) => [r.movie, { shareImage: `/api/share-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.updated_at)}` }]);
+  return Object.fromEntries([...commons, ...results.map((r) => [r.movie, {
     photo: `/api/card-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.updated_at)}`,
     photoCredit: r.credit,
     photoPage: null, photoLicense: null, photoArtist: null,
     shareImage: r.share_v ? `/api/share-images/${encodeURIComponent(r.movie)}?v=${encodeURIComponent(r.share_v)}` : null,
-  }]));
+  }])]);
 }
 
 

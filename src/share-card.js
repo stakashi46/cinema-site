@@ -215,6 +215,13 @@
       ctx.textBaseline = "alphabetic";
       gx += w + 10;
     }
+    // コモンズの写真のクレジット（作者・ライセンス）。棚の下の左側に、長めに入れる
+    if (m.creditWide) {
+      ctx.font = `400 15px ${BODY}`; ctx.fillStyle = "rgba(244,238,252,.85)"; ctx.textBaseline = "alphabetic";
+      let cw = m.creditWide;
+      while (cw.length > 1 && ctx.measureText(cw).width > 460) cw = cw.slice(0, -2) + "…";
+      ctx.fillText(cw, 24, 598);
+    }
     // 下の一言と、黄色と黒のテープ
     ctx.font = `400 22px ${BODY}`; ctx.fillStyle = "#c9bde6";
     ctx.fillText("空想レンタルビデオ店 ─ 好きな映画を、好きなだけ語ろう。", x, H - 48);
@@ -237,7 +244,7 @@
     running = true;
     try {
       const res = await api("/api/admin/share-images");
-      const { items = [] } = await res.json().catch(() => ({}));
+      const { items = [], rest = 0 } = await res.json().catch(() => ({}));
       let done = 0;
       for (const m of items) {
         onStatus(`写真入りのシェア用カード画像を作っています…（${done + 1} / ${items.length}）『${m.title}』`);
@@ -251,7 +258,7 @@
         const r = await api(`/api/admin/share-images/${encodeURIComponent(m.slug)}`, { method: "POST", body: fd });
         if (r.ok) done++;
       }
-      onStatus(items.length ? `写真入りのシェア用カード画像を ${done} 枚作りました。` : "");
+      onStatus(items.length ? `写真入りのシェア用カード画像を ${done} 枚作りました。${rest ? `残り ${rest} 枚は、次にログインしたときに作ります。` : ""}` : "");
     } catch (e) {
       onStatus(`シェア用カード画像を作れませんでした（${e.message}）`);
     } finally {

@@ -6,7 +6,7 @@ import { json, fail, normTitle, sha256, ipHash, hasUrl, hasNgWord, findNgWords, 
 const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“‘]+/u, "");
 const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
-import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies, STAFF_NAME } from "./data.js";
+import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies, STAFF_NAME, commonsKey, commonsPhoto } from "./data.js";
 import { autoCredit, savedAutoInfo } from "./lookup.js";
 import { xAdmin, xCallback } from "./x.js";
 
@@ -534,7 +534,19 @@ async function adminShareImages(env, request, slug) {
       return { slug: m.slug, title: m.title, original: m.original ?? "", year: m.year, director: m.director ?? "", genres: (m.genres ?? []).slice(0, 3),
         score: m.score ?? null, hue: Number(m.hue) || 0, credit: r.credit, photo: `/api/card-images/${encodeURIComponent(m.slug)}?v=${encodeURIComponent(r.updated_at)}`, photo_v: r.updated_at };
     });
-    return json({ items });
+    // ウィキメディア・コモンズの写真がある作品（カード写真が登録されていないもの）。一度に作るのは60枚まで（残りは次にログインしたとき）
+    const own = new Set((await env.DB.prepare("SELECT movie FROM card_images").all()).results.map((r) => r.movie));
+    const made = new Map((await env.DB.prepare("SELECT movie, photo_v FROM share_images WHERE photo_v LIKE 'commons:%'").all()).results.map((r) => [r.movie, r.photo_v]));
+    // X の投稿待ちに入っている作品を先に作る
+    const queued = new Set((await env.DB.prepare("SELECT movie FROM x_queue WHERE status != 'posted'").all().catch(() => ({ results: [] }))).results.map((r) => r.movie));
+    const commons = Object.values(movies).filter((m) => !own.has(m.slug) && commonsKey(m.slug) && made.get(m.slug) !== commonsKey(m.slug))
+      .sort((x, y) => queued.has(y.slug) - queued.has(x.slug));
+    for (const m of commons.slice(0, 60)) {
+      const p = commonsPhoto(m.slug);
+      items.push({ slug: m.slug, title: m.title, original: m.original ?? "", year: m.year, director: m.director ?? "", genres: (m.genres ?? []).slice(0, 3),
+        score: m.score ?? null, hue: Number(m.hue) || 0, credit: "", creditWide: commonsCredit(p), photo: `/api/commons-photo/${encodeURIComponent(m.slug)}`, photo_v: commonsKey(m.slug) });
+    }
+    return json({ items, rest: Math.max(0, commons.length - 60) });
   }
   const form = await readForm(request);
   const file = form?.get("image");
@@ -544,12 +556,34 @@ async function adminShareImages(env, request, slug) {
   if (imageType(image) !== "image/jpeg") return fail(400, "画像は JPEG にしてください。");
   const photoV = field(form, "photo_v");
   const card = await env.DB.prepare("SELECT updated_at FROM card_images WHERE movie = ?").bind(slug).first();
-  if (!card) return fail(404, "この作品にはカード写真がありません。");
-  if (card.updated_at !== photoV) return fail(409, "カード写真が変わったので、作り直してください。");
+  if (photoV.startsWith("commons:")) {
+    if (card) return fail(409, "この作品にはカード写真が登録されています。");
+    if (photoV !== commonsKey(slug)) return fail(409, "写真が変わったので、作り直してください。");
+  } else {
+    if (!card) return fail(404, "この作品にはカード写真がありません。");
+    if (card.updated_at !== photoV) return fail(409, "カード写真が変わったので、作り直してください。");
+  }
   await env.DB.prepare(`INSERT INTO share_images (movie, image, photo_v, updated_at) VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
       ON CONFLICT(movie) DO UPDATE SET image = excluded.image, photo_v = excluded.photo_v, updated_at = excluded.updated_at`)
     .bind(slug, image, photoV).run();
   return json({ ok: true });
+}
+
+// コモンズの写真のクレジット（シェア用カード画像の左上に入れる）
+function commonsCredit(p) {
+  const who = p.artist || p.credit || "";
+  return `写真：${who ? who + " / " : ""}Wikimedia Commons${p.license ? "（" + p.license + "）" : ""}`;
+}
+// コモンズの写真を、管理ページのブラウザがカード画像を作るために取り寄せる（data/photos.json にある作品だけ）
+async function commonsPhotoProxy(slug) {
+  const p = commonsPhoto(slug);
+  if (!p) return fail(404, "写真が見つかりません。");
+  const headers = { "user-agent": "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)" };
+  let res = await fetch(p.photo, { headers });
+  if (!res.ok && p.photo.includes("//thumb.wikimedia.org/")) res = await fetch(p.photo.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/"), { headers });
+  const type = res.headers.get("content-type") ?? "";
+  if (!res.ok || !type.startsWith("image/")) return fail(502, "写真を取り寄せられませんでした。");
+  return new Response(res.body, { headers: { "content-type": type, "cache-control": "public, max-age=86400" } });
 }
 
 // ---------- 「観た！」「観たい！」（ログインなし・引き継ぎコード） ----------
@@ -816,6 +850,7 @@ export async function handleApi(request, env, url, ctx) {
     res.headers.set("cache-control", "public, max-age=31536000, immutable"); // URL に作った日時が入っているので長く保存してよい
     return res;
   }
+  if (a === "commons-photo" && b && m === "GET") return commonsPhotoProxy(decodeURIComponent(b));
   if (a === "counts" && m === "GET") return json({ counts: await countsByMovie(env) }, 200, "public, max-age=60");
   if (a === "movies" && !b && m === "POST") return createMovie(env, request);
   if (a === "chat" && !b && m === "GET") return listChat(env, url);
