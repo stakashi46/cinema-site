@@ -5,12 +5,12 @@
 //   - X_CLIENT_ID     : X 開発者コンソールのクライアントID
 //   - X_CLIENT_SECRET : X 開発者コンソールのクライアントシークレット
 import { json, fail } from "./lib.js";
-import { allMovies, findMovie } from "./data.js";
+import { allMovies, findMovie, commonsPhoto } from "./data.js";
 import seedPosts from "../sns/x-posts.json";
 
 const SITE = "https://cinema-site.ssb-video.workers.dev";
 const REDIRECT = `${SITE}/api/x/callback`;
-const SCOPES = "tweet.read tweet.write users.read offline.access";
+const SCOPES = "tweet.read tweet.write users.read media.write offline.access";
 const API = "https://api.x.com/2";
 
 let ready = null;
@@ -24,8 +24,14 @@ export function ensureXSchema(db) {
       created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
   ]).then(async () => {
     // sns/x-posts.json の下書きを「投稿待ち（下書き）」に入れる。一度入れたものは seed で見分けて二重に入れない
-    const stmts = (seedPosts.posts ?? []).map((p) => db.prepare("INSERT OR IGNORE INTO x_queue (movie, text, tags, seed) VALUES (?, ?, ?, ?)")
-      .bind(p.slug, p.text, (p.tags ?? []).join(" "), `v1:${p.slug}:${p.text.slice(0, 20)}`));
+    // 書き直した下書き（"v": 2 など）は、前の版の下書きを消して入れ直す（承認済み・投稿済みはそのまま）
+    const stmts = (seedPosts.posts ?? []).flatMap((p) => {
+      const seed = `v${p.v ?? 1}:${p.slug}:${p.text.slice(0, 20)}`;
+      return [
+        ...(p.v > 1 ? [db.prepare("DELETE FROM x_queue WHERE movie = ? AND status = 'draft' AND seed LIKE 'v%' AND seed != ?").bind(p.slug, seed)] : []),
+        db.prepare("INSERT OR IGNORE INTO x_queue (movie, text, tags, seed) VALUES (?, ?, ?, ?)").bind(p.slug, p.text, (p.tags ?? []).join(" "), seed),
+      ];
+    });
     if (stmts.length) await db.batch(stmts);
   }).catch((e) => { ready = null; throw e; });
   return ready;
@@ -51,9 +57,33 @@ export function xLength(t) {
   }
   return n + urls.length * 23;
 }
-// 実際に投稿する文章（本文＋作品ページのURL＋ハッシュタグ）
-export const fullText = (row) =>
-  `${row.text}\n${SITE}/movies/${row.movie}.html${row.tags ? " " + row.tags.split(/\s+/).filter(Boolean).map((t) => "#" + t.replace(/^#/, "")).join(" ") : ""}`;
+// 投稿に付ける写真 { bytes を取る関数, credit }。管理人が登録したカード写真 → ウィキメディア・コモンズの写真の順。なければ null
+async function photoOf(env, slug) {
+  const card = await env.DB.prepare("SELECT credit FROM card_images WHERE movie = ?").bind(slug).first();
+  if (card) return { credit: card.credit ? `写真：${card.credit}` : "", load: async () => {
+    const r = await env.DB.prepare("SELECT image, image_type FROM card_images WHERE movie = ?").bind(slug).first();
+    return { bytes: new Uint8Array(r.image), type: r.image_type };
+  } };
+  const p = commonsPhoto(slug);
+  if (!p) return null;
+  const who = p.artist || p.credit || "";
+  return { credit: `写真：${who ? who + " / " : ""}Wikimedia Commons${p.license ? "（" + p.license.replace("パブリックドメイン", "PD") + "）" : ""}`, load: async () => {
+    const headers = { "user-agent": "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)" };
+    // できるだけ大きい写真（1280px）を使い、なければ登録してある大きさのもの
+    const urls = [p.photo.replace(/\/\d+px-([^/]+)$/, "/1280px-$1"), p.photo, p.photo.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/")];
+    for (const u of [...new Set(urls)]) {
+      const res = await fetch(u, { headers });
+      const type = res.headers.get("content-type") ?? "";
+      if (res.ok && type.startsWith("image/")) return { bytes: new Uint8Array(await res.arrayBuffer()), type };
+    }
+    throw new Error("写真を取り寄せられませんでした。");
+  } };
+}
+
+// 実際に投稿する文章（本文＋ハッシュタグ＋写真のクレジット）。写真は別に添付する
+const tagLine = (tags) => (tags ?? "").split(/\s+/).filter(Boolean).map((t) => "#" + t.replace(/^#/, "")).join(" ");
+export const fullText = (row, credit = "") => [row.text, tagLine(row.tags), credit].filter(Boolean).join("\n");
+const textOf = async (env, row) => fullText(row, (await photoOf(env, row.movie))?.credit ?? "");
 
 async function saveTokens(env, d) {
   await setKV(env, "access_token", d.access_token);
@@ -84,11 +114,27 @@ async function accessToken(env) {
   return d.access_token;
 }
 
-async function postTweet(env, text) {
+// 写真を X にアップロードして、メディアIDを返す
+async function uploadMedia(env, photo) {
+  const { bytes, type } = await photo.load();
+  const fd = new FormData();
+  fd.append("media", new Blob([bytes], { type }), "photo");
+  fd.append("media_category", "tweet_image");
+  fd.append("media_type", type);
+  const res = await fetch(`${API}/media/upload`, { method: "POST", headers: { authorization: `Bearer ${await accessToken(env)}` }, body: fd });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok || !d.data?.id) {
+    const why = res.status === 402 ? "X APIのクレジット残高が足りません" : res.status === 403 || res.status === 401 ? "写真のアップロードが許可されませんでした。管理ページで「Xと連携する」をもう一度押してください" : "写真をアップロードできませんでした";
+    throw new Error(`${why}（${res.status} ${d.detail || d.title || ""}）`);
+  }
+  return d.data.id;
+}
+
+async function postTweet(env, text, mediaId = null) {
   const res = await fetch(`${API}/tweets`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${await accessToken(env)}` },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(mediaId ? { text, media: { media_ids: [mediaId] } } : { text }),
   });
   const d = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -101,7 +147,9 @@ async function postTweet(env, text) {
 // 1件を投稿して、結果を記録する
 async function postRow(env, row) {
   try {
-    const id = await postTweet(env, fullText(row));
+    const photo = await photoOf(env, row.movie);
+    const mediaId = photo ? await uploadMedia(env, photo) : null;
+    const id = await postTweet(env, fullText(row, photo?.credit ?? ""), mediaId);
     await env.DB.prepare("UPDATE x_queue SET status = 'posted', tweet_id = ?, error = NULL, posted_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE id = ?").bind(id, row.id).run();
     return { ok: true, tweet_id: id };
   } catch (e) {
@@ -111,7 +159,7 @@ async function postRow(env, row) {
 }
 
 // 作品に写真があるか（管理人が登録したカード写真、またはウィキメディア・コモンズの写真）
-const hasPhoto = async (env, slug) => Boolean((await findMovie(env, slug))?.photo);
+const hasPhoto = async (env, slug) => Boolean(await photoOf(env, slug));
 
 // 次に投稿する1件：承認済みのうち、写真がある作品を優先し、その中で古い順
 async function nextRow(env) {
@@ -144,6 +192,7 @@ export async function xCallback(env, url) {
   try {
     const d = await tokenRequest(env, { grant_type: "authorization_code", code, redirect_uri: REDIRECT, code_verifier: verifier, client_id: env.X_CLIENT_ID });
     await saveTokens(env, d);
+    await setKV(env, "scope", d.scope ?? "");
     const me = await fetch(`${API}/users/me`, { headers: { authorization: `Bearer ${d.access_token}` } }).then((r) => r.json()).catch(() => ({}));
     if (me.data?.username) await setKV(env, "username", me.data.username);
     return back("ok");
@@ -163,12 +212,17 @@ export async function xAdmin(env, request, sub) {
     const next = await nextRow(env);
     for (const r of results) {
       const m = await findMovie(env, r.movie);
-      items.push({ ...r, title: m?.title ?? "（作品が見つかりません）", photo: Boolean(m?.photo), next: r.id === next?.id, full: fullText(r), length: xLength(fullText(r)) });
+      const photo = await photoOf(env, r.movie);
+      const full = fullText(r, photo?.credit ?? "");
+      items.push({ ...r, title: m?.title ?? "（作品が見つかりません）", photo: Boolean(photo), next: r.id === next?.id, full, length: xLength(full) });
     }
     // 表示順：承認済み → 下書き → 投稿済み。同じ中では写真がある作品を先に
     const rank = { approved: 0, draft: 1, posted: 2 };
     items.sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || (a.status === "posted" ? 0 : b.photo - a.photo) || (a.status === "posted" ? b.id - a.id : a.id - b.id));
-    return json({ configured, connected: Boolean(await getKV(env, "refresh_token")), username: await getKV(env, "username"), items });
+    const connected = Boolean(await getKV(env, "refresh_token"));
+    // 写真の添付には media.write の許可が要る（前の連携では許可していないので、もう一度連携してもらう）
+    const needsReconnect = connected && !String(await getKV(env, "scope") ?? "").includes("media.write");
+    return json({ configured, connected, needsReconnect, username: await getKV(env, "username"), items });
   }
   if (request.method !== "POST") return fail(404, "見つかりません。");
   const body = await request.json().catch(() => ({}));
@@ -185,7 +239,7 @@ export async function xAdmin(env, request, sub) {
     return json({ url: `https://x.com/i/oauth2/authorize?${q}` });
   }
   if (sub === "disconnect") {
-    for (const k of ["access_token", "refresh_token", "expires_at", "username"]) await delKV(env, k);
+    for (const k of ["access_token", "refresh_token", "expires_at", "username", "scope"]) await delKV(env, k);
     return json({ ok: true });
   }
   if (sub === "queue") {
@@ -203,8 +257,8 @@ export async function xAdmin(env, request, sub) {
       } else {
         movie = (await env.DB.prepare("SELECT movie FROM x_queue WHERE id = ?").bind(id).first())?.movie ?? "";
       }
-      const n = xLength(fullText({ movie, text, tags }));
-      if (n > 280) return fail(400, `長すぎます（URLとハッシュタグ込みで ${n} / 280）。少し削ってください。`);
+      const n = xLength(await textOf(env, { movie, text, tags }));
+      if (n > 280) return fail(400, `長すぎます（ハッシュタグと写真のクレジット込みで ${n} / 280）。少し削ってください。`);
       if (action === "add") await env.DB.prepare("INSERT INTO x_queue (movie, text, tags) VALUES (?, ?, ?)").bind(movie, text, tags).run();
       else await env.DB.prepare("UPDATE x_queue SET text = ?, tags = ? WHERE id = ? AND status != 'posted'").bind(text, tags, id).run();
       return json({ ok: true });

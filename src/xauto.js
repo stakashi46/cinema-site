@@ -23,7 +23,7 @@
     ${r.status === "posted" ? `<p class="x-full">${esc(r.full).replace(/\n/g, "<br>")}</p>` : `
     <textarea class="x-text" rows="5" data-xa-text>${esc(r.text)}</textarea>
     <input class="x-tags" data-xa-tags value="${esc(r.tags)}" placeholder="ハッシュタグ（# なし・空白区切り）">`}
-    <p class="hint">文字数 ${r.length} / 280（URL・ハッシュタグ込み）${r.error ? `<br><b style="color:var(--velvet)">前回のエラー：${esc(r.error)}</b>` : ""}</p>
+    <p class="hint">文字数 ${r.length} / 280（ハッシュタグ・写真のクレジット込み）${r.error ? `<br><b style="color:var(--velvet)">前回のエラー：${esc(r.error)}</b>` : ""}</p>
     ${r.status === "posted" ? "" : `<div class="admin-actions">
       <button class="btn btn-ghost" data-xa="save">文章を保存</button>
       ${r.status === "draft" ? `<button class="btn" data-xa="approve">承認する</button>` : `<button class="btn btn-ghost" data-xa="unapprove">承認を取り消す</button>`}
@@ -38,6 +38,8 @@
       const st = $("[data-xa-status]");
       st.innerHTML = !d.configured
         ? `<p class="notice notice-warn">Cloudflare に X_CLIENT_ID と X_CLIENT_SECRET がまだ登録されていません。</p>`
+        : d.needsReconnect
+          ? `<p class="notice notice-warn">写真を付けて投稿するには、X ともう一度連携して「写真のアップロード」を許可する必要があります。 <button class="btn" data-xa-connect>Xともう一度連携する</button></p>`
         : d.connected
           ? `<p>✅ X と連携済み${d.username ? `（@${esc(d.username)}）` : ""} <button class="btn btn-ghost" data-xa-disconnect>連携を解除</button></p>`
           : `<p>まだ X と連携していません。 <button class="btn" data-xa-connect>Xと連携する</button></p>`;
