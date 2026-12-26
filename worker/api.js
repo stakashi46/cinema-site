@@ -8,6 +8,7 @@ const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies, STAFF_NAME } from "./data.js";
 import { autoCredit, savedAutoInfo } from "./lookup.js";
+import { xAdmin, xCallback } from "./x.js";
 
 // 自動入力と比べる項目（よみがな・ジャンル・点数・ひとこと・レビューは比べない）
 export const CHECK_FIELDS = [["title", "作品名"], ["original", "原題"], ["year", "公開年"], ["director", "監督"], ["cast", "主演"],
@@ -314,6 +315,7 @@ async function admin(env, request, url, parts) {
   if (type === "card-requests") return adminCardRequests(env, request, idStr ? id : 0);
   if (type === "share-images") return adminShareImages(env, request, idStr ? decodeURIComponent(idStr) : "");
   if (type === "stats") return adminStats(env);
+  if (type === "x") return xAdmin(env, request, idStr ?? "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
   const action = body.action ?? null;
@@ -826,6 +828,7 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "pops" && !b && m === "POST") return createPop(env, request);
   if (a === "pops" && b && c === "like" && m === "POST") return likePop(env, request, Number(b));
   if (a === "pops" && b && c === "report" && m === "POST") return reportPop(env, request, Number(b));
+  if (a === "x" && b === "callback" && m === "GET") return xCallback(env, url);
   if (a === "admin") return admin(env, request, url, parts);
   return fail(404, "見つかりません。");
 }

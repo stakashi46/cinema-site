@@ -2100,6 +2100,22 @@ export function adminPage(movies = []) {
     <button type="button" class="chip" data-type-tab="cards" aria-pressed="false">カード写真</button>
   </div>
   <p class="hint" id="share-msg" aria-live="polite" hidden></p>
+  <section class="x-post x-auto" id="x-auto" aria-labelledby="x-auto-h" hidden>
+    <h2 id="x-auto-h">X 自動投稿</h2>
+    <p class="hint">「承認」した文章を、毎日20時（日本時間）に古い順で1件ずつ投稿します。「今すぐ投稿」で、すぐに投稿することもできます。</p>
+    <div class="x-auto-status" data-xa-status><p class="hint">読み込んでいます…</p></div>
+    <details class="x-add">
+      <summary><b>新しい文章を追加</b></summary>
+      <form class="post-form" data-xa-add>
+        <label class="field"><span>作品名（または作品ページのアドレスの最後の部分。例：cagliostro）</span><input name="movie" required maxlength="120"></label>
+        <label class="field"><span>文章（URL とハッシュタグは自動で付きます）</span><textarea name="text" rows="5" required maxlength="400"></textarea></label>
+        <label class="field"><span>ハッシュタグ（# なし・空白区切り。空欄でも可）</span><input name="tags" maxlength="80"></label>
+        <p class="hint" data-xa-add-msg aria-live="polite"></p>
+        <button class="btn" type="submit">下書きに追加</button>
+      </form>
+    </details>
+    <div data-xa-list></div>
+  </section>
   ${xPostBox(movies)}
   ${instaPostBox(movies)}
   <div class="chips" role="group" aria-label="表示する投稿" id="status-tabs">
@@ -2119,7 +2135,7 @@ export function adminPage(movies = []) {
   <div class="post-list" id="admin-list"></div>
 </div>`;
   return layout({ title: "投稿の管理", path: "/admin.html", description: "管理ページ", body,
-    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/insta.js" defer></script>\n<script src="/admin.js" defer></script>` });
+    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/insta.js" defer></script>\n<script src="/admin.js" defer></script>\n<script src="/xauto.js" defer></script>` });
 }
 
 // Document Warehouse（映画賞の記録倉庫）

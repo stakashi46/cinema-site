@@ -5,12 +5,14 @@
 // 必要な設定（Cloudflare の管理画面）
 //   - D1 データベース : wrangler.jsonc の d1_databases（binding 名は DB）
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
+//   - X_CLIENT_ID / X_CLIENT_SECRET : X への自動投稿（worker/x.js）。同じく「シークレット」として登録
 import { html, fail, normTitle } from "./lib.js";
 import { allMovies, countsByMovie, findMovie, trendingMovies } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
 import { quizJson, quizBody } from "./quiz.js";
+import { scheduledPost } from "./x.js";
 
 const PAGES = {
   "/": async (env, url) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "", url.searchParams.get("s") ?? ""),
@@ -34,6 +36,10 @@ const PAGES = {
 };
 
 export default {
+  // 定時実行（wrangler.jsonc の triggers.crons）：承認済みの X 投稿を1件ずつ投稿する
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(scheduledPost(env).catch((e) => console.error(e)));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
