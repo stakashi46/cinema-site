@@ -295322,5 +295322,620 @@
     "cinematographer": "",
     "music": "",
     "jp": "2022-12-16"
+  },
+  {
+    "slug": "madamu-to-nyobo",
+    "title": "マダムと女房",
+    "yomi": "まだむとにょうぼう",
+    "original": "The Neighbor's Wife and Mine",
+    "year": 1931,
+    "director": "五所平之助",
+    "cast": [
+      "渡辺篤",
+      "田中絹代",
+      "伊達里子",
+      "市村美津子"
+    ],
+    "runtime": 64,
+    "country": "日本",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 267,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "締め切りに追われる劇作家の芝野は、静かな郊外に越してきたものの、隣の家から聞こえてくるジャズの演奏がうるさくて仕事が進まない。文句を言いに出かけた芝野を迎えたのは、モダンな隣家のマダムだった。家で待つ妻はおもしろくない。日本で初めての本格的なトーキー（全編発声映画）として作られた喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "five-scouts",
+    "title": "五人の斥候兵",
+    "yomi": "ごにんのせっこうへい",
+    "original": "Five Scouts",
+    "year": 1938,
+    "director": "田坂具隆",
+    "cast": [
+      "小杉勇",
+      "見明凡太郎",
+      "伊沢一郎",
+      "井染四郎",
+      "星光"
+    ],
+    "runtime": 78,
+    "country": "日本",
+    "genres": [
+      "戦争",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 128,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "日中戦争下の北支戦線。ある部隊の隊長は、藤本軍曹ら5人の兵士を、敵の様子を探る斥候に送り出す。任務の途中、5人は敵に囲まれてしまう。戻らない部下を待つ部隊と、戦場に取り残された兵士たちの姿を描く。戦時中の作品で、ヴェネツィア国際映画祭にも出品された。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "kojima-no-haru",
+    "title": "小島の春",
+    "yomi": "こじまのはる",
+    "original": "Spring on Leper's Island",
+    "year": 1940,
+    "director": "豊田四郎",
+    "cast": [
+      "夏川静江",
+      "菅井一郎",
+      "杉村春子"
+    ],
+    "runtime": 88,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 274,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ハンセン病の療養所に勤める女医の小山は、瀬戸内海の島々をめぐり、家で暮らす患者を訪ねて療養所への入所を勧めて歩く。患者と家族は、それぞれに事情と迷いを抱えていた。実在の医師・小川正子の手記をもとにした作品。当時の病気への理解には誤りがあり、その描き方は今では批判もされている。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "hawaii-malay-oki-kaisen",
+    "title": "ハワイ・マレー沖海戦",
+    "yomi": "はわいまれーおきかいせん",
+    "original": "The War at Sea from Hawaii to Malaya",
+    "year": 1942,
+    "director": "山本嘉次郎",
+    "cast": [
+      "大河内伝次郎",
+      "藤田進",
+      "原節子",
+      "黒川弥太郎"
+    ],
+    "runtime": 115,
+    "country": "日本",
+    "genres": [
+      "戦争"
+    ],
+    "score": null,
+    "hue": 224,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "太平洋戦争の開戦から1年後に、海軍省の後援で作られた国策映画。予科練に入った少年が、厳しい訓練を経て海軍の航空兵になるまでを描き、真珠湾攻撃とマレー沖海戦を再現する。特撮を担当した円谷英二は、のちに『ゴジラ』を手がけることになる。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "anjo-ke-no-butokai",
+    "title": "安城家の舞踏会",
+    "yomi": "あんじょうけのぶとうかい",
+    "original": "A Ball at the Anjo House",
+    "year": 1947,
+    "director": "吉村公三郎",
+    "cast": [
+      "滝沢修",
+      "森雅之",
+      "原節子",
+      "逢初夢子",
+      "清水将夫",
+      "神田隆"
+    ],
+    "runtime": 89,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 57,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "戦後、華族の制度がなくなり、名門の安城家は屋敷を手放さなければならなくなる。当主の忠彦は、最後に屋敷で盛大な舞踏会を開くことに決める。家族はそれぞれの思いを抱えて、その夜を迎える。古い時代が終わる一夜を描いた作品で、脚本は新藤兼人。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "shiroi-kyoto-1966",
+    "title": "白い巨塔",
+    "yomi": "しろいきょとう",
+    "original": "The Great White Tower",
+    "year": 1966,
+    "director": "山本薩夫",
+    "cast": [
+      "田宮二郎",
+      "東野英治郎",
+      "小川眞由美",
+      "田村高廣",
+      "船越英二",
+      "小沢栄太郎",
+      "加藤嘉"
+    ],
+    "runtime": 149,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 70,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "大阪の国立大学医学部で、第一外科の教授が退官の時を迎える。後任の座を狙うのは、腕の立つ外科医で野心家の助教授・財前五郎。財前を嫌う教授は、別の候補を立てようとする。教授選をめぐって、医局の内外でかけひきが始まる。山崎豊子の小説を、橋本忍の脚本で映画化した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "tsugaru-jongara-bushi",
+    "title": "津軽じょんがら節",
+    "yomi": "つがるじょんがらぶし",
+    "original": "Tsugaru Folk Song",
+    "year": 1973,
+    "director": "斎藤耕一",
+    "cast": [
+      "江波杏子",
+      "織田あきら",
+      "中川三穂子",
+      "西村晃",
+      "寺田農"
+    ],
+    "runtime": 103,
+    "country": "日本",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 52,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "東京で暮らしていたイサ子は、若い男・徹男を連れて、故郷の津軽の漁村に帰ってくる。徹男は、ある事件を起こして追われる身だった。冬の荒れた海辺の村で、二人は暮らし始める。やがて徹男は、目の見えない少女ユキと出会う。津軽三味線の音色が全編に流れる。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "a-dedicated-life",
+    "title": "全身小説家",
+    "yomi": "ぜんしんしょうせつか",
+    "original": "A Dedicated Life",
+    "year": 1994,
+    "director": "原一男",
+    "cast": [
+      "井上光晴"
+    ],
+    "runtime": 157,
+    "country": "日本",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 78,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "作家・井上光晴の晩年を、5年にわたって追ったドキュメンタリー。各地で開かれる文学伝習所で、井上は熱っぽく小説を語り、多くの人を惹きつけていた。病と向き合いながら書き続ける姿を記録するうちに、カメラは本人が語ってきた生い立ちにも目を向けていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "utsukushii-natsu-kirishima",
+    "title": "美しい夏キリシマ",
+    "yomi": "うつくしいなつきりしま",
+    "original": "A Boy's Summer in 1945",
+    "year": 2003,
+    "director": "黒木和雄",
+    "cast": [
+      "柄本佑",
+      "原田芳雄",
+      "石田えり",
+      "小田エリカ",
+      "中島ひろ子"
+    ],
+    "runtime": 118,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 28,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1945年の夏、宮崎の霧島に近い農村。中学3年生の康夫は、胸を患って祖父の家で療養している。動員先の工場で受けた空襲の記憶が、康夫の心を離れない。村の大人たちは、終わりの見えない戦争の中で、それぞれの暮らしを続けている。黒木和雄監督が、少年時代の自身の体験をもとに描いた作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2003-12-06"
+  },
+  {
+    "slug": "pecoross-mother",
+    "title": "ペコロスの母に会いに行く",
+    "yomi": "ぺころすのははにあいにいく",
+    "original": "Pecoross' Mother and Her Days",
+    "year": 2013,
+    "director": "森崎東",
+    "cast": [
+      "岩松了",
+      "赤木春恵",
+      "原田貴和子",
+      "加瀬亮",
+      "竹中直人",
+      "原田知世"
+    ],
+    "runtime": 113,
+    "country": "日本",
+    "genres": [
+      "ドラマ",
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 354,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "長崎で暮らすゆういちは、はげ頭がトレードマークの中年男性。認知症になった母のみつえを介護施設に預け、仕事の合間に会いに通っている。みつえの記憶は、若い頃の思い出と今とを行き来する。介護の日々をユーモアとともに描いた岡野雄一の漫画を映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2013-11-16"
+  },
+  {
+    "slug": "the-docks-of-new-york",
+    "title": "紐育の波止場",
+    "yomi": "にゅーよーくのはとば",
+    "original": "The Docks of New York",
+    "year": 1928,
+    "director": "ジョセフ・フォン・スタンバーグ",
+    "cast": [
+      "ジョージ・バンクロフト",
+      "ベティ・カンプソン",
+      "オルガ・バクラノヴァ",
+      "クライド・クック"
+    ],
+    "runtime": 76,
+    "country": "アメリカ",
+    "genres": [
+      "ドラマ",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 25,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ニューヨークの港に貨物船が着き、火夫のビルは一晩だけの上陸を許される。夜の波止場でビルは、海に身を投げた女性メエを助け出す。酒場に連れていったメエと過ごすうちに、荒っぽいビルの心は少しずつ動き出す。翌朝には船が出る。サイレント時代末期に作られた、スタンバーグ監督の作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "maedchen-in-uniform",
+    "title": "制服の処女",
+    "yomi": "せいふくのしょじょ",
+    "original": "Mädchen in Uniform",
+    "year": 1931,
+    "director": "レオンティーネ・ザガン",
+    "cast": [
+      "ヘルタ・ティーレ",
+      "ドロテア・ヴィーク",
+      "エミリア・ウンダ",
+      "ヘディ・クリラ"
+    ],
+    "runtime": 88,
+    "country": "ドイツ",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 176,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "母を亡くした少女マヌエラは、規律の厳しい女子寄宿学校に入れられる。厳格な校長のもとで、生徒たちは窮屈な毎日を送っている。そのなかで、ただ一人やさしく接してくれる教師ベルンブルクに、マヌエラは強い思いを寄せていく。クリスタ・ウィンスローの舞台劇を映画化した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "le-paquebot-tenacity",
+    "title": "商船テナシチー",
+    "yomi": "しょうせんてなしちー",
+    "original": "Le Paquebot Tenacity",
+    "year": 1934,
+    "director": "ジュリアン・デュヴィヴィエ",
+    "cast": [
+      "アルベール・プレジャン",
+      "ユベール・プレリエ",
+      "マリー・グローリー",
+      "マディ・ベリー"
+    ],
+    "runtime": 74,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 353,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "新しい暮らしを求めてカナダへ渡ろうとする二人の若者、バスチアンとセガール。ところが乗るはずの商船テナシチー号が故障し、港町で船の修理を待つことになる。二人は、宿の酒場で働く娘テレーズと知り合う。シャルル・ヴィルドラックの戯曲をもとにした作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "le-dernier-milliardaire",
+    "title": "最後の億万長者",
+    "yomi": "さいごのおくまんちょうじゃ",
+    "original": "Le Dernier Milliardaire",
+    "year": 1934,
+    "director": "ルネ・クレール",
+    "cast": [
+      "マックス・デアリー",
+      "マルト・メロー",
+      "ルネ・サン・シール"
+    ],
+    "runtime": 92,
+    "country": "フランス",
+    "genres": [
+      "コメディ"
+    ],
+    "score": null,
+    "hue": 177,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ヨーロッパの小さな国カジナリオは、財政がすっかり行き詰まっていた。女王は、国を救うため、大富豪バンコを王女の結婚相手として迎えようとする。ところが、思わぬ出来事をきっかけに、国の行方はおかしな方向へ転がっていく。ルネ・クレール監督が、お金と権力を笑いのめした風刺喜劇。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "pension-mimosas",
+    "title": "ミモザ館",
+    "yomi": "みもざかん",
+    "original": "Pension Mimosas",
+    "year": 1935,
+    "director": "ジャック・フェデー",
+    "cast": [
+      "フランソワーズ・ロゼー"
+    ],
+    "runtime": 109,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 200,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南フランスのニースで、小さなホテル「ミモザ館」を営む夫婦。妻のルイーズは、子どものいない二人が育てた青年ピエールを、わが子のように愛していた。成長したピエールはパリで暮らしていたが、やがて賭け事に溺れ、ある女性を連れて帰ってくる。フランソワーズ・ロゼーが主演した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "un-carnet-de-bal",
+    "title": "舞踏会の手帖",
+    "yomi": "ぶとうかいのてちょう",
+    "original": "Un carnet de bal",
+    "year": 1937,
+    "director": "ジュリアン・デュヴィヴィエ",
+    "cast": [
+      "マリー・ベル",
+      "フランソワーズ・ロゼー",
+      "ルイ・ジューヴェ",
+      "レイミュ",
+      "ピエール・ブランシャール",
+      "フェルナンデル"
+    ],
+    "runtime": 130,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 289,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夫を亡くしたクリスティーヌは、遺品を整理するうちに、16歳で初めて出た舞踏会の手帖を見つける。そこには、あの夜に踊った男性たちの名前が書かれていた。彼らは今どうしているのか。クリスティーヌは、一人ひとりを訪ねる旅に出る。訪ねる先ごとに名優が登場するオムニバス風の作品。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "olympia-part-one",
+    "title": "民族の祭典",
+    "yomi": "みんぞくのさいてん",
+    "original": "Olympia 1. Teil: Fest der Völker",
+    "year": 1938,
+    "director": "レニ・リーフェンシュタール",
+    "cast": [],
+    "runtime": 110,
+    "country": "ドイツ",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 274,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1936年のベルリン・オリンピックを記録したドキュメンタリー2部作の第1部。古代ギリシャの遺跡から始まり、聖火リレー、開会式、陸上競技の数々を、多くのカメラと新しい撮影方法でとらえた。ナチス政権下で作られた作品として、その成り立ちには今も議論がある。第2部は『美の祭典』。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "henry-v-1944",
+    "title": "ヘンリィ五世",
+    "yomi": "へんりぃごせい",
+    "original": "Henry V",
+    "year": 1944,
+    "director": "ローレンス・オリヴィエ",
+    "cast": [
+      "ローレンス・オリヴィエ",
+      "レズリー・バンクス",
+      "ルネ・アシャーソン",
+      "エスモンド・ナイト"
+    ],
+    "runtime": 137,
+    "country": "イギリス",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 116,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ロンドンのグローブ座で、シェイクスピアの『ヘンリー五世』の上演が始まる。舞台はやがて本物の風景へと広がり、若きイングランド王ヘンリーが、フランスの王位を求めて海を渡る姿が描かれる。ローレンス・オリヴィエが製作・監督・主演を務めた、初めての監督作品。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "edipo-re",
+    "title": "アポロンの地獄",
+    "yomi": "あぽろんのじごく",
+    "original": "Edipo re",
+    "year": 1967,
+    "director": "ピエル・パオロ・パゾリーニ",
+    "cast": [
+      "フランコ・チッティ",
+      "アリダ・ヴァリ"
+    ],
+    "runtime": 105,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 151,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ギリシャ悲劇『オイディプス王』を、パゾリーニ監督が映画化した作品。赤ん坊のときに捨てられ、隣国の王の子として育てられたオイディプスは、恐ろしい神託を聞いて国を出る。物語は、20世紀のイタリアの場面から始まり、古代の荒野へと移っていく。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "good-morning-babylon",
+    "title": "グッドモーニング・バビロン!",
+    "yomi": "ぐっどもーにんぐばびろん",
+    "original": "Good Morning, Babylon",
+    "year": 1987,
+    "director": "パオロ・タヴィアーニ、ヴィットリオ・タヴィアーニ",
+    "cast": [
+      "ヴィンセント・スパーノ",
+      "ジョアキム・デ・アルメイダ",
+      "グレタ・スカッキ",
+      "デジレ・ベッケル",
+      "オメロ・アントヌッティ",
+      "チャールズ・ダンス"
+    ],
+    "runtime": 118,
+    "country": "イタリア、フランス、アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 252,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イタリアで代々教会の修復をしてきた家の兄弟、ニコラとアンドレア。家業が傾き、二人は新しい仕事を求めてアメリカへ渡る。苦労を重ねた末、二人は映画監督D・W・グリフィスの大作『イントレランス』の巨大なセットづくりに加わることになる。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
+  },
+  {
+    "slug": "le-mari-de-la-coiffeuse",
+    "title": "髪結いの亭主",
+    "yomi": "かみゆいのていしゅ",
+    "original": "Le Mari de la coiffeuse",
+    "year": 1990,
+    "director": "パトリス・ルコント",
+    "cast": [
+      "ジャン・ロシュフォール",
+      "アンナ・ガリエナ"
+    ],
+    "runtime": 82,
+    "country": "フランス",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 237,
+    "added": "2026-12-27",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "少年の頃から、床屋の女主人にあこがれていたアントワーヌ。大人になった彼は、町の理髪店で働く美しいマチルドに出会い、その場で結婚を申し込む。店の中で過ごす二人の穏やかな日々を、マイケル・ナイマンの音楽とともに描く、パトリス・ルコント監督の作品。\n性的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": ""
   }
 ]
