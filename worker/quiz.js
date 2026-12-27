@@ -1,55 +1,16 @@
 // 映画クイズ（/quiz.html と /quiz.json）
-// 問題はサイトの作品データ（監督・出演者・公開年・製作国・受賞記録・コモンズの写真）から、毎回ランダムに作ります。
-// それに加えて、手で書いた雑学問題（TRIVIA）を少しまぜます。
-// 認定クイズは1回10問（前半はやさしく、後半ほど難しい）。点数でカルト度を認定します。「今日の5問」は日付で決まる5問。
+// コンセプトは「知識を試すクイズ」ではなく「映画愛を試すクイズ」。
+// 中心は、手で書いた「名場面」の問題（data/quiz-scenes.json）。観た人なら場面が頭に浮かぶ問題です。
+// それに、クイズ用キャッチコピー（data/quiz-catch.json）の問題を少しまぜます。
+// 認定クイズは1回10問（前半はやさしく、後半ほど難しい）。点数で映画愛を認定します。「今日の5問」は日付で決まる5問。
+// 名場面の問題を足すときの決まり：事実は必ず確かめる・結末のネタバレはしない・解説には映画の魅力を書く。
 import { warehouseIndex } from "./warehouse.js";
 import { jstToday } from "./lib.js";
 import seedPops from "../data/pops.json";
 import commonsPhotos from "../data/photos.json";
 import trailerList from "../data/trailers.json";
 import catchCopy from "../data/quiz-catch.json";
-
-// ---------- 手書きの雑学問題（level 1=やさしい 2=ふつう 3=むずかしい） ----------
-// a が正解。選択肢は表示するときに並べ替えます。
-const TRIVIA = [
-  { level: 1, q: "『タイタニック』（1997年）の監督は誰？", a: "ジェームズ・キャメロン", w: ["スティーヴン・スピルバーグ", "クリストファー・ノーラン", "リドリー・スコット"] },
-  { level: 1, q: "『となりのトトロ』を作ったアニメスタジオは？", a: "スタジオジブリ", w: ["東映アニメーション", "サンライズ", "京都アニメーション"] },
-  { level: 1, q: "映画『ジョーズ』で、海水浴客をおそう生き物は？", a: "サメ", w: ["ワニ", "タコ", "クジラ"] },
-  { level: 1, q: "『E.T.』（1982年）の監督は誰？", a: "スティーヴン・スピルバーグ", w: ["ジョージ・ルーカス", "ロン・ハワード", "ロバート・ゼメキス"] },
-  { level: 1, q: "『バック・トゥ・ザ・フューチャー』で、タイムマシンに改造される車は？", a: "デロリアン", w: ["ミニクーパー", "フォルクスワーゲン・ビートル", "フォード・マスタング"] },
-  { level: 1, q: "1954年の『ゴジラ』を作った映画会社は？", a: "東宝", w: ["松竹", "大映", "日活"] },
-  { level: 1, q: "『ハリー・ポッター』シリーズで、主人公ハリーを演じた俳優は？", a: "ダニエル・ラドクリフ", w: ["ルパート・グリント", "トム・フェルトン", "エディ・レッドメイン"] },
-  { level: 1, q: "『ローマの休日』で、王女アンを演じた女優は？", a: "オードリー・ヘプバーン", w: ["グレース・ケリー", "マリリン・モンロー", "エリザベス・テイラー"] },
-  { level: 1, q: "アカデミー賞の受賞者に贈られる金色の像の愛称は？", a: "オスカー", w: ["エミー", "グラミー", "トニー"] },
-  { level: 1, q: "『007』シリーズの主人公のスパイの名前は？", a: "ジェームズ・ボンド", w: ["イーサン・ハント", "ジェイソン・ボーン", "ジャック・ライアン"] },
-  { level: 1, q: "『千と千尋の神隠し』がアカデミー賞で受賞した部門は？", a: "長編アニメーション映画賞", w: ["作品賞", "外国語映画賞", "視覚効果賞"] },
-  { level: 2, q: "英語以外の言葉の映画で、初めてアカデミー作品賞をとった『パラサイト 半地下の家族』の監督は？", a: "ポン・ジュノ", w: ["パク・チャヌク", "ナ・ホンジン", "イ・チャンドン"] },
-  { level: 2, q: "『七人の侍』（1954年）の監督は？", a: "黒澤明", w: ["小津安二郎", "溝口健二", "成瀬巳喜男"] },
-  { level: 2, q: "『ムーンライト』や『ミッドサマー』をアメリカで配給した映画会社は？", a: "A24", w: ["NEON", "パラマウント", "ライオンズゲート"] },
-  { level: 2, q: "『2001年宇宙の旅』の監督は？", a: "スタンリー・キューブリック", w: ["アーサー・C・クラーク", "リドリー・スコット", "フランシス・フォード・コッポラ"] },
-  { level: 2, q: "『サイコ』（1960年）の監督は？", a: "アルフレッド・ヒッチコック", w: ["オーソン・ウェルズ", "ビリー・ワイルダー", "ウィリアム・ワイラー"] },
-  { level: 2, q: "『東京物語』（1953年）の監督は？", a: "小津安二郎", w: ["黒澤明", "木下惠介", "成瀬巳喜男"] },
-  { level: 2, q: "『ゴッドファーザー』（1972年）で、ドン・ヴィトー・コルレオーネを演じた俳優は？", a: "マーロン・ブランド", w: ["アル・パチーノ", "ロバート・デ・ニーロ", "ジェームズ・カーン"] },
-  { level: 2, q: "『カサブランカ』の舞台になった都市がある国は？", a: "モロッコ", w: ["エジプト", "アルジェリア", "チュニジア"] },
-  { level: 2, q: "カンヌ国際映画祭の最高賞の名前は？", a: "パルム・ドール", w: ["金熊賞", "金獅子賞", "金の貝殻賞"] },
-  { level: 2, q: "ヴェネツィア国際映画祭の最高賞の名前は？", a: "金獅子賞", w: ["金熊賞", "パルム・ドール", "金の豹賞"] },
-  { level: 2, q: "『ドライブ・マイ・カー』（2021年）の監督は？", a: "濱口竜介", w: ["是枝裕和", "黒沢清", "深田晃司"] },
-  { level: 2, q: "是枝裕和監督の『万引き家族』がパルム・ドールをとったのは何年？", a: "2018年", w: ["2016年", "2017年", "2019年"] },
-  { level: 3, q: "『市民ケーン』の冒頭で、主人公ケーンがつぶやく謎の言葉は？", a: "バラのつぼみ", w: ["雪の城", "金のりんご", "青い鳥"] },
-  { level: 3, q: "アカデミー賞で史上最多の11部門をとった3本に入っていないのは？", a: "ウエスト・サイド物語", w: ["ベン・ハー", "タイタニック", "ロード・オブ・ザ・リング／王の帰還"] },
-  { level: 3, q: "1895年にパリで、お客さんからお金をとる世界初の映画上映会を開いたのは？", a: "リュミエール兄弟", w: ["トーマス・エジソン", "ジョルジュ・メリエス", "D・W・グリフィス"] },
-  { level: 3, q: "カンヌ国際映画祭のパルム・ドールを2回とった日本人監督は？", a: "今村昌平", w: ["黒澤明", "是枝裕和", "大島渚"] },
-  { level: 3, q: "長編の「トーキー（音の出る映画）」の始まりとして知られる、1927年の映画は？", a: "ジャズ・シンガー", w: ["雨に唄えば", "メトロポリス", "キートンの大列車追跡"] },
-  { level: 3, q: "『月世界旅行』（1902年）を作った、フランスの映画監督は？", a: "ジョルジュ・メリエス", w: ["ルイ・リュミエール", "ジャン・ルノワール", "アベル・ガンス"] },
-  { level: 3, q: "第1回アカデミー賞で、作品賞（当時は最優秀作品賞）をとった映画は？", a: "つばさ", w: ["サンライズ", "第七天国", "ジャズ・シンガー"] },
-  { level: 3, q: "日本映画で初めてヴェネツィア国際映画祭の金獅子賞をとった作品は？", a: "羅生門", w: ["七人の侍", "雨月物語", "西鶴一代女"] },
-  { level: 3, q: "『アラビアのロレンス』（1962年）の監督は？", a: "デヴィッド・リーン", w: ["キャロル・リード", "ウィリアム・ワイラー", "ジョン・フォード"] },
-  { level: 3, q: "アルフレッド・ヒッチコックがアカデミー監督賞をとった回数は？", a: "0回", w: ["1回", "2回", "3回"] },
-  { level: 3, q: "アカデミー主演男優賞を、ただ1人3回とった俳優は？", a: "ダニエル・デイ＝ルイス", w: ["ジャック・ニコルソン", "トム・ハンクス", "ウォルター・ブレナン"] },
-  { level: 3, q: "『戦艦ポチョムキン』（1925年）の監督は？", a: "セルゲイ・エイゼンシュテイン", w: ["アンドレイ・タルコフスキー", "ジガ・ヴェルトフ", "フセヴォロド・プドフキン"] },
-  { level: 3, q: "1954年の『ゴジラ』の監督は？", a: "本多猪四郎", w: ["円谷英二", "黒澤明", "福田純"] },
-  { level: 3, q: "1950年代の終わりに「ヌーヴェル・ヴァーグ（新しい波）」と呼ばれる映画の動きが起きた国は？", a: "フランス", w: ["イタリア", "ドイツ", "イギリス"] },
-];
+import scenes from "../data/quiz-scenes.json";
 
 // ---------- 予告編クイズ（YouTube の公式予告編を埋め込んで出題） ----------
 // 動画はコピーせず、YouTube の埋め込みで表示します。公式の配給会社などが出している予告編だけを使います。
@@ -213,12 +174,18 @@ function qTrailer(P, level, used) {
   return c && { kind: "予告編", film: m, q: `予告編の映画${name}。公開されたのは何年？`, choices: c, answer: `${m.year}年`, video,
     explain: `${name}は${m.year}年の作品です。` };
 }
-function qTrivia(level, usedTrivia) {
-  const list = TRIVIA.filter((t) => t.level === level && !usedTrivia.has(t.q));
-  const t = pick(list);
-  if (!t) return null;
-  usedTrivia.add(t.q);
-  return { kind: "雑学", film: null, q: t.q, choices: shuffle([t.a, ...t.w]), answer: t.a };
+// 名場面の問題：その難しさの問題が残っていなければ、近い難しさから出す
+function qScene(P, level, used) {
+  for (const lv of [level, level - 1, level + 1, level - 2, level + 2]) {
+    const t = pick(scenes.filter((x) => x.level === lv && !used.has(x.slug)));
+    if (!t) continue;
+    const film = P.bySlug.get(t.slug) ?? P.all.find((m) => m.slug === t.slug) ?? null;
+    // 問題文に作品名がなければ、頭に『作品名』をつける（長い副題は省く）
+    const name = film ? film.title.split(/[/／]| 〜/)[0].trim() : "";
+    const q = name && !t.q.includes("『") ? `『${name}』 ${t.q}` : t.q;
+    return { kind: "名場面", film, slug: t.slug, q, choices: shuffle([t.a, ...t.w]), answer: t.a, explain: t.explain };
+  }
+  return null;
 }
 
 // ---------- キャッチコピー・あらすじ・2択の問題 ----------
@@ -317,17 +284,18 @@ function mame(P, m) {
 // ---------- 問題のセットを作る ----------
 // 認定クイズ：10問。1〜4問目やさしい、5〜8問目ふつう、9〜10問目むずかしい
 const PLAN = [
-  // 予告編（動画）の問題は、うまく動かないことがあるため休止中（MAKERS には残してある）
-  [1, "catch"], [1, "duelOld"], [1, "duelLong"], [1, "synopsis"],
-  [2, "trivia"], [2, "photo"], [2, "director"], [2, "catch"],
-  [3, "synopsis"], [3, "director"],
+  // 中心は名場面の問題。キャッチコピーの問題を2問まぜる
+  // 予告編（動画）・写真・監督・どっち？などの問題は MAKERS に残してある（予告編は、うまく動かないことがあるため休止中）
+  [1, "scene"], [1, "scene"], [1, "catch"], [1, "scene"],
+  [2, "scene"], [2, "scene"], [2, "catch"], [2, "scene"],
+  [3, "scene"], [3, "scene"],
 ];
 // 今日の5問：日付で決まる問題。みんな同じ問題に挑戦する
-const DAILY_PLAN = [[1, "catch"], [1, "duelOld"], [2, "director"], [2, "synopsis"], [3, "duelLong"]];
-const MAKERS = { director: qDirector, photo: qPhoto, trailer: qTrailer, catch: qCatch, synopsis: qSynopsis, duelOld: qDuelOld, duelLong: qDuelLong };
-const FALLBACK = ["catch", "synopsis", "duelOld", "director", "duelLong"];
+const DAILY_PLAN = [[1, "scene"], [1, "scene"], [2, "scene"], [2, "scene"], [3, "scene"]];
+const MAKERS = { scene: qScene, director: qDirector, photo: qPhoto, trailer: qTrailer, catch: qCatch, synopsis: qSynopsis, duelOld: qDuelOld, duelLong: qDuelLong };
+const FALLBACK = ["scene", "catch", "synopsis", "duelOld", "director"];
 // 制限時間（秒）。予告編は動画を見る時間、あらすじは読む時間を足す
-const TIME = { "予告編": 30, "あらすじ": 25, "キャッチコピー": 20 };
+const TIME = { "予告編": 30, "あらすじ": 25, "キャッチコピー": 20, "名場面": 20 };
 
 let DAILY = null; // { key, json }：今日の5問（日付と作品データが同じなら作り直さない）
 export function quizJson(movies, opts = {}) {
@@ -337,16 +305,17 @@ export function quizJson(movies, opts = {}) {
   if (daily && DAILY?.key === date + P.sig) return DAILY.json;
   RAND = daily ? seeded("ssb-daily-" + date) : Math.random;
   try {
-    const used = new Set(), usedTrivia = new Set();
+    const used = new Set();
     const questions = [];
     (daily ? DAILY_PLAN : PLAN).forEach(([level, kind], i) => {
       let q = null;
       for (let t = 0; t < 8 && !q; t++) {
         const k = t < 4 ? kind : FALLBACK[(t + i) % FALLBACK.length];
-        q = k === "trivia" ? qTrivia(level, usedTrivia) : MAKERS[k](P, level, used);
+        q = MAKERS[k](P, level, used);
       }
       if (!q) return;
       if (q.film) used.add(q.film.slug);
+      if (q.slug) used.add(q.slug);
       for (const f of q.films ?? []) used.add(f.slug);
       questions.push({ n: questions.length + 1, level, kind: q.kind, q: q.q, quote: q.quote ?? "", choices: q.choices, answer: q.answer,
         explain: q.explain ?? "", film: q.film ? filmRef(q.film) : null, photo: q.photo ?? null, video: q.video ?? null,
@@ -360,13 +329,13 @@ export function quizJson(movies, opts = {}) {
   }
 }
 
-// ---------- カルト度の認定 ----------
+// ---------- 映画愛の認定 ----------
 export const RANKS = [
-  [0, "映画ビギナー", "これから観る映画がたくさん待っています！"],
-  [700, "映画ファン", "映画の楽しさを知っている人。次は古い名作にも挑戦を！"],
-  [1400, "シネフィル", "映画通の仲間入り。友だちに映画をすすめる係に任命します。"],
-  [2100, "映画マニア", "かなりの映画好き。レンタル店の棚を全部覚えているタイプ。"],
-  [2800, "カルト映画マスター", "おそれいりました。あなたこそ S.S.B の名誉店長です。"],
+  [0, "映画のつぼみ", "これから、たくさんの名場面に出会えます。答えを見て気になった作品から観てみて！"],
+  [700, "映画ファン", "好きな場面がちゃんと心に残っている人。次は少し古い名作にも挑戦を！"],
+  [1400, "シネフィル", "観るたびに新しい発見をする人。友だちに映画をすすめる係に任命します。"],
+  [2100, "名場面コレクター", "あの場面の、あの小道具まで覚えている人。映画を心から楽しんでいます。"],
+  [2800, "映画愛の伝道師", "おそれいりました。あなたこそ S.S.B の名誉店長です。"],
 ];
 
 export function quizBody() {
@@ -375,6 +344,7 @@ export function quizBody() {
   <div class="quiz-start" data-quiz-start>
     <p class="section-label">QUIZ CORNER</p>
     <h1 class="page-title">映画クイズ</h1>
+    <p class="quiz-lead">観た本数より、<b>どれだけ楽しんで観たか</b>。「あの場面、覚えてる？」を試す、映画愛のクイズです。</p>
     <div class="quiz-modes">
       <div class="quiz-mode quiz-mode-daily">
         <h2>今日の5問</h2>
@@ -383,17 +353,17 @@ export function quizBody() {
         <div class="quiz-daily-done" data-quiz-daily-done hidden></div>
       </div>
       <div class="quiz-mode">
-        <h2>映画カルト度 認定クイズ</h2>
-        <p>全10問。キャッチコピー、あらすじ、写真、どっちが古い？など、いろいろな問題が出ます。問題は毎回変わります。</p>
+        <h2>映画愛 認定クイズ</h2>
+        <p>全10問。名場面の問題を中心に、キャッチコピーの問題も出ます。問題は毎回変わります。</p>
         <button type="button" class="btn btn-large btn-ghost" data-quiz-go>認定クイズをはじめる</button>
       </div>
     </div>
     <h2 class="quiz-rules-h">遊び方</h2>
     <ul class="quiz-rules">
-      <li>1問ごとに<b>制限時間</b>があります（ふつうは15秒。あらすじの問題は長め）。</li>
+      <li>1問ごとに<b>制限時間</b>があります（名場面の問題は20秒）。</li>
       <li>正解すると100点。<b>早く答えるほどボーナス</b>（最大100点）がつきます。</li>
       <li>続けて正解すると<b>コンボ</b>！2連続で+50点、3連続で+100点…（最大+200点）。</li>
-      <li>答えたあとの「豆知識」ボタンで、その映画のちょっとした話が読めます。</li>
+      <li>答えたあとに、その場面の見どころを紹介します。「豆知識」ボタンでは、その映画のちょっとした話も読めます。</li>
     </ul>
     <ul class="quiz-ranks">
       ${RANKS.map(([min, name], i) => `<li><b>${name}</b><span>${min}点${RANKS[i + 1] ? "〜" + (RANKS[i + 1][0] - 1) + "点" : "以上"}</span></li>`).join("")}

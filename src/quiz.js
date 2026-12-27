@@ -201,7 +201,7 @@
     for (var x = 110; x < W - 100; x += 70) { g.fillRect(x, 92, 34, 22); g.fillRect(x, H - 114, 34, 22); }
     g.textAlign = "center"; g.textBaseline = "middle";
     var font = '"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif';
-    g.fillStyle = "#f6d743"; g.font = "44px " + font; g.fillText("映画カルト度 認定証", W / 2, 210);
+    g.fillStyle = "#f6d743"; g.font = "44px " + font; g.fillText("映画愛 認定証", W / 2, 210);
     g.fillStyle = "#ffffff"; g.font = "40px " + font; g.fillText("あなたは", W / 2, 320);
     var name = rank[1], size = 120;
     g.font = size + "px " + font;
@@ -241,7 +241,7 @@
       $("[data-quiz-result-text]").textContent = r[2];
       var draw = function () { drawCert(r); };
       if (document.fonts && document.fonts.load) document.fonts.load('40px "Dela Gothic One"').then(draw, draw); else draw();
-      text = "映画カルト度クイズで「" + r[1] + "」に認定されました！（" + points + "点・" + correct + "/" + qs.length + "問正解）\n#SSB映画クイズ";
+      text = "映画愛クイズで「" + r[1] + "」に認定されました！（" + points + "点・" + correct + "/" + qs.length + "問正解）\n#SSB映画クイズ";
     }
     $("[data-quiz-x]").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.origin + "/quiz.html");
     root.dataset.shareText = text;

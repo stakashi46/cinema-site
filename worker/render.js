@@ -347,7 +347,7 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
   </section>
   <section class="side-box side-all">
     <ul class="side-list">
-      <li><a href="/quiz.html">映画カルト度 認定クイズ</a></li>
+      <li><a href="/quiz.html">映画愛 認定クイズ</a></li>
       <li><a href="/features.html"${current.features ? ' aria-current="page"' : ""}>特集（ジャンル・年代・監督別）</a></li>
       <li><a href="/list.html">すべての作品<span>${movies.length}</span></a></li>
       <li><a href="${listHref({ ff: 1 })}"${current.ff ? ' aria-current="page"' : ""}>Fun fact がある作品</a></li>
@@ -521,7 +521,7 @@ function quizCorner() {
   <a class="quiz-corner-link" href="/quiz.html">${QUIZ_ICON}
     <span class="quiz-corner-text">
       <span class="quiz-corner-title" id="quiz-corner-h">映画クイズ</span>
-      <span class="quiz-corner-sub">毎日0時に変わる「今日の5問」と、10問の「カルト度 認定クイズ」。キャッチコピー・あらすじ・写真の問題に挑戦！</span>
+      <span class="quiz-corner-sub">観た本数より、どれだけ楽しんで観たか。「あの場面、覚えてる？」を試す名場面クイズ。毎日0時に変わる「今日の5問」も。</span>
     </span>
     <span class="btn quiz-corner-btn">挑戦する</span>
   </a>

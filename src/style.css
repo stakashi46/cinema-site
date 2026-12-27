@@ -1403,7 +1403,8 @@ a.chip:hover small { color: inherit; }
 .insta-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 @media (max-width: 640px) { .insta-body { grid-template-columns: 1fr; } .insta-preview { max-width: 320px; } }
 
-/* ---------- 映画カルト度 認定クイズ（/quiz.html） ---------- */
+/* ---------- 映画愛 認定クイズ（/quiz.html） ---------- */
+.quiz-lead { margin: 4px 0 6px; color: var(--muted, #bbb); line-height: 1.8; }
 .quiz { max-width: 720px; margin: 0 auto; padding: 8px 0 40px; scroll-margin-top: 12px; }
 .quiz-start p { line-height: 1.8; }
 .quiz-ranks { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 6px; }
