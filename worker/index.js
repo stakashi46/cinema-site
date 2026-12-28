@@ -13,6 +13,7 @@ import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
 import { quizJson, quizBody } from "./quiz.js";
 import { scheduledPost } from "./x.js";
+import config from "../config.json";
 
 const PAGES = {
   "/": async (env, url) => page.indexPage(await allMovies(env), await countsByMovie(env), await trendingMovies(env), "", url.searchParams.get("s") ?? ""),
@@ -43,6 +44,13 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    // 独自ドメインに移ったら（config.json の siteUrl を変えたら）、古い workers.dev のアドレスは
+    // 新しいアドレスへ恒久的に転送する（検索の評価を引き継ぐため）。
+    // /api/ は X 連携の戻り先などで使うので転送しない。
+    const home = new URL(config.siteUrl);
+    if (url.hostname.endsWith(".workers.dev") && url.hostname !== home.hostname && !path.startsWith("/api/") && (request.method === "GET" || request.method === "HEAD")) {
+      return Response.redirect(`${home.origin}${path}${url.search}`, 301);
+    }
     try {
       if (path === "/api/lookup" && request.method === "GET") {
         const res = await handleLookup(url, ctx, env, request);
