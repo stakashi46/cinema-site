@@ -578,7 +578,7 @@ function commonsCredit(p) {
 async function commonsPhotoProxy(slug) {
   const p = commonsPhoto(slug);
   if (!p) return fail(404, "写真が見つかりません。");
-  const headers = { "user-agent": "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)" };
+  const headers = { "user-agent": "ScreenSearchBox/1.0 (https://ssb-movie.com)" };
   let res = await fetch(p.photo, { headers });
   if (!res.ok && p.photo.includes("//thumb.wikimedia.org/")) res = await fetch(p.photo.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/"), { headers });
   const type = res.headers.get("content-type") ?? "";

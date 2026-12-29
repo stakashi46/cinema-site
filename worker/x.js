@@ -8,8 +8,10 @@ import { json, fail } from "./lib.js";
 import { allMovies, findMovie, commonsPhoto } from "./data.js";
 import seedPosts from "../sns/x-posts.json";
 
-const SITE = "https://cinema-site.ssb-video.workers.dev";
-const REDIRECT = `${SITE}/api/x/callback`;
+const SITE = "https://ssb-movie.com";
+// X 開発者コンソールに登録してある戻り先。workers.dev の /api/ は転送しないので、このまま使える
+// （ssb-movie.com に変えるときは、X 開発者コンソールのコールバックURLも同じものに変えること）
+const REDIRECT = "https://cinema-site.ssb-video.workers.dev/api/x/callback";
 const SCOPES = "tweet.read tweet.write users.read media.write offline.access";
 const API = "https://api.x.com/2";
 
@@ -68,7 +70,7 @@ async function photoOf(env, slug) {
   if (!p) return null;
   const who = p.artist || p.credit || "";
   return { credit: `写真：${who ? who + " / " : ""}Wikimedia Commons${p.license ? "（" + p.license.replace("パブリックドメイン", "PD") + "）" : ""}`, load: async () => {
-    const headers = { "user-agent": "ScreenSearchBox/1.0 (https://cinema-site.ssb-video.workers.dev)" };
+    const headers = { "user-agent": "ScreenSearchBox/1.0 (https://ssb-movie.com)" };
     // できるだけ大きい写真（1280px）を使い、なければ登録してある大きさのもの
     const urls = [p.photo.replace(/\/\d+px-([^/]+)$/, "/1280px-$1"), p.photo, p.photo.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/")];
     for (const u of [...new Set(urls)]) {
