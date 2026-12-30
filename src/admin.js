@@ -1,3 +1,5 @@
+// 管理画面を開いたこの端末は、アクセス解析に数えない（サイト運営者自身の閲覧を除くため）
+try { localStorage.setItem("ssb-owner", "1"); } catch (e) {}
 // 管理ページ：作品の投稿・Fun fact などの投稿・チャットの確認と公開・削除
 (() => {
   const $ = (id) => document.getElementById(id);

@@ -413,8 +413,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>
-<script src="/search.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken ? `
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cloudflareAnalyticsToken }))}'></script>` : ""}
+<script src="/search.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken && !/^\/(admin\.html|mock\/)/.test(path || "") ? `
+<script>(function(){try{if(localStorage.getItem("ssb-owner"))return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",${JSON.stringify(JSON.stringify({ token: config.cloudflareAnalyticsToken })).replace(/</g, "\\u003c")});document.head.appendChild(s);})();</script>` : ""}
 </head>
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
