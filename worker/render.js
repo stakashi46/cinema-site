@@ -745,7 +745,14 @@ function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
 }
 
 // その日（"2026-12-08" の形）の1本。トップの「今日の1本」とXのおすすめ投稿で同じ作品になる
+// 季節に合わせて決め打ちする日（"MM-DD": slug）。ここにない日はくじ引きで決まる
+const PICK_OF_DAY_FIXED = {
+  "12-30": "the-uchoten-hotel", // 年末カウントダウンの映画
+};
 function pickOfDay(movies, key) {
+  const fixed = PICK_OF_DAY_FIXED[String(key).slice(5)];
+  const hit = fixed && movies.find((m) => m.slug === fixed);
+  if (hit) return hit;
   const slugs = memoized("slugs", movies, () => movies.map((m) => m.slug).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
   const slug = slugs[hashStr(`ssb:${key}`) % slugs.length];
   return movies.find((m) => m.slug === slug);
