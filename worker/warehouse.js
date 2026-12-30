@@ -117,7 +117,7 @@ export function warehouseTop(movies) {
     </a>`;
   }).join("");
   return `
-<nav class="crumbs" aria-label="パンくず"><a href="/index.html">トップ</a> ／ Document Warehouse</nav>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ／ Document Warehouse</nav>
 <section class="wh-hero">
   <p class="wh-stencil" aria-hidden="true">DOCUMENT WAREHOUSE</p>
   <h1 class="page-title">Document Warehouse<br><small>映画賞の記録倉庫</small></h1>
@@ -160,7 +160,7 @@ export function warehouseAwardBody(id, movies) {
     title: `${a.name} 歴代受賞一覧`,
     description: `${a.name}（${a.cats.map(([, n]) => n.replace(/（.*）/, "")).join("・")}）の歴代受賞作品・受賞者の一覧（${span(a)}年）。${a.note}`,
     body: `
-<nav class="crumbs" aria-label="パンくず"><a href="/index.html">トップ</a> ／ <a href="/warehouse.html">Document Warehouse</a> ／ ${esc(a.name)}</nav>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ／ <a href="/warehouse.html">Document Warehouse</a> ／ ${esc(a.name)}</nav>
 <section class="wh-hero wh-hero-sm">
   <p class="wh-stencil" aria-hidden="true">${esc(a.en.toUpperCase())}</p>
   <h1 class="page-title">${esc(a.name)}<br><small>歴代受賞一覧（${span(a)}年）</small></h1>

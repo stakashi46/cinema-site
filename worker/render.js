@@ -370,7 +370,7 @@ function logoTv() {
 
 // スマホの画面下に固定するメニュー（片手で押せる5つ）
 const TAB_BAR = [
-  ["/index.html", "トップ", '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'],
+  ["/", "トップ", '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'],
   ["/list.html", "さがす", '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'],
   ["/ranking.html", "ランキング", '<path d="M5 20V12M12 20V5M19 20v-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'],
   ["/quiz.html", "クイズ", '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/>'],
@@ -381,7 +381,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
   // シェアしたときの画像：作品ページは作品のカード画像（900×473）、それ以外はお店の看板（1200×630）
   const img = ogImage ?? { src: "/og.jpg", w: 1200, h: 630, alt: `${config.siteName}｜空想レンタルビデオ店` };
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
-  const nav = [["/index.html", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/quiz.html", "クイズ"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
+  const nav = [["/", "トップ"], ["/list.html", "作品をさがす"], ["/ranking.html", "ランキング"], ["/features.html", "特集"], ["/quiz.html", "クイズ"], ["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚"], ["/submit.html", "作品を投稿"], ["/about.html", "このサイトについて"]]
     .map(([h, label]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   return `<!doctype html>
 <html lang="ja">
@@ -419,7 +419,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <body>
 <div class="pr-bar"><div class="wrap">当サイトはアフィリエイト広告（PR）を利用しています。</div></div>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="/index.html" aria-label="${esc(config.siteName)}（トップへ）">${logoTv()}<span class="logo-name" aria-hidden="true">${wobbly(config.siteName)}</span><span class="logo-short" aria-hidden="true">${esc(config.siteShort ?? "")}</span></a>
+  <a class="logo" href="/" aria-label="${esc(config.siteName)}（トップへ）">${logoTv()}<span class="logo-name" aria-hidden="true">${wobbly(config.siteName)}</span><span class="logo-short" aria-hidden="true">${esc(config.siteShort ?? "")}</span></a>
   ${shopKeeper()}
   <div class="theme-switch" role="group" aria-label="背景の色">
     <button type="button" data-theme-set="light" aria-pressed="false">白</button><button type="button" data-theme-set="dark" aria-pressed="false">黒</button>
@@ -1226,7 +1226,7 @@ ${mode ? `<div class="community-head index-head">
 </div>
 <p class="hint">いちばん手前は、今月日本で公開された作品の「新作の棚」です。「作品をさがす」から50音・公開年・ジャンルを選ぶか、作品名・監督名・出演者名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
-  return layout({ current: mode ? "" : "/index.html", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
+  return layout({ current: mode ? "" : "/", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
 }
 
@@ -2164,7 +2164,7 @@ export function notFoundPage() {
 <p class="section-label">404</p>
 <h1 class="page-title">ページが見つかりません</h1>
 <p class="lead">URLが間違っているか、ページが削除された可能性があります。</p>
-<p><a class="btn" href="/index.html">トップページへ</a>　<a class="btn btn-ghost" href="/list.html">作品をさがす</a></p>`;
+<p><a class="btn" href="/">トップページへ</a>　<a class="btn btn-ghost" href="/list.html">作品をさがす</a></p>`;
   return layout({ title: "ページが見つかりません", path: "/404", description: "ページが見つかりません", body });
 }
 
