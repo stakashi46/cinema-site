@@ -748,6 +748,7 @@ function halloweenShelf(movies, counts, { limit = 0, exclude = "" } = {}) {
 // 季節に合わせて決め打ちする日（"MM-DD": slug）。ここにない日はくじ引きで決まる
 const PICK_OF_DAY_FIXED = {
   "12-31": "the-uchoten-hotel", // 大みそか：年末カウントダウンの映画
+  "01-01": "tora-san", // 元日：お正月映画の代名詞『男はつらいよ』
 };
 function pickOfDay(movies, key) {
   const fixed = PICK_OF_DAY_FIXED[String(key).slice(5)];
