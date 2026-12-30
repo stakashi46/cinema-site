@@ -86722,14 +86722,16 @@
   },
   {
     "slug": "small-things-like-these",
-    "title": "ほんの小さな出来事",
-    "yomi": "ほんのちいさなできごと",
+    "title": "決断するとき",
+    "yomi": "けつだんするとき",
     "original": "Small Things Like These",
     "year": 2024,
     "director": "ティム・ミーランツ",
     "cast": [
       "キリアン・マーフィー",
-      "ピーター・クラフィ"
+      "ピーター・クラフィ",
+      "アイリーン・ウォルシュ",
+      "エミリー・ワトソン"
     ],
     "runtime": 98,
     "country": "ベルギー・アイルランド",
@@ -86745,7 +86747,8 @@
     "synopsis": "1985年のアイルランドの小さな町。石炭商のビルは、妻と5人の娘たちとつましく暮らしている。クリスマスを前にした頃、配達先の修道院で、彼はある少女の姿を目にしてしまう。町の誰もが知りながら口をつぐんできたことに、ビルは向き合うことになる。キリアン・マーフィー主演。",
     "writer": "エンダ・ウォルシュ",
     "cinematographer": "フランク・ヴァン・デン・イーデン",
-    "music": "セニャン・ヤンセン"
+    "music": "セニャン・ヤンセン",
+    "jp": "2026-03-20"
   },
   {
     "slug": "blitz",
@@ -317097,5 +317100,1083 @@
     "cinematographer": "",
     "music": "",
     "jp": "2026-12-11"
+  },
+  {
+    "slug": "five-nights-at-freddys-2",
+    "title": "ファイブ・ナイツ・アット・フレディーズ2",
+    "yomi": "ふぁいぶないつあっとふれでぃーずつー",
+    "original": "Five Nights at Freddy's 2",
+    "year": 2025,
+    "director": "エマ・タミ",
+    "cast": [
+      "ジョシュ・ハッチャーソン",
+      "エリザベス・レイル",
+      "パイパー・ルビオ",
+      "マッケナ・グレイス",
+      "マシュー・リラード"
+    ],
+    "runtime": 104,
+    "country": "アメリカ",
+    "genres": [
+      "ホラー"
+    ],
+    "score": null,
+    "hue": 349,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ピザレストランで起きた悪夢から1年あまり。警備員だったマイクと妹のアビーたちの前に、動き出す機械仕掛けのマスコットたちが再び迫る。人気ホラーゲームを映画化したシリーズの第2作。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-01-23"
+  },
+  {
+    "slug": "urchin-2025",
+    "title": "URCHIN/アーチン",
+    "yomi": "あーちん",
+    "original": "Urchin",
+    "year": 2025,
+    "director": "ハリス・ディキンソン",
+    "cast": [
+      "フランク・ディレイン",
+      "メーガン・ノーサム",
+      "カリーナ・ヒムチュク",
+      "アムール・ワケド"
+    ],
+    "runtime": 99,
+    "country": "イギリス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 63,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ロンドンの路上で、依存症と貧しさに苦しみながら生きる若者マイク。立ち直ろうともがく彼の毎日は、ほんの小さなきっかけで大きく揺れ動いてしまう。俳優ハリス・ディキンソンの長編初監督作で、カンヌ国際映画祭「ある視点」部門で主演男優賞を受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-23"
+  },
+  {
+    "slug": "strange-harvest",
+    "title": "ストレンジ・ハーベスト インランド・エンパイアの怪事件",
+    "yomi": "すとれんじはーべすといんらんどえんぱいあのかいじけん",
+    "original": "Strange Harvest",
+    "year": 2024,
+    "director": "スチュアート・オルティス",
+    "cast": [
+      "ピーター・ジッツォ",
+      "テリー・アップル",
+      "アンディ・ラウアー"
+    ],
+    "runtime": null,
+    "country": "アメリカ",
+    "genres": [
+      "ホラー",
+      "ミステリー"
+    ],
+    "score": null,
+    "hue": 208,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "南カリフォルニアのインランド・エンパイア。20年近く姿を消していた連続殺人犯「ミスター・シャイニー」が再び現れ、現場に謎めいた手がかりを残していく。事件を追うふたりの刑事の姿を、ドキュメンタリー番組の形で描くホラー。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-17"
+  },
+  {
+    "slug": "modi-three-days",
+    "title": "モディリアーニ!",
+    "yomi": "もでぃりあーに",
+    "original": "Modì, Three Days on the Wing of Madness",
+    "year": 2024,
+    "director": "ジョニー・デップ",
+    "cast": [
+      "リッカルド・スカマルチョ",
+      "アントニア・デスプラ",
+      "ブルーノ・グエリ",
+      "スティーヴン・グレアム",
+      "アル・パチーノ"
+    ],
+    "runtime": 108,
+    "country": "イギリス・ハンガリー・イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 68,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1916年、戦時下のパリ。警察に追われる画家アメデオ・モディリアーニは、パリを離れて画家をやめようと考えるが、仲間の芸術家たちに引き止められる。混乱の72時間を描く伝記ドラマ。ジョニー・デップが監督を務めた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-01-16"
+  },
+  {
+    "slug": "the-disappearance-of-josef-mengele",
+    "title": "死の天使 ヨーゼフ・メンゲレ",
+    "yomi": "しのてんしよーぜふめんげれ",
+    "original": "Das Verschwinden des Josef Mengele",
+    "year": 2025,
+    "director": "キリル・セレブレンニコフ",
+    "cast": [
+      "アウグスト・ディール"
+    ],
+    "runtime": null,
+    "country": "フランス・ドイツ",
+    "genres": [
+      "ドラマ",
+      "戦争"
+    ],
+    "score": null,
+    "hue": 272,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "アウシュヴィッツで残虐な人体実験を行い、「死の天使」と呼ばれたナチスの医師ヨーゼフ・メンゲレ。戦後、偽名で南米へ逃れた彼の逃亡生活を描く。オリヴィエ・ゲーズの小説をもとに、キリル・セレブレンニコフ監督が映画化。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-02-27"
+  },
+  {
+    "slug": "96-minutes",
+    "title": "96分",
+    "yomi": "きゅうじゅうろっぷん",
+    "original": "96分鐘",
+    "year": 2025,
+    "director": "ホン・ズーシュアン",
+    "cast": [
+      "オースティン・リン",
+      "ビビアン・ソン",
+      "ワン・ボーチエ",
+      "リー・リーレン"
+    ],
+    "runtime": 118,
+    "country": "台湾",
+    "genres": [
+      "アクション",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 295,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "3年前の爆弾事件で心に傷を負い、警察を離れた元爆弾処理班のカンレン。ある日、彼が乗りこんだ高速鉄道に爆弾が仕掛けられていることがわかる。乗客の命を救うため、彼は再び爆弾と向き合う。台湾で大ヒットしたパニック・サスペンス。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-03-13"
+  },
+  {
+    "slug": "young-mothers",
+    "title": "そして彼女たちは",
+    "yomi": "そしてかのじょたちは",
+    "original": "Jeunes mères",
+    "year": 2025,
+    "director": "ジャン＝ピエール・ダルデンヌ、リュック・ダルデンヌ",
+    "cast": [
+      "ルーシー・ラルエル",
+      "バベット・ヴェルベーク",
+      "エルザ・ウーベン",
+      "ジャナイナ・アロワ・フォカン"
+    ],
+    "runtime": 106,
+    "country": "ベルギー・フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 331,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "若くして母親になった女性たちが子どもと暮らす、ベルギーの母子支援施設。それぞれに事情を抱えた5人の若い母親が、子どもとの未来を懸命に探していく。ダルデンヌ兄弟の監督作で、カンヌ国際映画祭脚本賞を受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-03-27"
+  },
+  {
+    "slug": "billie-eilish-hit-me-hard-and-soft-tour-3d",
+    "title": "ビリー・アイリッシュ – HIT ME HARD AND SOFT: THE TOUR (LIVE IN 3D)",
+    "yomi": "びりーあいりっしゅひっとみーはーどあんどそふとざつあー",
+    "original": "Billie Eilish – Hit Me Hard and Soft: The Tour (Live in 3D)",
+    "year": 2026,
+    "director": "ジェームズ・キャメロン、ビリー・アイリッシュ",
+    "cast": [
+      "ビリー・アイリッシュ",
+      "フィニアス・オコネル"
+    ],
+    "runtime": 114,
+    "country": "アメリカ",
+    "genres": [
+      "ドキュメンタリー",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 45,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "世界的な人気歌手ビリー・アイリッシュのワールドツアー、マンチェスター公演の熱気を3D映像で届けるコンサート映画。ジェームズ・キャメロンがビリー本人とともに監督を務めた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-05-08"
+  },
+  {
+    "slug": "the-last-stop-in-yuma-county",
+    "title": "ユマカウンティの行き止まり",
+    "yomi": "ゆまかうんてぃのいきどまり",
+    "original": "The Last Stop in Yuma County",
+    "year": 2023,
+    "director": "フランシス・ギャルッピ",
+    "cast": [
+      "ジム・カミングス",
+      "ジョセリン・ドナヒュー",
+      "リチャード・ブレイク",
+      "フェイゾン・ラブ"
+    ],
+    "runtime": 90,
+    "country": "アメリカ",
+    "genres": [
+      "犯罪",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 39,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1970年代、アリゾナ州の砂漠にぽつんと建つガソリンスタンド。ナイフのセールスマンが立ち寄るが、給油の燃料は切れていて、補給のトラックを待つしかない。同じように足止めされた客たちのなかには、近くで起きた銀行強盗の犯人たちがまぎれていた。\n暴力的な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-06-12"
+  },
+  {
+    "slug": "diamanti",
+    "title": "ダイヤモンド 私たちの衣装工房",
+    "yomi": "だいやもんどわたしたちのいしょうこうぼう",
+    "original": "Diamanti",
+    "year": 2024,
+    "director": "フェルザン・オズペテク",
+    "cast": [
+      "ルイーザ・ラニエリ",
+      "ジャスミン・トリンカ",
+      "ステファノ・アコルシ"
+    ],
+    "runtime": 136,
+    "country": "イタリア",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 147,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1970年代のローマ。映画の衣装を手がける工房を営む姉妹アルベルタとガブリエラ、そしてそこで働く女性たち。華やかな衣装づくりの裏で、それぞれが人生の悩みを抱えながら支え合っていく。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-06-19"
+  },
+  {
+    "slug": "pretty-crazy",
+    "title": "プリティ・クレイジー 悪魔が引っ越してきた",
+    "yomi": "ぷりてぃくれいじーあくまがひっこしてきた",
+    "original": "악마가 이사왔다",
+    "year": 2025,
+    "director": "イ・サングン",
+    "cast": [
+      "イム・ユナ",
+      "アン・ボヒョン",
+      "ソン・ドンイル",
+      "チュ・ヒョニョン"
+    ],
+    "runtime": 115,
+    "country": "韓国",
+    "genres": [
+      "コメディ",
+      "ファンタジー",
+      "恋愛"
+    ],
+    "score": null,
+    "hue": 194,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "仕事を辞めて家でぼんやり過ごす青年ギルグは、下の階に引っ越してきた女性ソンジにひと目ぼれ。ところが翌朝、エレベーターで会った彼女は、まるで別人のような不気味な姿をしていた。『EXIT』のイ・サングン監督作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-06-19"
+  },
+  {
+    "slug": "the-love-that-remains",
+    "title": "きれっぱしの愛",
+    "yomi": "きれっぱしのあい",
+    "original": "Ástin sem eftir er",
+    "year": 2025,
+    "director": "フリーヌル・パルマソン",
+    "cast": [
+      "サガ・ガルザルスドッティル",
+      "スヴェリル・グドナソン"
+    ],
+    "runtime": 109,
+    "country": "アイスランド・デンマーク・フランスほか",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 312,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "別れることを決めた両親と、3人の子どもたち。アイスランドの雄大な自然のなかで、家族が過ごす1年を見つめた家族のドラマ。『ゴッドランド/GODLAND』のフリーヌル・パルマソン監督作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-03"
+  },
+  {
+    "slug": "good-valley-stories",
+    "title": "よき谷の物語",
+    "yomi": "よきたにのものがたり",
+    "original": "Historias del buen valle",
+    "year": 2025,
+    "director": "ホセ・ルイス・ゲリン",
+    "cast": [],
+    "runtime": null,
+    "country": "スペイン・フランス",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 149,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "川や道路、鉄道に囲まれて、まわりから切り離されたバルセロナ郊外の地区バルボナ。そこに暮らす人々の日常を見つめたドキュメンタリー。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-03"
+  },
+  {
+    "slug": "the-presidents-cake",
+    "title": "大統領のケーキ",
+    "yomi": "だいとうりょうのけーき",
+    "original": "The President's Cake",
+    "year": 2025,
+    "director": "ハサン・ハーディ",
+    "cast": [
+      "バニーン・アフマド・ナイエフ",
+      "サジャド・モハマド・カセム"
+    ],
+    "runtime": 105,
+    "country": "イラク・カタール・アメリカ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 182,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "フセイン政権下のイラク。経済制裁で物資が乏しいなか、祖母と暮らす9歳の少女ラミアは、学校のくじ引きで大統領の誕生日を祝うケーキを作る係に選ばれてしまう。材料を手に入れるため、彼女は町へ向かう。カンヌ国際映画祭でカメラドールを受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-10"
+  },
+  {
+    "slug": "a-useful-ghost",
+    "title": "ユースフル・ゴースト",
+    "yomi": "ゆーすふるごーすと",
+    "original": "ผีใช้ได้ค่ะ",
+    "year": 2025,
+    "director": "ラチャプーム・ブンバンチャーチョーク",
+    "cast": [
+      "ダビカ・ホーン",
+      "ウィサルット・ヒンマラット"
+    ],
+    "runtime": 130,
+    "country": "タイ・フランス・シンガポール・ドイツ",
+    "genres": [
+      "コメディ",
+      "ファンタジー",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 276,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "亡くなった妻の幽霊が、なんと掃除機に宿ってよみがえった。悲しみに暮れていた夫は掃除機となった妻との暮らしを始めるが、家族はそれを受け入れられない。カンヌ国際映画祭批評家週間でグランプリを受賞した、タイの奇想天外なドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-10"
+  },
+  {
+    "slug": "the-great-arch",
+    "title": "新凱旋門物語",
+    "yomi": "しんがいせんもんものがたり",
+    "original": "L'Inconnu de la Grande Arche",
+    "year": 2025,
+    "director": "ステファン・ドゥムースティエ",
+    "cast": [
+      "クレス・バング",
+      "シセ・バベット・クヌッセン",
+      "グザヴィエ・ドラン",
+      "スワン・アルロー"
+    ],
+    "runtime": 108,
+    "country": "フランス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 154,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1982年、ミッテラン大統領はパリに記念碑的な建物を建てるため、国際設計コンペを開く。選ばれたのは、無名のデンマーク人建築家シュプレッケルセンの案だった。のちの「グランダルシュ（新凱旋門）」の誕生をめぐる実話をもとにしたドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-07-17"
+  },
+  {
+    "slug": "nam-june-paik-moon-is-the-oldest-tv",
+    "title": "ナム・ジュン・パイク 月は最古のTV",
+    "yomi": "なむじゅんぱいくつきはさいこのてぃーびー",
+    "original": "Nam June Paik: Moon Is the Oldest TV",
+    "year": 2023,
+    "director": "アマンダ・キム",
+    "cast": [],
+    "runtime": null,
+    "country": "アメリカ",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 203,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "「ビデオアートの父」と呼ばれる芸術家ナム・ジュン・パイク。日本統治下の朝鮮で生まれた彼の歩みを、記録映像や仲間の芸術家たちの証言、友人ジョン・ケージらへの手紙でたどるドキュメンタリー。手紙の朗読はスティーヴン・ユァン。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-08-01"
+  },
+  {
+    "slug": "baghdad-messi",
+    "title": "バグダッド・メッシ 片足のサッカー少年",
+    "yomi": "ばぐだっどめっしかたあしのさっかーしょうねん",
+    "original": "Baghdad Messi",
+    "year": 2023,
+    "director": "サヒム・オマル・カリファ",
+    "cast": [
+      "アフメド・モハメド・アブドゥラ"
+    ],
+    "runtime": 88,
+    "country": "ベルギー・オランダ・ドイツ・イラク",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 139,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "サッカーが大好きで、メッシに憧れるイラクの11歳の少年ハムーディ。ある日、彼はテロに巻きこまれて片足を失ってしまう。それでも夢をあきらめきれないハムーディは、もう一度ボールを追いかけようとする。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-08-07"
+  },
+  {
+    "slug": "soundtrack-to-a-coup-detat",
+    "title": "叛逆のサウンドトラック",
+    "yomi": "はんぎゃくのさうんどとらっく",
+    "original": "Soundtrack to a Coup d'Etat",
+    "year": 2024,
+    "director": "ヨハン・グリモンプレ",
+    "cast": [],
+    "runtime": 150,
+    "country": "ベルギー・フランス・オランダ",
+    "genres": [
+      "ドキュメンタリー",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 141,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1961年、独立まもないコンゴの首相ルムンバが殺害された事件。その背後にあった大国の思惑と、ジャズミュージシャンたちが果たした役割を、膨大な記録映像とジャズの名演で描き出すドキュメンタリー。アカデミー賞長編ドキュメンタリー賞にノミネートされた。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-08-07"
+  },
+  {
+    "slug": "hour-of-the-star",
+    "title": "星の時",
+    "yomi": "ほしのとき",
+    "original": "A Hora da Estrela",
+    "year": 1985,
+    "director": "スザナ・アマラル",
+    "cast": [
+      "マルセリア・カルタッショ"
+    ],
+    "runtime": 96,
+    "country": "ブラジル",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 131,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "育ての親のおばを亡くし、サンパウロに出てきた19歳の孤児マカベア。タイピストとして働く彼女は、貧しさにも気づかないまま、ささやかな日々を生きている。クラリッセ・リスペクトルの小説を映画化し、ベルリン国際映画祭で主演女優賞を受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-08-21"
+  },
+  {
+    "slug": "love-lies-2024",
+    "title": "ラブ・ライズ",
+    "yomi": "らぶらいず",
+    "original": "我談的那場戀愛",
+    "year": 2024,
+    "director": "ホー・ミウケイ",
+    "cast": [
+      "サンドラ・ン",
+      "チョン・ティンフー"
+    ],
+    "runtime": 116,
+    "country": "香港",
+    "genres": [
+      "恋愛",
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 271,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夫を亡くした名医のヴェロニカは、インターネットで知り合った若い男性とやりとりを重ね、次第に心を寄せていく。一方、うそをつくのが得意な青年ジョーは、ある仕事を引き受けることになる。ネット恋愛詐欺をめぐる香港のドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-09-04"
+  },
+  {
+    "slug": "starve-acre",
+    "title": "スターヴ・エイカー 召喚",
+    "yomi": "すたーう゛えいかーしょうかん",
+    "original": "Starve Acre",
+    "year": 2023,
+    "director": "ダニエル・コカタイロ",
+    "cast": [
+      "マット・スミス",
+      "モーフィッド・クラーク"
+    ],
+    "runtime": 98,
+    "country": "イギリス",
+    "genres": [
+      "ホラー"
+    ],
+    "score": null,
+    "hue": 177,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "考古学者のリチャードと妻のジュリエットは、幼い息子オーウェンを連れ、荒野にある亡き父の農場へ移り住む。ある日、オーウェンが「ジャック・グレイ」という誰かの口笛が聞こえると言い出したことから、一家に不穏な出来事が起こり始める。\n残酷な描写があります。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-09-11"
+  },
+  {
+    "slug": "colours-of-time",
+    "title": "モネと時間旅行",
+    "yomi": "もねとじかんりょこう",
+    "original": "La Venue de l'avenir",
+    "year": 2025,
+    "director": "セドリック・クラピッシュ",
+    "cast": [
+      "シュザンヌ・ランドン",
+      "アブラハム・ワプレール",
+      "ヴァンサン・マケーニュ",
+      "ジュリア・ピアトン"
+    ],
+    "runtime": 126,
+    "country": "フランス・ベルギー",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 349,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ノルマンディーに残された古い家を相続することになった、遠い親戚どうしの4人。家を調べるうちに、彼らは1895年に故郷を離れてパリへ向かった先祖の女性アデルの存在を知る。現代と、印象派の画家たちが活躍した19世紀末を行き来して描くドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-09-18"
+  },
+  {
+    "slug": "broken-voices",
+    "title": "ブロークン・ヴォイス",
+    "yomi": "ぶろーくんう゛ぉいす",
+    "original": "Sbormistr",
+    "year": 2025,
+    "director": "オンドジェイ・プロヴァズニーク",
+    "cast": [
+      "カテジナ・ファルブロヴァー",
+      "ユライ・ロイ"
+    ],
+    "runtime": 104,
+    "country": "チェコ・スロバキア",
+    "genres": [
+      "ドラマ",
+      "サスペンス"
+    ],
+    "score": null,
+    "hue": 265,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "12歳の少女カロリーナは、姉とともに名門の少女合唱団に入団する。厳しい指揮者マーハの指導のもとで歌に打ちこむうちに、彼女は合唱団の裏にある危うさに気づき始める。実際の事件に着想を得たドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-09-19"
+  },
+  {
+    "slug": "hen-2025",
+    "title": "雌鶏",
+    "yomi": "めんどり",
+    "original": "Κότα",
+    "year": 2025,
+    "director": "パールフィ・ジョルジ",
+    "cast": [
+      "ヤニス・コキアスメノス",
+      "マリア・ディアコパナヨトゥ"
+    ],
+    "runtime": 98,
+    "country": "ハンガリー・ドイツ・ギリシャ",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 69,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "工場のような養鶏場から逃げ出した一羽のめんどり。さまよった末にたどりついたのは、小さな食堂の鶏小屋だった。めんどりの目を通して、人間たちの営みを見つめるユニークなドラマ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-09-25"
+  },
+  {
+    "slug": "below-the-clouds",
+    "title": "ポンペイ、雲の下に生きる",
+    "yomi": "ぽんぺいくものしたにいきる",
+    "original": "Sotto le nuvole",
+    "year": 2025,
+    "director": "ジャンフランコ・ロージ",
+    "cast": [],
+    "runtime": 114,
+    "country": "イタリア",
+    "genres": [
+      "ドキュメンタリー"
+    ],
+    "score": null,
+    "hue": 110,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "火山ヴェスヴィオのふもと、ナポリの街と古代都市ポンペイ。過去と現在が重なり合う土地で生きる人々の日常を、モノクロの映像で見つめたドキュメンタリー。ヴェネツィア国際映画祭で審査員特別賞を受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-02"
+  },
+  {
+    "slug": "lesbian-space-princess",
+    "title": "レズビアン・スペース・プリンセス",
+    "yomi": "れずびあんすぺーすぷりんせす",
+    "original": "Lesbian Space Princess",
+    "year": 2025,
+    "director": "リーラ・ヴァルギーズ、エマ・ハフ・ホッブス",
+    "cast": [
+      "シャバナ・アジーズ",
+      "バーニー・ヴァン・ティール",
+      "ジェマ・チュア＝トラン",
+      "リチャード・ロクスバーグ"
+    ],
+    "runtime": 87,
+    "country": "オーストラリア",
+    "genres": [
+      "アニメ",
+      "コメディ",
+      "SF"
+    ],
+    "score": null,
+    "hue": 271,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "内気な宇宙のお姫様サイラ。元恋人の賞金稼ぎキキがさらわれたことを知った彼女は、救出のため、はじめての宇宙の大冒険に飛び出す。ベルリン国際映画祭でテディ賞を受賞した、オーストラリアの大人向けアニメ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-02"
+  },
+  {
+    "slug": "blue-heron-2025",
+    "title": "Blue Heron/ブルーヘロン",
+    "yomi": "ぶるーへろん",
+    "original": "Blue Heron",
+    "year": 2025,
+    "director": "ソフィー・ロムヴァリ",
+    "cast": [
+      "エイリュル・ギュヴェン",
+      "エイミー・ジマー",
+      "アーダーム・トンパ",
+      "イリンゴー・レーティ"
+    ],
+    "runtime": 91,
+    "country": "カナダ・ハンガリー",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 261,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "1990年代の終わり、カナダのバンクーバー島に移り住んだハンガリー移民の一家。末っ子のサーシャの目を通して、兄ジェレミーをめぐる家族の揺らぎが描かれる。ロカルノ国際映画祭で上映された長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-23"
+  },
+  {
+    "slug": "the-sparrow-in-the-chimney",
+    "title": "煙突の中の雀",
+    "yomi": "えんとつのなかのすずめ",
+    "original": "Der Spatz im Kamin",
+    "year": 2024,
+    "director": "ラモン・ツュルヒャー",
+    "cast": [
+      "マレン・エッゲルト",
+      "アンドレアス・デーラー",
+      "ブリッタ・ハンメルシュタイン",
+      "ルイーゼ・ハイヤー"
+    ],
+    "runtime": 117,
+    "country": "スイス",
+    "genres": [
+      "ドラマ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 242,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "夫の誕生日を祝うため、カレンの家に妹のユーレの家族がやってくる。亡き母との思い出が残る家で、姉妹のあいだに眠っていた感情が少しずつあふれ出していく。ツュルヒャー兄弟の「動物三部作」の一本。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-30"
+  },
+  {
+    "slug": "the-girl-and-the-spider",
+    "title": "ガール・アンド・スパイダー",
+    "yomi": "がーるあんどすぱいだー",
+    "original": "Das Mädchen und die Spinne",
+    "year": 2021,
+    "director": "ラモン・ツュルヒャー、シルヴァン・ツュルヒャー",
+    "cast": [
+      "ヘンリエッテ・コンフリウス",
+      "リリアン・アムアト"
+    ],
+    "runtime": 99,
+    "country": "スイス",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 196,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "一緒に暮らしてきたマーラとリザ。リザが新しいアパートへ引っ越す日、手伝いに集まった人々のあいだで、言葉にならない感情が静かに揺れ動く。ベルリン国際映画祭エンカウンターズ部門で監督賞を受賞した。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-10-30"
+  },
+  {
+    "slug": "david-2025",
+    "title": "ダビデ ～王になった少年～",
+    "yomi": "だびでおうになったしょうねん",
+    "original": "David",
+    "year": 2025,
+    "director": "ブレント・ドーズ、フィル・カニンガム",
+    "cast": [
+      "フィル・ウィッカム",
+      "ブランドン・エングマン",
+      "ミリ・メシカ"
+    ],
+    "runtime": 109,
+    "country": "南アフリカ・アメリカ",
+    "genres": [
+      "アニメ",
+      "家族"
+    ],
+    "score": null,
+    "hue": 306,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "紀元前1000年ごろのベツレヘム。羊飼いの少年ダビデは、預言者サムエルから未来のイスラエルの王に選ばれる。竪琴の名手でもある彼は、やがて王サウルに仕えることになる。旧約聖書の物語をもとにしたミュージカル・アニメ。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-11-06"
+  },
+  {
+    "slug": "olmo-2025",
+    "title": "オルモと夏のステレオ",
+    "yomi": "おるもとなつのすてれお",
+    "original": "Olmo",
+    "year": 2025,
+    "director": "フェルナンド・エインビッケ",
+    "cast": [
+      "アイヴァン・ウッタパ",
+      "グスタボ・サンチェス・パーラ",
+      "メラニー・フロメタ"
+    ],
+    "runtime": 84,
+    "country": "アメリカ・メキシコ",
+    "genres": [
+      "ドラマ",
+      "青春"
+    ],
+    "score": null,
+    "hue": 23,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "病気で寝たきりの父の世話を任された14歳の少年オルモ。ある日、すてきな隣人の女の子ニーナからパーティーに誘われ、彼の夏の一日は思わぬ方向へ転がり始める。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-11-20"
+  },
+  {
+    "slug": "iron-maiden-burning-ambition",
+    "title": "アイアン・メイデン:バーニング・アンビション",
+    "yomi": "あいあんめいでんばーにんぐあんびしょん",
+    "original": "Iron Maiden: Burning Ambition",
+    "year": 2026,
+    "director": "マルコム・ヴェンヴィル",
+    "cast": [
+      "スティーヴ・ハリス",
+      "デイヴ・マーレイ",
+      "エイドリアン・スミス",
+      "ブルース・ディッキンソン"
+    ],
+    "runtime": 106,
+    "country": "アメリカ・イギリス",
+    "genres": [
+      "ドキュメンタリー",
+      "音楽"
+    ],
+    "score": null,
+    "hue": 81,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "イギリスのヘヴィメタル・バンド、アイアン・メイデン。結成から50年にわたる彼らの歩みを、メンバー自身の言葉とともにたどるドキュメンタリー。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-12-04"
+  },
+  {
+    "slug": "silent-friend",
+    "title": "静かな友人",
+    "yomi": "しずかなゆうじん",
+    "original": "Silent Friend",
+    "year": 2025,
+    "director": "イルディコー・エニェディ",
+    "cast": [
+      "トニー・レオン",
+      "ルナ・ウェドラー",
+      "エンツォ・ブルム",
+      "レア・セドゥ"
+    ],
+    "runtime": 147,
+    "country": "ドイツ・フランス・ハンガリー",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 334,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "ドイツの大学町マールブルクの植物園に立つ一本の古い木。1908年、1972年、2020年という3つの時代に、その木と関わった人々の物語が交差していく。トニー・レオンが植物の研究者を演じる。『心と体と』のイルディコー・エニェディ監督作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-12-04"
+  },
+  {
+    "slug": "o-bi-o-ba",
+    "title": "オビ、オバ 文明の終わり",
+    "yomi": "おびおばぶんめいのおわり",
+    "original": "O-bi, O-ba. Koniec cywilizacji",
+    "year": 1985,
+    "director": "ピョートル・シュルキン",
+    "cast": [
+      "イエジー・シュトゥル",
+      "クリスティナ・ヤンダ"
+    ],
+    "runtime": 85,
+    "country": "ポーランド",
+    "genres": [
+      "SF"
+    ],
+    "score": null,
+    "hue": 349,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "核戦争から1年。生き残った人々は「ドーム」と呼ばれる地下都市で、救いの「箱舟」がやってくるという当局の約束を信じて暮らしていた。ポーランドの鬼才ピョートル・シュルキンによるディストピアSF。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-02-21"
+  },
+  {
+    "slug": "golem-1979",
+    "title": "ゴーレム",
+    "yomi": "ごーれむ",
+    "original": "Golem",
+    "year": 1979,
+    "director": "ピョートル・シュルキン",
+    "cast": [
+      "マレク・ヴァルチェフスキ",
+      "クリスティナ・ヤンダ"
+    ],
+    "runtime": 92,
+    "country": "ポーランド",
+    "genres": [
+      "SF"
+    ],
+    "score": null,
+    "hue": 331,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "21世紀のディストピア社会を舞台に、ユダヤの伝承に登場する土人形「ゴーレム」を、遺伝子操作で生み出された人間として描き直したSF映画。グスタフ・マイリンクの小説にも着想を得た、ピョートル・シュルキンの長編デビュー作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-02-21"
+  },
+  {
+    "slug": "what-does-that-nature-say-to-you",
+    "title": "自然は君に何を語るのか",
+    "yomi": "しぜんはきみになにをかたるのか",
+    "original": "그 자연이 네게 뭐라고 하니",
+    "year": 2025,
+    "director": "ホン・サンス",
+    "cast": [
+      "ハ・ソングク",
+      "クォン・ヘヒョ",
+      "チョ・ユニ",
+      "カン・ソイ"
+    ],
+    "runtime": 108,
+    "country": "韓国",
+    "genres": [
+      "ドラマ"
+    ],
+    "score": null,
+    "hue": 66,
+    "added": "2026-12-30",
+    "catch": "",
+    "review": [],
+    "recommend": [],
+    "synopsis": "若い詩人のドンファは、恋人を実家まで車で送ったことから、彼女の両親や姉と一日を過ごすことになる。豊かな自然に囲まれた家で、にぎやかな会話と食事、お酒の時間が続いていく。ホン・サンス監督作。",
+    "writer": "",
+    "cinematographer": "",
+    "music": "",
+    "jp": "2026-03-21"
   }
 ]
