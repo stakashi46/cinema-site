@@ -1215,6 +1215,28 @@ $("peek-syn").textContent=m.s;$("peek-go").href=m.u;dl.showModal();return}
 if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</script>`;
 }
 
+// トップの入口：「探す」「遊ぶ」「語る」の3つだけを最初に見せる
+const DOORS = [
+  { n: 1, key: "探す", title: "観る映画を探す", pitch: "今夜の1本が決まらない人へ", go: ["#find", "今日の1本を引く"], subs: [["/picks.html", "迷ったらこの10本"], ["/list.html", "作品名で探す"]] },
+  { n: 2, key: "遊ぶ", title: "クイズで遊ぶ", pitch: "あの場面、覚えてる？", go: ["/quiz.html?start=daily", "今日の5問に挑戦"], subs: [["/quiz.html", "クイズ一覧"], ["/ranking.html", "ランキング"]] },
+  { n: 3, key: "語る", title: "映画を語る", pitch: "好きな映画を好き勝手に", go: ["/posts.html", "みんなの投稿を見る"], subs: [["/my.html", "マイ棚を作る"], ["/submit.html", "作品を投稿"]] },
+];
+function homeDoors() {
+  return `
+<section class="doors" aria-labelledby="doors-h">
+  <h2 class="doors-title" id="doors-h">今日は何して遊ぶ？</h2>
+  <div class="doors-grid">${DOORS.map((d) => `
+    <div class="door door-${d.n}">
+      <p class="door-key"><span class="door-n">${d.n}</span>${esc(d.key)}</p>
+      <h3 class="door-title">${esc(d.title)}</h3>
+      <p class="door-pitch">${esc(d.pitch)}</p>
+      <a class="btn door-go" href="${d.go[0]}">${esc(d.go[1])}</a>
+      <p class="door-subs">${d.subs.map(([h, l]) => `<a href="${h}">${esc(l)} ›</a>`).join("")}</p>
+    </div>`).join("")}
+  </div>
+</section>`;
+}
+const groupHead = (n, key, sub) => `<p class="group-head"><span class="door-n">${n}</span><b>${esc(key)}</b><span>${esc(sub)}</span></p>`;
 export function indexPage(movies, counts, trending = [], mode = "", shelfId = "") {
   const newest = mode ? [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, MOCK_COUNT) : [];
   const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
@@ -1226,6 +1248,23 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
     <p class="sub-tagline">${esc(config.subTagline)}</p>
   </div>
 </section>
+${mode ? "" : homeDoors()}
+<div class="home-group" id="find">
+${groupHead(1, "探す", "今夜の1本を決める")}
+${lotterySection(movies)}
+${moodCorner()}
+${babyShelf(movies, counts)}
+${friday13Shelf(movies, counts)}
+${halloweenShelf(movies, counts)}
+</div>
+<div class="home-group" id="play">
+${groupHead(2, "遊ぶ", "クイズで映画愛を試す")}
+${mode ? "" : dailyQuizCard()}
+${quizCorner()}
+</div>
+<div class="home-group" id="talk">
+${groupHead(3, "語る", "好き勝手に語る")}
+${trendingSection(movies, counts, trending)}
 <details class="house-rules">
   <summary class="house-rules-title">投稿のかんたんルール</summary>
   <ol>
@@ -1236,14 +1275,7 @@ export function indexPage(movies, counts, trending = [], mode = "", shelfId = ""
   </ol>
   <a href="/guidelines.html">投稿ガイドラインをくわしく読む ›</a>
 </details>
-${moodCorner()}
-${babyShelf(movies, counts)}
-${friday13Shelf(movies, counts)}
-${halloweenShelf(movies, counts)}
-${lotterySection(movies)}
-${mode ? "" : dailyQuizCard()}
-${trendingSection(movies, counts, trending)}
-${quizCorner()}
+</div>
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
 ${mode ? `<div class="community-head index-head">
   <h1 class="index-title">新しく追加された作品</h1>
