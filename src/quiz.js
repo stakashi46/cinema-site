@@ -279,4 +279,6 @@
   $("[data-quiz-again]").addEventListener("click", function () { show("start"); refreshStart(); start("cert"); });
   $("[data-quiz-next]").addEventListener("click", function () { i++; if (i < qs.length) render(); else finish(); });
   refreshStart();
+  // トップの「今日の5問」ボタンから来たとき（/quiz.html?start=daily）は、そのまま始める
+  if (/[?&]start=daily(&|$)/.test(location.search)) start("daily");
 })();

@@ -377,7 +377,7 @@ const TAB_BAR = [
   ["/my.html", "マイ棚", '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.6-.8 3 15.2-3.7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" transform="translate(-1 0)"/>'],
 ];
 
-export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website", ogImage = null }) {
+export function layout({ title, description, current = "", body, path, jsonLd = "", head = "", side = "", ogType = "website", ogImage = null, home = false }) {
   // シェアしたときの画像：作品ページは作品のカード画像（900×473）、それ以外はお店の看板（1200×630）
   const img = ogImage ?? { src: "/og.jpg", w: 1200, h: 630, alt: `${config.siteName}｜空想レンタルビデオ店` };
   const fullTitle = title ? `${title}｜${config.siteName}` : `${config.siteName}｜${config.tagline}`;
@@ -426,7 +426,7 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
   </div>
   <nav class="nav" aria-label="メイン">${nav}</nav>
 </div></header>
-<main><div class="wrap${side ? " with-side" : ""}">
+<main><div class="wrap${side ? " with-side" : ""}${home ? " is-home" : ""}">
 ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
@@ -515,6 +515,16 @@ const QUIZ_ICON = `<svg class="quiz-corner-icon" viewBox="0 0 120 120" width="96
   <path d="M67.6 97.3A44 44 0 1 1 88.3 87.7L93 111Z" fill="#ffffff" stroke="#f6d743" stroke-width="9" stroke-linejoin="round"/>
   <text x="60" y="64" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans',Arial,sans-serif" font-weight="900" font-size="33" fill="#14101f" stroke="#14101f" stroke-width="2" paint-order="stroke">QUIZ</text>
 </svg>`;
+// トップ用の「今日の5問」の小さな案内（スマホでは今日の1本のすぐ下、いちばん上の方に出す）
+function dailyQuizCard() {
+  const d = jstToday();
+  return `
+<section class="daily-quiz" aria-labelledby="dq-h">
+  <p class="dq-label"><span id="dq-h">今日の5問</span><small>${d.m}月${d.day}日（${d.w}）</small></p>
+  <p class="dq-text">毎日0時に変わる名場面クイズ。1日1回、5問だけの腕だめし。</p>
+  <a class="btn dq-btn" href="/quiz.html?start=daily">今日の5問に挑戦する</a>
+</section>`;
+}
 function quizCorner() {
   return `
 <section class="quiz-corner" aria-labelledby="quiz-corner-h">
@@ -1212,6 +1222,7 @@ ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
 ${halloweenShelf(movies, counts)}
 ${lotterySection(movies)}
+${mode ? "" : dailyQuizCard()}
 ${trendingSection(movies, counts, trending)}
 ${quizCorner()}
 ${shopShelf(todaysShop(6), { note: "店員が選んだ映画グッズ・ソフトです（毎日入れ替え）。" })}
@@ -1226,7 +1237,7 @@ ${mode ? `<div class="community-head index-head">
 </div>
 <p class="hint">いちばん手前は、今月日本で公開された作品の「新作の棚」です。「作品をさがす」から50音・公開年・ジャンルを選ぶか、作品名・監督名・出演者名で探すと、その棚まで歩いて行けます。</p>
 ${storeSection(movies, shelfId)}`}`;
-  return layout({ current: mode ? "" : "/", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies),
+  return layout({ current: mode ? "" : "/", path: mode ? `/mock/${mode}.html` : "/", description: config.intro, body, side: sidebar(movies), home: !mode,
     head: `\n<script src="/lottery.js" defer></script>${mode ? "" : `\n<script src="/shelf.js" defer></script>`}${mode ? `\n<meta name="robots" content="noindex, nofollow">` : ""}` });
 }
 

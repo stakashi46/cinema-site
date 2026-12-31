@@ -1610,3 +1610,19 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .x-auto .x-full { white-space: normal; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 6px 0; }
 .x-auto-status { margin: 8px 0 12px; }
 .x-auto .x-add { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+
+/* ---------- トップの「今日の5問」 ---------- */
+.daily-quiz { margin: 0 0 28px; padding: 14px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); display: grid; gap: 8px; }
+.dq-label { margin: 0; display: flex; align-items: baseline; gap: 10px; font-weight: 900; font-size: 15px; letter-spacing: .06em; }
+.dq-label small { color: var(--muted); font-weight: 700; font-size: 12px; letter-spacing: 0; }
+.dq-text { margin: 0; font-size: 14px; }
+.dq-btn { justify-self: start; }
+/* スマホ・タブレットのトップ：今日の1本と今日の5問を、検索・投稿の箱より上に出す */
+@media (max-width: 900px) {
+  .with-side.is-home { display: flex; flex-direction: column; gap: 0; }
+  .with-side.is-home > .main-col { display: contents; }
+  .with-side.is-home > .side { margin-bottom: 24px; }
+  .with-side.is-home .lottery { order: -2; margin-bottom: 14px; }
+  .with-side.is-home .daily-quiz { order: -1; margin-bottom: 24px; }
+  .dq-btn { justify-self: stretch; text-align: center; }
+}
