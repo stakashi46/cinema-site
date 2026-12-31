@@ -107,6 +107,14 @@ export function ensureSchema(db) {
         days INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
         updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      // 今月の映画好きへの質問（月ごとに1テーマ。作品は任意）
+      db.prepare(`CREATE TABLE IF NOT EXISTS qa (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT NOT NULL, name TEXT NOT NULL, movie TEXT, body TEXT NOT NULL,
+        likes INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      db.prepare("CREATE INDEX IF NOT EXISTS idx_qa_month ON qa (month, hidden)"),
+      db.prepare(`CREATE TABLE IF NOT EXISTS qa_likes (qa_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (qa_id, ip_hash))`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS qa_reports (qa_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (qa_id, ip_hash))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])

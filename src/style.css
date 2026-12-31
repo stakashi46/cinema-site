@@ -1764,3 +1764,27 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .regular-howto { line-height: 1.9; }
 .admin-regulars { margin: 20px 0; }
 .admin-regulars .admin-item { padding: 12px; margin: 8px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+
+/* ---------- 今月の映画好きへの質問 ---------- */
+.qa-card { margin: 0 0 24px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 6px solid #2bb3a3; display: grid; gap: 6px; justify-items: start; }
+.qa-label { margin: 0; font-size: 13px; font-weight: 700; color: #2bb3a3; }
+.qa-q { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.4; }
+.qa-q a { text-decoration: none; }
+.qa-hint { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.qa-title { font-size: clamp(26px, 5vw, 38px); }
+.qa-form { margin: 20px 0; }
+.qa-movie [data-qa-picked] { display: flex; align-items: center; gap: 8px; }
+.qa-top { margin: 20px 0; }
+.qa-answers-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.qa-answer { padding: 14px 16px; margin: 10px 0; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.qa-answer p { margin: 0 0 6px; line-height: 1.8; }
+.qa-meta { font-size: 14px; }
+.qa-movie-tag a { font-weight: 700; }
+.qa-actions { display: flex; align-items: center; gap: 12px; margin: 6px 0 0 !important; }
+.qa-like.on { background: #2bb3a3; color: #fff; border-color: #2bb3a3; }
+.qa-report { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; }
+.qa-spoiler summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+.qa-past { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.qa-past a { display: flex; gap: 12px; padding: 8px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+.qa-past a[aria-current] { border-color: #2bb3a3; }
+.qa-past span { color: var(--muted); white-space: nowrap; font-size: 13px; }

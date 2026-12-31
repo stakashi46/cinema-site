@@ -1,5 +1,5 @@
 // /api/ で始まるURLの処理（投稿・チャット・作品の投稿・管理）
-import { json, fail, normTitle, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, GENRES, toHiragana } from "./lib.js";
+import { json, fail, normTitle, sha256, ipHash, hasUrl, hasNgWord, findNgWords, ngMessage, GENRES, toHiragana, jstMonth, questionOf } from "./lib.js";
 
 // よみがなの自動判断：作品名の頭の記号（『「 など）を除き、カタカナをひらがなにする。
 // 漢字で始まる作品名だけは読み方が分からないので、入力してもらう。
@@ -316,6 +316,7 @@ async function admin(env, request, url, parts) {
   if (type === "share-images") return adminShareImages(env, request, idStr ? decodeURIComponent(idStr) : "");
   if (type === "stats") return adminStats(env);
   if (type === "regulars") return adminRegulars(env, request, url, id);
+  if (type === "qa") return adminQa(env, request, id);
   if (type === "x") return xAdmin(env, request, idStr ?? "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
@@ -899,6 +900,71 @@ async function adminRegulars(env, request, url, id) {
   return json({ ok: true });
 }
 
+// ---------- 今月の映画好きへの質問 ----------
+async function listQa(env, request, url) {
+  const month = /^\d{4}-\d{2}$/.test(url.searchParams.get("month") ?? "") ? url.searchParams.get("month") : jstMonth();
+  const ip = await ipHash(request);
+  const { results } = await env.DB.prepare(`SELECT q.id, q.name, q.movie, q.body, q.likes, q.created_at,
+      EXISTS (SELECT 1 FROM qa_likes l WHERE l.qa_id = q.id AND l.ip_hash = ?) AS liked, (q.ip_hash = ?) AS mine
+      FROM qa q WHERE q.month = ? AND q.hidden = 0 ORDER BY q.id DESC LIMIT 500`).bind(ip, ip, month).all();
+  const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+  const items = results.map((r) => ({ ...r, liked: !!r.liked, mine: !!r.mine, movie_title: movies[r.movie]?.title ?? null, year: movies[r.movie]?.year ?? null }));
+  return json({ month, question: questionOf(month), open: month === jstMonth(), items });
+}
+async function createQa(env, request) {
+  const data = await request.json().catch(() => null);
+  if (!data) return fail(400, "送信内容を読み取れませんでした。");
+  if (data.website) return json({ ok: true });
+  const month = jstMonth();
+  if (data.month && data.month !== month) return fail(400, "この月の質問は締め切りました。今月の質問に答えてください。");
+  const name = String(data.name ?? "").replace(/\s+/g, " ").trim().slice(0, 20) || "名無しの映画好き";
+  const body = String(data.body ?? "").replace(/\r\n?/g, "\n").trim();
+  const movie = String(data.movie ?? "");
+  if (!body) return fail(400, "答えを書いてください。");
+  if (body.length > 300) return fail(400, "答えは300文字以内にしてください。");
+  if (movie && !(await findMovie(env, movie))) return fail(400, "作品が見つかりません。選び直してください。");
+  if (hasUrl(body) || hasUrl(name)) return fail(400, "URLは書き込めません。");
+  for (const [text, label] of [[body, "答え"], [name, "名前"]]) {
+    const words = findNgWords(text);
+    if (words.length) return fail(400, ngMessage(words, label));
+  }
+  const ip = await ipHash(request);
+  const r = await env.DB.prepare(`SELECT SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-20 seconds')) AS burst, COUNT(*) AS hour
+      FROM qa WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')`).bind(ip).first();
+  if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
+  if (r.hour >= 20) return fail(429, "短い時間にたくさん送信されています。しばらく待ってからお試しください。");
+  await env.DB.prepare("INSERT INTO qa (month, name, movie, body, ip_hash) VALUES (?, ?, ?, ?, ?)").bind(month, name, movie || null, body, ip).run();
+  return json({ ok: true });
+}
+async function likeQa(env, request, id) {
+  const row = await env.DB.prepare("SELECT ip_hash FROM qa WHERE id = ? AND hidden = 0").bind(id).first();
+  if (!row) return fail(404, "答えが見つかりません。");
+  const ip = await ipHash(request);
+  if (row.ip_hash === ip) return fail(400, "自分の答えには押せません。");
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO qa_likes (qa_id, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) await env.DB.prepare("UPDATE qa SET likes = likes + 1 WHERE id = ?").bind(id).run();
+  const { likes } = await env.DB.prepare("SELECT likes FROM qa WHERE id = ?").bind(id).first();
+  return json({ ok: true, likes });
+}
+async function reportQa(env, request, id) {
+  const ip = await ipHash(request);
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO qa_reports (qa_id, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) await env.DB.prepare("UPDATE qa SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= 3 THEN 1 ELSE hidden END WHERE id = ?").bind(id).run();
+  return json({ ok: true });
+}
+async function adminQa(env, request, id) {
+  if (request.method === "GET") {
+    const { results } = await env.DB.prepare("SELECT id, month, name, movie, body, likes, reports, hidden, ip_hash, created_at FROM qa ORDER BY id DESC LIMIT 200").all();
+    return json({ items: results });
+  }
+  const { action } = await request.json().catch(() => ({}));
+  if (action === "hide") await env.DB.prepare("UPDATE qa SET hidden = 1 WHERE id = ?").bind(id).run();
+  else if (action === "show") await env.DB.prepare("UPDATE qa SET hidden = 0, reports = 0 WHERE id = ?").bind(id).run();
+  else if (action === "delete") await env.DB.prepare("DELETE FROM qa WHERE id = ?").bind(id).run();
+  else return fail(400, "操作の種類が正しくありません。");
+  return json({ ok: true });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -937,6 +1003,10 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "stamps" && !b && m === "POST") return toggleStamp(env, request);
   if (a === "marks") return handleMarks(env, request, url, b);
   if (a === "visits" && !b && m === "POST") return handleVisits(env, request);
+  if (a === "qa" && !b && m === "GET") return listQa(env, request, url);
+  if (a === "qa" && !b && m === "POST") return createQa(env, request);
+  if (a === "qa" && b && c === "like" && m === "POST") return likeQa(env, request, Number(b));
+  if (a === "qa" && b && c === "report" && m === "POST") return reportQa(env, request, Number(b));
   if (a === "regulars" && m === "POST") return handleRegulars(env, request, b);
   if (a === "pops" && !b && m === "GET") return listPops(env, request, url);
   if (a === "pops" && !b && m === "POST") return createPop(env, request);

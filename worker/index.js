@@ -6,7 +6,7 @@
 //   - D1 データベース : wrangler.jsonc の d1_databases（binding 名は DB）
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
 //   - X_CLIENT_ID / X_CLIENT_SECRET : X への自動投稿（worker/x.js）。同じく「シークレット」として登録
-import { html, fail, normTitle } from "./lib.js";
+import { html, fail, normTitle, jstMonth } from "./lib.js";
 import { allMovies, countsByMovie, findMovie, trendingMovies, regularShelves } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
@@ -98,6 +98,11 @@ export default {
       }
       // 選んだ理由つきの10本特集
       if (path === "/picks.html") return html(page.picksIndexPage(await allMovies(env)));
+      const qm = path === "/question.html" ? "current" : /^\/question\/(\d{4}-\d{2})\.html$/.exec(path)?.[1];
+      if (qm) {
+        const out = page.questionPage(qm === "current" ? jstMonth() : qm, await allMovies(env));
+        return out ? html(out) : html(page.notFoundPage(), 404);
+      }
       if (path === "/regulars.html") return html(page.regularsIndexPage(await regularShelves(env), await allMovies(env)));
       const rg = /^\/regulars\/(\d+)\.html$/.exec(path);
       if (rg) {

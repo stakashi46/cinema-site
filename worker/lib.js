@@ -1,3 +1,4 @@
+import questions from "../data/questions.json";
 // 共通の小さな道具
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -101,4 +102,20 @@ export function hashStr(s) {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
   return h;
+}
+
+// ---------- 今月の映画好きへの質問（data/questions.json を2027年1月から順番に。1年たつと1つずつずれる） ----------
+export const QA_START = "2027-01";
+export const jstMonth = () => jstToday().key.slice(0, 7);
+export function questionOf(month) {
+  const [y, m] = month.split("-").map(Number), [sy, sm] = QA_START.split("-").map(Number);
+  const n = (y - sy) * 12 + (m - sm);
+  if (!(n >= 0)) return null;
+  const i = (n + Math.floor(n / 12)) % questions.length;
+  return { month, ...questions[i] };
+}
+export function qaMonths() {
+  const out = [], now = jstMonth();
+  for (let [y, m] = QA_START.split("-").map(Number); `${y}-${String(m).padStart(2, "0")}` <= now; m === 12 ? (y++, m = 1) : m++) out.push(`${y}-${String(m).padStart(2, "0")}`);
+  return out.reverse();
 }

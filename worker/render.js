@@ -7,7 +7,7 @@ import peopleYomi from "../data/people-yomi.json";
 // あいうえお順の並び（slug の列）。デプロイのとき build.mjs が作っておく（毎回 8000本以上を並べ替えないため）
 import yomiSorted from "./gen/yomi-order.json";
 import { warehouseTop, warehouseAwardBody, honorsFor, AWARDS } from "./warehouse.js";
-import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator, jstToday, hashStr } from "./lib.js";
+import { esc, score, KANA_ROWS, OTHER_ROW, kanaRow, toHiragana, byYomi, yomiKey, decadeOf, GENRES, jaCollator, jstToday, hashStr, jstMonth, questionOf, qaMonths } from "./lib.js";
 
 const KINDS = [["trivia", "Fun fact（雑学）"], ["location", "ロケ地"], ["link", "おすすめリンク"]];
 const href = (m) => `/movies/${encodeURIComponent(m.slug)}.html`;
@@ -1220,7 +1220,7 @@ if(ev.target.closest("[data-peek-close]")||ev.target===dl)dl.close()})})();</scr
 const DOORS = [
   { n: 1, key: "探す", title: "観る映画を探す", pitch: "今夜の1本が決まらない人へ", go: ["#find", "今日の1本を引く"], subs: [["/picks.html", "迷ったらこの10本"], ["/list.html", "作品名で探す"]] },
   { n: 2, key: "遊ぶ", title: "クイズで遊ぶ", pitch: "あの場面、覚えてる？", go: ["/quiz.html?start=daily", "今日の5問に挑戦"], subs: [["/quiz.html", "クイズ一覧"], ["/ranking.html", "ランキング"]] },
-  { n: 3, key: "語る", title: "映画を語る", pitch: "好きな映画を好き勝手に", go: ["/posts.html", "みんなの投稿を見る"], subs: [["/my.html", "マイ棚を作る"], ["/submit.html", "作品を投稿"]] },
+  { n: 3, key: "語る", title: "映画を語る", pitch: "好きな映画を好き勝手に", go: ["/question.html", "今月の質問に答える"], subs: [["/posts.html", "みんなの投稿"], ["/my.html", "マイ棚を作る"]] },
 ];
 function homeDoors() {
   return `
@@ -1238,6 +1238,59 @@ function homeDoors() {
 </section>`;
 }
 const groupHead = (n, key, sub) => `<p class="group-head"><span class="door-n">${n}</span><b>${esc(key)}</b><span>${esc(sub)}</span></p>`;
+// ---------- 今月の映画好きへの質問（毎月1テーマ。作品を超えて語り合うコーナー） ----------
+const monthLabel = (month) => `${Number(month.slice(0, 4))}年${Number(month.slice(5))}月`;
+function questionCard() {
+  const q = questionOf(jstMonth());
+  if (!q) return "";
+  return `
+<section class="qa-card" aria-labelledby="qa-card-h">
+  <p class="qa-label">${monthLabel(q.month)}の映画好きへの質問</p>
+  <h2 class="qa-q" id="qa-card-h"><a href="/question.html">${esc(q.q)}</a></h2>
+  <p class="qa-hint">${esc(q.hint)}</p>
+  <a class="btn" href="/question.html">みんなの答えを見る・答える</a>
+</section>`;
+}
+export function questionPage(month, movies) {
+  const q = questionOf(month);
+  if (!q || month > jstMonth()) return null;
+  const open = month === jstMonth();
+  const path = open ? "/question.html" : `/question/${month}.html`;
+  const body = `
+<p class="section-label">${monthLabel(month)}の映画好きへの質問</p>
+<h1 class="page-title qa-title">${esc(q.q)}</h1>
+<p class="lead">${esc(q.hint)}</p>
+<p class="hint">毎月1日に新しい質問に変わります。作品はひとつに限らず、思い出や好きな理由も自由にどうぞ。共感した答えには「わかる！」を押してください。</p>
+${shareBar(`${config.siteUrl}${path}`, `${monthLabel(month)}の映画好きへの質問「${q.q}」みんなの答えは？｜${config.siteName}`, "この質問をシェア")}
+<div class="qa" data-qa data-month="${esc(month)}" data-open="${open ? "1" : ""}">
+  ${open ? `<form class="post-form qa-form" data-qa-form>
+    <h2 class="movie-sub">答える</h2>
+    <label class="field"><span>お名前（任意・20文字まで）</span><input type="text" name="name" maxlength="20" placeholder="名無しの映画好き" autocomplete="nickname"></label>
+    <div class="field qa-movie">
+      <span>作品（任意・作品名で探して選ぶ）</span>
+      <div data-qa-picked hidden></div>
+      <input type="search" data-qa-search placeholder="作品名を入れてください" autocomplete="off">
+      <ul class="rg-suggest" data-qa-suggest></ul>
+    </div>
+    <label class="field"><span>答え（300文字まで）</span><textarea name="body" maxlength="300" rows="4" required placeholder="例：〇〇のラスト、主人公が振り返る場面。何度観ても…"></textarea></label>
+    <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="hint">ネタバレを含むときは「※ネタバレ」から書き始めてください。URLは書けません。</p>
+    <button class="btn" type="submit">答えを送る</button>
+    <p class="hint" data-qa-msg aria-live="polite"></p>
+  </form>` : `<p class="notice">この質問は締め切りました。<a href="/question.html">今月の質問</a>に答えてみてください。</p>`}
+  <section class="qa-top" data-qa-top hidden><h2 class="movie-sub">みんなが挙げた作品</h2><div class="mood-chips" data-qa-top-list></div></section>
+  <section class="qa-answers">
+    <div class="qa-answers-head"><h2 class="movie-sub">みんなの答え <small data-qa-count></small></h2>
+      <div class="chips" role="group" aria-label="並べ方"><button type="button" class="chip" data-qa-sort="new" aria-pressed="true">新しい順</button><button type="button" class="chip" data-qa-sort="likes" aria-pressed="false">「わかる！」順</button></div></div>
+    <div data-qa-list><p class="hint">読み込んでいます…</p></div>
+  </section>
+</div>
+<section class="group"><h2 class="group-title">これまでの質問</h2>
+  <ul class="qa-past">${qaMonths().map((mo) => `<li><a href="${mo === jstMonth() ? "/question.html" : `/question/${mo}.html`}"${mo === month ? ' aria-current="page"' : ""}><span>${monthLabel(mo)}</span>${esc(questionOf(mo).q)}</a></li>`).join("")}</ul>
+</section>`;
+  return layout({ title: `${q.q}（${monthLabel(month)}の映画好きへの質問）`, path, description: `${monthLabel(month)}の映画好きへの質問「${q.q}」。みんなの答えと、挙げられた作品。`, body, side: sidebar(movies), current: "/posts.html",
+    head: `\n<script src="/qa.js" defer></script>` });
+}
 export function indexPage(movies, counts, trending = [], mode = "", shelfId = "") {
   const newest = mode ? [...movies].sort((a, b) => { const x = String(a.added), y = String(b.added); return x < y ? 1 : x > y ? -1 : 0; }).slice(0, MOCK_COUNT) : [];
   const mockBar = mode ? `<div class="mock-bar"><b>仮画面：${mode === "spine" ? "案1　背表紙の棚" : "案2　小さなアイコン"}</b>（いまは「新しく追加された作品」だけ切り替えています）
@@ -1265,6 +1318,7 @@ ${quizCorner()}
 </div>
 <div class="home-group" id="talk">
 ${groupHead(3, "語る", "好き勝手に語る")}
+${mode ? "" : questionCard()}
 ${trendingSection(movies, counts, trending)}
 <details class="house-rules">
   <summary class="house-rules-title">投稿のかんたんルール</summary>
@@ -2355,6 +2409,11 @@ export function adminPage(movies = []) {
     <h2 id="stats-h" class="movie-sub">サイトの数字</h2>
     <div class="admin-stat-grid" id="admin-stats"><p class="hint">読み込んでいます…</p></div>
   </section>
+  <section class="admin-regulars" data-admin-qa aria-labelledby="aq-h">
+    <h2 id="aq-h" class="movie-sub">今月の質問の答え</h2>
+    <p class="hint">答えはすぐ公開されます（3人から通報されると自動で非表示）。気になる答えはここで非表示・削除できます。</p>
+    <div data-aq-list></div>
+  </section>
   <section class="admin-regulars" data-admin-regulars aria-labelledby="ar-h">
     <h2 id="ar-h" class="movie-sub">常連さんの棚</h2>
     <div class="chips" role="group" aria-label="表示する棚">
@@ -2636,7 +2695,7 @@ ${byDecade.map(([d, l]) => `<h3 class="feat-sub">${d}年代</h3>${featureChips(l
 
 export function featureUrls(movies) {
   const idx = featureIndex(movies);
-  return ["/features.html", "/picks.html", "/regulars.html", ...picks.map(pickHref), ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
+  return ["/question.html", "/features.html", "/picks.html", "/regulars.html", ...picks.map(pickHref), ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
     ...idx.combos.map((c) => genreHref(c.g, c.d)), ...idx.directors.map((x) => directorHref(x.name))];
 }
 
