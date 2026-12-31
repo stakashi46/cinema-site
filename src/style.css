@@ -1678,3 +1678,4 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
   .pick-title { font-size: 18px; }
   .pick-reason { font-size: 14px; }
 }
+.pick-body .btn { max-width: 100%; white-space: normal; text-align: center; }
