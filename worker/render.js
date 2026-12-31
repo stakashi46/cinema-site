@@ -413,7 +413,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <link rel="stylesheet" href="/style.css">
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>
-<script src="/search.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken && !/^\/(admin\.html|mock\/)/.test(path || "") ? `
+<script src="/search.js" defer></script>
+<script src="/share.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken && !/^\/(admin\.html|mock\/)/.test(path || "") ? `
 <script>(function(){try{if(localStorage.getItem("ssb-owner"))return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",${JSON.stringify(JSON.stringify({ token: config.cloudflareAnalyticsToken })).replace(/</g, "\\u003c")});document.head.appendChild(s);})();</script>` : ""}
 </head>
 <body>
@@ -429,6 +430,10 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <main><div class="wrap${side ? " with-side" : ""}${home ? " is-home" : ""}">
 ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
 </div></main>
+<section class="site-share" aria-label="このサイトをシェア"><div class="wrap">
+  <p class="site-share-text">${esc(config.siteName)}を気に入ったら、映画好きの友だちに教えてください。</p>
+  ${shareBar(`${config.siteUrl}/`, `${config.siteName}｜${config.tagline}`, "このサイトをシェア")}
+</div></section>
 <footer class="site-footer"><div class="wrap">
   <span>© ${thisYear()} ${esc(config.siteName)}</span>
   <nav aria-label="フッター"><a href="/guidelines.html">投稿ガイドライン</a><a href="/about.html">運営者情報</a><a href="/about.html#ads">広告について</a><a href="/about.html#privacy">プライバシーポリシー</a></nav>
@@ -474,6 +479,19 @@ ${side ? `${side}\n<div class="main-col">${body}</div>` : body}
 </body>
 </html>
 `;
+}
+
+// ---------- シェアボタン（X・LINE・Facebook・リンクをコピー。スマホでは「共有…」も出る。動きは /share.js） ----------
+export function shareBar(url, text, label = "シェア") {
+  const e = encodeURIComponent;
+  return `<div class="share-bar" data-share data-share-url="${esc(url)}" data-share-text="${esc(text)}">
+    <span class="share-label">${esc(label)}</span>
+    <button type="button" class="share-btn share-native" data-share-native>共有…</button>
+    <a class="share-btn share-x" href="https://x.com/intent/post?text=${e(text)}&amp;url=${e(url)}" target="_blank" rel="noopener">X</a>
+    <a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=${e(url)}&amp;text=${e(text)}" target="_blank" rel="noopener">LINE</a>
+    <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=${e(url)}" target="_blank" rel="noopener">Facebook</a>
+    <button type="button" class="share-btn share-copy" data-share-copy>リンクをコピー</button>
+  </div>`;
 }
 
 // ---------- アフィリエイト ----------
@@ -614,7 +632,7 @@ function funFact(m) {
 // 推しポップの壁（作品ページ）
 function popBox(m) {
   return `
-<section class="pops" id="pops" aria-labelledby="pops-h" data-pops data-movie="${esc(m.slug)}">
+<section class="pops" id="pops" aria-labelledby="pops-h" data-pops data-movie="${esc(m.slug)}" data-title="${esc(m.title)}" data-share-url="${esc(`${config.siteUrl}${href(m)}`)}">
   <p class="section-label">Shop POP</p>
   <h2 id="pops-h" class="page-title">推しポップ</h2>
   <p class="lead">レンタル店の手書きポップのように、この作品の「推しポイント」をひとことで書いてください。<b>いいねがいちばん多いポップ</b>が、作品カードに貼られます（カードに貼られるのは、毎日えらばれる3作品だけ）。ここには人気の3枚と、新しく貼られた2枚を並べます。ネタバレは書かないでください。</p>
@@ -1491,6 +1509,7 @@ export function moviePage(m, movies) {
   ${m.original ? `<p class="original">${esc(m.original)}</p>` : ""}
   <p class="movie-summary">${summary.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
   <nav class="movie-jump" aria-label="このページの中を移動">${jumps.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</nav>
+  ${shareBar(`${config.siteUrl}${href(m)}`, `『${m.title}』（${m.year}年）｜${config.siteName}`, "この作品をシェア")}
 </header>
 <article class="movie">
   <div class="movie-side">
@@ -1598,6 +1617,30 @@ export function myPage() {
   </div>
   <div data-my-list></div>
 
+  <section class="shelf-image" id="share-shelf" data-shelf-image data-site-url="${esc(config.siteUrl)}" aria-labelledby="si-h">
+    <h2 id="si-h" class="movie-sub">「私の棚」を画像にしてシェア</h2>
+    <p class="hint">観た作品・観たい作品を、ビデオ屋の棚のような1枚の画像（縦長・1080×1350）にします。あなたの好きなジャンルや年代も入るので、趣味を見せたいときにどうぞ。<b>引き継ぎコードや感想は画像に入りません。</b></p>
+    <div class="si-options">
+      <div class="chips" role="group" aria-label="画像にする棚">
+        <button type="button" class="chip" data-si-shelf="seen" aria-pressed="true">観た</button>
+        <button type="button" class="chip" data-si-shelf="want" aria-pressed="false">観たい</button>
+      </div>
+      <div class="chips" role="group" aria-label="並べる順番" data-si-orders>
+        <button type="button" class="chip" data-si-order="stars" aria-pressed="true">★が高い順</button>
+        <button type="button" class="chip" data-si-order="new" aria-pressed="false">新しく入れた順</button>
+      </div>
+      <label class="field si-name"><span>画像に入れる名前（任意・12文字まで）</span><input type="text" data-si-name maxlength="12" placeholder="例：ボンクラ太郎（空なら「私の棚」）" autocomplete="nickname"></label>
+      <button type="button" class="btn" data-si-make>画像を作る</button>
+    </div>
+    <p class="hint" data-si-msg aria-live="polite">いちばん上の15本が並びます。</p>
+    <img class="si-preview" data-si-preview alt="マイ棚の画像のプレビュー" hidden>
+    <div class="si-actions" data-si-actions hidden>
+      <button type="button" class="btn" data-si-share hidden>画像をシェア</button>
+      <a class="btn btn-ghost" data-si-save download="ssb-my-shelf.png" href="#">画像を保存</a>
+      <a class="btn btn-ghost" data-si-x target="_blank" rel="noopener" href="#">X に投稿する（画像は保存して添えてください）</a>
+    </div>
+  </section>
+
   <section class="my-code" aria-labelledby="code-h">
     <h2 id="code-h" class="movie-sub">引き継ぎコード</h2>
     <p class="hint">マイ棚は、このブラウザに保存されています。<b>別のスマホやパソコンでも同じ棚を使うときや、機種変更のとき</b>は、このコードを入れてください。スクリーンショットやメモで控えておくと安心です。</p>
@@ -1615,7 +1658,7 @@ export function myPage() {
   </section>
 </div>`;
   return layout({ title: "マイ棚", current: "/my.html", path: "/my.html", description: "観た作品・観たい作品の棚。", body,
-    head: `\n<script src="/marks.js" defer></script>` });
+    head: `\n<script src="/marks.js" defer></script>\n<script src="/shelf-image.js" defer></script>` });
 }
 
 export function aboutPage() {

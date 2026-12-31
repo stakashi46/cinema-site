@@ -1626,3 +1626,31 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
   .with-side.is-home .daily-quiz { order: -1; margin-bottom: 24px; }
   .dq-btn { justify-self: stretch; text-align: center; }
 }
+
+/* ---------- シェアボタン ---------- */
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; }
+.share-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-right: 2px; }
+.share-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.share-btn:hover { border-color: var(--ink); }
+.share-x { background: #111; color: #fff; border-color: #111; }
+.share-line { background: #06c755; color: #fff; border-color: #06c755; }
+.share-fb { background: #1877f2; color: #fff; border-color: #1877f2; }
+.share-native { display: none; }
+.can-share .share-native { display: inline-flex; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.site-share { border-top: 1px solid var(--line); padding: 22px 0 18px; margin-top: 36px; }
+.site-share-text { margin: 0; font-size: 14px; font-weight: 700; }
+.site-share .share-bar { margin-top: 8px; }
+.movie-head .share-bar { margin-top: 14px; }
+/* 推しポップのシェア */
+.pop-share { background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; text-decoration: underline; }
+.pop-share-box .share-bar { margin-top: 8px; gap: 4px; }
+.pop-share-box .share-btn { min-height: 28px; padding: 2px 9px; font-size: 12px; }
+.pop-share-box .share-label { display: none; }
+/* マイ棚の画像 */
+.shelf-image { margin: 32px 0; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); }
+.si-options { display: grid; gap: 12px; justify-items: start; margin-top: 10px; }
+.si-name { width: min(100%, 360px); }
+.si-name input { width: 100%; }
+.si-preview { display: block; width: min(100%, 420px); height: auto; margin: 14px 0 10px; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.si-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) { .si-actions .btn, .si-options .btn { width: 100%; text-align: center; } }

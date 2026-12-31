@@ -30,8 +30,10 @@
       <div class="pop-actions">
         <button type="button" class="pop-like" data-like aria-pressed="${p.liked ? "true" : "false"}" ${p.liked ? "disabled" : ""}>
           <span aria-hidden="true">♥</span> いいね <b>${p.likes}</b></button>
+        <button type="button" class="pop-share" data-pop-share aria-expanded="false">シェア</button>
         <button type="button" class="pop-report" data-report>通報</button>
       </div>
+      <div class="pop-share-box" data-pop-share-box hidden></div>
     </article>`;
 
   const render = () => {
@@ -55,6 +57,24 @@
       wall.innerHTML = `<p class="empty">${esc(e.message)}</p>`;
     }
   };
+
+  // ポップをシェア：そのポップの文章と作品ページのリンク
+  const shareUrl = box.dataset.shareUrl || location.href.split("#")[0];
+  const title = box.dataset.title || document.title;
+  wall.addEventListener("click", (ev) => {
+    const sb = ev.target.closest("[data-pop-share]");
+    if (!sb) return;
+    ev.stopPropagation();
+    const card = sb.closest("[data-pop]");
+    const p = pops.find((x) => String(x.id) === card.dataset.pop);
+    const holder = card.querySelector("[data-pop-share-box]");
+    const open = holder.hidden;
+    if (open && !holder.innerHTML && p && window.ssbShare) {
+      holder.innerHTML = window.ssbShare.barHtml(`『${title}』の推しポップ「${p.body}」${p.name ? `（${p.name}）` : ""}`, `${shareUrl}#pops`, "このポップをシェア");
+    }
+    holder.hidden = !open;
+    sb.setAttribute("aria-expanded", String(open));
+  }, true);
 
   wall.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button");
