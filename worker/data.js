@@ -97,6 +97,16 @@ export function ensureSchema(db) {
         movie TEXT NOT NULL, ip_hash TEXT NOT NULL, kind TEXT NOT NULL,
         created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
         PRIMARY KEY (movie, ip_hash, kind))`),
+      // 来店スタンプ（1日1回。gold は「今日の5問」を解いた日）。owner は引き継ぎコードのハッシュ
+      db.prepare(`CREATE TABLE IF NOT EXISTS visits (
+        owner TEXT NOT NULL, day TEXT NOT NULL, gold INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (owner, day))`),
+      // 常連さんの棚（常連客になった人が作る、理由つきのおすすめ棚。管理人が承認すると公開）
+      db.prepare(`CREATE TABLE IF NOT EXISTS regular_shelves (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL UNIQUE,
+        name TEXT NOT NULL, title TEXT NOT NULL, intro TEXT NOT NULL DEFAULT '', items_json TEXT NOT NULL,
+        days INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
@@ -309,4 +319,14 @@ export async function trendingMovies(env, limit = 4) {
     return results.map((r) => ({ slug: r.movie, n: r.n, days, last: byId[r.last_id] }));
   }
   return [];
+}
+
+// 公開中（承認済み）の常連さんの棚
+export async function regularShelves(env, id = 0) {
+  if (!env.DB) return [];
+  await ensureSchema(env.DB);
+  const sql = "SELECT id, name, title, intro, items_json, days, updated_at FROM regular_shelves WHERE status = 'approved'" + (id ? " AND id = ?" : " ORDER BY updated_at DESC LIMIT 200");
+  const st = env.DB.prepare(sql);
+  const { results } = await (id ? st.bind(id) : st).all();
+  return results.map((r) => ({ ...r, items: JSON.parse(r.items_json || "[]") }));
 }

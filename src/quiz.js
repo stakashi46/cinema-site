@@ -232,6 +232,7 @@
     if (daily) {
       var rec = { date: date, marks: marks, correct: correct, points: points };
       try { localStorage.setItem(dailyKey(date), JSON.stringify(rec)); } catch (e) {}
+      if (window.ssbVisit) window.ssbVisit.gold(); // 今日の来店スタンプを金にする
       dr.appendChild(el("p", "quiz-grid quiz-grid-big", grid(marks)));
       dr.appendChild(el("p", "quiz-daily-score", correct + "/" + qs.length + "問正解　" + points + "点"));
       $("[data-quiz-result-text]").textContent = "また明日、新しい5問でお待ちしています。";

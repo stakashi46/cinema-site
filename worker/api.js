@@ -315,6 +315,7 @@ async function admin(env, request, url, parts) {
   if (type === "card-requests") return adminCardRequests(env, request, idStr ? id : 0);
   if (type === "share-images") return adminShareImages(env, request, idStr ? decodeURIComponent(idStr) : "");
   if (type === "stats") return adminStats(env);
+  if (type === "regulars") return adminRegulars(env, request, url, id);
   if (type === "x") return xAdmin(env, request, idStr ?? "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
@@ -822,6 +823,82 @@ async function toggleStamp(env, request) {
   return json({ ok: true, ...(await stampState(env, movie, ip)) });
 }
 
+// ---------- 来店スタンプと常連さんの棚 ----------
+export const REGULAR_DAYS = 15; // 「常連客」になる来店日数。常連さんの棚を作れるようになる
+const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+async function visitState(env, owner) {
+  const r = await env.DB.prepare("SELECT COUNT(*) AS days, COALESCE(SUM(gold), 0) AS gold FROM visits WHERE owner = ?").bind(owner).first();
+  const { results } = await env.DB.prepare("SELECT day, gold FROM visits WHERE owner = ? ORDER BY day DESC LIMIT 10").bind(owner).all();
+  return { days: Number(r?.days ?? 0), gold: Number(r?.gold ?? 0), today: jstDay(), recent: results.reverse(), regularDays: REGULAR_DAYS };
+}
+async function handleVisits(env, request) {
+  const data = await request.json().catch(() => ({}));
+  const code = cleanCode(data.code);
+  if (!validCode(code)) return fail(400, "コードが正しくありません。");
+  const owner = await ownerOf(code);
+  const day = jstDay();
+  if (data.stamp !== false) {
+    await env.DB.prepare("INSERT OR IGNORE INTO visits (owner, day, gold) VALUES (?, ?, 0)").bind(owner, day).run();
+    if (data.quiz) await env.DB.prepare("UPDATE visits SET gold = 1 WHERE owner = ? AND day = ?").bind(owner, day).run();
+  }
+  return json(await visitState(env, owner));
+}
+const RS_MAX = { name: 12, title: 30, intro: 200, reason: 120, items: 10, minItems: 3 };
+async function handleRegulars(env, request, sub) {
+  const data = await request.json().catch(() => ({}));
+  const code = cleanCode(data.code);
+  if (!validCode(code)) return fail(400, "引き継ぎコードが正しくありません。");
+  const owner = await ownerOf(code);
+  if (sub === "mine") {
+    const r = await env.DB.prepare("SELECT id, name, title, intro, items_json, status, updated_at FROM regular_shelves WHERE owner = ?").bind(owner).first();
+    return json({ shelf: r ? { ...r, items: JSON.parse(r.items_json || "[]"), items_json: undefined } : null, ...(await visitState(env, owner)) });
+  }
+  if (sub) return fail(404, "見つかりません。");
+  const st = await visitState(env, owner);
+  // 管理人（管理画面にログイン中）は、テストのため来店日数に関係なく作れる
+  if (st.days < REGULAR_DAYS && !(await isAdmin(request, env))) return fail(403, `常連さんの棚は、来店${REGULAR_DAYS}日目（常連客）から作れます。あと${REGULAR_DAYS - st.days}日です。`);
+  if (data.delete) {
+    await env.DB.prepare("DELETE FROM regular_shelves WHERE owner = ?").bind(owner).run();
+    return json({ ok: true, shelf: null });
+  }
+  const one = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+  const name = one(data.name, RS_MAX.name), title = one(data.title, RS_MAX.title);
+  const intro = String(data.intro ?? "").replace(/\r\n?/g, "\n").trim().slice(0, RS_MAX.intro);
+  if (!name) return fail(400, "お名前（ニックネーム）を書いてください。");
+  if (!title) return fail(400, "棚の名前を書いてください。");
+  const movies = new Set((await allMovies(env)).map((m) => m.slug));
+  const seen = new Set();
+  const items = (Array.isArray(data.items) ? data.items : []).map((it) => ({ slug: String(it?.slug ?? ""), reason: one(it?.reason, RS_MAX.reason) }))
+    .filter((it) => movies.has(it.slug) && !seen.has(it.slug) && seen.add(it.slug)).slice(0, RS_MAX.items);
+  if (items.length < RS_MAX.minItems) return fail(400, `作品を${RS_MAX.minItems}本以上選んでください。`);
+  if (items.some((it) => !it.reason)) return fail(400, "それぞれの作品に「選んだ理由」を書いてください。");
+  const all = [name, title, intro, ...items.map((it) => it.reason)].join(" ");
+  if (hasUrl(all)) return fail(400, "URLは書けません。");
+  const ng = findNgWords(all);
+  if (ng.length) return fail(400, ngMessage(ng));
+  const ip = await ipHash(request);
+  // 書き直したら、もう一度管理人の確認を待つ
+  await env.DB.prepare(`INSERT INTO regular_shelves (owner, name, title, intro, items_json, days, status, ip_hash) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)
+    ON CONFLICT (owner) DO UPDATE SET name = excluded.name, title = excluded.title, intro = excluded.intro, items_json = excluded.items_json,
+      days = excluded.days, status = 'pending', ip_hash = excluded.ip_hash, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`)
+    .bind(owner, name, title, intro, JSON.stringify(items), st.days, ip).run();
+  return json({ ok: true, status: "pending" });
+}
+async function adminRegulars(env, request, url, id) {
+  if (request.method === "GET") {
+    const status = ["pending", "approved"].includes(url.searchParams.get("status")) ? url.searchParams.get("status") : "pending";
+    const { results } = await env.DB.prepare("SELECT id, name, title, intro, items_json, days, status, ip_hash, updated_at FROM regular_shelves WHERE status = ? ORDER BY updated_at DESC LIMIT 100").bind(status).all();
+    const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+    return json({ items: results.map((r) => ({ ...r, items: JSON.parse(r.items_json || "[]").map((it) => ({ ...it, title: movies[it.slug]?.title ?? it.slug, year: movies[it.slug]?.year ?? "" })), items_json: undefined })) });
+  }
+  const { action } = await request.json().catch(() => ({}));
+  if (action === "approve") await env.DB.prepare("UPDATE regular_shelves SET status = 'approved' WHERE id = ?").bind(id).run();
+  else if (action === "unpublish") await env.DB.prepare("UPDATE regular_shelves SET status = 'pending' WHERE id = ?").bind(id).run();
+  else if (action === "delete") await env.DB.prepare("DELETE FROM regular_shelves WHERE id = ?").bind(id).run();
+  else return fail(400, "操作の種類が正しくありません。");
+  return json({ ok: true });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -859,6 +936,8 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "stamps" && !b && m === "GET") return listStamps(env, request, url);
   if (a === "stamps" && !b && m === "POST") return toggleStamp(env, request);
   if (a === "marks") return handleMarks(env, request, url, b);
+  if (a === "visits" && !b && m === "POST") return handleVisits(env, request);
+  if (a === "regulars" && m === "POST") return handleRegulars(env, request, b);
   if (a === "pops" && !b && m === "GET") return listPops(env, request, url);
   if (a === "pops" && !b && m === "POST") return createPop(env, request);
   if (a === "pops" && b && c === "like" && m === "POST") return likePop(env, request, Number(b));

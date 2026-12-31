@@ -7,7 +7,7 @@
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
 //   - X_CLIENT_ID / X_CLIENT_SECRET : X への自動投稿（worker/x.js）。同じく「シークレット」として登録
 import { html, fail, normTitle } from "./lib.js";
-import { allMovies, countsByMovie, findMovie, trendingMovies } from "./data.js";
+import { allMovies, countsByMovie, findMovie, trendingMovies, regularShelves } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
@@ -98,6 +98,12 @@ export default {
       }
       // 選んだ理由つきの10本特集
       if (path === "/picks.html") return html(page.picksIndexPage(await allMovies(env)));
+      if (path === "/regulars.html") return html(page.regularsIndexPage(await regularShelves(env), await allMovies(env)));
+      const rg = /^\/regulars\/(\d+)\.html$/.exec(path);
+      if (rg) {
+        const [shelf] = await regularShelves(env, Number(rg[1]));
+        return shelf ? html(page.regularShelfPage(shelf, await allMovies(env))) : html(page.notFoundPage(), 404);
+      }
       const pk = /^\/picks\/([a-z0-9-]+)\.html$/.exec(path);
       if (pk) {
         const out = page.pickPage(pk[1], await allMovies(env));

@@ -1714,3 +1714,53 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
   .door-go { grid-column: 2; grid-row: 1 / span 2; width: auto; padding-left: 14px; padding-right: 14px; font-size: 14px; }
   .door-subs { grid-column: 1 / -1; }
 }
+
+/* ---------- 来店スタンプ・会員証・常連さんの棚 ---------- */
+.visit-toast { position: fixed; left: 50%; bottom: 84px; z-index: 60; transform: translateX(-50%); width: min(440px, calc(100% - 24px)); padding: 14px 40px 12px 16px; border-radius: 14px; background: #1d1530; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); border: 2px solid var(--gold); animation: vt-in .35s ease-out; }
+.visit-toast.out { opacity: 0; transform: translate(-50%, 12px); transition: .35s; }
+.visit-toast p { margin: 0 0 4px; }
+.vt-say { font-size: 14px; line-height: 1.6; }
+.vt-line { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 13px; color: #cfc6e6; }
+.vt-line b { color: var(--gold); font-size: 16px; }
+.vt-up { color: #ff8fbd; font-weight: 900; }
+.visit-toast a { color: #3fd0c9; font-size: 13px; font-weight: 700; }
+.visit-toast button { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #fff; font-size: 20px; cursor: pointer; }
+@keyframes vt-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+@media (min-width: 901px) { .visit-toast { bottom: 24px; } }
+
+.member { margin: 28px 0; }
+.member-card { position: relative; overflow: hidden; padding: 20px; border-radius: 16px; color: #fff; background: radial-gradient(circle at 90% 0, rgba(63,208,201,.35), transparent 60%), #1d1530; border: 3px solid #3fd0c9; max-width: 560px; }
+.member-card[data-tier="gold"] { border-color: #f5c542; background: radial-gradient(circle at 90% 0, rgba(245,197,66,.45), transparent 60%), #3a2a06; }
+.member-card[data-tier="boss"] { border-color: #ff4f9a; background: radial-gradient(circle at 90% 0, rgba(255,79,154,.45), transparent 60%), #2a0b18; }
+.member-card[data-tier="legend"] { border-color: #e8e0ff; background: radial-gradient(circle at 90% 0, rgba(232,224,255,.4), transparent 60%), #0b0b0b; }
+.member-card p { margin: 0 0 6px; }
+.member-shop { font-size: 12px; color: #3fd0c9; font-weight: 700; letter-spacing: .05em; }
+.member-rank { font-family: var(--font-display); font-size: 28px; color: var(--gold); }
+.member-days b { font-size: 22px; }
+.member-days small { margin-left: 6px; color: #cfc6e6; }
+.member-stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; max-width: 360px; }
+.ms-slot { aspect-ratio: 1; display: grid; place-items: center; align-content: center; border-radius: 50%; border: 2px dashed rgba(255,255,255,.3); font-size: 10px; }
+.ms-slot.on { border: 0; background: #3fd0c9; color: #14101f; }
+.ms-slot.gold { background: #f5c542; }
+.ms-slot b { font-size: 16px; line-height: 1; }
+.member-next { font-size: 13px; color: #cfc6e6; }
+.member-ranks { margin: 10px 0; }
+.member-ranks summary { cursor: pointer; font-weight: 700; }
+.member-rank-table { margin-top: 8px; border-collapse: collapse; font-size: 14px; }
+.member-rank-table th { padding: 6px 12px 6px 0; text-align: right; white-space: nowrap; color: var(--muted); vertical-align: top; }
+.member-rank-table td { padding: 6px 0; }
+.member-image { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }
+
+.regular-edit { margin: 28px 0; }
+.regular-lock { padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px dashed var(--line); font-weight: 700; }
+.rg-item { padding: 10px 12px; margin-bottom: 8px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.rg-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.rg-item-head b { margin-right: auto; }
+.rg-item textarea { width: 100%; }
+.rg-suggest { list-style: none; margin: 4px 0 0; padding: 0; }
+.rg-suggest button { width: 100%; text-align: left; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; font: inherit; }
+.rg-suggest button:hover { background: var(--line); }
+.regular-by { margin: 0 0 10px; font-weight: 700; }
+.regular-howto { line-height: 1.9; }
+.admin-regulars { margin: 20px 0; }
+.admin-regulars .admin-item { padding: 12px; margin: 8px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

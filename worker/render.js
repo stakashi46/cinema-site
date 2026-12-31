@@ -415,7 +415,8 @@ export function layout({ title, description, current = "", body, path, jsonLd = 
 <script>(function(){function pick(){return String(Math.random()<1/365?${RARE_KEEPER}:Math.floor(Math.random()*${KEEPER_COUNT}));}var k;try{k=sessionStorage.getItem("ssb-keeper");if(k===null){k=pick();sessionStorage.setItem("ssb-keeper",k);}}catch(e){k=pick();}var d=new Date();if(d.getDate()===13&&d.getDay()===5)k="${FRIDAY13_KEEPER}";if(d.getMonth()===9&&d.getDate()>=25)k="${HALLOWEEN_KEEPER}";document.documentElement.dataset.kp=k;})();</script>
 <script src="/cards.js" defer></script>
 <script src="/search.js" defer></script>
-<script src="/share.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken && !/^\/(admin\.html|mock\/)/.test(path || "") ? `
+<script src="/share.js" defer></script>
+<script src="/visit.js" defer></script>${jsonLd}${head}${config.cloudflareAnalyticsToken && !/^\/(admin\.html|mock\/)/.test(path || "") ? `
 <script>(function(){try{if(localStorage.getItem("ssb-owner"))return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",${JSON.stringify(JSON.stringify({ token: config.cloudflareAnalyticsToken })).replace(/</g, "\\u003c")});document.head.appendChild(s);})();</script>` : ""}
 </head>
 <body>
@@ -1335,7 +1336,7 @@ function moodCorner() {
   <div class="mood-chips">${todays.map(chip).join("")}</div>
   <details class="pick-more-themes">
     <summary>ほかのテーマも見る（${rest.length}）</summary>
-    <div class="mood-chips">${rest.map(chip).join("")}<a class="mood-chip" href="/picks.html">10本特集の一覧へ</a></div>
+    <div class="mood-chips">${rest.map(chip).join("")}<a class="mood-chip" href="/picks.html">10本特集の一覧へ</a><a class="mood-chip" href="/regulars.html">常連さんの棚</a></div>
   </details>
 </section>`;
 }
@@ -1368,18 +1369,7 @@ export function pickPage(id, movies) {
 <h1 class="page-title">${esc(x.title)}</h1>
 <p class="lead">${esc(x.lead)}</p>
 ${shareBar(`${config.siteUrl}${pickHref(x)}`, `${x.title}｜${config.siteName}`, "この特集をシェア")}
-<ol class="pick-list">${list.map(({ m, reason }, i) => `
-  <li class="pick-item">
-    <a class="pick-poster" href="${href(m)}" aria-hidden="true" tabindex="-1">${poster(m)}</a>
-    <div class="pick-body">
-      <p class="pick-no">${i + 1}</p>
-      <h2 class="pick-title"><a href="${href(m)}">${esc(m.title)}</a></h2>
-      <p class="pick-meta">${[`${esc(m.year)}年`, m.director ? `監督 ${esc(directorsOf(m).join("、"))}` : "", m.runtime ? `${esc(m.runtime)}分` : "", (m.genres ?? []).slice(0, 2).map(esc).join("・")].filter(Boolean).join("／")}</p>
-      <p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>
-      <a class="btn btn-ghost btn-small" href="${href(m)}">作品ページへ（あらすじ・観る方法）</a>
-    </div>
-  </li>`).join("")}
-</ol>
+${pickListHtml(list)}
 ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.href)}">${esc(x.more.label)} ›</a></p>` : ""}
 <section class="group"><h2 class="group-title">ほかの10本特集</h2>
   <div class="mood-chips">${others.map((p) => `<a class="mood-chip" href="${pickHref(p)}">${esc(p.title)}</a>`).join("")}</div>
@@ -1391,6 +1381,54 @@ ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.hre
   }).replace(/</g, "\\u003c")}</script>`;
   return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html" });
 }
+function pickListHtml(list) {
+  return `<ol class="pick-list">${list.map(({ m, reason }, i) => `
+  <li class="pick-item">
+    <a class="pick-poster" href="${href(m)}" aria-hidden="true" tabindex="-1">${poster(m)}</a>
+    <div class="pick-body">
+      <p class="pick-no">${i + 1}</p>
+      <h2 class="pick-title"><a href="${href(m)}">${esc(m.title)}</a></h2>
+      <p class="pick-meta">${[`${esc(m.year)}年`, m.director ? `監督 ${esc(directorsOf(m).join("、"))}` : "", m.runtime ? `${esc(m.runtime)}分` : "", (m.genres ?? []).slice(0, 2).map(esc).join("・")].filter(Boolean).join("／")}</p>
+      <p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>
+      <a class="btn btn-ghost btn-small" href="${href(m)}">作品ページへ（あらすじ・観る方法）</a>
+    </div>
+  </li>`).join("")}
+</ol>`;
+}
+// ---------- 常連さんの棚（来店15日目からの常連客が作る、理由つきのおすすめ棚。管理人の承認後に公開） ----------
+const regularHref = (r) => `/regulars/${r.id}.html`;
+export function regularShelfPage(r, movies) {
+  const bySlug = new Map(movies.map((m) => [m.slug, m]));
+  const list = r.items.map((it) => ({ ...it, m: bySlug.get(it.slug) })).filter((it) => it.m);
+  const body = `
+<nav class="crumbs" aria-label="パンくず"><a href="/regulars.html">常連さんの棚</a> ／ ${esc(r.title)}</nav>
+<p class="section-label">常連さんの棚</p>
+<h1 class="page-title">${esc(r.title)}</h1>
+<p class="regular-by"><span class="season-badge">常連さん</span>${esc(r.name)} さんの棚${r.days ? `（来店${esc(r.days)}日の常連）` : ""}</p>
+${r.intro ? `<p class="lead">${esc(r.intro).replace(/\n/g, "<br>")}</p>` : ""}
+${shareBar(`${config.siteUrl}${regularHref(r)}`, `${r.name}さんの棚「${r.title}」｜${config.siteName}`, "この棚をシェア")}
+${pickListHtml(list)}
+<p class="hint">この棚は、${esc(config.siteName)}の常連さん（来店15日以上）が作り、店員が確認して公開しています。「選んだ理由」は常連さん本人の言葉です。</p>
+<p class="pick-more"><a class="btn btn-ghost" href="/regulars.html">ほかの常連さんの棚を見る ›</a> <a class="btn btn-ghost" href="/my.html#regular">自分の棚を作るには ›</a></p>`;
+  return layout({ title: `${r.title}（${r.name}さんの棚）`, path: regularHref(r), description: (r.intro || `${r.name}さんが選んだ、理由つきのおすすめ${list.length}本。`).slice(0, 90), body, side: sidebar(movies), current: "/features.html" });
+}
+export function regularsIndexPage(shelves, movies) {
+  const body = `
+<p class="section-label">常連さんの棚</p>
+<h1 class="page-title">常連さんの棚</h1>
+<p class="lead">来店スタンプを15日分ためた常連さんが、自分で選んで「選んだ理由」をつけたおすすめの棚です。店員の10本特集とはひと味ちがう、常連さんの趣味をのぞいてみてください。</p>
+${shelves.length ? `<ul class="pick-index">${shelves.map((r) => `<li><a href="${regularHref(r)}"><b>${esc(r.title)}</b><span>${esc(r.name)} さん・${r.items.length}本${r.intro ? `｜${esc(r.intro.length > 40 ? `${r.intro.slice(0, 38)}…` : r.intro)}` : ""}</span></a></li>`).join("")}</ul>`
+    : `<p class="empty-state">まだ公開中の棚はありません。最初の常連さんの棚を作ってみませんか？</p>`}
+<section class="group"><h2 class="group-title">自分の棚を作るには</h2>
+<ol class="regular-howto">
+  <li>サイトに来るたびに、来店スタンプが1日1個たまります（毎日でなくても大丈夫）。</li>
+  <li>来店15日目で「常連客」になると、マイ棚のページで自分の棚を作れるようになります。</li>
+  <li>3〜10本の作品と「選んだ理由」を書いて送ると、店員が確認してから公開します。</li>
+</ol>
+<p><a class="btn" href="/my.html#regular">マイ棚で会員証と来店スタンプを見る</a></p>
+</section>`;
+  return layout({ title: "常連さんの棚", path: "/regulars.html", description: "常連さんが選んだ、理由つきのおすすめ映画の棚。", body, side: sidebar(movies), current: "/features.html" });
+}
 function picksList() {
   return `<ul class="pick-index">${picksBySeason().map((x) => `<li><a href="${pickHref(x)}"${inSeason(x) ? ' class="is-season"' : ""}><b>${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.title)}</b><span>${esc(x.lead.length > 60 ? `${x.lead.slice(0, 58)}…` : x.lead)}</span></a></li>`).join("")}</ul>`;
 }
@@ -1400,7 +1438,7 @@ export function picksIndexPage(movies) {
 <h1 class="page-title">10本特集</h1>
 <p class="lead">何を観るか迷ったときのために、テーマごとに10本だけ選び、それぞれ「選んだ理由」をつけました。まずは気になるテーマをひとつ開いてみてください。</p>
 ${picksList()}
-<p class="hint" style="margin-top:24px">ジャンル・年代・監督ごとに点数順で並べた特集は、<a href="/features.html">特集の一覧</a>にあります。</p>`;
+<p class="hint" style="margin-top:24px">常連さんが自分で選んだ棚は<a href="/regulars.html">常連さんの棚</a>に、ジャンル・年代・監督ごとに点数順で並べた特集は、<a href="/features.html">特集の一覧</a>にあります。</p>`;
   return layout({ title: "10本特集（選んだ理由つき）", path: "/picks.html", description: "何を観るか迷ったときの、選んだ理由つき10本特集。90分以内で後味のいい映画、80年代ホラーの入口、映画初心者に薦める名作など。", body, side: sidebar(movies), current: "/features.html" });
 }
 
@@ -1686,6 +1724,15 @@ function contactHtml() {
   return esc(c);
 }
 
+// 来店スタンプのランク（src/visit.js・src/member.js と同じ内容）
+export const MEMBER_RANKS = [
+  { days: 1, name: "新規のお客さん", perk: "" },
+  { days: 5, name: "顔なじみ", perk: "店員のあいさつが変わります" },
+  { days: 15, name: "常連客", perk: "「常連さんの棚」を作って公開できます" },
+  { days: 30, name: "ゴールド会員", perk: "会員証がゴールドになります" },
+  { days: 60, name: "映画番長", perk: "会員証が番長仕様になります" },
+  { days: 100, name: "伝説の常連", perk: "会員証が伝説仕様になります" },
+];
 export function myPage() {
   const body = `
 <p class="section-label">マイ棚</p>
@@ -1719,6 +1766,55 @@ export function myPage() {
     </div>
   </div>
   <div data-my-list></div>
+
+  <section class="member" id="member" data-member data-site-url="${esc(config.siteUrl)}" aria-labelledby="member-h">
+    <h2 id="member-h" class="movie-sub">会員証と来店スタンプ</h2>
+    <div class="member-card" data-member-card>
+      <p class="member-shop">S.S.B 空想レンタルビデオ店　会員証</p>
+      <p class="member-rank"><span data-member-rank>新規のお客さん</span></p>
+      <p class="member-days">来店 <b data-member-days>0</b> 日<small>（うち金スタンプ <span data-member-gold>0</span> 日）</small></p>
+      <div class="member-stamps" data-member-stamps aria-label="スタンプ台紙"></div>
+      <p class="member-next" data-member-next></p>
+    </div>
+    <p class="hint">サイトに来ると1日1個スタンプがたまります（日本時間0時で次の日）。「今日の5問」を解いた日は<b>金のスタンプ</b>になります。毎日でなくても大丈夫、休んでも減りません。</p>
+    <details class="member-ranks"><summary>ランクの一覧と、ためるといいこと</summary>
+      <table class="member-rank-table"><tbody>
+        ${MEMBER_RANKS.map((r) => `<tr><th>${r.days}日</th><td><b>${esc(r.name)}</b>${r.perk ? `<br><small>${esc(r.perk)}</small>` : ""}</td></tr>`).join("")}
+      </tbody></table>
+    </details>
+    <div class="member-image">
+      <label class="field si-name"><span>会員証に入れる名前（任意・12文字まで）</span><input type="text" data-mc-name maxlength="12" placeholder="例：ボンクラ太郎" autocomplete="nickname"></label>
+      <button type="button" class="btn" data-mc-make>会員証の画像を作る</button>
+      <img class="si-preview" data-mc-preview alt="会員証の画像のプレビュー" hidden>
+      <div class="si-actions" data-mc-actions hidden>
+        <button type="button" class="btn" data-mc-share hidden>画像をシェア</button>
+        <a class="btn btn-ghost" data-mc-save download="ssb-member-card.png" href="#">画像を保存</a>
+        <a class="btn btn-ghost" data-mc-x target="_blank" rel="noopener" href="#">X に投稿する（画像は保存して添えてください）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="regular-edit" id="regular" data-regular aria-labelledby="regular-h">
+    <h2 id="regular-h" class="movie-sub">常連さんの棚を作る</h2>
+    <p class="hint">来店15日目（常連客）から、自分だけのおすすめの棚を作って<a href="/regulars.html">「常連さんの棚」</a>で公開できます。3〜10本の作品に「選んだ理由」をつけて送ってください。店員が確認してから公開します（書き直したときも、もう一度確認します）。</p>
+    <p class="regular-lock" data-rg-lock>来店スタンプを読み込んでいます…</p>
+    <form class="post-form regular-form" data-rg-form hidden>
+      <p class="hint" data-rg-status></p>
+      <label class="field"><span>お名前（ニックネーム・12文字まで）</span><input type="text" name="name" maxlength="12" required autocomplete="nickname"></label>
+      <label class="field"><span>棚の名前（30文字まで）</span><input type="text" name="title" maxlength="30" required placeholder="例：雨の日の午後に観たいB級SF"></label>
+      <label class="field"><span>ひとこと紹介（任意・200文字まで）</span><textarea name="intro" maxlength="200" rows="3"></textarea></label>
+      <div class="rg-items" data-rg-items></div>
+      <div class="field rg-add">
+        <span>作品を追加する（作品名で探して選ぶ）</span>
+        <input type="search" data-rg-search placeholder="作品名を入れてください" autocomplete="off">
+        <ul class="rg-suggest" data-rg-suggest></ul>
+      </div>
+      <p class="hint">結末やネタバレは書かないでください。URLは書けません。</p>
+      <button class="btn" type="submit">この内容で送る</button>
+      <button class="btn btn-ghost btn-small" type="button" data-rg-delete hidden>棚を取り下げる</button>
+      <p class="hint" data-rg-msg aria-live="polite"></p>
+    </form>
+  </section>
 
   <section class="shelf-image" id="share-shelf" data-shelf-image data-site-url="${esc(config.siteUrl)}" aria-labelledby="si-h">
     <h2 id="si-h" class="movie-sub">「私の棚」を画像にしてシェア</h2>
@@ -1761,7 +1857,7 @@ export function myPage() {
   </section>
 </div>`;
   return layout({ title: "マイ棚", current: "/my.html", path: "/my.html", description: "観た作品・観たい作品の棚。", body,
-    head: `\n<script src="/marks.js" defer></script>\n<script src="/shelf-image.js" defer></script>` });
+    head: `\n<script src="/marks.js" defer></script>\n<script src="/shelf-image.js" defer></script>\n<script src="/member.js" defer></script>` });
 }
 
 export function aboutPage() {
@@ -2259,6 +2355,14 @@ export function adminPage(movies = []) {
     <h2 id="stats-h" class="movie-sub">サイトの数字</h2>
     <div class="admin-stat-grid" id="admin-stats"><p class="hint">読み込んでいます…</p></div>
   </section>
+  <section class="admin-regulars" data-admin-regulars aria-labelledby="ar-h">
+    <h2 id="ar-h" class="movie-sub">常連さんの棚</h2>
+    <div class="chips" role="group" aria-label="表示する棚">
+      <button type="button" class="chip" data-ar-tab="pending" aria-pressed="true">確認待ち</button>
+      <button type="button" class="chip" data-ar-tab="approved" aria-pressed="false">公開中</button>
+    </div>
+    <div data-ar-list></div>
+  </section>
   <div class="chips admin-tabs" role="group" aria-label="管理する内容">
     <button type="button" class="chip" data-type-tab="movies" aria-pressed="true">作品の投稿</button>
     <button type="button" class="chip" data-type-tab="posts" aria-pressed="false">Fun fact・ロケ地・リンク</button>
@@ -2302,7 +2406,7 @@ export function adminPage(movies = []) {
   <div class="post-list" id="admin-list"></div>
 </div>`;
   return layout({ title: "投稿の管理", path: "/admin.html", description: "管理ページ", body,
-    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/insta.js" defer></script>\n<script src="/admin.js" defer></script>\n<script src="/xauto.js" defer></script>` });
+    head: `\n<meta name="robots" content="noindex, nofollow">\n<script src="/share-card.js" defer></script>\n<script src="/insta.js" defer></script>\n<script src="/admin.js" defer></script>\n<script src="/xauto.js" defer></script>\n<script src="/admin-regulars.js" defer></script>` });
 }
 
 // Document Warehouse（映画賞の記録倉庫）
@@ -2532,7 +2636,7 @@ ${byDecade.map(([d, l]) => `<h3 class="feat-sub">${d}年代</h3>${featureChips(l
 
 export function featureUrls(movies) {
   const idx = featureIndex(movies);
-  return ["/features.html", "/picks.html", ...picks.map(pickHref), ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
+  return ["/features.html", "/picks.html", "/regulars.html", ...picks.map(pickHref), ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
     ...idx.combos.map((c) => genreHref(c.g, c.d)), ...idx.directors.map((x) => directorHref(x.name))];
 }
 
