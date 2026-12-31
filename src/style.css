@@ -1690,7 +1690,8 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .pick-more-themes summary:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- トップの3つの入口（探す・遊ぶ・語る） ---------- */
-.doors { margin: 8px 0 32px; }
+.doors { margin: 8px 0 32px; width: 100%; align-self: stretch; }
+.home-group { width: 100%; }
 .doors-title { margin: 0 0 12px; font-family: var(--font-display); font-size: 22px; }
 .doors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .door { display: grid; align-content: start; justify-items: start; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--door, var(--gold)); }
