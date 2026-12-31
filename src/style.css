@@ -1654,3 +1654,27 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .si-preview { display: block; width: min(100%, 420px); height: auto; margin: 14px 0 10px; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
 .si-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px) { .si-actions .btn, .si-options .btn { width: 100%; text-align: center; } }
+
+/* ---------- 選んだ理由つきの10本特集 ---------- */
+.pick-list { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 18px; }
+.pick-item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.pick-poster { display: block; }
+.pick-poster .poster-title { font-size: 15px; }
+.pick-body { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.pick-no { margin: 0; font-family: var(--font-logo); font-size: 26px; line-height: 1; color: var(--gold); }
+.pick-title { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; }
+.pick-title a { text-decoration: none; }
+.pick-meta { margin: 0; font-size: 13px; color: var(--muted); }
+.pick-reason { margin: 4px 0 6px; font-size: 15px; line-height: 1.8; }
+.pick-why { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+.pick-more { margin: 8px 0 28px; }
+.pick-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pick-index a { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); text-decoration: none; }
+.pick-index a:hover { border-color: var(--ink); }
+.pick-index b { font-family: var(--font-display); font-size: 16px; }
+.pick-index span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 600px) {
+  .pick-item { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .pick-title { font-size: 18px; }
+  .pick-reason { font-size: 14px; }
+}

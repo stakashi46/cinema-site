@@ -1,6 +1,7 @@
 // ページのHTMLを組み立てる
 import config from "../config.json";
 import shopItems from "../data/shop.json";
+import picks from "../data/picks.json";
 import staticMovies from "../data/movies.json";
 import peopleYomi from "../data/people-yomi.json";
 // あいうえお順の並び（slug の列）。デプロイのとき build.mjs が作っておく（毎回 8000本以上を並べ替えないため）
@@ -1294,11 +1295,61 @@ function moodCorner() {
   return `
 <section class="mood-corner" aria-labelledby="mood-h">
   <div class="community-head index-head">
-    <h2 class="index-title" id="mood-h">今日の気分で探す</h2>
-    <span class="hint">次に観る1本がすぐ決まる入口です</span>
+    <h2 class="index-title" id="mood-h">迷ったらこの10本</h2>
+    <span class="hint">選んだ理由つき。気分に合う入口から、1本えらんでみてください</span>
   </div>
-  <div class="mood-chips">${Object.entries(MOODS).map(([k, x]) => `<a class="mood-chip" href="${listHref({ mood: k })}">${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/features.html">好きな監督から探す</a></div>
+  <div class="mood-chips">${picks.map((x) => `<a class="mood-chip" href="${pickHref(x)}">${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/picks.html">10本特集をすべて見る</a></div>
 </section>`;
+}
+
+// ---------- 選んだ理由つきの「10本特集」（data/picks.json） ----------
+const pickHref = (x) => `/picks/${x.id}.html`;
+export function pickPage(id, movies) {
+  const x = picks.find((p) => p.id === id);
+  if (!x) return null;
+  const bySlug = new Map(movies.map((m) => [m.slug, m]));
+  const list = x.items.map((it) => ({ ...it, m: bySlug.get(it.slug) })).filter((it) => it.m);
+  const others = picks.filter((p) => p.id !== id);
+  const body = `
+<nav class="crumbs" aria-label="パンくず"><a href="/picks.html">10本特集</a> ／ ${esc(x.title)}</nav>
+<p class="section-label">迷ったらこの10本</p>
+<h1 class="page-title">${esc(x.title)}</h1>
+<p class="lead">${esc(x.lead)}</p>
+${shareBar(`${config.siteUrl}${pickHref(x)}`, `${x.title}｜${config.siteName}`, "この特集をシェア")}
+<ol class="pick-list">${list.map(({ m, reason }, i) => `
+  <li class="pick-item">
+    <a class="pick-poster" href="${href(m)}" aria-hidden="true" tabindex="-1">${poster(m)}</a>
+    <div class="pick-body">
+      <p class="pick-no">${i + 1}</p>
+      <h2 class="pick-title"><a href="${href(m)}">${esc(m.title)}</a></h2>
+      <p class="pick-meta">${[`${esc(m.year)}年`, m.director ? `監督 ${esc(directorsOf(m).join("、"))}` : "", m.runtime ? `${esc(m.runtime)}分` : "", (m.genres ?? []).slice(0, 2).map(esc).join("・")].filter(Boolean).join("／")}</p>
+      <p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>
+      <a class="btn btn-ghost btn-small" href="${href(m)}">作品ページへ（あらすじ・観る方法）</a>
+    </div>
+  </li>`).join("")}
+</ol>
+${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.href)}">${esc(x.more.label)} ›</a></p>` : ""}
+<section class="group"><h2 class="group-title">ほかの10本特集</h2>
+  <div class="mood-chips">${others.map((p) => `<a class="mood-chip" href="${pickHref(p)}">${esc(p.title)}</a>`).join("")}</div>
+</section>`;
+  const jsonLd = `
+<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "ItemList", name: x.title,
+    itemListElement: list.map(({ m }, i) => ({ "@type": "ListItem", position: i + 1, url: config.siteUrl + href(m), name: m.title })),
+  }).replace(/</g, "\\u003c")}</script>`;
+  return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html" });
+}
+function picksList() {
+  return `<ul class="pick-index">${picks.map((x) => `<li><a href="${pickHref(x)}"><b>${esc(x.title)}</b><span>${esc(x.lead.length > 60 ? `${x.lead.slice(0, 58)}…` : x.lead)}</span></a></li>`).join("")}</ul>`;
+}
+export function picksIndexPage(movies) {
+  const body = `
+<p class="section-label">迷ったらこの10本</p>
+<h1 class="page-title">10本特集</h1>
+<p class="lead">何を観るか迷ったときのために、テーマごとに10本だけ選び、それぞれ「選んだ理由」をつけました。まずは気になるテーマをひとつ開いてみてください。</p>
+${picksList()}
+<p class="hint" style="margin-top:24px">ジャンル・年代・監督ごとに点数順で並べた特集は、<a href="/features.html">特集の一覧</a>にあります。</p>`;
+  return layout({ title: "10本特集（選んだ理由つき）", path: "/picks.html", description: "何を観るか迷ったときの、選んだ理由つき10本特集。90分以内で後味のいい映画、80年代ホラーの入口、映画初心者に薦める名作など。", body, side: sidebar(movies), current: "/features.html" });
 }
 
 export function listPage(movies, counts, params) {
@@ -2415,7 +2466,8 @@ export function featuresPage(movies) {
   const body = `
 <p class="section-label">特集</p>
 <h1 class="page-title">特集</h1>
-<p class="lead">ジャンル・年代・監督ごとに、おすすめの作品を点数の高い順に並べた特集ページです。作品が増えると、特集も自動で増えます。</p>
+<p class="lead">ジャンル・年代・監督ごとに、おすすめの作品を点数の高い順に並べた特集ページです。作品が増えると、特集も自動で増えます。迷ったときは、まず「選んだ理由つきの10本特集」からどうぞ。</p>
+<section class="group"><h2 class="group-title">迷ったらこの10本（選んだ理由つき）</h2>${picksList()}</section>
 <section class="group"><h2 class="group-title">ジャンル別</h2>${featureChips(idx.genres.map((x) => [genreHref(x.g), genreNoun(x.g), x.n]))}</section>
 <section class="group"><h2 class="group-title">年代別</h2>${featureChips(idx.decades.map((x) => [decadeHref(x.d), `${x.d}年代の映画`, x.n]))}</section>
 <section class="group"><h2 class="group-title">年代 × ジャンル</h2>
@@ -2428,7 +2480,7 @@ ${byDecade.map(([d, l]) => `<h3 class="feat-sub">${d}年代</h3>${featureChips(l
 
 export function featureUrls(movies) {
   const idx = featureIndex(movies);
-  return ["/features.html", ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
+  return ["/features.html", "/picks.html", ...picks.map(pickHref), ...idx.genres.map((x) => genreHref(x.g)), ...idx.decades.map((x) => decadeHref(x.d)),
     ...idx.combos.map((c) => genreHref(c.g, c.d)), ...idx.directors.map((x) => directorHref(x.name))];
 }
 

@@ -96,6 +96,13 @@ export default {
         const out = page.warehouseAwardPage(whId, await allMovies(env));
         return out ? html(out) : html(page.notFoundPage(), 404);
       }
+      // 選んだ理由つきの10本特集
+      if (path === "/picks.html") return html(page.picksIndexPage(await allMovies(env)));
+      const pk = /^\/picks\/([a-z0-9-]+)\.html$/.exec(path);
+      if (pk) {
+        const out = page.pickPage(pk[1], await allMovies(env));
+        return out ? html(out) : html(page.notFoundPage(), 404);
+      }
       // 特集ページ（ジャンル・年代・監督）
       const fg = /^\/genre\/([a-z]+)(?:-(\d{4})s)?\.html$/.exec(path);
       const fd = /^\/decade\/(\d{4})s\.html$/.exec(path);
