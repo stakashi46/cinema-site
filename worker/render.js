@@ -1298,12 +1298,15 @@ function moodCorner() {
     <h2 class="index-title" id="mood-h">迷ったらこの10本</h2>
     <span class="hint">選んだ理由つき。気分に合う入口から、1本えらんでみてください</span>
   </div>
-  <div class="mood-chips">${picks.map((x) => `<a class="mood-chip" href="${pickHref(x)}">${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/picks.html">10本特集をすべて見る</a></div>
+  <div class="mood-chips">${picksBySeason().filter((x) => !x.months || inSeason(x)).map((x) => `<a class="mood-chip${inSeason(x) ? " is-season" : ""}" href="${pickHref(x)}">${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/picks.html">10本特集をすべて見る</a></div>
 </section>`;
 }
 
 // ---------- 選んだ理由つきの「10本特集」（data/picks.json） ----------
 const pickHref = (x) => `/picks/${x.id}.html`;
+// 季節の特集（months に今の月＝日本時間が入っているもの）を先頭に。季節外れの季節特集は後ろへ
+const inSeason = (x) => (x.months ?? []).includes(jstToday().m);
+const picksBySeason = () => [...picks.filter(inSeason), ...picks.filter((x) => !x.months), ...picks.filter((x) => x.months && !inSeason(x))];
 export function pickPage(id, movies) {
   const x = picks.find((p) => p.id === id);
   if (!x) return null;
@@ -1340,7 +1343,7 @@ ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.hre
   return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html" });
 }
 function picksList() {
-  return `<ul class="pick-index">${picks.map((x) => `<li><a href="${pickHref(x)}"><b>${esc(x.title)}</b><span>${esc(x.lead.length > 60 ? `${x.lead.slice(0, 58)}…` : x.lead)}</span></a></li>`).join("")}</ul>`;
+  return `<ul class="pick-index">${picksBySeason().map((x) => `<li><a href="${pickHref(x)}"${inSeason(x) ? ' class="is-season"' : ""}><b>${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.title)}</b><span>${esc(x.lead.length > 60 ? `${x.lead.slice(0, 58)}…` : x.lead)}</span></a></li>`).join("")}</ul>`;
 }
 export function picksIndexPage(movies) {
   const body = `
