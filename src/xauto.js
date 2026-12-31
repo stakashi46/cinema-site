@@ -39,9 +39,9 @@
       st.innerHTML = !d.configured
         ? `<p class="notice notice-warn">Cloudflare に X_CLIENT_ID と X_CLIENT_SECRET がまだ登録されていません。</p>`
         : d.needsReconnect
-          ? `<p class="notice notice-warn">写真を付けて投稿するには、X ともう一度連携して「写真のアップロード」を許可する必要があります。 <button class="btn" data-xa-connect>Xともう一度連携する</button></p>`
+          ? `<p class="notice notice-warn">前回、X に写真のアップロードを断られました。X ともう一度連携してください。 <button class="btn" data-xa-connect>Xともう一度連携する</button></p>`
         : d.connected
-          ? `<p>✅ X と連携済み${d.username ? `（@${esc(d.username)}）` : ""} <button class="btn btn-ghost" data-xa-disconnect>連携を解除</button></p>`
+          ? `<p>✅ X と連携済み${d.username ? `（@${esc(d.username)}）` : ""} <button class="btn btn-ghost" data-xa-disconnect>連携を解除</button></p>${d.scope ? `<p class="hint">X から受け取った許可：${esc(d.scope)}</p>` : ""}`
           : `<p>まだ X と連携していません。 <button class="btn" data-xa-connect>Xと連携する</button></p>`;
       $("[data-xa-list]").innerHTML = d.items.length ? d.items.map(item).join("") : `<p class="empty">まだ文章がありません。</p>`;
     } catch (e) {

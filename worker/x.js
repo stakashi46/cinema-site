@@ -126,9 +126,11 @@ async function uploadMedia(env, photo) {
   const res = await fetch(`${API}/media/upload`, { method: "POST", headers: { authorization: `Bearer ${await accessToken(env)}` }, body: fd });
   const d = await res.json().catch(() => ({}));
   if (!res.ok || !d.data?.id) {
+    if (res.status === 403 || res.status === 401) await setKV(env, "media_denied", String(res.status));
     const why = res.status === 402 ? "X APIのクレジット残高が足りません" : res.status === 403 || res.status === 401 ? "写真のアップロードが許可されませんでした。管理ページで「Xと連携する」をもう一度押してください" : "写真をアップロードできませんでした";
     throw new Error(`${why}（${res.status} ${d.detail || d.title || ""}）`);
   }
+  await delKV(env, "media_denied");
   return d.data.id;
 }
 
@@ -195,6 +197,7 @@ export async function xCallback(env, url) {
     const d = await tokenRequest(env, { grant_type: "authorization_code", code, redirect_uri: REDIRECT, code_verifier: verifier, client_id: env.X_CLIENT_ID });
     await saveTokens(env, d);
     await setKV(env, "scope", d.scope ?? "");
+    await delKV(env, "media_denied");
     const me = await fetch(`${API}/users/me`, { headers: { authorization: `Bearer ${d.access_token}` } }).then((r) => r.json()).catch(() => ({}));
     if (me.data?.username) await setKV(env, "username", me.data.username);
     return back("ok");
@@ -223,8 +226,10 @@ export async function xAdmin(env, request, sub) {
     items.sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || (a.status === "posted" ? 0 : b.photo - a.photo) || (a.status === "posted" ? b.id - a.id : a.id - b.id));
     const connected = Boolean(await getKV(env, "refresh_token"));
     // 写真の添付には media.write の許可が要る（前の連携では許可していないので、もう一度連携してもらう）
-    const needsReconnect = connected && !String(await getKV(env, "scope") ?? "").includes("media.write");
-    return json({ configured, connected, needsReconnect, username: await getKV(env, "username"), items });
+    // X が返す許可の一覧に media.write が載らないことがあるので、実際にアップロードを断られたときだけ再連携を求める
+    const scope = String(await getKV(env, "scope") ?? "");
+    const needsReconnect = connected && Boolean(await getKV(env, "media_denied"));
+    return json({ configured, connected, needsReconnect, scope, username: await getKV(env, "username"), items });
   }
   if (request.method !== "POST") return fail(404, "見つかりません。");
   const body = await request.json().catch(() => ({}));
