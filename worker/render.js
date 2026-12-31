@@ -1292,13 +1292,19 @@ const MOODS = {
   award: { label: "映画賞を受賞・ノミネートされた作品", chip: "賞を獲った傑作を発掘", test: (m) => (m.awards ?? []).length > 0 },
 };
 function moodCorner() {
+  const { todays, rest } = todaysPicks();
+  const chip = (x) => `<a class="mood-chip${inSeason(x) ? " is-season" : ""}" href="${pickHref(x)}">${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.chip)}</a>`;
   return `
 <section class="mood-corner" aria-labelledby="mood-h">
   <div class="community-head index-head">
     <h2 class="index-title" id="mood-h">迷ったらこの10本</h2>
-    <span class="hint">選んだ理由つき。気分に合う入口から、1本えらんでみてください</span>
+    <span class="hint">選んだ理由つき。テーマは毎日入れ替わります</span>
   </div>
-  <div class="mood-chips">${picksBySeason().filter((x) => !x.months || inSeason(x)).map((x) => `<a class="mood-chip${inSeason(x) ? " is-season" : ""}" href="${pickHref(x)}">${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.chip)}</a>`).join("")}<a class="mood-chip" href="/picks.html">10本特集をすべて見る</a></div>
+  <div class="mood-chips">${todays.map(chip).join("")}</div>
+  <details class="pick-more-themes">
+    <summary>ほかのテーマも見る（${rest.length}）</summary>
+    <div class="mood-chips">${rest.map(chip).join("")}<a class="mood-chip" href="/picks.html">10本特集の一覧へ</a></div>
+  </details>
 </section>`;
 }
 
@@ -1306,6 +1312,17 @@ function moodCorner() {
 const pickHref = (x) => `/picks/${x.id}.html`;
 // 季節の特集（months に今の月＝日本時間が入っているもの）を先頭に。季節外れの季節特集は後ろへ
 const inSeason = (x) => (x.months ?? []).includes(jstToday().m);
+// トップに出す4テーマ（日替わり）。今の季節の特集から1つ＋季節に関係ない特集から3つを、日付で順番に回す
+const TODAY_PICKS = 4;
+function todaysPicks() {
+  const day = Math.floor(Date.parse(jstToday().key) / 86400000);
+  const season = picks.filter(inSeason), always = picks.filter((x) => !x.months);
+  const take = (arr, n, start) => Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[(start + i) % arr.length]);
+  const s = season.length ? take(season, 1, day) : [];
+  const todays = [...s, ...take(always, TODAY_PICKS - s.length, day * (TODAY_PICKS - s.length))];
+  const shown = new Set(todays);
+  return { todays, rest: picksBySeason().filter((x) => !shown.has(x)) };
+}
 const picksBySeason = () => [...picks.filter(inSeason), ...picks.filter((x) => !x.months), ...picks.filter((x) => x.months && !inSeason(x))];
 export function pickPage(id, movies) {
   const x = picks.find((p) => p.id === id);

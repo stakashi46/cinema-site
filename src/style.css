@@ -1681,3 +1681,9 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .pick-body .btn { max-width: 100%; white-space: normal; text-align: center; }
 .season-badge { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: var(--gold); color: #14101f; font-size: 11px; font-weight: 900; vertical-align: 1px; }
 .mood-chip.is-season, .pick-index a.is-season { border-color: var(--gold); }
+.pick-more-themes { margin-top: 12px; }
+.pick-more-themes summary { display: inline-block; cursor: pointer; list-style: none; padding: 8px 16px; border-radius: 999px; border: 1px dashed var(--line); font-size: 14px; font-weight: 700; color: var(--muted); }
+.pick-more-themes summary::-webkit-details-marker { display: none; }
+.pick-more-themes summary::after { content: " ▼"; font-size: 11px; }
+.pick-more-themes[open] summary::after { content: " ▲"; }
+.pick-more-themes summary:hover { color: var(--ink); border-color: var(--ink); }
