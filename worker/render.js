@@ -310,16 +310,17 @@ function sideHtml(movies, current, { rowCount, decadeCount, genreCount }) {
     `<li><a href="${listHref({ genre: g })}"${current.genre === g ? ' aria-current="page"' : ""}>${esc(g)}<span>${n}</span></a></li>`).join("");
   return `
 <aside class="side" aria-label="作品を探す">
-  <details class="side-find"${Object.values(current).some(Boolean) && !current.warehouse && !current.features ? " open" : ""}>
-  <summary class="side-find-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>作品をさがす</summary>
-  <div class="side-find-body">
-  <form class="side-search" action="/list.html" method="get" role="search">
-    <label class="side-search-label" for="side-q">作品・監督・出演者を検索</label>
+  <form class="side-search side-search-pill" action="/list.html" method="get" role="search">
+    <label class="sr-only" for="side-q">作品・監督・出演者を検索</label>
     <div class="side-search-row">
-      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="例：黒澤明、サイコ" enterkeyhint="search" autocomplete="off" aria-controls="side-suggest">${searchBtn}
+      <svg class="side-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <input class="search" id="side-q" type="search" name="q" value="${esc(current.q ?? "")}" placeholder="作品をさがす" title="作品名・監督・出演者で検索" enterkeyhint="search" autocomplete="off" aria-controls="side-suggest">${searchBtn}
     </div>
     <div class="side-suggest" id="side-suggest" aria-live="polite" hidden></div>
   </form>
+  <details class="side-find"${current.kana || current.decade || current.genre ? " open" : ""}>
+  <summary class="side-find-more">五十音・年代・ジャンル</summary>
+  <div class="side-find-body">
   <details class="side-box side-fold"${current.kana ? " open" : ""}>
     <summary><h2>五十音で探す</h2></summary>
     <div class="kana-grid">${kana}</div>

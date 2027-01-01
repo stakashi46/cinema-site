@@ -1788,3 +1788,20 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .qa-past a { display: flex; gap: 12px; padding: 8px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
 .qa-past a[aria-current] { border-color: #2bb3a3; }
 .qa-past span { color: var(--muted); white-space: nowrap; font-size: 13px; }
+/* 作品をさがす：ボタンそのものが検索窓 */
+.side-search.side-search-pill { padding: 0; margin-bottom: 10px; border: 0; background: none; }
+.side-search-pill .side-search-row { position: relative; }
+.side-search-pill .side-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--velvet-fill-ink); pointer-events: none; z-index: 1; }
+.side-search-pill .search { height: 52px; padding: 0 52px 0 46px; border-radius: 999px; border: 0; font-size: 16px; font-weight: 700;
+  background: var(--velvet-fill); color: var(--velvet-fill-ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--velvet) 55%, #000); }
+.side-search-pill .search::placeholder { color: var(--velvet-fill-ink); opacity: .9; font-size: 15px; letter-spacing: .04em; }
+.side-search-pill .search:focus { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 3px var(--velvet); }
+.side-search-pill .search:focus::placeholder { color: var(--muted); opacity: .7; }
+.side-search-pill .search-btn { right: 7px; width: 38px; height: 38px; background: var(--velvet-fill-ink); color: var(--velvet-fill); }
+.side-search-pill:focus-within .side-search-icon { color: var(--velvet); }
+.side-search-pill:focus-within .side-search-row .search-btn { background: var(--velvet-fill); color: var(--velvet-fill-ink); }
+.side-find-more { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--line); font-weight: 700; font-size: 14px; color: var(--ink); background: var(--surface); }
+.side-find-more::-webkit-details-marker { display: none; }
+.side-find-more::after { content: "▼"; font-size: 10px; transition: transform .2s; }
+.side-find[open] > .side-find-more::after { transform: rotate(180deg); }
