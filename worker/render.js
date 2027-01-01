@@ -1288,7 +1288,7 @@ ${shareBar(`${config.siteUrl}${path}`, `${monthLabel(month)}の映画好きへ�
 <section class="group"><h2 class="group-title">これまでの質問</h2>
   <ul class="qa-past">${qaMonths().map((mo) => `<li><a href="${mo === jstMonth() ? "/question.html" : `/question/${mo}.html`}"${mo === month ? ' aria-current="page"' : ""}><span>${monthLabel(mo)}</span>${esc(questionOf(mo).q)}</a></li>`).join("")}</ul>
 </section>`;
-  return layout({ title: `${q.q}（${monthLabel(month)}の映画好きへの質問）`, path, description: `${monthLabel(month)}の映画好きへの質問「${q.q}」。みんなの答えと、挙げられた作品。`, body, side: sidebar(movies), current: "/posts.html",
+  return layout({ ogImage: { src: `/og/page-question-${q.idx}.jpg`, w: 1200, h: 630, alt: q.q }, title: `${q.q}（${monthLabel(month)}の映画好きへの質問）`, path, description: `${monthLabel(month)}の映画好きへの質問「${q.q}」。みんなの答えと、挙げられた作品。`, body, side: sidebar(movies), current: "/posts.html",
     head: `\n<script src="/qa.js" defer></script>` });
 }
 export function indexPage(movies, counts, trending = [], mode = "", shelfId = "") {
@@ -1433,7 +1433,8 @@ ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.hre
     "@context": "https://schema.org", "@type": "ItemList", name: x.title,
     itemListElement: list.map(({ m }, i) => ({ "@type": "ListItem", position: i + 1, url: config.siteUrl + href(m), name: m.title })),
   }).replace(/</g, "\\u003c")}</script>`;
-  return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html" });
+  return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html",
+    ogImage: { src: `/og/page-pick-${x.id}.jpg`, w: 1200, h: 630, alt: x.title } });
 }
 function pickListHtml(list) {
   return `<ol class="pick-list">${list.map(({ m, reason }, i) => `
@@ -1464,7 +1465,7 @@ ${shareBar(`${config.siteUrl}${regularHref(r)}`, `${r.name}さんの棚「${r.ti
 ${pickListHtml(list)}
 <p class="hint">この棚は、${esc(config.siteName)}の常連さん（来店15日以上）が作り、店員が確認して公開しています。「選んだ理由」は常連さん本人の言葉です。</p>
 <p class="pick-more"><a class="btn btn-ghost" href="/regulars.html">ほかの常連さんの棚を見る ›</a> <a class="btn btn-ghost" href="/my.html#regular">自分の棚を作るには ›</a></p>`;
-  return layout({ title: `${r.title}（${r.name}さんの棚）`, path: regularHref(r), description: (r.intro || `${r.name}さんが選んだ、理由つきのおすすめ${list.length}本。`).slice(0, 90), body, side: sidebar(movies), current: "/features.html" });
+  return layout({ ogImage: { src: "/og/page-regulars.jpg", w: 1200, h: 630, alt: "常連さんの棚" }, title: `${r.title}（${r.name}さんの棚）`, path: regularHref(r), description: (r.intro || `${r.name}さんが選んだ、理由つきのおすすめ${list.length}本。`).slice(0, 90), body, side: sidebar(movies), current: "/features.html" });
 }
 export function regularsIndexPage(shelves, movies) {
   const body = `
@@ -1481,7 +1482,7 @@ ${shelves.length ? `<ul class="pick-index">${shelves.map((r) => `<li><a href="${
 </ol>
 <p><a class="btn" href="/my.html#regular">マイ棚で会員証と来店スタンプを見る</a></p>
 </section>`;
-  return layout({ title: "常連さんの棚", path: "/regulars.html", description: "常連さんが選んだ、理由つきのおすすめ映画の棚。", body, side: sidebar(movies), current: "/features.html" });
+  return layout({ ogImage: { src: "/og/page-regulars.jpg", w: 1200, h: 630, alt: "常連さんの棚" }, title: "常連さんの棚", path: "/regulars.html", description: "常連さんが選んだ、理由つきのおすすめ映画の棚。", body, side: sidebar(movies), current: "/features.html" });
 }
 function picksList() {
   return `<ul class="pick-index">${picksBySeason().map((x) => `<li><a href="${pickHref(x)}"${inSeason(x) ? ' class="is-season"' : ""}><b>${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.title)}</b><span>${esc(x.lead.length > 60 ? `${x.lead.slice(0, 58)}…` : x.lead)}</span></a></li>`).join("")}</ul>`;
@@ -1493,7 +1494,7 @@ export function picksIndexPage(movies) {
 <p class="lead">何を観るか迷ったときのために、テーマごとに10本だけ選び、それぞれ「選んだ理由」をつけました。まずは気になるテーマをひとつ開いてみてください。</p>
 ${picksList()}
 <p class="hint" style="margin-top:24px">常連さんが自分で選んだ棚は<a href="/regulars.html">常連さんの棚</a>に、ジャンル・年代・監督ごとに点数順で並べた特集は、<a href="/features.html">特集の一覧</a>にあります。</p>`;
-  return layout({ title: "10本特集（選んだ理由つき）", path: "/picks.html", description: "何を観るか迷ったときの、選んだ理由つき10本特集。90分以内で後味のいい映画、80年代ホラーの入口、映画初心者に薦める名作など。", body, side: sidebar(movies), current: "/features.html" });
+  return layout({ ogImage: { src: "/og/page-picks.jpg", w: 1200, h: 630, alt: "選んだ理由つき 10本特集" }, title: "10本特集（選んだ理由つき）", path: "/picks.html", description: "何を観るか迷ったときの、選んだ理由つき10本特集。90分以内で後味のいい映画、80年代ホラーの入口、映画初心者に薦める名作など。", body, side: sidebar(movies), current: "/features.html" });
 }
 
 export function listPage(movies, counts, params) {

@@ -112,7 +112,7 @@ export function questionOf(month) {
   const n = (y - sy) * 12 + (m - sm);
   if (!(n >= 0)) return null;
   const i = (n + Math.floor(n / 12)) % questions.length;
-  return { month, ...questions[i] };
+  return { month, idx: i, ...questions[i] };
 }
 export function qaMonths() {
   const out = [], now = jstMonth();

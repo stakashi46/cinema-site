@@ -33,7 +33,7 @@ const PAGES = {
   "/my.html": async () => page.myPage(),
   "/admin.html": async (env) => page.adminPage(await allMovies(env)),
   "/features.html": async (env) => page.featuresPage(await allMovies(env)),
-  "/quiz.html": async () => page.layout({ title: "映画クイズ", current: "/quiz.html", path: "/quiz.html", description: "観た本数より、どれだけ楽しんで観たか。「あの場面、覚えてる？」を試す映画愛のクイズ。毎日変わる「今日の5問」と、全10問の映画愛 認定クイズ。", body: quizBody() }),
+  "/quiz.html": async () => page.layout({ ogImage: { src: "/og/page-quiz.jpg", w: 1200, h: 630, alt: "今日の5問、何問わかる？ 映画クイズ" }, title: "映画クイズ", current: "/quiz.html", path: "/quiz.html", description: "観た本数より、どれだけ楽しんで観たか。「あの場面、覚えてる？」を試す映画愛のクイズ。毎日変わる「今日の5問」と、全10問の映画愛 認定クイズ。", body: quizBody() }),
 };
 
 export default {

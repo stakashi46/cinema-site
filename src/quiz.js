@@ -36,7 +36,7 @@
     box.appendChild(el("p", "quiz-grid", grid(r.marks)));
     box.appendChild(el("p", "hint", r.correct + "/" + r.marks.length + "問正解・" + r.points + "点"));
     var x = el("a", "btn btn-ghost", "結果をXでポスト");
-    x.href = "https://x.com/intent/post?text=" + encodeURIComponent(dailyText(r)) + "&url=" + encodeURIComponent(location.origin + "/quiz.html");
+    x.href = "https://x.com/intent/post?text=" + encodeURIComponent(dailyText(r)) + "&url=" + encodeURIComponent(location.origin + "/quiz.html?start=daily");
     x.target = "_blank"; x.rel = "noopener";
     box.appendChild(x);
   }
@@ -244,7 +244,7 @@
       if (document.fonts && document.fonts.load) document.fonts.load('40px "Dela Gothic One"').then(draw, draw); else draw();
       text = "映画愛クイズで「" + r[1] + "」に認定されました！（" + points + "点・" + correct + "/" + qs.length + "問正解）\n#SSB映画クイズ";
     }
-    $("[data-quiz-x]").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.origin + "/quiz.html");
+    $("[data-quiz-x]").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.origin + (daily ? "/quiz.html?start=daily" : "/quiz.html"));
     root.dataset.shareText = text;
     var ol = $("[data-quiz-review]"); ol.textContent = "";
     log.forEach(function (x) {
