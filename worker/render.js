@@ -1438,16 +1438,17 @@ ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.hre
     ogImage: { src: `/og/page-pick-${x.id}.jpg`, w: 1200, h: 630, alt: x.title } });
 }
 function pickListHtml(list) {
-  return `<ol class="pick-list">${list.map(({ m, reason }, i) => `
+  return `<div class="pick-swipe"><button type="button" class="pick-nav" data-pick-nav="-1" aria-label="前の作品へ">‹</button><span class="hint">横にスクロールして${list.length}本を見る</span><button type="button" class="pick-nav" data-pick-nav="1" aria-label="次の作品へ">›</button></div>
+<ol class="pick-list" tabindex="0" aria-label="${list.length}本の一覧（横にスクロール）">${list.map(({ m, reason }, i) => `
   <li class="pick-item">
     <a class="pick-poster" href="${href(m)}" aria-hidden="true" tabindex="-1">${poster(m)}</a>
-    <div class="pick-body">
-      <p class="pick-no">${i + 1}</p>
+    <div class="pick-head">
+      <p class="pick-no">${i + 1}<small> / ${list.length}</small></p>
       <h2 class="pick-title"><a href="${href(m)}">${esc(m.title)}</a></h2>
       <p class="pick-meta">${[`${esc(m.year)}年`, m.director ? `監督 ${esc(directorsOf(m).join("、"))}` : "", m.runtime ? `${esc(m.runtime)}分` : "", (m.genres ?? []).slice(0, 2).map(esc).join("・")].filter(Boolean).join("／")}</p>
+    </div>
       <p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>
       <a class="btn btn-ghost btn-small" href="${href(m)}">作品ページへ（あらすじ・観る方法）</a>
-    </div>
   </li>`).join("")}
 </ol>`;
 }

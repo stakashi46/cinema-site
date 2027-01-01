@@ -28,7 +28,7 @@
   };
   const send = (body) => fetch("/api/visits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code(), ...body }) })
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const save = (st) => { if (st) { set(STATE, JSON.stringify(st)); document.dispatchEvent(new CustomEvent("ssb-visit", { detail: st })); } return st; };
+  const save = (st) => { if (st && Number.isFinite(st.days)) { set(STATE, JSON.stringify(st)); document.dispatchEvent(new CustomEvent("ssb-visit", { detail: st })); } return st; };
 
   const toast = (st, before) => {
     const r = rankOf(st.days), up = before && rankOf(before)[0] !== r[0];
@@ -53,7 +53,7 @@
   if (get(DAY) === today()) return;
   const before = window.ssbVisit.state()?.days || 0;
   send({}).then((st) => {
-    if (!st) return;
+    if (!st || !Number.isFinite(st.days) || st.days < 1) return;
     set(DAY, st.today || today());
     save(st);
     if (st.days > before || !before) toast(st, before);

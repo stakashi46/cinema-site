@@ -1805,3 +1805,16 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .side-find-more::-webkit-details-marker { display: none; }
 .side-find-more::after { content: "▼"; font-size: 10px; transition: transform .2s; }
 .side-find[open] > .side-find-more::after { transform: rotate(180deg); }
+/* 10本特集・常連さんの棚：横スクロールのカルーセル */
+.pick-swipe { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 0; font-size: 13px; }
+.pick-nav { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.pick-nav:hover { border-color: var(--ink); }
+.pick-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  margin: 8px -4px 24px; padding: 6px 4px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.pick-list:focus-visible { outline: 2px solid var(--gold); }
+.pick-list > .pick-item { flex: 0 0 min(300px, 82%); scroll-snap-align: start; display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 12px; padding: 14px; align-items: start; }
+.pick-head { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.pick-no small { font-size: 14px; color: var(--muted); font-family: var(--font-body); }
+.pick-list .pick-title { font-size: 18px; }
+.pick-list .pick-reason { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.pick-list .pick-item > .btn { grid-column: 1 / -1; justify-self: stretch; }

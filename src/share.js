@@ -48,3 +48,12 @@
 
   window.ssbShare = { barHtml, native, copy };
 })();
+
+// 10本特集の横スクロール：‹ › ボタンでカード1枚分ずつ動かす
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pick-nav]");
+  if (!b) return;
+  const list = b.closest(".pick-swipe")?.nextElementSibling;
+  const card = list?.querySelector(".pick-item");
+  if (card) list.scrollBy({ left: Number(b.dataset.pickNav) * (card.offsetWidth + 14), behavior: "smooth" });
+});
