@@ -1307,7 +1307,7 @@ ${mode ? "" : homeDoors()}
 <div class="home-group" id="find">
 ${groupHead(1, "探す", "今夜の1本を決める")}
 ${lotterySection(movies)}
-${moodCorner()}
+${moodCorner(movies)}
 ${babyShelf(movies, counts)}
 ${friday13Shelf(movies, counts)}
 ${halloweenShelf(movies, counts)}
@@ -1379,19 +1379,28 @@ const MOODS = {
   rental: { label: "レンタル全盛期（1980〜90年代）の作品", chip: "昔観たあの頃の映画", test: (m) => m.year >= 1980 && m.year <= 1999 },
   award: { label: "映画賞を受賞・ノミネートされた作品", chip: "賞を獲った傑作を発掘", test: (m) => (m.awards ?? []).length > 0 },
 };
-function moodCorner() {
+function moodCorner(movies = []) {
   const { todays, rest } = todaysPicks();
-  const chip = (x) => `<a class="mood-chip${inSeason(x) ? " is-season" : ""}" href="${pickHref(x)}">${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}${esc(x.chip)}</a>`;
+  const bySlug = new Map(movies.map((m) => [m.slug, m]));
+  const card = (x) => {
+    const ms = x.items.slice(0, 3).map((it) => bySlug.get(it.slug)).filter(Boolean);
+    return `<li class="pc-item${inSeason(x) ? " is-season" : ""}"><a href="${pickHref(x)}">
+      ${inSeason(x) ? `<span class="season-badge">いまの季節</span>` : ""}<b class="pc-title">${esc(x.title)}</b>
+      <span class="pc-posters" aria-hidden="true">${ms.map((m) => poster(m)).join("")}</span>
+      <span class="pc-more">選んだ理由つきで見る ›</span></a></li>`;
+  };
+  const row = (list, label) => `<ul class="pc-list" tabindex="0" aria-label="${label}">${list.map(card).join("")}</ul>`;
   return `
 <section class="mood-corner" aria-labelledby="mood-h">
   <div class="community-head index-head">
     <h2 class="index-title" id="mood-h">迷ったらこの10本</h2>
     <span class="hint">選んだ理由つき。テーマは毎日入れ替わります</span>
   </div>
-  <div class="mood-chips">${todays.map(chip).join("")}</div>
+  ${row(todays, "今日の10本特集（横にスクロール）")}
   <details class="pick-more-themes">
     <summary>ほかのテーマも見る（${rest.length}）</summary>
-    <div class="mood-chips">${rest.map(chip).join("")}<a class="mood-chip" href="/picks.html">10本特集の一覧へ</a><a class="mood-chip" href="/regulars.html">常連さんの棚</a></div>
+    ${row(rest, "ほかの10本特集（横にスクロール）")}
+    <div class="mood-chips"><a class="mood-chip" href="/picks.html">10本特集の一覧へ</a><a class="mood-chip" href="/regulars.html">常連さんの棚</a></div>
   </details>
 </section>`;
 }

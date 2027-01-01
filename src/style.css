@@ -1818,3 +1818,20 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .pick-list .pick-title { font-size: 18px; }
 .pick-list .pick-reason { grid-column: 1 / -1; margin: 0; font-size: 14px; }
 .pick-list .pick-item > .btn { grid-column: 1 / -1; justify-self: stretch; }
+/* トップの「迷ったらこの10本」：横スクロールのカード */
+.pc-list { list-style: none; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  margin: 12px -4px 0; padding: 4px 4px 12px; scrollbar-width: thin; }
+.pc-item { flex: 0 0 min(240px, 72%); scroll-snap-align: start; }
+.pc-item a { display: grid; gap: 10px; align-content: start; height: 100%; padding: 14px; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--line); border-top: 4px solid var(--gold); text-decoration: none; color: inherit; }
+.pc-item.is-season a { border-color: var(--gold); }
+.pc-item a:hover { border-color: var(--ink); }
+.pc-item .season-badge { justify-self: start; }
+.pc-title { font-family: var(--font-display); font-size: 17px; line-height: 1.4; min-height: 2.8em; }
+.pc-posters { display: flex; justify-content: center; padding: 4px 0; }
+.pc-posters .poster { width: 74px; flex: 0 0 74px; padding: 6px 6px 33%; margin: 0 -8px; border: 2px solid #120c20; box-shadow: 3px 4px 0 #120c20; }
+.pc-posters .poster:nth-child(1) { transform: rotate(-6deg); } .pc-posters .poster:nth-child(2) { transform: translateY(-4px); z-index: 1; } .pc-posters .poster:nth-child(3) { transform: rotate(6deg); }
+.pc-posters .poster-title { font-size: 11px; }
+.pc-posters .poster-year { font-size: 12px; }
+.pc-more { font-size: 13px; font-weight: 700; color: var(--gold); }
+.pick-more-themes .mood-chips { margin-top: 4px; }
