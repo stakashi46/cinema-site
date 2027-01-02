@@ -30,17 +30,56 @@
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const save = (st) => { if (st && Number.isFinite(st.days)) { set(STATE, JSON.stringify(st)); document.dispatchEvent(new CustomEvent("ssb-visit", { detail: st })); } return st; };
 
-  const toast = (st, before) => {
+  // ---------- ハンコを押す演出 ----------
+  // 店員がハンコに「はぁ〜っ」と息をかけ、ためて、ためて……ドンッ！ と押す。たまに失敗してもう一度押す。
+  const MOODS = [
+    { pre: "はぁ〜っ", after: "", extra: "" },
+    { pre: "念を込めて…", after: "", extra: "" },
+    { pre: "せーのっ", after: "", extra: "" },
+    { pre: "はぁ〜っ", after: "……ちょっと曲がりました。味です。", extra: "crooked" },
+    { pre: "本日も…", after: "", extra: "" },
+    { pre: "いきます", after: "あっ、空振り。……もう一回！", extra: "miss" },
+  ];
+  const sealSvg = (days, gold) => `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="vt-rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${days % 9}"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+    <g filter="url(#vt-rough)" fill="none" stroke="${gold ? "#c99a1b" : "#c8202f"}" stroke-width="5"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="43" stroke-width="2"/></g>
+    <g filter="url(#vt-rough)" fill="${gold ? "#c99a1b" : "#c8202f"}" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" text-anchor="middle">
+      <text x="60" y="38" font-size="12">来店</text><text x="60" y="76" font-size="${days >= 100 ? 30 : 36}">${days}</text><text x="60" y="97" font-size="12">日目</text></g></svg>`;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toast = (st, before, demo = false) => {
+    document.querySelector(".visit-toast")?.remove();
     const r = rankOf(st.days), up = before && rankOf(before)[0] !== r[0];
+    const mood = MOODS[Math.floor(Math.random() * MOODS.length)];
     const el = document.createElement("div");
-    el.className = "visit-toast";
+    el.className = `visit-toast vt-anim${up ? " is-up" : ""}${mood.extra ? ` is-${mood.extra}` : ""}`;
     el.setAttribute("role", "status");
-    el.innerHTML = `<p class="vt-say">店員「${r[2]}」</p><p class="vt-line"><b>来店スタンプ ${st.days}日目</b>${up ? `<span class="vt-up">ランクアップ！「${r[1]}」になりました</span>` : `<span>${r[1]}</span>`}</p><a href="/my.html#member">会員証を見る ›</a><button type="button" aria-label="閉じる">×</button>`;
+    el.innerHTML = `
+      <div class="vt-stage" aria-hidden="true">
+        <div class="vt-card"><span class="vt-card-title">S.S.B 来店カード</span><span class="vt-card-lines"></span></div>
+        <div class="vt-mark">${sealSvg(st.days, up)}</div>
+        <div class="vt-hanko"><span class="vt-knob"></span><span class="vt-neck"></span><span class="vt-face"></span></div>
+        <span class="vt-breath">${mood.pre}</span>
+        <span class="vt-boom">${up ? "ドドンッ!!" : "ドンッ!"}</span>
+        <span class="vt-puff vt-puff-l"></span><span class="vt-puff vt-puff-r"></span>
+        ${up ? `<span class="vt-confetti">${"<i></i>".repeat(14)}</span>` : ""}
+      </div>
+      <div class="vt-text">
+        <p class="vt-say">店員「${mood.after || r[2]}」</p>
+        <p class="vt-line"><b>来店スタンプ ${st.days}日目</b>${up ? `<span class="vt-up">ランクアップ！「${r[1]}」になりました</span>` : `<span>${r[1]}</span>`}</p>
+        <a href="/my.html#member">会員証を見る ›</a>${demo ? ` <button type="button" class="vt-again">もう一回押してもらう</button>` : ""}
+      </div>
+      <button type="button" class="vt-close" aria-label="閉じる">×</button>`;
     document.body.appendChild(el);
+    if (reduce()) el.classList.add("vt-static");
     const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 400); };
-    el.querySelector("button").addEventListener("click", close);
-    setTimeout(close, up ? 9000 : 5000);
+    el.querySelector(".vt-close").addEventListener("click", close);
+    el.querySelector(".vt-again")?.addEventListener("click", () => toast({ ...st, days: st.days + 1 }, demo && (st.days + 1) % 5 === 0 ? st.days : 0, true));
+    // 押した瞬間：画面を少しゆらす
+    const slamAt = reduce() ? 0 : mood.extra === "miss" ? 2900 : 1750;
+    if (!reduce()) setTimeout(() => { document.documentElement.classList.add("vt-shake"); setTimeout(() => document.documentElement.classList.remove("vt-shake"), 380); }, slamAt);
+    if (!demo) setTimeout(close, (up ? 11000 : 7500) + slamAt);
   };
+  // 演出の確認用：URL の最後に #stamp-demo をつけて開くと、スタンプは増やさずに演出だけ見られる
+  if (location.hash === "#stamp-demo") addEventListener("load", () => toast({ days: 14 }, 0, true));
 
   window.ssbVisit = {
     rankOf, RANKS,

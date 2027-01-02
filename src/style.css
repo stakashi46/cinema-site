@@ -1845,3 +1845,92 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .pick-item.is-user { outline: 2px solid var(--velvet); outline-offset: -2px; }
 .pick-why-user { background: var(--velvet-fill); color: var(--velvet-fill-ink); }
 .pick-by { display: block; margin-top: 6px; opacity: .75; }
+
+/* ---------- 来店スタンプ：ハンコを押す演出 ---------- */
+.visit-toast.vt-anim { padding: 0 0 4px; overflow: visible; }
+.vt-stage { position: relative; height: 150px; margin: -70px 0 0; pointer-events: none; }
+.vt-text { padding: 0 40px 0 16px; max-height: 0; overflow: hidden; opacity: 0; animation: vt-open .45s ease-out 2.2s forwards; }
+.is-miss .vt-text { animation-delay: 3.3s; }
+.vt-card { position: absolute; left: 50%; bottom: 8px; width: 210px; height: 92px; margin-left: -105px; border-radius: 6px; background: #fbf5e6; box-shadow: 0 6px 16px rgba(0,0,0,.35); transform: rotate(-3deg); color: #6a5a40; }
+.vt-card-title { position: absolute; left: 10px; top: 7px; font: 700 11px/1 var(--font-display); letter-spacing: .08em; }
+.vt-card-lines { position: absolute; left: 10px; right: 10px; top: 24px; bottom: 10px; background: repeating-linear-gradient(#fbf5e6 0 13px, #e4d7bb 13px 14px); }
+.vt-mark { position: absolute; left: 50%; bottom: 14px; width: 84px; height: 84px; margin-left: -42px; opacity: 0; transform: scale(1.6) rotate(-14deg); mix-blend-mode: multiply; }
+.vt-mark svg { width: 100%; height: 100%; }
+.vt-anim .vt-mark { animation: vt-mark .25s cubic-bezier(.2,1.8,.4,1) 1.75s forwards; }
+.is-miss .vt-mark { animation-delay: 2.9s; }
+.is-crooked .vt-mark { --vt-rot: 17deg; }
+@keyframes vt-mark { to { opacity: .92; transform: scale(1) rotate(var(--vt-rot, -8deg)); } }
+/* ハンコ本体（木の持ち手＋赤い印面） */
+.vt-hanko { position: absolute; left: 50%; bottom: 20px; width: 70px; height: 120px; margin-left: -35px; transform-origin: 50% 100%; transform: translateY(-140px) rotate(8deg); opacity: 0; z-index: 2; }
+.vt-knob { position: absolute; left: 17px; top: 0; width: 36px; height: 30px; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 35% 30%, #e7b77a, #9a6431 70%); box-shadow: inset -4px -4px 0 rgba(0,0,0,.18); }
+.vt-neck { position: absolute; left: 25px; top: 24px; width: 20px; height: 52px; background: linear-gradient(90deg, #8a5628, #d29a5c 45%, #8a5628); }
+.vt-face { position: absolute; left: 4px; top: 72px; width: 62px; height: 40px; border-radius: 10px 10px 6px 6px; background: linear-gradient(90deg, #7b4a22, #c98b4b 45%, #7b4a22); box-shadow: 0 6px 0 #c8202f; }
+.is-up .vt-face { box-shadow: 0 6px 0 #c99a1b; }
+.vt-anim .vt-hanko { animation: vt-hanko 2.3s cubic-bezier(.3,0,.3,1) forwards; }
+.is-miss .vt-hanko { animation: vt-hanko-miss 3.4s cubic-bezier(.3,0,.3,1) forwards; }
+@keyframes vt-hanko {
+  0% { opacity: 0; transform: translateY(-150px) rotate(10deg); }
+  14% { opacity: 1; transform: translateY(-64px) rotate(-6deg); }
+  30% { transform: translateY(-58px) rotate(5deg); }            /* はぁ〜っ（息をかける） */
+  44% { transform: translateY(-62px) rotate(-3deg) scaleY(1.02); }
+  62% { transform: translateY(-96px) rotate(0) scaleY(1.08); }  /* ためて、ためて…… */
+  72% { transform: translateY(-100px) rotate(0) scaleY(1.1); }
+  76% { transform: translateY(0) scaleY(.78) scaleX(1.14); }     /* ドンッ！ */
+  82% { transform: translateY(0) scaleY(1.04) scaleX(.97); }
+  88% { transform: translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateY(-130px) rotate(-12deg); }
+}
+@keyframes vt-hanko-miss {
+  0% { opacity: 0; transform: translateY(-150px) rotate(10deg); }
+  10% { opacity: 1; transform: translateY(-64px) rotate(-6deg); }
+  24% { transform: translateY(-96px) scaleY(1.08); }
+  30% { transform: translate(70px, 0) rotate(20deg) scaleY(.8); }  /* 空振り（カードの外） */
+  38% { transform: translate(70px, -10px) rotate(14deg); }
+  48% { transform: translate(0, -70px) rotate(-4deg); }
+  70% { transform: translateY(-104px) scaleY(1.12); }
+  85% { transform: translateY(0) scaleY(.76) scaleX(1.16); }
+  90% { transform: translateY(0) scaleY(1.04); }
+  100% { opacity: 0; transform: translateY(-130px) rotate(-12deg); }
+}
+.vt-breath { position: absolute; left: calc(50% + 40px); top: 20px; padding: 3px 9px; border-radius: 12px; background: #fff; color: #1d1530; font: 700 13px/1.3 var(--font-display); white-space: nowrap; opacity: 0; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.vt-breath::before { content: ""; position: absolute; left: -6px; bottom: 4px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; }
+.vt-anim .vt-breath { animation: vt-breath 1.1s ease-out .35s forwards; }
+@keyframes vt-breath { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 20%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+.vt-boom { position: absolute; left: calc(50% - 150px); top: 38px; font: 400 30px/1 var(--font-logo); color: #ffde3b; -webkit-text-stroke: 2px #1d1530; text-shadow: 3px 3px 0 #c8202f; transform: rotate(-12deg) scale(0); opacity: 0; z-index: 3; }
+.is-up .vt-boom { font-size: 34px; left: calc(50% - 175px); }
+.vt-anim .vt-boom { animation: vt-boom .9s cubic-bezier(.2,2,.4,1) 1.75s forwards; }
+.is-miss .vt-boom { animation-delay: 2.9s; }
+@keyframes vt-boom { 0% { opacity: 1; transform: rotate(-12deg) scale(0); } 30% { transform: rotate(-12deg) scale(1.25); } 50%, 85% { opacity: 1; transform: rotate(-10deg) scale(1); } 100% { opacity: 0; transform: rotate(-10deg) scale(1.1) translateY(-6px); } }
+.vt-puff { position: absolute; bottom: 8px; width: 26px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.85); opacity: 0; }
+.vt-puff-l { left: calc(50% - 60px); } .vt-puff-r { left: calc(50% + 34px); }
+.vt-anim .vt-puff-l { animation: vt-puff-l .6s ease-out 1.75s forwards; } .vt-anim .vt-puff-r { animation: vt-puff-r .6s ease-out 1.75s forwards; }
+.is-miss .vt-puff { animation-delay: 2.9s !important; }
+@keyframes vt-puff-l { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: translate(-34px, -14px) scale(1.5); } }
+@keyframes vt-puff-r { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: translate(34px, -14px) scale(1.5); } }
+.vt-confetti { position: absolute; inset: 0; }
+.vt-confetti i { position: absolute; left: 50%; top: 60%; width: 7px; height: 11px; opacity: 0; background: hsl(calc(var(--n) * 50), 85%, 60%); animation: vt-conf 1.4s ease-out 1.8s forwards; }
+.vt-confetti i:nth-child(1) { --n: 0; --x: 30px; --y: -60px; }
+.vt-confetti i:nth-child(2) { --n: 1; --x: -39px; --y: -76px; }
+.vt-confetti i:nth-child(3) { --n: 2; --x: 48px; --y: -92px; }
+.vt-confetti i:nth-child(4) { --n: 3; --x: -57px; --y: -108px; }
+.vt-confetti i:nth-child(5) { --n: 4; --x: 66px; --y: -124px; }
+.vt-confetti i:nth-child(6) { --n: 5; --x: -75px; --y: -60px; }
+.vt-confetti i:nth-child(7) { --n: 6; --x: 84px; --y: -76px; }
+.vt-confetti i:nth-child(8) { --n: 7; --x: -93px; --y: -92px; }
+.vt-confetti i:nth-child(9) { --n: 8; --x: 102px; --y: -108px; }
+.vt-confetti i:nth-child(10) { --n: 9; --x: -111px; --y: -124px; }
+.vt-confetti i:nth-child(11) { --n: 10; --x: 120px; --y: -60px; }
+.vt-confetti i:nth-child(12) { --n: 11; --x: -129px; --y: -76px; }
+.vt-confetti i:nth-child(13) { --n: 12; --x: 138px; --y: -92px; }
+.vt-confetti i:nth-child(14) { --n: 13; --x: -147px; --y: -108px; }
+
+@keyframes vt-conf { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 90px)) rotate(540deg); } }
+.visit-toast .vt-again { position: static; margin-left: 8px; border: 1px solid #3fd0c9; border-radius: 999px; background: none; color: #3fd0c9; font-size: 12px; padding: 2px 10px; cursor: pointer; }
+.visit-toast .vt-close { position: absolute; top: 6px; right: 8px; }
+html.vt-shake main, html.vt-shake .vt-card { animation: vt-shake .38s linear; }
+@keyframes vt-shake { 20% { transform: translate(-3px, 2px); } 40% { transform: translate(3px, -2px); } 60% { transform: translate(-2px, 1px); } 80% { transform: translate(1px, 0); } }
+@keyframes vt-open { to { opacity: 1; max-height: 260px; padding-top: 6px; padding-bottom: 12px; } }
+/* 動きを減らす設定の人には、押したあとの姿だけを見せる */
+.vt-static .vt-hanko, .vt-static .vt-breath, .vt-static .vt-boom, .vt-static .vt-puff, .vt-static .vt-confetti { display: none; }
+.vt-static .vt-mark { animation: none; opacity: .92; transform: rotate(var(--vt-rot, -8deg)); }
+.vt-static .vt-text { animation: none; opacity: 1; max-height: none; padding: 6px 40px 12px 16px; }
