@@ -1935,3 +1935,4 @@ html.vt-shake main, html.vt-shake .vt-card { animation: vt-shake .38s linear; }
 .vt-static .vt-mark { animation: none; opacity: .92; transform: rotate(var(--vt-rot, -8deg)); }
 .vt-static .vt-text { animation: none; opacity: 1; max-height: none; padding: 6px 40px 12px 16px; }
 .visit-toast .vt-sound { position: static; margin-left: 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: none; color: #cfc6e6; font-size: 12px; padding: 2px 10px; cursor: pointer; }
+.trend-tabs { margin: 0; }

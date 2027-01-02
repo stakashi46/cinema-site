@@ -323,6 +323,14 @@ export async function countsByMovie(env) {
 export async function trendingMovies(env, limit = 4) {
   if (!env.DB) return [];
   await ensureSchema(env.DB);
+  const chat = await trendingByChat(env, limit);
+  // 切り替え用：マイ棚で「観た」を押した人が多い作品
+  const { results: seen } = await env.DB.prepare(`SELECT movie AS slug, COUNT(*) AS n, MAX(created_at) AS last FROM marks
+      WHERE kind = 'seen' GROUP BY movie ORDER BY n DESC, last DESC LIMIT ?`).bind(limit * 3).all();
+  chat.seen = seen;
+  return chat;
+}
+async function trendingByChat(env, limit) {
   for (const days of [7, 30]) {
     const { results } = await env.DB.prepare(`SELECT movie, COUNT(*) AS n, MAX(id) AS last_id FROM chat
         WHERE hidden = 0 AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?)

@@ -57,3 +57,12 @@ document.addEventListener("click", (e) => {
   const card = list?.querySelector(".pick-item");
   if (card) list.scrollBy({ left: Number(b.dataset.pickNav) * (card.offsetWidth + 14), behavior: "smooth" });
 });
+
+// トップ「いま語られている作品」：並べ方の切り替え（書き込みが多い順／「観た」が多い順）
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-trend-tab]");
+  if (!t) return;
+  const box = t.closest("[data-trend]");
+  box.querySelectorAll("[data-trend-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+  box.querySelectorAll("[data-trend-panel]").forEach((p) => { p.hidden = p.dataset.trendPanel !== t.dataset.trendTab; });
+});

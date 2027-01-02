@@ -946,9 +946,10 @@ function lotterySection(movies) {
 }
 
 function trendingSection(movies, counts, trending) {
-  const want = new Set(trending.map((t) => t.slug));
+  const seen = trending.seen ?? [];
+  const want = new Set([...trending.map((t) => t.slug), ...seen.map((t) => t.slug)]);
   const bySlug = Object.fromEntries(movies.filter((m) => want.has(m.slug)).map((m) => [m.slug, m]));
-  const items = trending.filter((t) => bySlug[t.slug]).map((t) => {
+  const chatItems = trending.filter((t) => bySlug[t.slug]).map((t) => {
     const m = bySlug[t.slug];
     const body = String(t.last?.body ?? "");
     const said = /^※?ネタバレ/.test(body) ? "※ネタバレを含む書き込み" : (body.length > 40 ? `${body.slice(0, 39)}…` : body);
@@ -960,14 +961,20 @@ function trendingSection(movies, counts, trending) {
       </a>
     </div>`;
   });
-  if (!items.length) return "";
+  const seenItems = seen.filter((t) => bySlug[t.slug]).slice(0, 4).map((t) => `<div class="trend-item">
+      ${card(bySlug[t.slug], counts)}
+      <a class="trend-bubble" href="${href(bySlug[t.slug])}"><span class="trend-count">「観た」が <b>${t.n}</b> 人</span></a>
+    </div>`);
+  if (!chatItems.length && !seenItems.length) return "";
+  const tabs = [["chat", "書き込みが多い順", chatItems], ["seen", "「観た」が多い順", seenItems]].filter((t) => t[2].length);
   return `
-<section class="trending" aria-labelledby="trend-h">
+<section class="trending" aria-labelledby="trend-h" data-trend>
   <div class="community-head index-head">
     <h2 class="index-title" id="trend-h">いま語られている作品</h2>
-    <span class="hint">語り場の書き込みが多い順</span>
+    ${tabs.length > 1 ? `<div class="chips trend-tabs" role="group" aria-label="並べ方">${tabs.map(([k, label], i) => `<button type="button" class="chip" data-trend-tab="${k}" aria-pressed="${i === 0}">${label}</button>`).join("")}</div>`
+      : `<span class="hint">${tabs[0][1]}</span>`}
   </div>
-  <div class="grid" data-more="6">${items.join("")}</div>
+  ${tabs.map(([k, , items], i) => `<div class="grid" data-more="6" data-trend-panel="${k}"${i ? " hidden" : ""}>${items.join("")}</div>`).join("")}
 </section>`;
 }
 
