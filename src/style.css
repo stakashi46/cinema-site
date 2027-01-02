@@ -1835,3 +1835,13 @@ h1, h2, h3, .index-title, .group-title { font-family: var(--font-display); }
 .pc-posters .poster-year { font-size: 12px; }
 .pc-more { font-size: 13px; font-weight: 700; color: var(--gold); }
 .pick-more-themes .mood-chips { margin-top: 4px; }
+
+/* 10本特集への「わたしのおすすめ」 */
+.pick-suggest { margin: 28px 0 8px; padding: 16px; border: 1px dashed var(--line); background: var(--surface); border-radius: 12px; }
+.pick-suggest .group-title { margin-top: 0; }
+.ps-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.ps-rank { display: inline-grid; place-items: center; min-width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--velvet-fill); color: var(--velvet-fill-ink); font-size: .85em; margin-right: 4px; }
+.pick-user-note { margin: 10px 0; font-size: .92em; }
+.pick-item.is-user { outline: 2px solid var(--velvet); outline-offset: -2px; }
+.pick-why-user { background: var(--velvet-fill); color: var(--velvet-fill-ink); }
+.pick-by { display: block; margin-top: 6px; opacity: .75; }

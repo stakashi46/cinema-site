@@ -115,6 +115,13 @@ export function ensureSchema(db) {
       db.prepare("CREATE INDEX IF NOT EXISTS idx_qa_month ON qa (month, hidden)"),
       db.prepare(`CREATE TABLE IF NOT EXISTS qa_likes (qa_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (qa_id, ip_hash))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS qa_reports (qa_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (qa_id, ip_hash))`),
+      // 10本特集への「わたしのおすすめ」投稿（管理人の承認後に公開。先月の上位3本が、翌月その特集の8〜10番目に入る）
+      db.prepare(`CREATE TABLE IF NOT EXISTS pick_suggestions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, pick_id TEXT NOT NULL, month TEXT NOT NULL, slug TEXT NOT NULL,
+        name TEXT NOT NULL, reason TEXT NOT NULL, votes INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', ip_hash TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')))`),
+      db.prepare("CREATE INDEX IF NOT EXISTS idx_pick_sg ON pick_suggestions (pick_id, month, status)"),
+      db.prepare(`CREATE TABLE IF NOT EXISTS pick_votes (sid INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (sid, ip_hash))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS chat_reports (
         chat_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (chat_id, ip_hash))`),
     ])
@@ -337,4 +344,23 @@ export async function regularShelves(env, id = 0) {
   const st = env.DB.prepare(sql);
   const { results } = await (id ? st.bind(id) : st).all();
   return results.map((r) => ({ ...r, items: JSON.parse(r.items_json || "[]") }));
+}
+
+// 先月（日本時間）の月。"2027-01" → "2026-12"
+export function prevMonth(month) {
+  const [y, m] = month.split("-").map(Number);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+}
+// 10本特集の「みんなのおすすめ」：先月に公開された投稿を作品ごとにまとめ、（推し数＋投稿した人数）の多い順に返す
+export async function pickPromotions(env, pickId, month) {
+  if (!env.DB) return [];
+  await ensureSchema(env.DB);
+  const { results } = await env.DB.prepare("SELECT id, slug, name, reason, votes FROM pick_suggestions WHERE pick_id = ? AND month = ? AND status = 'approved' ORDER BY votes DESC, id ASC")
+    .bind(pickId, prevMonth(month)).all();
+  const by = new Map();
+  for (const r of results) {
+    const g = by.get(r.slug) ?? { slug: r.slug, name: r.name, reason: r.reason, votes: 0, people: 0, first: r.id };
+    g.votes += r.votes; g.people += 1; by.set(r.slug, g);
+  }
+  return [...by.values()].sort((a, b) => (b.votes + b.people) - (a.votes + a.people) || a.first - b.first);
 }

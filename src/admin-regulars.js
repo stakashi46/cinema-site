@@ -69,3 +69,41 @@
   new MutationObserver(() => { if (!main.hidden) load(); }).observe(main, { attributes: true, attributeFilter: ["hidden"] });
   if (!main.hidden) load();
 })();
+
+// 管理画面：10本特集への「わたしのおすすめ」（承認すると特集ページに公開）
+(() => {
+  const box = document.querySelector("[data-admin-picksuggest]");
+  if (!box) return;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const pw = () => { try { return sessionStorage.getItem("ssb-admin") || ""; } catch { return ""; } };
+  const api = (path, opts = {}) => fetch(path, { ...opts, headers: { "Content-Type": "application/json", authorization: `Bearer ${pw()}` } }).then((r) => r.json());
+  const list = box.querySelector("[data-aps-list]");
+  let status = "pending";
+  async function load() {
+    if (!pw()) return;
+    const d = await api(`/api/admin/pick-suggest?status=${status}`);
+    if (d.error) { list.innerHTML = `<p class="hint">${esc(d.error)}</p>`; return; }
+    list.innerHTML = d.items.length ? d.items.map((r) => `
+      <article class="admin-item">
+        <p><b>『${esc(r.title)}』</b>（${esc(r.year)}）→ <a href="/picks/${esc(r.pick_id)}.html" target="_blank">${esc(r.pick_title)}</a><small>　${esc(r.month)}・${esc(r.name)} さん・推し${r.votes}</small></p>
+        <p>${esc(r.reason)}</p>
+        <p>${status === "pending" ? `<button class="btn btn-small" data-aps="approve" data-id="${r.id}">承認して公開</button>` : `<button class="btn btn-ghost btn-small" data-aps="unpublish" data-id="${r.id}">非公開に戻す</button>`}
+          <button class="btn btn-ghost btn-small" data-aps="delete" data-id="${r.id}">削除</button></p>
+      </article>`).join("") : `<p class="hint">${status === "pending" ? "確認待ちのおすすめはありません。" : "公開中のおすすめはありません。"}</p>`;
+  }
+  box.addEventListener("click", async (e) => {
+    const t = e.target.closest("[data-aps],[data-aps-tab]");
+    if (!t) return;
+    if (t.dataset.apsTab) {
+      status = t.dataset.apsTab;
+      box.querySelectorAll("[data-aps-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+      return load();
+    }
+    if (t.dataset.aps === "delete" && !confirm("このおすすめを削除しますか？")) return;
+    await api(`/api/admin/pick-suggest/${t.dataset.id}`, { method: "POST", body: JSON.stringify({ action: t.dataset.aps }) });
+    load();
+  });
+  const main = document.getElementById("admin-main");
+  new MutationObserver(() => { if (!main.hidden) load(); }).observe(main, { attributes: true, attributeFilter: ["hidden"] });
+  if (!main.hidden) load();
+})();

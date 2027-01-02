@@ -1421,11 +1421,19 @@ function todaysPicks() {
   return { todays, rest: picksBySeason().filter((x) => !shown.has(x)) };
 }
 const picksBySeason = () => [...picks.filter(inSeason), ...picks.filter((x) => !x.months), ...picks.filter((x) => x.months && !inSeason(x))];
-export function pickPage(id, movies) {
+// 毎月1日に入れ替わる「みんなのおすすめ」枠の数（10本のうち後ろの3本）
+export const PICK_USER_SLOTS = 3;
+export function pickPage(id, movies, promos = []) {
   const x = picks.find((p) => p.id === id);
   if (!x) return null;
   const bySlug = new Map(movies.map((m) => [m.slug, m]));
-  const list = x.items.map((it) => ({ ...it, m: bySlug.get(it.slug) })).filter((it) => it.m);
+  const base = x.items.map((it) => ({ ...it, m: bySlug.get(it.slug) })).filter((it) => it.m);
+  // 先月の上位（ほかの10本特集に入っている作品は、なるべく被らないように外す）
+  const elsewhere = new Set(picks.flatMap((p) => p.items.map((it) => it.slug)));
+  const users = promos.filter((u) => bySlug.has(u.slug) && !elsewhere.has(u.slug)).slice(0, PICK_USER_SLOTS)
+    .map((u) => ({ slug: u.slug, reason: u.reason, m: bySlug.get(u.slug), user: u }));
+  const list = [...base.slice(0, base.length - users.length), ...users];
+  const month = jstMonth(), mLabel = `${Number(month.slice(5))}月`;
   const others = picks.filter((p) => p.id !== id);
   const body = `
 <nav class="crumbs" aria-label="パンくず"><a href="/picks.html">10本特集</a> ／ ${esc(x.title)}</nav>
@@ -1433,8 +1441,28 @@ export function pickPage(id, movies) {
 <h1 class="page-title">${esc(x.title)}</h1>
 <p class="lead">${esc(x.lead)}</p>
 ${shareBar(`${config.siteUrl}${pickHref(x)}`, `${x.title}｜${config.siteName}`, "この特集をシェア")}
+${users.length ? `<p class="pick-user-note"><span class="season-badge">みんなのおすすめ</span>${users.length > 1 ? `${esc(base.length - users.length + 1)}〜${esc(list.length)}番目` : `${esc(list.length)}番目`}は、先月みなさんから集まったおすすめの上位${esc(users.length)}本です（毎月1日に入れ替わります）。</p>` : ""}
 ${pickListHtml(list)}
 ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.href)}">${esc(x.more.label)} ›</a></p>` : ""}
+<section class="pick-suggest" data-pick-suggest data-pick="${esc(x.id)}" data-taken="${esc([...elsewhere].join(" "))}" aria-labelledby="ps-h">
+  <h2 class="group-title" id="ps-h">あなたのおすすめを教えてください</h2>
+  <p class="hint">「この10本に入れるなら、これ！」という作品と理由を投稿してください。店員が確認してから載せます。${esc(mLabel)}中に集まったおすすめは「わたしも推す」の数で順位がつき、<b>来月1日に上位${PICK_USER_SLOTS}本がこの特集の8〜10番目に入ります</b>（毎月入れ替わります）。</p>
+  <form class="post-form qa-form" data-ps-form>
+    <div class="field qa-movie">
+      <span class="field-label">おすすめする作品</span>
+      <div data-ps-picked hidden></div>
+      <input type="search" data-ps-search placeholder="作品名を入れてください" autocomplete="off" aria-label="おすすめする作品を検索">
+      <ul class="rg-suggest" data-ps-suggest></ul>
+    </div>
+    <label class="field"><span class="field-label">おすすめする理由（${120}文字まで・ネタバレなしで）</span><textarea name="reason" maxlength="120" rows="3" required placeholder="例：観終わったあと、誰かと話したくなる1本です。"></textarea></label>
+    <label class="field"><span class="field-label">お名前（ニックネーム・なくても可）</span><input name="name" maxlength="20" placeholder="名無しの映画好き"></label>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">おすすめを送る</button>
+    <p class="hint" data-ps-msg aria-live="polite"></p>
+  </form>
+  <h3 class="movie-sub">${esc(mLabel)}に集まったおすすめ <small data-ps-count></small></h3>
+  <div data-ps-list><p class="hint">読み込んでいます…</p></div>
+</section>
 <section class="group"><h2 class="group-title">ほかの10本特集</h2>
   <div class="mood-chips">${others.map((p) => `<a class="mood-chip" href="${pickHref(p)}">${esc(p.title)}</a>`).join("")}</div>
 </section>`;
@@ -1444,19 +1472,20 @@ ${x.more ? `<p class="pick-more"><a class="btn btn-ghost" href="${esc(x.more.hre
     itemListElement: list.map(({ m }, i) => ({ "@type": "ListItem", position: i + 1, url: config.siteUrl + href(m), name: m.title })),
   }).replace(/</g, "\\u003c")}</script>`;
   return layout({ title: x.title, path: pickHref(x), description: `${x.lead.slice(0, 90)}`, body, jsonLd, side: sidebar(movies), current: "/features.html",
-    ogImage: { src: `/og/page-pick-${x.id}.jpg`, w: 1200, h: 630, alt: x.title } });
+    ogImage: { src: `/og/page-pick-${x.id}.jpg`, w: 1200, h: 630, alt: x.title }, head: `\n<script src="/pick-suggest.js" defer></script>` });
 }
 function pickListHtml(list) {
   return `<div class="pick-swipe"><button type="button" class="pick-nav" data-pick-nav="-1" aria-label="前の作品へ">‹</button><span class="hint">横にスクロールして${list.length}本を見る</span><button type="button" class="pick-nav" data-pick-nav="1" aria-label="次の作品へ">›</button></div>
-<ol class="pick-list" tabindex="0" aria-label="${list.length}本の一覧（横にスクロール）">${list.map(({ m, reason }, i) => `
-  <li class="pick-item">
+<ol class="pick-list" tabindex="0" aria-label="${list.length}本の一覧（横にスクロール）">${list.map(({ m, reason, user }, i) => `
+  <li class="pick-item${user ? " is-user" : ""}">
     <a class="pick-poster" href="${href(m)}" aria-hidden="true" tabindex="-1">${poster(m)}</a>
     <div class="pick-head">
       <p class="pick-no">${i + 1}<small> / ${list.length}</small></p>
       <h2 class="pick-title"><a href="${href(m)}">${esc(m.title)}</a></h2>
       <p class="pick-meta">${[`${esc(m.year)}年`, m.director ? `監督 ${esc(directorsOf(m).join("、"))}` : "", m.runtime ? `${esc(m.runtime)}分` : "", (m.genres ?? []).slice(0, 2).map(esc).join("・")].filter(Boolean).join("／")}</p>
     </div>
-      <p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>
+      ${user ? `<p class="pick-reason"><span class="pick-why pick-why-user">みんなのおすすめ</span>${esc(reason)}<small class="pick-by">── ${esc(user.name)} さん（推し${esc(user.votes + user.people)}）</small></p>`
+        : `<p class="pick-reason"><span class="pick-why">選んだ理由</span>${esc(reason)}</p>`}
       <a class="btn btn-ghost btn-small" href="${href(m)}">作品ページへ（あらすじ・観る方法）</a>
   </li>`).join("")}
 </ol>`;
@@ -2425,6 +2454,15 @@ export function adminPage(movies = []) {
     <h2 id="aq-h" class="movie-sub">今月の質問の答え</h2>
     <p class="hint">答えはすぐ公開されます（3人から通報されると自動で非表示）。気になる答えはここで非表示・削除できます。</p>
     <div data-aq-list></div>
+  </section>
+  <section class="admin-regulars" data-admin-picksuggest aria-labelledby="aps-h">
+    <h2 id="aps-h" class="movie-sub">10本特集への「わたしのおすすめ」</h2>
+    <p class="hint">承認すると特集ページに載り、「わたしも推す」を集められます。毎月1日に、先月の上位3本がその特集の8〜10番目に入ります。</p>
+    <div class="chips" role="group" aria-label="表示するおすすめ">
+      <button type="button" class="chip" data-aps-tab="pending" aria-pressed="true">確認待ち</button>
+      <button type="button" class="chip" data-aps-tab="approved" aria-pressed="false">公開中</button>
+    </div>
+    <div data-aps-list></div>
   </section>
   <section class="admin-regulars" data-admin-regulars aria-labelledby="ar-h">
     <h2 id="ar-h" class="movie-sub">常連さんの棚</h2>

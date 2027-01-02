@@ -7,7 +7,7 @@
 //   - ADMIN_PASSWORD   : 管理ページのパスワード。「変数とシークレット」に「シークレット」として登録
 //   - X_CLIENT_ID / X_CLIENT_SECRET : X への自動投稿（worker/x.js）。同じく「シークレット」として登録
 import { html, fail, normTitle, jstMonth } from "./lib.js";
-import { allMovies, countsByMovie, findMovie, trendingMovies, regularShelves } from "./data.js";
+import { allMovies, countsByMovie, findMovie, trendingMovies, regularShelves, pickPromotions } from "./data.js";
 import * as page from "./render.js";
 import { handleApi } from "./api.js";
 import { handleLookup, autoCredit } from "./lookup.js";
@@ -111,7 +111,7 @@ export default {
       }
       const pk = /^\/picks\/([a-z0-9-]+)\.html$/.exec(path);
       if (pk) {
-        const out = page.pickPage(pk[1], await allMovies(env));
+        const out = page.pickPage(pk[1], await allMovies(env), await pickPromotions(env, pk[1], jstMonth()).catch(() => []));
         return out ? html(out) : html(page.notFoundPage(), 404);
       }
       // 特集ページ（ジャンル・年代・監督）

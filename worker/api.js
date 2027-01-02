@@ -6,6 +6,7 @@ import { json, fail, normTitle, sha256, ipHash, hasUrl, hasNgWord, findNgWords, 
 const stripLead = (s) => String(s).replace(/^[\s「『【（(《〈〔［\["'“‘]+/u, "");
 const startsWithKanji = (s) => /^[\p{Script=Han}々〆ヶ]/u.test(stripLead(s));
 const autoYomi = (title) => toHiragana(stripLead(title)).slice(0, 120);
+import picks from "../data/picks.json";
 import { ensureSchema, findMovie, countsByMovie, rowToMovie, allMovies, STAFF_NAME, commonsKey, commonsPhoto } from "./data.js";
 import { autoCredit, savedAutoInfo } from "./lookup.js";
 import { xAdmin, xCallback } from "./x.js";
@@ -317,6 +318,7 @@ async function admin(env, request, url, parts) {
   if (type === "stats") return adminStats(env);
   if (type === "regulars") return adminRegulars(env, request, url, id);
   if (type === "qa") return adminQa(env, request, id);
+  if (type === "pick-suggest") return adminPickSuggest(env, request, url, id);
   if (type === "x") return xAdmin(env, request, idStr ?? "");
   const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
   const body = request.method === "POST" ? await request.json().catch(() => ({})) : {};
@@ -965,6 +967,79 @@ async function adminQa(env, request, id) {
   return json({ ok: true });
 }
 
+// ---------- 10本特集への「わたしのおすすめ」 ----------
+// 投稿は管理人の承認後に公開。今月の投稿に「わたしも推す」で票を入れられ、翌月1日に上位3本が特集の8〜10番目に入る
+const SUGGEST_LIMITS = { name: 20, reason: 120, perPickMonth: 3, perHour: 10 };
+async function listPickSuggest(env, request, url) {
+  const pick = picks.find((p) => p.id === url.searchParams.get("pick"));
+  if (!pick) return fail(404, "特集が見つかりません。");
+  const month = jstMonth(), ip = await ipHash(request);
+  const { results } = await env.DB.prepare(`SELECT s.id, s.slug, s.name, s.reason, s.votes, s.status, s.created_at,
+      EXISTS (SELECT 1 FROM pick_votes v WHERE v.sid = s.id AND v.ip_hash = ?) AS voted, (s.ip_hash = ?) AS mine
+      FROM pick_suggestions s WHERE s.pick_id = ? AND s.month = ? AND (s.status = 'approved' OR s.ip_hash = ?) ORDER BY s.votes DESC, s.id DESC LIMIT 300`)
+    .bind(ip, ip, pick.id, month, ip).all();
+  const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+  return json({ month, items: results.map((r) => ({ ...r, voted: !!r.voted, mine: !!r.mine, title: movies[r.slug]?.title ?? r.slug, year: movies[r.slug]?.year ?? "" })) });
+}
+async function createPickSuggest(env, request) {
+  const data = await request.json().catch(() => null);
+  if (!data) return fail(400, "送信内容を読み取れませんでした。");
+  if (data.website) return json({ ok: true });
+  const pick = picks.find((p) => p.id === data.pick);
+  if (!pick) return fail(404, "特集が見つかりません。");
+  const slug = String(data.slug ?? "");
+  const name = String(data.name ?? "").replace(/\s+/g, " ").trim().slice(0, SUGGEST_LIMITS.name) || "名無しの映画好き";
+  const reason = String(data.reason ?? "").replace(/\s+/g, " ").trim();
+  if (!slug || !(await findMovie(env, slug))) return fail(400, "作品を選んでください。");
+  if (pick.items.some((it) => it.slug === slug)) return fail(400, "その作品は、もうこの10本に入っています。ほかの作品を選んでください。");
+  const other = picks.find((p) => p.id !== pick.id && p.items.some((it) => it.slug === slug));
+  if (other) return fail(400, `その作品は、別の10本特集「${other.title}」に入っています。特集どうしで作品が被らないよう、ほかの作品を選んでください。`);
+  if (!reason) return fail(400, "おすすめする理由を書いてください。");
+  if (reason.length > SUGGEST_LIMITS.reason) return fail(400, `理由は${SUGGEST_LIMITS.reason}文字以内にしてください。`);
+  if (hasUrl(reason) || hasUrl(name)) return fail(400, "URLは書き込めません。");
+  for (const [text, label] of [[reason, "理由"], [name, "名前"]]) {
+    const words = findNgWords(text);
+    if (words.length) return fail(400, ngMessage(words, label));
+  }
+  const ip = await ipHash(request), month = jstMonth();
+  const r = await env.DB.prepare(`SELECT SUM(pick_id = ? AND month = ?) AS same, SUM(pick_id = ? AND month = ? AND slug = ?) AS dup,
+      SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-20 seconds')) AS burst,
+      SUM(created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')) AS hour FROM pick_suggestions WHERE ip_hash = ?`)
+    .bind(pick.id, month, pick.id, month, slug, ip).first();
+  if (r.dup > 0) return fail(400, "その作品は、今月もうおすすめしています。");
+  if (r.same >= SUGGEST_LIMITS.perPickMonth) return fail(429, `ひとつの特集におすすめできるのは、1か月に${SUGGEST_LIMITS.perPickMonth}本までです。`);
+  if (r.burst > 0) return fail(429, "連続で送信しています。少し待ってから送ってください。");
+  if (r.hour >= SUGGEST_LIMITS.perHour) return fail(429, "短い時間にたくさん送信されています。しばらく待ってからお試しください。");
+  await env.DB.prepare("INSERT INTO pick_suggestions (pick_id, month, slug, name, reason, ip_hash) VALUES (?, ?, ?, ?, ?, ?)").bind(pick.id, month, slug, name, reason, ip).run();
+  return json({ ok: true, status: "pending" });
+}
+async function votePickSuggest(env, request, id) {
+  const row = await env.DB.prepare("SELECT ip_hash, month FROM pick_suggestions WHERE id = ? AND status = 'approved'").bind(id).first();
+  if (!row) return fail(404, "おすすめが見つかりません。");
+  if (row.month !== jstMonth()) return fail(400, "この月の投票は締め切りました。");
+  const ip = await ipHash(request);
+  if (row.ip_hash === ip) return fail(400, "自分のおすすめには押せません。");
+  const res = await env.DB.prepare("INSERT OR IGNORE INTO pick_votes (sid, ip_hash) VALUES (?, ?)").bind(id, ip).run();
+  if (res.meta.changes) await env.DB.prepare("UPDATE pick_suggestions SET votes = votes + 1 WHERE id = ?").bind(id).run();
+  const { votes } = await env.DB.prepare("SELECT votes FROM pick_suggestions WHERE id = ?").bind(id).first();
+  return json({ ok: true, votes });
+}
+async function adminPickSuggest(env, request, url, id) {
+  if (request.method === "GET") {
+    const status = url.searchParams.get("status") === "approved" ? "approved" : "pending";
+    const { results } = await env.DB.prepare("SELECT id, pick_id, month, slug, name, reason, votes, status, created_at FROM pick_suggestions WHERE status = ? ORDER BY id DESC LIMIT 200").bind(status).all();
+    const movies = Object.fromEntries((await allMovies(env)).map((m) => [m.slug, m]));
+    const titles = Object.fromEntries(picks.map((p) => [p.id, p.title]));
+    return json({ items: results.map((r) => ({ ...r, title: movies[r.slug]?.title ?? r.slug, year: movies[r.slug]?.year ?? "", pick_title: titles[r.pick_id] ?? r.pick_id })) });
+  }
+  const { action } = await request.json().catch(() => ({}));
+  if (action === "approve") await env.DB.prepare("UPDATE pick_suggestions SET status = 'approved' WHERE id = ?").bind(id).run();
+  else if (action === "unpublish") await env.DB.prepare("UPDATE pick_suggestions SET status = 'pending' WHERE id = ?").bind(id).run();
+  else if (action === "delete") { await env.DB.prepare("DELETE FROM pick_suggestions WHERE id = ?").bind(id).run(); await env.DB.prepare("DELETE FROM pick_votes WHERE sid = ?").bind(id).run(); }
+  else return fail(400, "操作の種類が正しくありません。");
+  return json({ ok: true });
+}
+
 // ---------- 振り分け ----------
 export async function handleApi(request, env, url, ctx) {
   if (!env.DB) return fail(503, "投稿機能は準備中です。もうしばらくお待ちください。");
@@ -1008,6 +1083,9 @@ export async function handleApi(request, env, url, ctx) {
   if (a === "qa" && b && c === "like" && m === "POST") return likeQa(env, request, Number(b));
   if (a === "qa" && b && c === "report" && m === "POST") return reportQa(env, request, Number(b));
   if (a === "regulars" && m === "POST") return handleRegulars(env, request, b);
+  if (a === "pick-suggest" && !b && m === "GET") return listPickSuggest(env, request, url);
+  if (a === "pick-suggest" && !b && m === "POST") return createPickSuggest(env, request);
+  if (a === "pick-suggest" && b && c === "vote" && m === "POST") return votePickSuggest(env, request, Number(b));
   if (a === "pops" && !b && m === "GET") return listPops(env, request, url);
   if (a === "pops" && !b && m === "POST") return createPop(env, request);
   if (a === "pops" && b && c === "like" && m === "POST") return likePop(env, request, Number(b));
